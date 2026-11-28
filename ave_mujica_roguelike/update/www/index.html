@@ -908,6 +908,25 @@ body.pc .ridebtn,body.gp .ridebtn{bottom:calc(env(safe-area-inset-bottom,0px) + 
 .shopit:disabled{opacity:.45}
 .shopg{max-height:calc(36*var(--vh,1vh))!important}
 @media (max-height:430px){.hs{width:40px;height:40px}.hs img{width:28px;height:28px}#hbAct{padding:5px 6px 6px 10px}.hba-t span{font-size:9.5px}}
+/* ===================== 2.3 touch layout: the main button in the corner, the other three on an even arc around it;
+   the stick rests opposite it on the left, so both thumbs have a home ===================== */
+#pad{width:224px!important;height:224px!important;right:calc(env(safe-area-inset-right,0px) + 12px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+#bRanged{width:86px;height:86px;right:18px;bottom:20px}
+#bMelee{width:58px;height:58px;right:130px;bottom:34px}
+#bDash{width:58px;height:58px;right:100px;bottom:104px}
+#bSkill{width:60px;height:60px;right:31px;bottom:133px}
+#pad::before{content:"";position:absolute;right:61px;bottom:63px;width:200px;height:200px;margin:0 -100px -100px 0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle closest-side,transparent 98%,rgba(216,180,106,.3) 98.4%,rgba(216,180,106,.3) 99.2%,transparent 99.6%);-webkit-mask:linear-gradient(#000 0 0) 0 0/50% 50% no-repeat;mask:linear-gradient(#000 0 0) 0 0/50% 50% no-repeat}
+#stickBase{left:calc(env(safe-area-inset-left,0px) + 104px);top:calc(100% - 80px);width:112px!important;height:112px!important;margin:-56px 0 0 -56px!important;opacity:.5!important;border:0!important;
+  background:radial-gradient(circle,rgba(24,10,16,.25) 0,rgba(14,8,12,.5) 70%)!important;box-shadow:inset 0 0 0 1.5px rgba(216,180,106,.65),inset 0 0 0 6px rgba(12,6,10,.3),inset 0 0 0 7px rgba(216,180,106,.18),0 6px 16px rgba(0,0,0,.35);transition:opacity .15s}
+#stickBase.on{opacity:1!important}
+#stickBase::before{content:"";position:absolute;inset:8px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from -4deg,rgba(216,180,106,.8) 0 8deg,transparent 8deg 90deg,rgba(216,180,106,.8) 90deg 98deg,transparent 98deg 180deg,rgba(216,180,106,.8) 180deg 188deg,transparent 188deg 270deg,rgba(216,180,106,.8) 270deg 278deg,transparent 278deg);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 71%)}
+#stickKnob{width:46px!important;height:46px!important;margin:-23px 0 0 -23px!important;background:radial-gradient(circle at 50% 30%,rgba(150,44,64,.95),rgba(40,12,22,.95) 70%)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(216,180,106,.95),inset 0 -5px 9px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.5)!important}
+.ridebtn{bottom:calc(env(safe-area-inset-bottom,0px) + 232px)!important;right:calc(env(safe-area-inset-right,0px) + 30px)!important}
+@media (max-height:400px){#pad{transform:scale(.9);transform-origin:100% 100%}#stickBase{top:calc(100% - 74px)}.ridebtn{bottom:calc(env(safe-area-inset-bottom,0px) + 212px)!important}}
 </style>
 
 <div id="game">
@@ -996,7 +1015,7 @@ body.pc .ridebtn,body.gp .ridebtn{bottom:calc(env(safe-area-inset-bottom,0px) + 
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 36, "name": "2.3"};</script>
+<script>window.GAME_VER={"v": 37, "name": "2.3"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -1953,7 +1972,7 @@ sz.addEventListener('pointerdown',e=>{if(stick.id!==null)return;auInit();stick.i
   const r=sz.getBoundingClientRect();sb.style.left=(e.clientX-r.left)+'px';sb.style.top=(e.clientY-r.top)+'px';sb.classList.add('on');sk.style.transform='';e.preventDefault()});
 sz.addEventListener('pointermove',e=>{if(e.pointerId!==stick.id)return;let dx=e.clientX-stick.ox,dy=e.clientY-stick.oy;const l=Math.hypot(dx,dy),R=44;
   if(l>R){dx*=R/l;dy*=R/l}IN.sx=dx/R;IN.sy=dy/R;sk.style.transform=`translate(${dx}px,${dy}px)`});
-const stickEnd=e=>{if(e.pointerId!==stick.id)return;stick.id=null;IN.sx=IN.sy=0;sb.classList.remove('on')};
+const stickEnd=e=>{if(e.pointerId!==stick.id)return;stick.id=null;IN.sx=IN.sy=0;sb.classList.remove('on');sb.style.left=sb.style.top='';sk.style.transform=''};
 sz.addEventListener('pointerup',stickEnd);sz.addEventListener('pointercancel',stickEnd);
 function bindBtn(id,down,up){const b=$(id);b.addEventListener('pointerdown',e=>{auInit();b.setPointerCapture(e.pointerId);b.classList.add('down');down();e.preventDefault()});
   const u=()=>{b.classList.remove('down');up&&up()};b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u);b.addEventListener('contextmenu',e=>e.preventDefault())}
@@ -1964,7 +1983,7 @@ bindBtn('bSkill',()=>IN.skillQ=true);
 $('bPause').addEventListener('click',()=>{if($('modal').hidden)showPause()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('dblclick',e=>e.preventDefault());
-function releaseInputs(){IN.mMelee=IN.mRanged=false;IN.melee=IN.ranged=IN.dashQ=IN.skillQ=IN.kMelee=IN.kRanged=IN.gpMelee=IN.gpRanged=false;IN.gpx=IN.gpy=0;IN.sx=IN.sy=0;stick.id=null;sb.classList.remove('on');document.querySelectorAll('.pb.down').forEach(b=>b.classList.remove('down'))}
+function releaseInputs(){IN.mMelee=IN.mRanged=false;IN.melee=IN.ranged=IN.dashQ=IN.skillQ=IN.kMelee=IN.kRanged=IN.gpMelee=IN.gpRanged=false;IN.gpx=IN.gpy=0;IN.sx=IN.sy=0;stick.id=null;sb.classList.remove('on');sb.style.left=sb.style.top='';sk.style.transform='';document.querySelectorAll('.pb.down').forEach(b=>b.classList.remove('down'))}
 const isTouch=matchMedia('(pointer:coarse)').matches||'ontouchstart'in window;
 /* mouse: aim with the cursor, left button = ranged, right button = melee */
 const MOU={x:0,y:0,t:-1e9};
