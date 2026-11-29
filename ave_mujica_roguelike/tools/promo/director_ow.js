@@ -99,7 +99,9 @@ window.__directOW = async function () {
   }, 4);
   try {
     /* ============ 1. title ============ */
-    mark('title'); try { runClear() } catch (e) { } toTitle(); await W(300); black(false); bars.classList.add('on'); await W(3600);
+    /* the menu song and the Fever song are recorded files: load them first, and only fade in once the menu song plays */
+    mark('title'); cutA(); try { runClear() } catch (e) { } auInit(); try { mfPreload(['title', FVT[ch().id] || 'fv_doloris']) } catch (e) { }
+    toTitle(); await until(() => mfLive(), 8000, 50); await W(300); cutB(); black(false); bars.classList.add('on'); await W(3600);
     /* ============ 2. card · a new world every run ============ */
     mark('card'); black(true); await W(700);
     card('<b>一整片大地，五座剧场。</b><s>开 放 世 界 · 每 局 重 新 生 成</s><i>Le monde entier est une scène.</i>');
@@ -112,6 +114,9 @@ window.__directOW = async function () {
     { const o = G.ow, b = o.bld.find(q => q.shop); if (b) { P.x = (b.x + b.w / 2) * OWT; P.y = (b.y + b.h) * OWT + 12 } if (o.clock != null) o.clock = OWDAY * .18 }
     const th = G.ow.I.find(q => q.kind === 'theatre' && q.k !== 5 && !q.done) || G.ow.I.find(q => q.kind === 'theatre');
     for (const id of G.caps.filter((c, i) => i !== th.k - 1).slice(0, 2)) addAlly(id); placeAllies();
+    /* the theatre's calm music and the battle music are synthesised: render them now, off camera */
+    try { preloadTracks(['calm', 'battle']); mfPreload([FVT[ch().id] || 'fv_doloris']) } catch (e) { }
+    await until(() => !CUT.on, 3000, 100); await W(1500);
     await W(1500); cutB(); await W(1300);
     /* ============ 3. walking through town ============ */
     mark('walk'); cardOff(); await W(200); black(false);
@@ -129,10 +134,12 @@ window.__directOW = async function () {
     mark('fight'); placeAllies();
     for (let i = 0; i < 6; i++) { const a = -0.8 + i * .32, e = owMake(pick(['mari', 'mask', 'crow', 'knight']), P.x + Math.cos(a) * 120, P.y + Math.sin(a) * 70, i === 0); if (e) e.intro = 0 }
     pilot.on = true; pilot.fill = true;
+    /* once the fight has started (it switches to the battle song), bring in the Fever song so the skill shot has no gap */
+    setTimeout(() => { G.feverPrev = MUS.name; G.fvPre = 1; setTrack('fever', 1) }, 2600);
     await cap('Une seule touche', '一个攻击键', '离得近就挥砍，离得远就射击 · 救出的同伴并肩作战'); await W(4800);
     /* ============ 6. skill menu, chart, Fever ============ */
     mark('skill');
-    G.feverPrev = MUS.name; G.fvPre = 1; setTrack('fever', 1);
+    if (MUS.name !== (FVT[ch().id] || 'fever')) { G.feverPrev = MUS.name; G.fvPre = 1; setTrack('fever', 1) }
     await until(() => mfLive(), 4000, 50);
     pilot.modal = true; stop(); G.fever = fCap(); UIB.closeT = 0; skMenu();
     await cap('Mouvement', '选择技能', '乐章值攒满就能放 · 每名人偶三个技能'); await W(2200);
