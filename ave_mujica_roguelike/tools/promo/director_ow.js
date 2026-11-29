@@ -115,7 +115,7 @@ window.__directOW = async function () {
     const th = G.ow.I.find(q => q.kind === 'theatre' && q.k !== 5 && !q.done) || G.ow.I.find(q => q.kind === 'theatre');
     for (const id of G.caps.filter((c, i) => i !== th.k - 1).slice(0, 2)) addAlly(id); placeAllies();
     /* the theatre's calm music and the battle music are synthesised: render them now, off camera */
-    try { preloadTracks(['calm', 'battle']); mfPreload([FVT[ch().id] || 'fv_doloris']) } catch (e) { }
+    try { preloadTracks(['calm', 'battle', BOSSES[th.k - 1].mus || 'boss']); mfPreload([FVT[ch().id] || 'fv_doloris']) } catch (e) { }
     await until(() => !CUT.on, 3000, 100); await W(1500);
     await W(1500); cutB(); await W(1300);
     /* ============ 3. walking through town ============ */
@@ -180,8 +180,9 @@ window.__directOW = async function () {
     /* ============ 11. the stage ============ */
     mark('stage'); stop(); capOff(); black(true); await W(700); cutA();
     thStageGo(th.k);
-    /* the boss walks on in silence (the game holds the music for it): skip to just before the name card appears */
-    await until(() => { clean(); return G.owArena && G.state === 'play' && ((G.ots && G.ots.t > 1.7) || G.boss) }, 30000, 50); cutB(); black(false);
+    /* the boss walks on in silence (the game holds its song until she appears): start her song with the walk-on instead */
+    await until(() => { clean(); return G.owArena && G.state === 'play' && (G.ots || G.boss) }, 30000, 50);
+    try { const bm = curBoss().mus; if (bm) setTrack(bm); log.push(['bossMus', bm]) } catch (e) { } cutB(); black(false);
     await until(() => { clean(); return G.boss && !G.ots }, 9000, 100);
     pilot.on = true;
     await cap('La scène', '最深处的舞台', '打倒 Boss，救出关在金色鸟笼里的同伴'); await W(5200);
