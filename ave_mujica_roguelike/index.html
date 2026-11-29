@@ -423,13 +423,13 @@ body:not(.gp) #bSkill.ready::before,#gsSkill.ready::before,body:not(.gp) #bSkill
 #game.cut #owMap,#game:not(.playing) #owMap{display:none}
 #owMap{transition:opacity .35s,transform .35s}#owMap.fight{opacity:0;transform:scale(.92);pointer-events:none}
 #owMap:not(.big){visibility:hidden;pointer-events:none}
-#owMap.big{position:fixed;left:50%;top:53%;right:auto;transform:translate(-50%,-50%)!important;width:min(88vw,calc(76vh*4/3));height:auto;aspect-ratio:4/3;z-index:62;opacity:1!important;visibility:visible;pointer-events:auto;border:1px solid #c9a45c;box-shadow:0 0 0 3px #000,0 0 0 4px rgba(201,164,92,.25),0 20px 60px rgba(0,0,0,.8)}
+#owMap.big{position:fixed;left:50%;top:53%;right:auto;transform:translate(-50%,-50%)!important;width:min(calc(88*var(--vw,1vw)),calc(76*var(--vh,1vh)*4/3));height:auto;aspect-ratio:4/3;z-index:62;opacity:1!important;visibility:visible;pointer-events:auto;border:1px solid #c9a45c;box-shadow:0 0 0 3px #000,0 0 0 4px rgba(201,164,92,.25),0 20px 60px rgba(0,0,0,.8)}
 #owMini{position:absolute;top:calc(env(safe-area-inset-top,0px) + 58px);right:calc(env(safe-area-inset-right,0px) + 12px);width:84px;height:63px;image-rendering:pixelated;border:1px solid rgba(201,164,92,.7);border-radius:2px;box-shadow:0 0 0 2px #000,0 3px 10px rgba(0,0,0,.6);background:#0a080c;opacity:.92;z-index:5;pointer-events:auto;cursor:pointer;transition:opacity .35s,transform .35s}
 #owMini.fight{opacity:0;transform:scale(.92);pointer-events:none}#game.cut #owMini,#game:not(.playing) #owMini{display:none}
 #owMapBg{position:fixed;inset:0;z-index:61;background:radial-gradient(ellipse at center,rgba(24,8,14,.78),rgba(4,2,4,.94));display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 6px) 0 calc(env(safe-area-inset-bottom,0px) + 8px)}
 #owMapBg[hidden]{display:none}
-#owMapTags{position:fixed;left:50%;top:53%;transform:translate(-50%,-50%);width:min(88vw,calc(76vh*4/3));aspect-ratio:4/3;z-index:63;pointer-events:none}#owMapTags[hidden]{display:none}
-#owMapTags span{position:absolute;transform:translate(-50%,calc(-100% - 7px));white-space:nowrap;font-size:10px;letter-spacing:.08em;color:#f4e6cc;background:rgba(10,6,12,.82);border:1px solid var(--c);padding:1px 6px 2px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.6)}#owMapTags span.fin{font-size:11px;color:#ffd0dc}#owMapTags span.dn{color:#9a8c95;border-color:#5a5260}
+#owMapTags{position:fixed;left:50%;top:53%;transform:translate(-50%,-50%);width:min(calc(88*var(--vw,1vw)),calc(76*var(--vh,1vh)*4/3));aspect-ratio:4/3;z-index:63;pointer-events:none}#owMapTags[hidden]{display:none}
+#owMapTags span{position:absolute;transform:translate(-50%,calc(-100% - 7px));white-space:nowrap;font-size:10px;letter-spacing:.08em;color:#f4e6cc;background:rgba(10,6,12,.82);border:1px solid var(--c);padding:1px 6px 2px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.6)}#owMapTags span.fin{font-size:11px;color:#ffd0dc}#owMapTags span.dn{color:#9a8c95;border-color:#5a5260}#owMapTags span.shop{font-size:9px;color:#ffe6a8;transform:translate(-50%,calc(-100% - 4px))}
 .omb-l i.th{transform:rotate(45deg) scale(.85);border-radius:0}.omb-h{text-align:center;color:#f4e6cc;line-height:1.2}.omb-h small{display:block;font:italic 11px var(--f-display);letter-spacing:.3em;color:rgba(201,164,92,.75)}.omb-h b{font-size:15px;letter-spacing:.5em;text-indent:.5em}.omb-h span{display:block;font-size:10px;color:#9a8c95;letter-spacing:.1em}
 .omb-l{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font-size:10.5px;color:#c8bcc2;letter-spacing:.06em}.omb-l i{display:inline-block;width:6px;height:6px;margin-right:4px;background:var(--c);box-shadow:0 0 4px var(--c)}
 #game.ow #quests{display:none}
@@ -481,7 +481,7 @@ body.pc #hint{display:none!important}
 #chSkip.holding .skHold{animation:skHold .8s linear forwards}@keyframes skHold{from{--hp:0}to{--hp:1}}@property --hp{syntax:'<number>';inherits:false;initial-value:0}
 #chSkip.holding{opacity:1;color:#f6dc8a}
 .hdiff{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin:6px 0 2px}.hdiff>span{color:var(--mist);letter-spacing:.2em;margin-right:2px}
-.hdiff button{padding:4px 14px;border:1px solid rgba(201,164,92,.35);background:rgba(0,0,0,.25);color:#cbbfc6;font:600 12px var(--f-body);letter-spacing:.2em;cursor:pointer}.hdiff button.on{border-color:var(--gold);color:#f6dc8a;background:rgba(201,164,92,.14);box-shadow:0 0 10px rgba(201,164,92,.25)}.hdiff button[data-h='1'].on{border-color:#e05a6a;color:#ffb3c0;background:rgba(200,40,60,.15)}
+.hdiff button{padding:4px 14px;border:1px solid rgba(201,164,92,.35);background:rgba(0,0,0,.25);color:#cbbfc6;font:600 12px var(--f-body);letter-spacing:.2em;cursor:pointer}.hdiff button.on{border-color:var(--gold);color:#f6dc8a;background:rgba(201,164,92,.14);box-shadow:0 0 10px rgba(201,164,92,.25)}.hdiff button[data-h='3'].on{border-color:#e05a6a;color:#ffb3c0;background:rgba(200,40,60,.15)}
 .hdiff small{flex-basis:100%;color:#a89aa2;font-size:10.5px}
 /* the chart (vertical lanes) */
 .panel:has(.chm){width:min(100%,25rem)!important;padding:14px 16px 10px!important;background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(201,164,92,.12),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 0,rgba(150,30,50,.32),transparent 65%),linear-gradient(180deg,rgba(22,8,14,.97),rgba(8,4,7,.98))!important}
@@ -1032,7 +1032,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
       <div class="abil" id="sAbil"></div>
     </div>
   </div>
-  <footer class="sel-foot"><div class="tabs" id="tabs"></div><div class="hdiff" id="hdiff"><span>难度</span><button type="button" data-h="0">默认</button><button type="button" data-h="1">困难</button><button type="button" data-h="2">非常困难</button><small id="hTxt"></small></div><div class="gobar"><button class="cta" id="go">登 台</button></div></footer>
+  <footer class="sel-foot"><div class="tabs" id="tabs"></div><div class="hdiff" id="hdiff"><span>难度</span><button type="button" data-h="2">默认</button><button type="button" data-h="3">狂欢</button><small id="hTxt"></small></div><div class="gobar"><button class="cta" id="go">登 台</button></div></footer>
   <div class="kbd" id="kbdHint" hidden>手机：左半屏拖动移动，右下按钮攻击</div>
 </section>
 
@@ -1757,11 +1757,14 @@ const nlW=w=>{const o=NLS[w]||(NLS[w]={sel:1,max:9});o.max=9;return o};
 /* the N difficulty levels were removed in 2.1: every run plays at the base level */
 const NL=()=>1;
 /* each chapter adds monster HP on top of the base curve: N1 +25% per chapter (chapter 5 = +100%), +3% more per chapter for each N level above 1 */
-const actGrowRate=()=>0,actGrow=()=>1,HLV=()=>Math.min(2,+settings.hard||0),EHP=()=>[1,1.5,2][HLV()],EDM=()=>[1,1.5,2][HLV()],EFQ=()=>HLV()===2?1.35:1;
+const actGrowRate=()=>0,actGrow=()=>1,HLV=()=>(G.world||WORLD||1)>=2?0:Math.max(2,Math.min(3,+settings.hard||0)),EHP=()=>[1,1.5,2,3][HLV()],EDM=()=>[1,1.5,2,2][HLV()],EFQ=()=>HLV()>=2?1.35:1;
+/* 2.3.1: two tiers on the first world: 默认 (what was 非常困难) and 狂欢 (enemies x1.5 life and number on top, half the petals,
+   legendary melodies only at the mask shop and 25% dearer there); 假面之下 keeps its old default numbers */
+const CARN=()=>HLV()===3&&(G.world||1)===1;
 /* the 假面之下 worlds are about the story: softer enemies and bosses, two waves a room */
 const STORYK=()=>G.world>=2?.7:1,STORYD=()=>G.world>=2?.7:1;
 const DIFFC={};function DF(){const lv=NL();if(DIFFC[lv])return DIFFC[lv];const k=lv-1;return DIFFC[lv]={n:'N'+lv,pet:1-.04*k,shop:1+.05*k,dmg:1+.06*k,ehp:1+.06*k,ap:1+.4*k,pick:0,leg:lv>=5?0:1,rare:lv>=5?1-.05*(lv-5):1,txt:NLR[lv].d}}
-const hard=()=>NL()>=5,noLeg=()=>hard()&&!G.qLeg,LEGN=()=>hard()?'稀有':'传说';
+const hard=()=>NL()>=5,noLeg=()=>CARN()||hard()&&!G.qLeg,LEGN=()=>hard()?'稀有':'传说';
 const DIFFS={get norm(){return DF()}};
 function nlUnlockOnWin(){return 0;const w=nlW(G.world||1);if(NL()>=w.max&&w.max<9){w.max=NL()+1;w.sel=w.max;store.set('amj_nl',NLS);return w.max}return 0}
 /* affixes (N4 elites, N9 everyone) */
@@ -1986,6 +1989,8 @@ let RW=512,RH=288;const TOP=44,SIDE=12;
 const G={state:'title',paused:false,time:0,etime:0,act:1,room:0,type:'',en:[],pb:[],eb:[],parts:[],fx:[],nums:[],picks:[],ghosts:[],amb:[],timers:[],etimers:[],
   obs:[],doors:[],deco:[],waves:[],pending:0,cleared:false,shake:0,hitstop:0,timeStop:0,flash:0,boss:null,kills:0,runT:0,petals:0,mods:null,ups:{},bg:null,cam:{x:0,y:0},charIdx:0,roomsDone:0};
 const P={x:0,y:0,r:5};
+/* 2.3.1: 狂欢 halves every petal gain on the first world; spending and restoring a save are untouched */
+{let pet=0;Object.defineProperty(G,'petals',{get:()=>pet,set:v=>{v=+v||0;if(v>pet&&!G.__petRaw&&typeof CARN==='function'&&CARN())v=pet+(v-pet)*.5;pet=v},enumerable:true,configurable:true})}
 function baseMods(){return{melee:1,ranged:1,aspd:1,move:1,maxHp:0,proj:0,pierce:0,crit:.06,lifesteal:0,thorns:0,wave:0,skillCd:1,dashCd:1,star:0,revive:0,orbit:0,petal:1,skillInv:0,
   raspd:1,mrange:1,marc:1,pspd:1,psize:1,knock:1,critMul:2,exec:0,first:0,bounce:0,split:0,chain:0,burn:0,slow:0,cresc:0,boss:0,skillDmg:1,eliteReset:0,dashBlast:0,dashShot:0,dashCh:1,
   nova:0,turret:0,shMax:0,shRegen:1,shDelay:1,shBreak:0,shKill:0,shFull:0,shDeflect:0,aegis:0,dr:0,evade:0,regen:0,roomHeal:0,hpPct:0,inv:1,low:0,magnet:1,shop:1,luck:0,petalHeal:0,
@@ -2710,7 +2715,7 @@ function drawLane(){if(G.state!=='play'||CUT.on||G.ots||P.down)return;const d=cv
 function drawBeatRing(){if(P.down||G.state!=='play')return;const b=beatNow(),f=b-Math.floor(b),win=Math.min(f,1-f)<=jWin()[0];if(win!==G.bWin){G.bWin=win;document.body.classList.toggle('onbeat',win)}}
 function perfectFx(){if(G.time-(G.pfT||0)<.35)return;G.pfT=G.time;bsGain(.3);lanePop('P');G.beatGlow=1}
 function feverAdd(n){if(G.feverT>0||G.state!=='play'||!inCombat())return;const was=(G.fever||0)>=fCap();G.fever=Math.max(0,Math.min(fCap(),(G.fever||0)+(n>0?n*(G.bsL>=4?1.15:1)*(P.fvBoostT>0?1.6:1)*(1+(G.mods.fvGain||0))/(G.mods.skillCd||1):n)));}
-function feverStart(s,tm,dm){s=s||skSig();tm=tm||1;G.skDm=dm||1;bsGain(10);{const m=G.mods;G.fvKillU=0;if(m.fvHeal)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*m.fvHeal);if(m.fvNova)for(let i=0;i<16;i++)shoot({x:P.x,y:P.y-8,a:i/16*TAU,spd:180,dmg:10*m.ranged*m.fvNova,k:'note',pierce:1,col:'#f6dc8a',life:.8,r:3})}G.fvN=(G.fvN||0)+1;G.fever=0;G.feverT=G.feverMax=(s.sig?(FDUR[ch().id]||8)+(G.mods.fvDur||0):(s.dur||9)+(G.mods.fvDur||0))*tm;G.fvExtU=0;if(!G.fvPre)G.feverPrev=MUS.name;G.fvPre=0;setTrack('fever',1);P.sh=P.shMax;G.flash=.45;doSkill(s);shake(5);S.p('skill',ch().id);G.fbeat=Math.floor(beatPos());
+function feverStart(s,tm,dm){s=s||skSig();tm=tm||1;G.skDm=dm||1;bsGain(10);{const m=G.mods;G.fvKillU=0;if(m.fvHeal)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*m.fvHeal);if(m.fvNova)for(let i=0;i<16;i++)shoot({x:P.x,y:P.y-8,a:i/16*TAU,spd:180,dmg:10*m.ranged*m.fvNova,k:'note',pierce:1,col:'#f6dc8a',life:.8,r:3})}G.fvN=(G.fvN||0)+1;G.fever=0;G.feverT=G.feverMax=(s.sig?(FDUR[ch().id]||8)+(G.mods.fvDur||0):(s.dur||9)+(G.mods.fvDur||0))*tm;G.fvExtU=0;if(!G.fvPre)G.feverPrev=MUS.name;G.fvPre=0;setTrack('fever',1);if((G.world||1)>=2)P.sh=P.shMax;G.flash=.45;doSkill(s);shake(5);S.p('skill',ch().id);G.fbeat=Math.floor(beatPos());
   const el=$('fever');el.querySelector('span').textContent=s.n;el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(feverStart.t);feverStart.t=setTimeout(()=>el.hidden=true,1700);$('game').classList.add('fv')}
 function feverEnd(){if(!G.feverT&&!$('game').classList.contains('fv'))return;G.skb=null;G.skAtk=null;P.orb=null;P.twinT=0;G.barrier=null;P.bsk=null;if(G.tsOwn&&G.timeStop>0)G.timeStop=0;if(G.mods&&G.mods.after)G.afterT=G.time+4;G.feverT=0;if(G.mods&&G.mods.fvKeep&&G.state==='play'&&!G.fvPause)G.fever=fCap()*.3;$('game').classList.remove('fv');const p=G.feverPrev;G.feverPrev=null;
   if(G.state==='play')setTrack(p||(fightRoom()&&!G.cleared?(G.boss&&!G.boss.dead?(G.boss.mj?'mj'+G.boss.form:'boss'):'battle'):'calm'),1)}
@@ -3029,7 +3034,11 @@ function aimAng(range){const ma=IN.aimA!=null?IN.aimA:mouseAim();if(ma!=null){P.
 function cdMul(){const id=ch().id;return(1-skb('cd'))/(G.mods.aspd*(P.frenzy>0?1.7:1)*(G.feverT>0?1.6:1)*(id==='sakiko'?1+.04*(P.tempoN||0):1)*(id==='mutsumi'&&P.mortT>0?1.35:1))}
 function novaTick(){P.atkN=(P.atkN||0)+1}
 function novaBurst(){const m=G.mods;{for(let i=0;i<14;i++)shoot({x:P.x,y:P.y-8,a:i/14*TAU,spd:160,dmg:9*m.nova*m.ranged,k:'note',pierce:2,col:'#f6dc8a',life:.9,r:3});G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:60,t:0,d:.3,col:'#f6dc8a'})}}
-function atkPick(){const c=ch(),M=G.mods,reach=(c.melee.range||24)*(M.mrange||1)+12,a=IN.aimA!=null?IN.aimA:mouseAim(),t=a!=null?coneT(a,260)||nearest(reach+4):nearest(260);
+/* 2.3.1: pushing against a tree or a rock that a swing can break: the attack key swings at it, even with an enemy locked */
+function owBlockAng(){if(!G.ow||G.owArena||G.owIn||G.ow.indoor||P.ride||P.swim||typeof owTile!=='function')return null;const k=IN.keys||{};
+  const mx=(IN.sx||0)+(IN.gpx||0)+((k.d||k.arrowright)?1:0)-((k.a||k.arrowleft)?1:0),my=(IN.sy||0)+(IN.gpy||0)+((k.s||k.arrowdown)?1:0)-((k.w||k.arrowup)?1:0),l=Math.hypot(mx,my);if(l<.25)return null;
+  const a=Math.atan2(my,mx);for(const d of[6,10,14]){const t=owTile(Math.floor((P.x+Math.cos(a)*d)/OWT),Math.floor((P.y-4+Math.sin(a)*d)/OWT));if(t===TL.TR||t===TL.RK)return a}return null}
+function atkPick(){if(owBlockAng()!=null)return'm';const c=ch(),M=G.mods,reach=(c.melee.range||24)*(M.mrange||1)+12,a=IN.aimA!=null?IN.aimA:mouseAim(),t=a!=null?coneT(a,260)||nearest(reach+4):nearest(260);
   if(!t)return'm';const d=Math.hypot(t.x-P.x,(t.y-6)-(P.y-6))-(t.r||6);
   /* 2.3.1: a doll whose ranged hits harder than her melee (Oblivionis) only swings when the target is right on her */
   if(G.ow&&cr('rng')>cr('mel'))return d<=reach*.5?'m':'r';return d<=reach?'m':'r'}
@@ -3038,7 +3047,7 @@ let ATKK='';function atkIco(k){if(k===ATKK)return;ATKK=k;const ok=UIX.act[ch().i
 function doMelee(){if(P.swim||P.ride)return;if(G.ow)owNoise(P.x,P.y,130);const c=ch(),m=c.melee,id=c.id,M=G.mods;P.meleeCd=m.cd*cdMul();setAct('melee',Math.max(.24,Math.min(.42,P.meleeCd)));
   P.mc=(P.mcT>0?P.mc:0)+1;P.mcT=1.1;const fin=P.mc>=3;if(fin)P.mc=0;
   let range=m.range*M.mrange,arc=Math.min(6,m.arc*M.marc),dmg=m.dmg*M.melee*cr('mel'),kb=(id==='timoris'?150:85)*M.knock;
-  const tgt=IN.aimA!=null?coneT(IN.aimA,range+60):nearest(range+60),a=IN.aimA!=null?IN.aimA:tgt?Math.atan2(tgt.y-P.y,tgt.x-P.x):Math.atan2(P.dy||0,P.dx||1);if(tgt)P.face=tgt.x<P.x?-1:1;P.atkAng=a;P.atkT=.18;novaTick();
+  const ba=owBlockAng(),tgt=ba!=null?null:IN.aimA!=null?coneT(IN.aimA,range+60):nearest(range+60),a=ba!=null?ba:IN.aimA!=null?IN.aimA:tgt?Math.atan2(tgt.y-P.y,tgt.x-P.x):Math.atan2(P.dy||0,P.dx||1);if(ba!=null)P.face=Math.cos(ba)<0?-1:1;if(tgt)P.face=tgt.x<P.x?-1:1;P.atkAng=a;P.atkT=.18;novaTick();
   if(fin){dmg*=id==='mortis'?2.6:id==='mutsumi'?2.4:2;range*=1.35;arc=Math.min(6.2,arc+.6);kb*=2}
   const J=P.jM&&G.time-P.jM.t<.45?P.jM:null;P.jM=null;const pf=!!J&&J.k==='P';if(pf)P.mPfT=G.time;dmg*=J?J.mul:1;const crit=beat()||stillCrit();if(P.twinT>0){const tw=dmg*.7;later(.12,()=>twinStrike(a,tw,range,arc))}else if(P.mortT>0&&id==='mutsumi'){const tw=dmg*.45;later(.1,()=>twinStrike(a,tw,range,arc))}
   const go=()=>{const strike=(dm,big)=>{let hits=0,par=0;
@@ -3174,7 +3183,7 @@ function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')ret
   if(m.under&&!G.underUsed){G.underUsed=1;P.inv=.5;G.nums.push({x:P.x,y:P.y-30,v:'替身',t:0,say:1});return}if(m.comboDR&&G.rc>=30)dmg*=.8;if(m.fvDR&&G.feverT>0)dmg*=.7;if(m.dashDR&&G.time<(G.dashDRT||0))dmg*=.6;
   if(ch().id==='oblivionis'&&G.feverT>0&&Math.random()<.3){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'忘却',t:0,say:1});return}
   if(m.evade&&Math.random()<.15*m.evade){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'MISS',t:0,heal:1});return}
-  dmg*=DF().dmg/cr('def');if(G.feverT>0)dmg*=.5;dmg*=(ch().id==='timoris'&&G.feverT>0?.7:1)*(1-Math.min(.5,m.dr))*(1-skb('dr'));P.shT=0;skHurt();
+  dmg*=DF().dmg/cr('def');if(G.feverT>0&&(G.world||1)>=2)dmg*=.5;dmg*=(ch().id==='timoris'&&G.feverT>0?.7:1)*(1-Math.min(.5,m.dr))*(1-skb('dr'));P.shT=0;skHurt();
   if(ch().id==='mortis'&&G.feverT>0&&G.mirrors&&G.mirrors.length){const n=G.mirrors.length;for(const q of G.mirrors){mirHit(q,dmg/n);q.fl=.25}P.inv=.45*m.inv;G.nums.push({x:P.x,y:P.y-30,v:'分担 ÷'+n,t:0,say:1});burst(P.x,P.y-12,8,['#cdd3c3','#ff6fae'],50,.35);S.p('shield');return}
   if(P.sh>0){const ab=Math.min(P.sh,dmg);P.sh-=ab;dmg-=ab;if(ch().id==='timoris'&&ab>.5)feverAdd(2);burst(P.x,P.y-14,8,['#9fd4ff','#fff'],60,.35);
     if(P.sh<=.01){P.sh=0;S.p('shbreak');if(m.cloak)P.inv=Math.max(P.inv,1);G.nums.push({x:P.x,y:P.y-34,v:'BREAK',t:0,shb:1});if(m.shBreak){aoe(P.x,P.y-6,52,32*m.shBreak*(m.melee+m.ranged)/2,'#9fd4ff');for(const e of G.en)if(!e.dead&&!e.boss&&d2(e,P)<52*52){const a=Math.atan2(e.y-P.y,e.x-P.x);e.kx+=Math.cos(a)*160;e.ky+=Math.sin(a)*160}}}
@@ -3592,7 +3601,7 @@ function showWaveTag(){const el=$('secBanner');if(!el)return;el.innerHTML=`<smal
 function show(id){['title','select'].forEach(s=>$(s).hidden=s!==id)}
 function toTitle(){if(typeof runTitleBtn==='function')setTimeout(runTitleBtn,0);G.owSel=0;if(typeof owReset==='function')owReset();feverReset();$('gpBar').hidden=true;G.state='title';$('game').classList.remove('playing');$('tint').style.opacity=0;tintKey='';show('title');$('hud').hidden=$('pad').hidden=$('stickZone').hidden=$('hint').hidden=true;$('bossBar').hidden=true;setTrack('title');G.amb=[];
   $('w2btn').hidden=!Object.keys(best.endings||{}).length;const ne=Object.keys(best.endings||{}).length;$('best').textContent=(best.wins?`通关 ${best.wins} 次 · 结局 ${ne}/4 · `:best.act?`最远抵达第${CN[Math.min(best.act,5)-1]}章 · `:'')+`回忆 ${memTotal()}/${memMax()}`;$('memBtn').classList.toggle('hasnew',memNew()>0);updBadge();if(UPD.pending)setTimeout(updMaybeAsk,600)}
-function hdiffSync(){const h=HLV();document.querySelectorAll('#hdiff button').forEach(b=>b.classList.toggle('on',+b.dataset.h===h));const t=$('hTxt');if(t)t.textContent=['怪物不会随剧场或同伴数量变强','所有怪物的生命和攻击力 +50%','所有怪物的生命和攻击力 +100%，攻击和放技能的频率 +35%'][h]}
+function hdiffSync(){const h=HLV();document.querySelectorAll('#hdiff button').forEach(b=>b.classList.toggle('on',+b.dataset.h===h));const t=$('hTxt');if(t)t.textContent=WORLD>=2?'「假面之下」不分难度':['','','基本起步游玩的地方：从这里开始你的演出','狂欢：敌人的生命与数量 +50%，花瓣收入 −50%；传说旋律只在面具店出售，价格 +25%'][h]}
 function toSelect(){try{renderNL()}catch(e){}hdiffSync();{const dv=document.querySelector('.selR .diff');if(dv)dv.style.display='none'}$('selH').textContent=WORLD===4?'镜中的睦 · Mortis':WORLD===3?'星之约 · 丰川祥子 × 三角初华':WORLD===2?'假面之下 · 丰川祥子':'选择人偶';buildTabs();if(WORLD>=2)G.charIdx=CHARS.findIndex(c=>c.id===(WORLD===4?'mortis':'oblivionis'));feverReset();$('gpBar').hidden=true;if(!isUnl(CHARS[G.charIdx].id))G.charIdx=0;G.state='select';$('game').classList.remove('playing');$('tint').style.opacity=0;tintKey='';show('select');$('hud').hidden=$('pad').hidden=$('stickZone').hidden=$('hint').hidden=true;$('bossBar').hidden=true;setTrack('title');selChar(G.charIdx)}
 function buildTabs(){const t=$('tabs');t.innerHTML='';CHARS.forEach((c,i)=>{const b=document.createElement('button');const lk=!isUnl(c.id);b.className='tab'+(lk?' lock':'');b.title=lk&&WORLD<2?'未解锁':c.name;b.innerHTML=`<canvas width="40" height="58"></canvas><span>${lk&&WORLD<2?'？？？':c.name}</span>${lk?'':`<em class="tlv">Lv${lvOf(c.id)}</em>`}${lk?`<em class="lk">${WORLD===4?'仅限睦':WORLD>=2?'仅限祥子':'未解锁'}</em>`:''}`;
   const x=b.querySelector('canvas').getContext('2d');const art=ART.fr[c.id];if(art){x.imageSmoothingQuality='high';x.drawImage(art.idle[0],27,0,54,72,-4,2,48,64)}else{x.imageSmoothingEnabled=false;x.drawImage(SPR['ch_'+c.id].f[0],0,0,20,29,0,0,40,58)}b.onclick=()=>{auInit();S.p('tick');selChar(i)};t.appendChild(b)})}
@@ -3621,7 +3630,7 @@ function startRun(i,opt){if(updNeed()){updAsk();return}if(WORLD===1&&!(opt&&opt.
   if(opt&&opt.ow){owBegin(opt.resume);return}
   if(opt&&opt.resume){runRestoreRoom(opt.resume);return}
   G.zones=[];G.bg=buildBg();playCut(G.world===4?cutPrologue4().concat(cutChapter4(1)):G.world===3?cutPrologue3().concat(cutChapter3(1)):G.world===2?cutPrologue2().concat(cutChapter2(1)):cutPrologue().concat(cutChapter(1)),()=>showActCard(1,()=>{enterRoom('combat');if(G.rareGot)later(1.2,()=>toast('试音 · 获得「'+G.rareGot+'」'))}))}
-document.querySelectorAll('#hdiff button').forEach(b=>b.onclick=()=>{settings.hard=+b.dataset.h||0;store.set('amj_settings',settings);S.p('tick');hdiffSync()});
+document.querySelectorAll('#hdiff button').forEach(b=>b.onclick=()=>{settings.hard=+b.dataset.h||2;store.set('amj_settings',settings);S.p('tick');hdiffSync()});
 $('start').onclick=()=>{auInit();runGuard(()=>{WORLD=1;goLandscape();S.p('door');G.owSel=1;toSelect();$('selH').textContent='假面回廊'})};
 $('w2btn').onclick=()=>{auInit();runGuard(()=>{S.p('door');w3Branch()})};
 $('meta').onclick=()=>{auInit();showMeta()};
@@ -3630,7 +3639,7 @@ $('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true
 /* settings: frame rate, language, music, sound effects */
 /* 更新日志 · newest first. tools/release/release.sh adds the new version's entry here when it bumps the version */
 const CHANGELOG=[
- {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次", "「轻触屏幕开始」每次启动都会先出现（以前安卓版和 Windows 版不会出现，直接跳进开场动画）", "开场动画重做：约 20 秒的哥特史诗短片——一束光、圣堂、五名人偶依次被追光点亮、Mujica 从黑暗中升起，标题落在主菜单曲的第一个重音上；可以跳过（右上角、Esc / Enter / 空格、手柄任意键）", "修复：「血月废都」打红色闪电时，那一帧后面的画面会中断", "自动锁定的范围与大世界的视野一致：看不见的敌人不会再被锁定，攻击键的近战 / 远程切换不再出错", "怪物的弹幕会被树、墙、石头和房屋挡住，不能再穿过障碍物打到你（大世界与剧场里）", "技能谱面手感：谱面时钟平稳地跟着音乐走（不再一顿一顿）；按键以手指按下的那一刻计算；自动补偿触屏和设备的音频延迟（在设置里校准过的以校准为准）；音符下落时间统一为约 1.1 秒；修复 Fever 曲晚一点响起时整段谱面被判 MISS", "五名人偶的介绍台词改为更接近动画的说法：「我，无畏悲伤」「我，无畏死亡」「我，无畏恐惧本身」「我，无畏爱」「我，无畏忘却」；选人页、邂逅问答、回忆卡、Boss 副标题和剧情台词里的同一句话一并更正", "新的应用图标：画面铺满整个图标，安卓 8 起由桌面自己裁成圆形或圆角方形，不再被放进白色底板（图标在安装包里，需要安装新的安卓 / Windows 安装包才能看到）"]},
+ {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次", "「轻触屏幕开始」每次启动都会先出现（以前安卓版和 Windows 版不会出现，直接跳进开场动画）", "开场动画重做：约 20 秒的哥特史诗短片——一束光、圣堂、五名人偶依次被追光点亮、Mujica 从黑暗中升起，标题落在主菜单曲的第一个重音上；可以跳过（右上角、Esc / Enter / 空格、手柄任意键）", "修复：「血月废都」打红色闪电时，那一帧后面的画面会中断", "自动锁定的范围与大世界的视野一致：看不见的敌人不会再被锁定，攻击键的近战 / 远程切换不再出错", "怪物的弹幕会被树、墙、石头和房屋挡住，不能再穿过障碍物打到你（大世界与剧场里）", "技能谱面手感：谱面时钟平稳地跟着音乐走（不再一顿一顿）；按键以手指按下的那一刻计算；自动补偿触屏和设备的音频延迟（在设置里校准过的以校准为准）；音符下落时间统一为约 1.1 秒；修复 Fever 曲晚一点响起时整段谱面被判 MISS", "五名人偶的介绍台词改为更接近动画的说法：「我，无畏悲伤」「我，无畏死亡」「我，无畏恐惧本身」「我，无畏爱」「我，无畏忘却」；选人页、邂逅问答、回忆卡、Boss 副标题和剧情台词里的同一句话一并更正", "新的应用图标：画面铺满整个图标，安卓 8 起由桌面自己裁成圆形或圆角方形，不再被放进白色底板（图标在安装包里，需要安装新的安卓 / Windows 安装包才能看到）", "难度调整：原「非常困难」改为「默认」，是基本起步游玩的地方；原「困难」改为「狂欢」——敌人的生命和数量在默认的基础上再 +50%，花瓣收入 −50%，传说旋律只在面具店出售、价格 +25%。之前选「默认」或「困难」的会自动换成新的「默认」（「假面之下」不受影响）", "Fever 开始时不再补满护盾，Fever 期间也不再减少受到的伤害（「假面之下」不变）", "被可以砍断的树或石头挡住时，按攻击键会直接朝挡路的方向近战，即使已经锁定了敌人", "地图重新绘制：更清楚的地图配色，树林有树冠、河流有岸线、道路有描边、房屋和城墙有轮廓、田地有条纹，没去过的地方是暗纹；面具店、营地、剧场和你的位置都有专门的图标，展开地图时有指北针", "剧场里每道可以通过的门都更醒目了：两侧点起烛火，地面有光，门上浮着金色菱形（门后的房间还没去过时会更亮），走近时地面会出现指向门外的箭头", "修复：电脑版展开地图会超出屏幕"]},
  {name:'2.3',date:'2026-11-28',notes:["近战和远程合并成一个攻击键（所有平台）：锁定的敌人在近战范围内就近战，离得远就远程；附近没有敌人时出近战，用来砍树、敲机关","物品栏右侧新增「···」键（电脑按 B），打开 15 格背包，打开时游戏暂停；点一格再点另一格就能交换或叠放，快捷栏满了捡到的东西会放进背包","手机按键重新排列：攻击键在右下角，闪避和技能沿弧线排开，互动按钮出现在弧线中间；左下角常驻摇杆","剧情修补：剧场没有先后顺序了，台词不再提「第几章」；四个乐章收齐时才会宣告终幕开启；任务栏显示所在剧场要救的人","每次走进剧场都会提示谁被囚禁在最深处的舞台上","所有剧场 Boss 转阶段的台词重写","新增 5 格物品栏（手机与电脑相同），只放食物和药水：点格子或按 1–5 拿出来，再选「吃 / 喝」（R）或「投掷」（G）", "吃东西约 1 秒、喝药水约 0.6 秒，期间移动变慢；被打中、闪避或攻击会打断，东西不会浪费", "药水可以投掷：落地碎开，范围内的你和同伴一起受益；复苏药水还能救起倒下的同伴", "五种药水：回复、再生、守护（减伤 40%）、狂想（乐章值立刻充满，Fever 中改为延长 6 秒）、复苏；新点心：黑巧克力（Fever 延长 4 秒）、马卡龙（乐章值积攒 +60%）", "桌上的食物改为「拿走」放进物品栏；面具店新增药水与点心货架；宝箱、近战机关、精英会掉落药水和食物；开局自带 2 瓶回复药水和 2 个面包", "回血、减伤与 Fever 相关的 11 段旋律移除，交给食物和药水，旋律总数 60 → 49", "按键与格子的 HUD 重新设计：手机按键、电脑按键槽与物品栏统一为金边圆章风格", "所有对话、进门、拿东西都改为交互按键（电脑 F），不再一靠近就自动触发", "看到过的剧场会标在地图上；交战时小地图不再隐藏", "剧场周边的主题范围扩大，树木和地面变成该剧场的风格", "骑车改为手绘逐帧动画；技能谱面判定再放宽 15%；面具店的旋律降价 20%"]},
  {name:'2.2',date:'2026-11-28',notes:["大世界扩大约 1.8 倍（192×144），城镇从 1 座变为 3 座，位置每局随机，每座都有面具店", "出生点随机：可能在城镇，也可能在野外，但不会离终幕剧场太近", "开局身边停着一辆夜行机车（按 F 或「上车」）：越骑越快，高速撞上树和石头会把它们撞碎，但你会被弹开并受伤；撞到敌人会把它撞飞并造成大量伤害", "每座剧场周围的景色跟着它的主题变：门口的积水、玫瑰、碎镜、蜡烛、羽毛、铁链、棋盘地砖，以及主题色的光柱和地灯", "终幕剧场里有四色追光、飘落的彩纸和变换的光晕，进去时的音乐也换了一首", "小地图收起时更小、只显示身边；点一下（或按 M）展开整张地图", "旋律精简为 60 个：普通 24、稀有 24、传说 12，其余的不再出现（已拿到的照常生效）"]},
  {name:'2.1',date:'2026-11-28',notes:["剧场改成室内宅邸：8 种以 Ave Mujica 歌曲为主题的风格（黒のバースデイ、天球のMúsica、Alter Ego、KiLLKiSS……），有房间、家具、吊灯和窗户的光", "剧场的舞台随时能上，直接打 Boss 救同伴；随时可以从入口撤退，进度保留；落幕后还能再进去收集", "剧场里多了能互动的东西：桌上的食物、讲述剧场故事的手稿、用近战敲会有动静的道具；大世界房屋里的家具也能敲", "新增个人等级（Lv 1–90），战斗、对话、事件和剧场都给经验，升级提高生命和伤害", "除专属技能外都变成传承技能，任何人偶都能带，登台前配置", "非专属技能重做：像专属技能一样只做一件事、持续 9 秒，强度对齐专属技能", "谱面倍率按判定累积；Amoris 和 Timoris 也有了专属 Fever 曲，从高潮开始", "同伴遇到密集弹幕会离开你身边，找掩体或躲开", "角色移动更快，配合跑步动作", "困难敌人数量 +25%、非常困难 +50%；所有战斗改为 2 波，终幕敌人减少", "选人界面和左上角状态栏重新设计；字体统一为思源宋体；旋律全部整理", "移除日语和英文，游戏只保留中文", "修复：剧场里的敌人打不到、剧场落幕后地形显示错乱、Fever 曲开头画面中断"]},
@@ -8091,26 +8100,82 @@ function owFogTick(force){const o=G.ow,R=owSightR(),c=owTP(P),r2=R*R,D=o.fogD.da
   if(o.indoor&&o.roomAt){const ri=o.roomAt[owI(clamp(Math.floor(P.x/16),0,OWW-1),clamp(Math.floor(P.y/16),0,OWH-1))];if(ri>=0){const r=o.rooms[ri];for(let y=Math.max(0,r.y0-3);y<=Math.min(OWH-1,r.y1);y++)for(let x=Math.max(0,r.x0-1);x<=Math.min(OWW-1,r.x1);x++){const i=owI(x,y);o.vis[i]=1;if(!o.exp[i]){o.exp[i]=1;if(!OWSOLID[o.g[i]])o.expN=(o.expN||0)+1}}}}
   if(fresh&&G.mods.owForage&&Math.random()<.012*fresh*G.mods.owForage)G.picks.push({k:'petal',x:P.x+rnd(-20,20),y:P.y+rnd(-14,14),vx:0,vy:-20,t:0,v:1});
   for(let i=0;i<OWW*OWH;i++){D[i*4+3]=o.vis[i]?0:o.exp[i]?85:255}o.fogX.putImageData(o.fogD,0,0)}
-function owMapTick(){const cv2=$('owMap');if(!cv2||cv2.hidden)return;const o=G.ow,x=cv2.getContext('2d'),C=o.th.col,img=o.mapImg||(o.mapImg=x.createImageData(OWW,OWH)),D=img.data;
-  const col={[TL.IF]:C.if||'#5a4a40',[TL.IW]:C.iw||'#0c080a',[TL.IX]:C.ix||'#3a2a24',[TL.HS]:C.hs||'#5a3030',[TL.PL]:C.pl||C.rd,[TL.FD]:C.fd||C.sa,[TL.DK]:C.br,[TL.FN]:C.br,[TL.PR]:C.pl||C.rk[1],[TL.GR]:C.gr[1],[TL.FW]:C.gr[2],[TL.SA]:C.sa,[TL.RD]:C.rd,[TL.WA]:C.wa[1],[TL.BR]:C.br,[TL.FL]:C.fl,[TL.WL]:C.wl[0],[TL.RK]:C.rk[1],[TL.SC]:(G.mods.owTreasure?'#ffd27a':C.rk[1]),[TL.TR]:C.tr[1]};const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-  const cache=o.rgb||(o.rgb={});for(let i=0;i<OWW*OWH;i++){if(!o.exp[i]){D[i*4]=10;D[i*4+1]=8;D[i*4+2]=12;D[i*4+3]=230;continue}const h=col[o.g[i]]||'#000',c=cache[h]||(cache[h]=rgb(h));const b=o.vis[i]?1.35:1;D[i*4]=Math.min(255,c[0]*b+12);D[i*4+1]=Math.min(255,c[1]*b+10);D[i*4+2]=Math.min(255,c[2]*b+12);D[i*4+3]=255}
-  x.putImageData(img,0,0);const dot=(px,py,cl,s=3)=>{x.fillStyle=cl;x.fillRect(Math.round(px/OWT-s/2),Math.round(py/OWT-s/2),s,s)};
-  const P0=o.P0,mk2=o.marks||{};dot(P0.camp.x*OWT,P0.camp.y*OWT,'#ffb060',4);
-  if(mk2.grove||G.mods.owTreasure)dot(P0.grove.x*OWT,P0.grove.y*OWT,'#ffd27a',3);
-  for(const it of o.I)if(it.kind!=='theatre'&&!it.done&&!it.hidden&&(it.known||o.exp[owI(Math.floor(it.x/OWT),Math.floor(it.y/OWT))]))dot(it.x,it.y,'#c8a0ff',3);
-  if(G.mods.owTreasure)for(const p of G.picks)if(p.k==='chest'&&!p.open)dot(p.x,p.y,'#ffd27a',2);
-  for(const n of o.npcs)if(owNpcVisible(n)&&o.exp[owI(Math.floor(n.x/OWT),Math.floor(n.y/OWT))])dot(n.x,n.y,'#7af0c0',2);
-  for(const e of G.en)if(!e.dead&&e.ow&&(e.ow.s==='chase'||e.ow.s==='alert'))dot(e.x,e.y,'#ff4050',2);
-  owMapTheatres(x,cv2.classList.contains('big'));if(o.veh&&!P.ride&&!o.isTh){const bx=Math.round(o.veh.x/OWT),by=Math.round(o.veh.y/OWT);x.fillStyle='#000';x.fillRect(bx-3,by-2,7,5);x.fillStyle='#6ad8ff';x.fillRect(bx-2,by-1,5,2);x.fillStyle='#fff2d0';x.fillRect(bx+1,by-1,1,1);x.fillStyle='#2a2028';x.fillRect(bx-2,by+1,2,1);x.fillRect(bx+1,by+1,2,1)}
-  if(Math.floor(G.time*3)%2||cv2.classList.contains('big'))dot(P.x,P.y,'#ffffff',3);
-  {const mi=$('owMini');if(mi&&!mi.hidden){const mx=mi.getContext('2d'),W=mi.width,H=mi.height,sx=clamp(Math.round(P.x/OWT-W/2),0,Math.max(0,OWW-W)),sy=clamp(Math.round(P.y/OWT-H/2),0,Math.max(0,OWH-H));mx.imageSmoothingEnabled=false;mx.fillStyle='#0a080c';mx.fillRect(0,0,W,H);mx.drawImage(cv2,sx,sy,Math.min(W,OWW),Math.min(H,OWH),0,0,Math.min(W,OWW),Math.min(H,OWH));mi.classList.toggle('fight',cv2.classList.contains('fight'))}}}
+/* 2.3.1 the map, drawn like an atlas: 4 px a tile, map colours of its own (the game's ground colours are too dark and too
+   close to one another once shrunk), coast and road edges, tree crowns, house blocks, field stripes; unexplored land is a
+   dark hatch, land out of sight a little dimmer. The terrain is cached and redrawn when more land is seen (or every 2 s);
+   the markers are drawn on top every tick. */
+const MAPS=4;
+const MAPC={gr:[118,150,84],fw:[142,170,92],fl:[160,148,124],tr:[44,88,50],trL:[80,132,70],trD:[28,60,36],wa:[60,116,182],waL:[160,206,236],
+  sa:[218,200,144],rd:[210,176,116],rdE:[112,80,46],br:[152,104,58],wl:[132,128,138],wlE:[52,46,58],rk:[138,138,132],rkL:[186,186,178],hs:[184,86,62],hsL:[214,124,92],hsE:[66,26,24],
+  fn:[150,112,70],pr:[164,154,144],pl:[200,190,168],fd:[206,170,82],fdL:[228,198,112],dk:[142,98,58],
+  if:[176,146,112],ifL:[192,162,126],iw:[44,28,36],iwE:[20,12,16],ix:[122,88,64]};
+function mapCls(t){switch(t){case TL.GR:return'gr';case TL.FW:return'fw';case TL.FL:return'fl';case TL.TR:return'tr';case TL.WA:return'wa';case TL.SA:return'sa';
+  case TL.RD:return'rd';case TL.BR:return'br';case TL.WL:return'wl';case TL.RK:case TL.SC:return'rk';case TL.HS:return'hs';case TL.FN:return'fn';case TL.PR:return'pr';
+  case TL.PL:return'pl';case TL.FD:return'fd';case TL.DK:return'dk';case TL.IF:return'if';case TL.IW:return'iw';case TL.IX:return'ix'}return'gr'}
+function owMapBase(o){const W=OWW*MAPS,H=OWH*MAPS;if(!o.mapBase||o.mapBase.width!==W||o.mapBase.height!==H){o.mapBase=mk(W,H);o.mapBD=null}
+  const bx=o.mapBase.getContext('2d'),img=o.mapBD||(o.mapBD=bx.createImageData(W,H)),D=img.data,g=o.g,E=o.exp;
+  const cls=new Array(OWW*OWH);for(let i=0;i<OWW*OWH;i++)cls[i]=mapCls(g[i]);
+  const at=(x,y)=>x<0||y<0||x>=OWW||y>=OWH?null:cls[y*OWW+x],wet=c=>c==='wa',road=c=>c==='rd'||c==='br'||c==='pl'||c==='dk';
+  const put=(p,c,k=1)=>{D[p]=c[0]*k;D[p+1]=c[1]*k;D[p+2]=c[2]*k;D[p+3]=255};
+  for(let ty=0;ty<OWH;ty++)for(let tx=0;tx<OWW;tx++){const i=ty*OWW+tx,c=cls[i],h=((tx*73856093)^(ty*19349663))>>>0;
+    for(let ly=0;ly<MAPS;ly++)for(let lx=0;lx<MAPS;lx++){const px=tx*MAPS+lx,py=ty*MAPS+ly,p=(py*W+px)*4;
+      if(!E[i]){const hatch=(px+py)%7===0;D[p]=hatch?36:20;D[p+1]=hatch?27:15;D[p+2]=hatch?40:24;D[p+3]=255;continue}
+      const eL=lx===0,eR=lx===MAPS-1,eT=ly===0,eB=ly===MAPS-1,nb=(dx,dy)=>at(tx+dx,ty+dy);
+      if(c==='tr'){const crown=(lx===1||lx===2)&&ly<=2,dark=ly===3||(h&3)===0&&lx===3;put(p,crown?MAPC.trL:dark?MAPC.trD:MAPC.tr);continue}
+      if(c==='wa'){const shore=(eL&&!wet(nb(-1,0))&&nb(-1,0)!=='br')||(eR&&!wet(nb(1,0))&&nb(1,0)!=='br')||(eT&&!wet(nb(0,-1))&&nb(0,-1)!=='br')||(eB&&!wet(nb(0,1))&&nb(0,1)!=='br');
+        put(p,shore?MAPC.waL:MAPC.wa,(px*5+py*3+(h&7))%13===0?1.12:1);continue}
+      if(c==='rd'){const edge=(eL&&!road(nb(-1,0))&&nb(-1,0)!=='hs')||(eR&&!road(nb(1,0))&&nb(1,0)!=='hs')||(eT&&!road(nb(0,-1))&&nb(0,-1)!=='hs')||(eB&&!road(nb(0,1))&&nb(0,1)!=='hs');put(p,edge?MAPC.rdE:MAPC.rd);continue}
+      if(c==='hs'||c==='wl'||c==='iw'){const E2=c==='hs'?MAPC.hsE:c==='wl'?MAPC.wlE:MAPC.iwE,edge=(eL&&nb(-1,0)!==c)||(eR&&nb(1,0)!==c)||(eT&&nb(0,-1)!==c)||(eB&&nb(0,1)!==c);
+        put(p,edge?E2:c==='hs'&&ly===1?MAPC.hsL:MAPC[c]);continue}
+      if(c==='fd'){put(p,(py>>1)%2?MAPC.fdL:MAPC.fd);continue}
+      if(c==='rk'){const blob=lx>=1&&lx<=2&&ly>=1&&ly<=2;put(p,blob?(lx===1&&ly===1?MAPC.rkL:MAPC.rk):MAPC.gr);continue}
+      if(c==='if'){put(p,(tx+ty)%2?MAPC.ifL:MAPC.if);continue}
+      put(p,MAPC[c]||MAPC.gr,(c==='gr'||c==='fw')&&(h>>lx+ly*4&15)===0?1.08:1)}}
+  bx.putImageData(img,0,0);
+  /* a hint of the land's mood: red under the blood moon, blue in the blue night */
+  const sky=o.th&&o.th.sky;if(sky==='blood'||sky==='blue'){bx.fillStyle=sky==='blood'?'rgba(120,10,24,.16)':'rgba(24,44,120,.14)';bx.fillRect(0,0,W,H)}
+  /* where the explored land meets the dark, a soft edge */
+  bx.save();bx.globalAlpha=.35;bx.fillStyle='#120c14';for(let ty=0;ty<OWH;ty++)for(let tx=0;tx<OWW;tx++){const i=ty*OWW+tx;if(!E[i])continue;
+    if((tx>0&&!E[i-1])||(tx<OWW-1&&!E[i+1])||(ty>0&&!E[i-OWW])||(ty<OWH-1&&!E[i+OWW]))bx.fillRect(tx*MAPS,ty*MAPS,MAPS,MAPS)}bx.restore()}
+function owMapTick(){const cv2=$('owMap');if(!cv2||cv2.hidden)return;const o=G.ow,x=cv2.getContext('2d'),big=cv2.classList.contains('big');
+  if(cv2.width!==OWW*MAPS||cv2.height!==OWH*MAPS){cv2.width=OWW*MAPS;cv2.height=OWH*MAPS}
+  let n=0;for(let i=0;i<o.exp.length;i++)n+=o.exp[i];if(n!==o.mapN||!o.mapBase||G.time-(o.mapAt||-9)>2||big&&!o.mapBig){o.mapN=n;o.mapAt=G.time;owMapBase(o)}o.mapBig=big;
+  x.imageSmoothingEnabled=false;x.drawImage(o.mapBase,0,0);
+  const M=v=>v/OWT*MAPS,seen=(px,py)=>o.exp[owI(clamp(Math.floor(px/OWT),0,OWW-1),clamp(Math.floor(py/OWT),0,OWH-1))];
+  /* out of sight: a little dimmer */{const r=(typeof owSightR==='function'?owSightR():9)*MAPS;x.save();x.beginPath();x.rect(0,0,cv2.width,cv2.height);x.arc(M(P.x),M(P.y),r,0,TAU,true);x.fillStyle='rgba(8,4,10,.22)';x.fill('evenodd');x.restore()}
+  const ring=(px,py,r,fill,line='#120a10',lw=1.5)=>{x.beginPath();x.arc(px,py,r,0,TAU);x.fillStyle=fill;x.fill();x.lineWidth=lw;x.strokeStyle=line;x.stroke()};
+  const diamond=(px,py,r,fill)=>{x.beginPath();x.moveTo(px,py-r);x.lineTo(px+r,py);x.lineTo(px,py+r);x.lineTo(px-r,py);x.closePath();x.fillStyle=fill;x.fill();x.lineWidth=1.5;x.strokeStyle='#120a10';x.stroke()};
+  const P0=o.P0||{},mk2=o.marks||{};
+  /* the camp: a little fire */if(P0.camp&&P0.camp.x>0){const cx=P0.camp.x*MAPS,cy=P0.camp.y*MAPS;x.save();x.globalAlpha=.5;x.fillStyle='#ffb060';x.beginPath();x.arc(cx,cy,7,0,TAU);x.fill();x.restore();
+    x.beginPath();x.moveTo(cx,cy-6);x.quadraticCurveTo(cx+5,cy,cx,cy+4);x.quadraticCurveTo(cx-5,cy,cx,cy-6);x.fillStyle='#ffb060';x.fill();x.lineWidth=1.2;x.strokeStyle='#3a1608';x.stroke();x.fillStyle='#fff0b0';x.fillRect(cx-1,cy-1,2,3)}
+  if((mk2.grove||G.mods.owTreasure)&&P0.grove&&P0.grove.x>0)diamond(P0.grove.x*MAPS,P0.grove.y*MAPS,4,'#ffd27a');
+  /* mask shops: a gold mask */for(const b of o.bld||[]){if(!b.shop||b.razed)continue;const cx=(b.x+b.w/2)*MAPS,cy=(b.y+b.h/2)*MAPS;if(!seen(cx/MAPS*OWT,cy/MAPS*OWT))continue;
+    x.beginPath();x.ellipse(cx,cy,7,5,0,0,TAU);x.fillStyle='#f2c75c';x.fill();x.lineWidth=1.5;x.strokeStyle='#2a1608';x.stroke();x.fillStyle='#2a1608';x.beginPath();x.ellipse(cx-2.6,cy-.6,1.7,1.1,.3,0,TAU);x.ellipse(cx+2.6,cy-.6,1.7,1.1,-.3,0,TAU);x.fill()}
+  for(const it of o.I)if(it.kind!=='theatre'&&!it.done&&!it.hidden&&(it.known||seen(it.x,it.y)))diamond(M(it.x),M(it.y),4,'#c8a0ff');
+  if(G.mods.owTreasure)for(const p of G.picks)if(p.k==='chest'&&!p.open){x.fillStyle='#ffd27a';x.fillRect(M(p.x)-3,M(p.y)-3,6,6);x.strokeStyle='#2a1608';x.lineWidth=1;x.strokeRect(M(p.x)-3,M(p.y)-3,6,6)}
+  for(const nn of o.npcs||[])if(owNpcVisible(nn)&&seen(nn.x,nn.y))ring(M(nn.x),M(nn.y),2.6,'#7af0c0');
+  for(const e of G.en)if(!e.dead&&e.ow&&(e.ow.s==='chase'||e.ow.s==='alert'))ring(M(e.x),M(e.y),3,'#ff4050','#2a0408');
+  owMapTheatres(x,big);
+  if(o.veh&&!P.ride&&!o.isTh){const bx=M(o.veh.x),by=M(o.veh.y);x.fillStyle='#120a10';x.fillRect(bx-7,by-4,14,8);x.fillStyle='#6ad8ff';x.fillRect(bx-6,by-3,12,4);x.fillStyle='#fff2d0';x.fillRect(bx+3,by-3,2,2);x.fillStyle='#2a2028';x.fillRect(bx-6,by+1,4,2);x.fillRect(bx+2,by+1,4,2)}
+  /* you: an arrow the way you face, with a breathing ring */{const px=M(P.x),py=M(P.y),a=Math.atan2(P.dy||0,(P.dx||(P.face||1))),pu=.5+.5*Math.sin(G.time*4);
+    x.save();x.globalAlpha=.25+.25*pu;x.strokeStyle='#ffffff';x.lineWidth=2;x.beginPath();x.arc(px,py,9+pu*3,0,TAU);x.stroke();x.restore();
+    x.save();x.translate(px,py);x.rotate(a);x.beginPath();x.moveTo(8,0);x.lineTo(-5,5.5);x.lineTo(-2,0);x.lineTo(-5,-5.5);x.closePath();x.fillStyle='#ffffff';x.fill();x.lineWidth=1.6;x.strokeStyle='#120a10';x.stroke();x.restore()}
+  /* the opened map gets a compass */if(big){const cx=cv2.width-26,cy=26;x.save();x.globalAlpha=.85;x.beginPath();x.arc(cx,cy,15,0,TAU);x.fillStyle='rgba(16,10,16,.7)';x.fill();x.strokeStyle='#c9a45c';x.lineWidth=1.2;x.stroke();
+    x.beginPath();x.moveTo(cx,cy-12);x.lineTo(cx+4,cy);x.lineTo(cx,cy+12);x.lineTo(cx-4,cy);x.closePath();x.fillStyle='#f4e6cc';x.fill();x.beginPath();x.moveTo(cx,cy-12);x.lineTo(cx+4,cy);x.lineTo(cx-4,cy);x.closePath();x.fillStyle='#e0283c';x.fill();
+    x.fillStyle='#f4e6cc';x.font='bold 9px Cinzel,serif';x.textAlign='center';x.fillText('N',cx,cy-15);x.restore()}
+  {const mi=$('owMini');if(mi&&!mi.hidden){const mx=mi.getContext('2d'),TW=48,TH=36;if(mi.width!==TW*MAPS){mi.width=TW*MAPS;mi.height=TH*MAPS}const sx=clamp(P.x/OWT-TW/2,0,Math.max(0,OWW-TW)),sy=clamp(P.y/OWT-TH/2,0,Math.max(0,OWH-TH));
+    mx.imageSmoothingEnabled=false;mx.fillStyle='#0a080c';mx.fillRect(0,0,mi.width,mi.height);mx.drawImage(cv2,sx*MAPS,sy*MAPS,Math.min(TW,OWW)*MAPS,Math.min(TH,OWH)*MAPS,0,0,Math.min(TW,OWW)*MAPS,Math.min(TH,OWH)*MAPS);mi.classList.toggle('fight',cv2.classList.contains('fight'))}}}
 /* theatres you have laid eyes on stay marked on the map: a diamond in the theatre's colour (grey once its curtain is down),
    and on the opened map a name tag over it */
 function owMapTheatres(x,big){const o=G.ow,tags=[];for(const it of o.I){if(it.kind!=='theatre')continue;const tx=Math.floor(it.x/OWT),ty=Math.floor(it.y/OWT);
     if(!it.seen)for(let dy=-3;dy<=3&&!it.seen;dy++)for(let dx=-3;dx<=3;dx++){const xx=tx+dx,yy=ty+dy;if(xx>=0&&yy>=0&&xx<OWW&&yy<OWH&&o.exp[owI(xx,yy)]){it.seen=1;if(G.state==='play')toast(`「${ACTS[it.k-1].name}」已标在地图上`);break}}
-    if(!it.seen)continue;const done=owIsDone(it.k),cy=ty-1,r=it.k===5?4:3,c=done?'#8a8290':nc(thSiteCol(it.k));
-    x.fillStyle='#000';for(let d=-r-1;d<=r+1;d++){const w=r+1-Math.abs(d);x.fillRect(tx-w,cy+d,w*2+1,1)}x.fillStyle=c;for(let d=-r;d<=r;d++){const w=r-Math.abs(d);x.fillRect(tx-w,cy+d,w*2+1,1)}x.fillStyle=done?'#c8c0cc':'#fff6e0';x.fillRect(tx,cy,1,1);
-    if(big)tags.push(`<span class="${done?'dn':''}${it.k===5?' fin':''}" style="left:${(tx+.5)/OWW*100}%;top:${cy/OWH*100}%;--c:${c}">${ACTS[it.k-1].name}${done?' · 已落幕':''}</span>`)}
+    if(!it.seen)continue;const done=owIsDone(it.k),cx=(tx+.5)*MAPS,cy=(ty-1)*MAPS,r=(it.k===5?4.5:3.6)*MAPS*.55,c=done?'#8a8290':nc(thSiteCol(it.k));
+    if(!done){x.save();x.globalAlpha=.35;x.fillStyle=c;x.beginPath();x.arc(cx,cy,r*1.9,0,TAU);x.fill();x.restore()}
+    x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#120a10';x.stroke();
+    x.fillStyle=done?'#c8c0cc':'#fff6e0';x.beginPath();x.arc(cx,cy,r*.28,0,TAU);x.fill();
+    if(big)tags.push(`<span class="${done?'dn':''}${it.k===5?' fin':''}" style="left:${(tx+.5)/OWW*100}%;top:${(ty-1-r/MAPS)/OWH*100}%;--c:${c}">${ACTS[it.k-1].name}${done?' · 已落幕':''}</span>`)}
+  if(big)for(const b of o.bld||[]){if(!b.shop||b.razed)continue;const cx=b.x+b.w/2,cy=b.y+b.h/2;if(!o.exp[owI(clamp(Math.floor(cx),0,OWW-1),clamp(Math.floor(cy),0,OWH-1))])continue;
+    tags.push(`<span class="shop" style="left:${cx/OWW*100}%;top:${(cy-1.6)/OWH*100}%;--c:#f2c75c">面具店</span>`)}
   let el=$('owMapTags');if(!el&&big){el=document.createElement('div');el.id='owMapTags';$('game').appendChild(el)}if(el){el.hidden=!big;if(big){const v=o.veh;if(v&&!P.ride&&!o.isTh)tags.push(`<span class="bike" style="left:${(v.x/OWT)/OWW*100}%;top:${(v.y/OWT-2)/OWH*100}%;--c:#6ad8ff">机车</span>`);el.innerHTML=tags.join('')}}}
 function owExplorePct(){const o=G.ow;return Math.min(100,Math.round((o.expN||0)/o.walk*100))}
 
@@ -8313,8 +8378,8 @@ function owHouseTalk(d){const st=G.owIn.st,F=FOLK[d.fk]||FOLK.fan,n={name:d.name
 /* the shop: every melody you could learn right now, at a steep price */
 const ITSHOP=['pHeal','pRegen','pGuard','pFever','pLife','choco','macaron'],ITPRICE={pHeal:60,pRegen:75,pGuard:85,pFever:110,pLife:120,choco:45,macaron:55};
 const itPrice=id=>Math.round((ITPRICE[id]||50)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1));
-function owShopList(){const cap=noLeg()?1:2;return UPS.filter(u=>!u.cut&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))&&!u.curse).sort((a,b)=>b.r-a.r||String(a.n).localeCompare(String(b.n),'zh'))}
-function owShopPrice(u){return Math.round([130,260,460][u.r]*.8*(1+.35*(G.ups[u.id]||0))*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1))}
+function owShopList(){const cap=noLeg()&&!CARN()?1:2;return UPS.filter(u=>!u.cut&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))&&!u.curse).sort((a,b)=>b.r-a.r||String(a.n).localeCompare(String(b.n),'zh'))}
+function owShopPrice(u){return Math.round([130,260,460][u.r]*.8*(1+.35*(G.ups[u.id]||0))*(CARN()&&u.r===2?1.25:1)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1))}
 function owShop(d){const inv=owInvValue(),L=owShopList(),ic=u=>{const i=UPIDX(u.id);return UI.ups&&i>=0&&i<UI.upsN?`<i class="ci" style="${upPos(i)}"></i>`:`<span class="sic">${u.ic||'♪'}</span>`};
   openModal('shop',`<h3>${d.name}</h3><p class="sub">「想要什么就拿吧——只要你付得起。这里的旋律，都是从剧场后台流出来的。」<br><span class="spet">✿ ${Math.floor(G.petals)}</span></p>
     <div class="shopk"><small>药水与点心 · 放进物品栏</small><div class="shopq">${ITSHOP.map(id=>{const I=ITEMS[id],p=itPrice(id);return`<button class="shopit" data-id="${id}" ${G.petals<p||!bagRoom(id)?'disabled':''}><img src="${itIconURL(id)}" alt=""><b>${I.n}</b><span>${I.k==='pot'?'喝：'+I.d+'<br>投：'+I.t:I.d}</span><u>✿ ${p}</u></button>`}).join('')}</div><small>旋律</small></div>
@@ -8524,7 +8589,7 @@ function owDrawTheatre(it,t){const k=it.k,big=k===5,W=big?112:80,Hf=big?64:48,do
    time; what you cleared, opened and explored stays as it was. Once enough clearings are quiet the stage opens; the stage
    itself is still the classic room, because the bosses' patterns are made for it. */
 const THW=80,THH=60;
-const ECNT=()=>[1,1.25,1.5][HLV()];
+const ECNT=()=>[1,1.25,1.5,2.25][HLV()];
 const thTheme=k=>k===5?'blood':({fire:'blood',water:'coast',air:'city',earth:'forest'})[ACTS[k-1]&&ACTS[k-1].sym]||'night';
 function thRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function thSt(k){const W=G.owW?G.owW.o:G.ow;W.thm=W.thm||{};return W.thm[k]||(W.thm[k]={seed:(Math.random()*2e9)|0,z:[],ch:[],ev:0,seen:0,exp:''})}
@@ -8837,6 +8902,29 @@ function thLightPuts(put,t){const o=G.ow,cam=G.cam||{x:P.x-VW/2,y:P.y-VH/2},vis=
   put(P.x,P.y-10,70,'#ffe8d0',.35);if(o.inter)for(const it of o.inter)if(it.k==='lore'&&!thUsed('i'+it.id)&&vis(it.x,it.y,40))put(it.x,it.y,34,'#fff0c8',.5);
   for(const it of o.I){if(it.kind==='exitg')put(it.x,it.y-10,80,'#ffe0a0',.6);else if(it.kind==='theatre')put(it.x,it.y-20,thStageOpen()?160:90,'#ffb070',thStageOpen()?.8:.45)}}
 function thStageOpen(){const o=G.ow;if(!o||!o.isTh)return 0;return 1;const zs=o.I.filter(q=>q.kind==='thzone');return zs.filter(q=>q.done).length>=Math.max(1,zs.length-1)}
+/* 2.3.1: every doorway you can walk through says so: a candle on each side, a warm pool of light that breathes on the
+   floor, a gold diamond floating over it (brighter, with a halo, while the room beyond is still unexplored), and when you
+   are close, chevrons on the floor running out through it */
+function thDoorFx(cam,t){const o=G.ow;if(!o||!o.doors)return;const S=THST[o.indoor]||{},lit=S.lit||'#ffcf80',vis=(x,y,m)=>x>cam.x-m&&x<cam.x+VW+m&&y>cam.y-m&&y<cam.y+VH+m;
+  const seen=(tx,ty)=>o.exp[owI(clamp(Math.floor(tx),0,OWW-1),clamp(Math.floor(ty),0,OWH-1))];ctx.save();
+  for(const d of o.doors){const cx=(d.x+d.w/2)*16,cy=(d.y+d.h/2)*16;if(!vis(cx,cy,60)||!seen(cx/16,cy/16))continue;
+    const fresh=(d.a&&!seen(d.a.cx,d.a.cy))||(d.b&&!seen(d.b.cx,d.b.cy)),ph=owHash(d.x,d.y)*6,br=.75+.25*Math.sin(t*2.2+ph),fl=.82+.18*Math.sin(t*12+ph)*Math.sin(t*7.3+ph);
+    /* the pool of light on the floor and the candles at the jambs */
+    ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(fresh?.42:.28)*br;ctx.drawImage(glow(lit),cx-(d.v?34:30),cy-(d.v?30:34),d.v?68:60,d.v?60:68);
+    const jambs=d.v?[[cx,d.y*16-5],[cx,(d.y+d.h)*16+3]]:[[d.x*16-5,d.y*16+12],[(d.x+d.w)*16+5,d.y*16+12]];
+    for(const[jx,jy]of jambs){ctx.globalAlpha=.45*fl;ctx.drawImage(glow(lit),jx-12,jy-14,24,22);ctx.globalAlpha=.9;ctx.drawImage(glow('#fff4d0'),jx-2.5,jy-5,5,6)}
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    for(const[jx,jy]of jambs){ctx.fillStyle='#2a1a14';ctx.fillRect(jx-2,jy+1,4,1.5);ctx.fillStyle='#e8dcc8';ctx.fillRect(jx-.8,jy-2.5,1.6,3.5);ctx.fillStyle='#ffcf70';ctx.beginPath();ctx.ellipse(jx,jy-3.6,.9,1.6*fl,0,0,TAU);ctx.fill()}
+    /* the gold diamond over the doorway */
+    const my=(d.v?d.y*16-14:d.y*16-2)+Math.sin(t*2.4+ph)*1.6,mx=cx,r=fresh?3.4:2.6;
+    if(fresh){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55*br;ctx.drawImage(glow('#ffd27a'),mx-12,my-12,24,24);ctx.globalCompositeOperation='source-over'}
+    ctx.globalAlpha=fresh?1:.8;ctx.beginPath();ctx.moveTo(mx,my-r);ctx.lineTo(mx+r,my);ctx.lineTo(mx,my+r);ctx.lineTo(mx-r,my);ctx.closePath();ctx.fillStyle=fresh?'#ffd27a':'#d8b874';ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle='#2a1608';ctx.stroke();
+    ctx.fillStyle='#fff6e0';ctx.fillRect(mx-.5,my-.5,1,1);
+    /* close by: chevrons on the floor running out through the doorway */
+    const dx=cx-P.x,dy=cy-(P.y-4),dist=Math.hypot(dx,dy);if(dist<72){const k=1-dist/72,ax=d.v?Math.sign(dx)||1:0,ay=d.v?0:Math.sign(dy)||1;
+      for(let i=0;i<2;i++){const s=((t*1.3+i*.5)%1),px=cx+ax*(s*26-13),py=cy+ay*(s*26-13);ctx.globalAlpha=k*.85*Math.sin(s*Math.PI);ctx.strokeStyle='#ffe6a8';ctx.lineWidth=1.4;ctx.beginPath();
+        if(d.v){ctx.moveTo(px-ax*3,py-4);ctx.lineTo(px+ax*2,py);ctx.lineTo(px-ax*3,py+4)}else{ctx.moveTo(px-4,py-ay*3);ctx.lineTo(px,py+ay*2);ctx.lineTo(px+4,py-ay*3)}ctx.stroke()}}}
+  ctx.restore()}
 function thEpic(cam,t){const o=G.ow,S=THST[o.indoor],vis=(x,y,m)=>x>cam.x-m&&x<cam.x+VW+m&&y>cam.y-m&&y<cam.y+VH+m;ctx.save();
   /* drifting haze */ctx.globalCompositeOperation='source-over';for(let i=0;i<3;i++){const hx=cam.x+((i*311+t*(3+i))%(VW+400))-200,hy=cam.y+VH*(.3+.25*i)+Math.sin(t*.13+i)*16;ctx.globalAlpha=.06;ctx.drawImage(glow(S.dust),hx-150,hy-36,300,72)}
   /* shafts through the windows, slanting the same way all over the house */
@@ -8852,7 +8940,7 @@ function thEpic(cam,t){const o=G.ow,S=THST[o.indoor],vis=(x,y,m)=>x>cam.x-m&&x<c
     else if(l.k==='sconce'){ctx.globalAlpha=.28*fl;ctx.drawImage(glow(S.lit),l.x-12,l.y-12,24,24)}else if(l.k==='fire'){ctx.globalAlpha=.35*fl;ctx.drawImage(glow('#ff8a40'),l.x-30,l.y-34,60,50)}else if(l.k==='tank'){ctx.globalAlpha=.25+.08*Math.sin(t*1.3+l.x);ctx.drawImage(glow('#6ae8ff'),l.x-22,l.y-16,44,32)}}
   ctx.restore();
   /* chandeliers hang above everything */
-  for(const l of o.lights){if(l.k!=='chand'||!vis(l.x,l.y-60,80))continue;thChand(l.x,l.y-58,t,S,l.r>160)}if(o.isTh===5)thFinaleFx(cam,t);thGlints(t)}
+  for(const l of o.lights){if(l.k!=='chand'||!vis(l.x,l.y-60,80))continue;thChand(l.x,l.y-58,t,S,l.r>160)}if(o.isTh===5)thFinaleFx(cam,t);thDoorFx(cam,t);thGlints(t)}
 function thChand(cx,cy,t,S,big){ctx.save();{const d=Math.hypot(P.x-cx,(P.y-20)-cy);if(d<70)ctx.globalAlpha=.3+.7*d/70}const sw=Math.sin(t*.8+cx)*.6;ctx.strokeStyle=hexA(S.trim,.55);ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(cx,cy-60);ctx.lineTo(cx+sw,cy-8);ctx.stroke();
   const n=big?8:6,R=big?15:11;ctx.fillStyle=hexA(S.trim,.9);ctx.beginPath();ctx.ellipse(cx+sw,cy,R,R*.32,0,0,TAU);ctx.fill();ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(cx+sw,cy+.6,R-2,R*.24,0,0,TAU);ctx.fill();
   ctx.fillStyle=hexA(S.trim,.95);ctx.beginPath();ctx.moveTo(cx+sw-2,cy-8);ctx.lineTo(cx+sw+2,cy-8);ctx.lineTo(cx+sw+1,cy+5);ctx.lineTo(cx+sw-1,cy+5);ctx.fill();
@@ -9189,7 +9277,7 @@ function owDeath(){const got=owRunEnd(false),sum=owSummary(got);setTimeout(()=>{
 (function(){const mp=document.createElement('canvas');mp.id='owMap';mp.width=OWW;mp.height=OWH;mp.hidden=true;$('game').appendChild(mp);
   /* 2.2: the corner shows a small window around you; tap it for the whole map */
   const mi=document.createElement('canvas');mi.id='owMini';mi.width=48;mi.height=36;mi.hidden=true;$('game').appendChild(mi);
-  const bg=document.createElement('div');bg.id='owMapBg';bg.hidden=true;bg.innerHTML='<div class="omb-h"><small>Carte</small><b>地图</b><span>点击任意处关闭 · M</span></div><div class="omb-l"><i style="--c:#fff"></i>你 <i style="--c:#ffb060"></i>营地 <i class="th" style="--c:#e8b0c0"></i>剧场 <i style="--c:#6ad8ff"></i>机车 <i style="--c:#c8a0ff"></i>事件 <i style="--c:#7af0c0"></i>路人 <i style="--c:#ff4050"></i>追来的敌人</div>';$('game').appendChild(bg);
+  const bg=document.createElement('div');bg.id='owMapBg';bg.hidden=true;bg.innerHTML='<div class="omb-h"><small>Carte</small><b>地图</b><span>点击任意处关闭 · M</span></div><div class="omb-l"><i style="--c:#fff"></i>你 <i style="--c:#ffb060"></i>营地 <i class="th" style="--c:#e8b0c0"></i>剧场 <i style="--c:#6ad8ff"></i>机车 <i style="--c:#f2c75c"></i>面具店 <i style="--c:#c8a0ff"></i>事件 <i style="--c:#7af0c0"></i>路人 <i style="--c:#ff4050"></i>追来的敌人</div>';$('game').appendChild(bg);
   new MutationObserver(()=>{mi.hidden=mp.hidden;if(mp.hidden)owMapBig(0)}).observe(mp,{attributes:true,attributeFilter:['hidden']});
   mi.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();owMapBig(1)});
   for(const el of[bg,mp])el.addEventListener('pointerdown',e=>{if(!mp.classList.contains('big'))return;e.preventDefault();e.stopPropagation();owMapBig(0)})})();
@@ -9212,7 +9300,7 @@ function runSave(why){try{if(G.state!=='play'||!G.mods)return;
     if(G.ow){if(why==='room'||G.owArena)return;const tm=G.owW&&G.ow.isTh?{k:G.ow.isTh,px:P.x,py:P.y}:null;const sv={ver:RUNVER,kind:'ow',charIdx:G.charIdx,t:Date.now(),G:runSnapG(),P:{hp:P.hp,sh:P.sh,x:P.x,y:P.y,dch:P.dch},allies:allySnap(),thMap:tm,ow:owSnap()};if(sv.ow)store.set(RUNKEY,sv);return}
     if(why!=='room')return;/* room worlds: only the room-start checkpoint is written */
     const sv={ver:RUNVER,kind:'room',charIdx:G.charIdx,t:Date.now(),type:G.type,G:runSnapG(),P:{hp:P.hp,sh:P.sh,dch:P.dch},allies:allySnap()};store.set(RUNKEY,sv)}catch(e){console.warn('save',e)}runTitleBtn()}
-function runRestoreG(sv){for(const k of RUNG)if(sv.G[k]!==undefined&&k!=='caps')G[k]=plain(sv.G[k]);stats();P.hp=Math.min(P.maxHp,sv.P.hp);P.sh=Math.min(P.shMax,sv.P.sh||0);if(sv.P.dch!=null)P.dch=sv.P.dch;window.__w1o=undefined}
+function runRestoreG(sv){G.__petRaw=1;for(const k of RUNG)if(sv.G[k]!==undefined&&k!=='caps')G[k]=plain(sv.G[k]);G.__petRaw=0;stats();P.hp=Math.min(P.maxHp,sv.P.hp);P.sh=Math.min(P.shMax,sv.P.sh||0);if(sv.P.dch!=null)P.dch=sv.P.dch;window.__w1o=undefined}
 const allySnap=()=>(G.allies||[]).map(a=>({id:a.id,hp:a.hp,sh:a.sh,down:a.down}));
 function allyRestore(L){G.allies=[];for(const a of L||[]){addAlly(a.id);const q=G.allies[G.allies.length-1];q.hp=Math.min(q.mhp,a.hp);q.sh=Math.min(q.shMax,a.sh||0);q.down=a.down?1:0}}
 function runRestoreRoom(sv){runRestoreG(sv);allyRestore(sv.allies);
