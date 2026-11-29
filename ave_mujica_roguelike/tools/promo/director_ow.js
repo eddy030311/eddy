@@ -90,6 +90,11 @@ window.__directOW = async function () {
     } else if (pilot.goal) { const dx = pilot.goal.x - P.x, dy = pilot.goal.y - P.y, d = Math.hypot(dx, dy) || 1; IN.sx = d > 8 ? dx / d * .8 : 0; IN.sy = d > 8 ? dy / d * .8 : 0 }
     else if (pilot.dir != null) { IN.sx = Math.cos(pilot.dir) * .8; IN.sy = Math.sin(pilot.dir) * .8 }
     else IN.sx = IN.sy = 0;
+    /* never step into water (swimming would cloud the picture): try the strafe alone, else stand still */
+    if (G.ow && !G.owW && !G.owArena && !G.owIn && (IN.sx || IN.sy)) {
+      const wet = (dx, dy) => owTile(Math.floor((P.x + dx * 14) / OWT), Math.floor((P.y + dy * 14) / OWT)) === TL.WA;
+      if (wet(IN.sx, IN.sy)) { if (!wet(IN.sx, 0)) IN.sy = 0; else if (!wet(0, IN.sy)) IN.sx = 0; else IN.sx = IN.sy = 0 }
+    }
   }, 16);
   const stop = () => { pilot.on = false; pilot.dir = null; pilot.goal = null; IN.sx = IN.sy = 0; IN.ranged = IN.melee = false };
   /* ---------- skill charts: hit every note right on time ---------- */
