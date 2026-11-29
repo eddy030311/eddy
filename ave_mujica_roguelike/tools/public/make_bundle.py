@@ -3,6 +3,7 @@
 The public edition is the current game with everything that could lead back to the development repository taken out:
   - no online update: the update module is replaced by an empty one (no hosts, no checks, no prompts), the bundle carries
     no update manifest, and the shells offer no update bridge;
+  - no casual dolls: window.AM_PUBLIC hides Uika, Mutsumi and Sakiko (casual) everywhere;
   - no changelog: the list is empty and its entry in the settings is gone; the settings show "v1.0.0";
   - no comments: every comment in the scripts, styles and markup is stripped (they talk about versions and releases);
   - a final scan refuses to finish if any file still mentions the repository, its hosts or the developer.
@@ -23,19 +24,17 @@ def cut(s, start, end, repl, inclusive_end=True):
     return s[:i] + repl + s[j:]
 
 # the version stamp the shells' updater used
-s, n = re.subn(r'window\.GAME_VER=\{[^}]*\};', 'window.GAME_VER=' + json.dumps(VERSION, ensure_ascii=False) + ';', s); assert n == 1
+s, n = re.subn(r'window\.GAME_VER=\{[^}]*\};', 'window.GAME_VER=' + json.dumps(VERSION, ensure_ascii=False) + ';window.AM_PUBLIC=1;', s); assert n == 1
 # the whole online update module
 s = cut(s, '/* =================================================================== online update',
         "setTimeout(()=>updCheck(false),1500)})}\n",
         "const UPD={m:null,busy:0,status:'',last:0};const updOn=()=>false;function updCheck(){}const updNeed=()=>false;"
         "const updCanAsk=()=>false;function updMaybeAsk(){}function updBadge(){}function updAsk(){}\n")
 # the changelog, its settings entry and the title-menu update button
-s = cut(s, '/* 更新日志 · newest first', 'function showSettings(', 'const CHANGELOG=[];function showLog(){}\n', False)
-s = cut(s, '<div class="setg"><div class="setl">更新日志</div>', '</small></div>', '')
+s = cut(s, '/* 更新日志: removed', 'function showSettings(', 'const CHANGELOG=[];function showLog(){}\n', False)
 s = cut(s, '${updOn()?`<div class="setg"><div class="setl">版本</div>', "'有新版本时会在标题画面提示'}</small></div>`:''}",
         '<div class="setg"><div class="setl">版本</div><div class="segs"><button class="seg on" disabled>v1.0.0</button></div></div>')
-for a, b in [("$('logBtn').onclick=()=>{S.p('tick');showLog()};", ''),
-             ("$('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true)};", ''),
+for a, b in [("$('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true)};", ''),
              ('<button class="tm tm-upd" id="updT" hidden><b>更新</b><small></small></button>', '')]:
     assert s.count(a) == 1, a[:50]; s = s.replace(a, b)
 
