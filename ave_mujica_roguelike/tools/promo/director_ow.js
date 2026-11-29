@@ -53,9 +53,9 @@ window.__directOW = async function () {
     let best = 0, bs = -1, bd = 0;
     for (let i = 0; i < 24; i++) {
       const a = i / 24 * TAU; if (from != null && Math.abs(Math.atan2(Math.sin(a - from), Math.cos(a - from))) > spread) continue;
-      let d = 0, tr = 0;
-      for (; d < maxPx; d += 8) { const t = owTile(Math.floor((ox + Math.cos(a) * d) / OWT), Math.floor((oy + Math.sin(a) * d) / OWT)); if (STOP.has(t) || (!trees && (t === TL.TR || t === TL.RK || t === TL.FN))) break; if (t === TL.TR) tr++ }
-      const s = d + tr * (trees ? 10 : 0); if (s > bs) { bs = s; best = a; bd = d }
+      let d = 0, tr = 0, rd = 0;
+      for (; d < maxPx; d += 8) { const t = owTile(Math.floor((ox + Math.cos(a) * d) / OWT), Math.floor((oy + Math.sin(a) * d) / OWT)); if (STOP.has(t) || (!trees && (t === TL.TR || t === TL.RK || t === TL.FN))) break; if (t === TL.TR) tr++; if (t === TL.RD) rd++ }
+      const s = d + tr * (trees ? 10 : 0) + rd * 4; if (s > bs) { bs = s; best = a; bd = d }
     }
     route.score = bs; route.dist = bd; return best;
   };
@@ -64,8 +64,10 @@ window.__directOW = async function () {
     let bp = null, bs = -1;
     for (let i = 0; i < 400; i++) {
       const tx = 8 + Math.floor(Math.random() * (OWW - 16)), ty = 8 + Math.floor(Math.random() * (OWH - 16)), t = owTile(tx, ty);
-      if (OWSOLID[t] || t === TL.WA) continue; const x = tx * OWT + 8, y = ty * OWT + 8;
-      if (G.ow.I.some(q => q.kind === 'theatre' && Math.hypot(q.x - x, q.y - y) < 160)) continue;
+      if (t !== TL.RD) continue; const x = tx * OWT + 8, y = ty * OWT + 8;
+      /* roads only, well away from theatres, towns' props and the finale's chequered ground */
+      if (G.ow.I.some(q => q.kind === 'theatre' && Math.hypot(q.x - x, q.y - y) < 360)) continue;
+      if (G.ow.bld.some(b => Math.hypot((b.x + b.w / 2) * OWT - x, (b.y + b.h / 2) * OWT - y) < 200)) continue;
       const a = route(1300, true, null, 0, x, y); if (route.score > bs) { bs = route.score; bp = { x, y, a } }
     }
     return bp;
@@ -121,7 +123,7 @@ window.__directOW = async function () {
     let dir = rs ? rs.a : route(700, true); const steer = setInterval(() => { dir = route(500, true, dir, 1.1); IN.sx = Math.cos(dir); IN.sy = Math.sin(dir) }, 700);
     IN.sx = Math.cos(dir); IN.sy = Math.sin(dir);
     await cap('La moto de minuit', '夜行机车', '越骑越快 · 撞开挡路的树、栅栏和石头'); await W(5200);
-    clearInterval(steer); IN.sx = IN.sy = 0; await W(700); vehOff(); await W(300);
+    clearInterval(steer); log.push(['ride', rs ? Math.round(Math.hypot(P.x - rs.x, P.y - rs.y)) : -1]); IN.sx = IN.sy = 0; await W(700); vehOff(); await W(300);
     /* ============ 5. combat with the band ============ */
     mark('fight'); placeAllies();
     for (let i = 0; i < 6; i++) { const a = -0.8 + i * .32, e = owMake(pick(['mari', 'mask', 'crow', 'knight']), P.x + Math.cos(a) * 120, P.y + Math.sin(a) * 70, i === 0); if (e) e.intro = 0 }
