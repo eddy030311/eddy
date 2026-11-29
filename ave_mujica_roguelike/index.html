@@ -9248,6 +9248,23 @@ const vehNear=()=>{const v=G.ow&&G.ow.veh;return!!(v&&!P.ride&&!G.owArena&&!G.ow
 function vehToggle(){const o=G.ow;if(!o||!o.veh||G.state!=='play'||!modal.hidden||CUT.on)return;if(P.ride){vehOff();return}if(!vehNear()||P.swim||P.down)return;
   P.ride=1;o.veh.vx=o.veh.vy=0;P.x=o.veh.x;P.y=o.veh.y;S.p('door');toast('骑上了夜行机车 · 再按一次下车');vehBtn()}
 function vehOff(){const o=G.ow;if(!P.ride)return;P.ride=0;if(o&&o.veh){o.veh.x=P.x;o.veh.y=P.y;o.veh.vx=o.veh.vy=0;const q=owRandFree(P.x/OWT,P.y/OWT,2,.8);if(q){P.x=q.x;P.y=q.y}}vehBtn()}
+/* 2.3.1: the bike's engine: a low two-stroke rumble on the sound-effects bus (so the radio, which silences only the music, never covers it);
+   the pitch and the firing pulse follow the speed, opening the throttle brightens it, and it idles while the game is paused */
+const ENG={n:null};
+function engBuild(){const c=A.ctx;if(!c||!A.sfx)return null;const out=c.createGain();out.gain.value=0;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=2.2;
+  const am=c.createGain();am.gain.value=.55;const lfo=c.createOscillator();lfo.type='square';lfo.frequency.value=14;const dep=c.createGain();dep.gain.value=.45;lfo.connect(dep);dep.connect(am.gain);
+  const o1=c.createOscillator();o1.type='sawtooth';o1.frequency.value=38;const o2=c.createOscillator();o2.type='sawtooth';o2.frequency.value=19.3;const o3=c.createOscillator();o3.type='square';o3.frequency.value=76.5;
+  const g1=c.createGain();g1.gain.value=.5;const g2=c.createGain();g2.gain.value=.55;const g3=c.createGain();g3.gain.value=.12;
+  o1.connect(g1);o2.connect(g2);o3.connect(g3);g1.connect(am);g2.connect(am);g3.connect(am);am.connect(lp);lp.connect(out);out.connect(A.sfx);
+  [o1,o2,o3,lfo].forEach(o=>o.start());return{out,lp,lfo,o1,o2,o3,off:0}}
+function engStop(){const n=ENG.n;if(!n)return;ENG.n=null;const c=A.ctx,t=c.currentTime;n.out.gain.setTargetAtTime(0,t,.12);setTimeout(()=>{try{[n.o1,n.o2,n.o3,n.lfo].forEach(o=>o.stop());n.out.disconnect()}catch(e){}},900)}
+setInterval(()=>{const on=!!(A.ctx&&G.ow&&P.ride&&G.ow.veh&&!G.owArena&&!G.owIn&&G.state==='play'&&!document.hidden);if(!on){engStop();return}
+  if(!ENG.n){ENG.n=engBuild();if(!ENG.n)return}const n=ENG.n,c=A.ctx,t=c.currentTime,v=G.ow.veh,sp=Math.min(1.3,Math.hypot(v.vx||0,v.vy||0)/VEH.max),
+    thr=!G.paused&&v.thr?1:0,
+    f=34+78*Math.pow(sp,.8)+(thr?6:0),idle=G.paused?.35:1;
+  n.o1.frequency.setTargetAtTime(f,t,.09);n.o2.frequency.setTargetAtTime(f*.508,t,.09);n.o3.frequency.setTargetAtTime(f*2.01,t,.09);n.lfo.frequency.setTargetAtTime(f*.42,t,.09);
+  n.lp.frequency.setTargetAtTime(320+900*sp+(thr?260:0),t,.1);n.out.gain.setTargetAtTime((.2+.26*sp+(thr?.06:0))*idle,t,.12)},70);
 /* 2.3.1: the night bike has a radio: every recorded song of the game, one after another; the game's own music falls silent while it plays */
 const RADIO_L=[['title','假面回廊序曲','标题画面'],['sk_idle','夜路无灯','祥子之夜 · 探索'],['sk_boss','没落之家的最后圆舞曲','祥子之夜 · Boss'],['sk_fever','最后的大教堂安可','Oblivionis · Fever'],
   ['fv_doloris','哀悼的玻璃王冠','Doloris · Fever'],['fv_mortis','玻璃的重量','Mortis · Fever'],['fv_amoris','切断直播','Amoris · Fever'],['fv_timoris','意料之外的筹码','Timoris · Fever'],
@@ -9255,7 +9272,7 @@ const RADIO_L=[['title','假面回廊序曲','标题画面'],['sk_idle','夜路�
 const RADIO={on:0,i:0,el:null};
 function radioMute(on){MF.radio=on?1:0;if(A.mus)A.mus.gain.value=settings.music&&!MF.radio?.34:0;if(MF.el)mfFade(MF.el,mfVol(),400)}
 function radioPlay(i){i=(i+RADIO_L.length)%RADIO_L.length;RADIO.i=i;const t=RADIO_L[i];let el=RADIO.el;if(!el){el=RADIO.el=new Audio();el.onended=()=>{if(RADIO.on)radioPlay(RADIO.i+1)}}
-  el.src=MUSF[t[0]];el.loop=false;el.volume=.6;try{el.currentTime=0}catch(e){}RADIO.on=1;radioMute(1);const p=el.play();if(p&&p.catch)p.catch(()=>{});radioUI()}
+  el.src=MUSF[t[0]];el.loop=false;el.volume=.45;try{el.currentTime=0}catch(e){}RADIO.on=1;radioMute(1);const p=el.play();if(p&&p.catch)p.catch(()=>{});radioUI()}
 function radioStop(){RADIO.on=0;const el=RADIO.el;if(el){try{el.pause()}catch(e){}}radioMute(0);radioUI()}
 function radioUI(){const b=$('radioBtn');if(b)b.classList.toggle('on',!!RADIO.on);const np=$('rdNp');if(np){np.textContent=RADIO.on?`♪ 正在播放《${RADIO_L[RADIO.i][1]}》 · 放完自动接下一首`:'选一首歌 · 放完会自动接下一首';
   panel.querySelectorAll('[data-rd]').forEach(x=>x.classList.toggle('cur',!!RADIO.on&&+x.dataset.rd===RADIO.i));const st=$('rdStop');if(st)st.disabled=!RADIO.on}}
@@ -9304,7 +9321,7 @@ function owCollapseTick(){const o=G.ow;if(!o||!o.collapse||!o.collapse.length)re
 function owDrawCollapsing(q){const b=q.house,k=Math.min(1,(G.time-b.razeT)/.9),s=q.s;if(k>=1)return true;const sink=k*k*s.h*.75,jx=Math.sin(G.time*80)*2*(1-k);ctx.save();ctx.beginPath();ctx.rect(q.x-s.ox-20,q.y-s.oy-40,s.w+40,s.oy+40);ctx.clip();ctx.globalAlpha=1-k*.5;ctx.translate(jx,sink);ctx.rotate((k*.05)*(owHash(b.id,1)<.5?-1:1));ctx.drawImage(s.c,q.x-s.ox,q.y-s.oy,s.w,s.h);ctx.restore();return true}
 
 function vehMove(dt,mx,my){const o=G.ow,v=o.veh;if(P.vehCrash>0)P.vehCrash-=dt;if(!v){P.ride=0;return}const l=Math.hypot(mx,my),tu=owTile(Math.floor(P.x/OWT),Math.floor((P.y-3)/OWT)),MAX=VEH.max*(G.feverT>0?1.1:1)*(tu===TL.RD||tu===TL.BR?1.2:1);
-  const tx=l>.12?mx/Math.max(1,l)*MAX:0,ty=l>.12?my/Math.max(1,l)*MAX:0,k=l>.12?VEH.acc:VEH.coast;v.vx+=(tx-v.vx)*Math.min(1,dt*k);v.vy+=(ty-v.vy)*Math.min(1,dt*k);
+  v.thr=l>.12?1:0;const tx=l>.12?mx/Math.max(1,l)*MAX:0,ty=l>.12?my/Math.max(1,l)*MAX:0,k=l>.12?VEH.acc:VEH.coast;v.vx+=(tx-v.vx)*Math.min(1,dt*k);v.vy+=(ty-v.vy)*Math.min(1,dt*k);
   const sp=Math.hypot(v.vx,v.vy);if(Math.abs(v.vx)>8)P.face=v.vx<0?-1:1;v.face=P.face;P.moving=false;
   const nx=P.x+v.vx*dt,ny=P.y+v.vy*dt,hx=Math.floor((nx+(v.vx>0?9:v.vx<0?-9:0))/OWT),hy=Math.floor((ny-3+(v.vy>0?3:v.vy<0?-4:0))/OWT),t=owTile(hx,hy);
   if(OWSOLID[t]||t===TL.WA){const edge=hx<2||hy<2||hx>OWW-3||hy>OWH-3;
