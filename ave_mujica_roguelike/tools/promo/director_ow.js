@@ -180,7 +180,8 @@ window.__directOW = async function () {
     /* ============ 11. the stage ============ */
     mark('stage'); stop(); capOff(); black(true); await W(700); cutA();
     thStageGo(th.k);
-    await until(() => { clean(); return G.owArena && G.state === 'play' && (G.ots || G.boss) }, 30000, 100); cutB(); black(false);
+    /* the boss walks on in silence (the game holds the music for it): skip to just before the name card appears */
+    await until(() => { clean(); return G.owArena && G.state === 'play' && ((G.ots && G.ots.t > 1.7) || G.boss) }, 30000, 50); cutB(); black(false);
     await until(() => { clean(); return G.boss && !G.ots }, 9000, 100);
     pilot.on = true;
     await cap('La scène', '最深处的舞台', '打倒 Boss，救出关在金色鸟笼里的同伴'); await W(5200);
