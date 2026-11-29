@@ -60,7 +60,7 @@
 
 ## 安卓安装包
 
-`dist/AveMujica.apk`：横屏全屏、离线运行（字体与图片都打包在内）。桌面图标在 `android/icon/icon512.png`。剧情文字改动后先运行 `python3 android/update_fonts.py` 补齐字体，再在 `android/` 目录运行 `./build.sh` 重新构建（需要 Ubuntu 包 android-sdk-platform-23、aapt、apksigner、dalvik-exchange、zipalign 与 JDK）。
+`dist/AveMujica.apk`：横屏全屏、离线运行（字体与图片都打包在内）。桌面图标由 `android/icon/make_icons.py` 从原画 `android/icon/art_source.png` 生成：`icon512.png`（铺满的方形图标，旧版安卓与 Windows 用）和自适应图标的 `adaptive_bg.png` / `adaptive_fg.png`（安卓 8 起由桌面自己裁成圆形、圆角方形等形状，不会再被放进白色底板）；改了原画后重新运行它，再打包。图标在安装包里，在线更新换不了图标，需要重新安装。剧情文字改动后先运行 `python3 android/update_fonts.py` 补齐字体，再在 `android/` 目录运行 `./build.sh` 重新构建（需要 Ubuntu 包 android-sdk-platform-23、aapt、apksigner、dalvik-exchange、zipalign 与 JDK）。
 签名密钥默认生成在 `~/.ave_mujica_release.keystore`，不在仓库里；换了密钥的新版本需要先卸载旧版再安装。
 
 ## 设置

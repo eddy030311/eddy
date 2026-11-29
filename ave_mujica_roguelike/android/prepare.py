@@ -24,9 +24,18 @@ for root, _, names in os.walk(www):
         if rel == 'manifest.json': continue
         data = open(full, 'rb').read(); files[rel] = {'sha256': hashlib.sha256(data).hexdigest(), 'size': len(data)}
 json.dump({**ver, 'files': files}, open(os.path.join(www, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-# launcher icon: the drawn app icon (android/icon/icon512.png)
+# launcher icon (android/icon/make_icons.py): a full-bleed square for older launchers, and an adaptive icon (Android 8+)
+# so the launcher shapes the picture itself instead of putting it on a white plate
 icon = Image.open(os.path.join(HERE, 'icon', 'icon512.png')).convert('RGBA')
+abg = Image.open(os.path.join(HERE, 'icon', 'adaptive_bg.png')).convert('RGBA')
+afg = Image.open(os.path.join(HERE, 'icon', 'adaptive_fg.png')).convert('RGBA')
 for d, px in {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}.items():
-    os.makedirs(os.path.join(B, 'res', 'mipmap-' + d), exist_ok=True)
-    icon.resize((px, px), Image.LANCZOS).save(os.path.join(B, 'res', 'mipmap-' + d, 'ic_launcher.png'))
+    o = os.path.join(B, 'res', 'mipmap-' + d); os.makedirs(o, exist_ok=True); lp = px * 108 // 48
+    icon.resize((px, px), Image.LANCZOS).save(os.path.join(o, 'ic_launcher.png'))
+    abg.resize((lp, lp), Image.LANCZOS).save(os.path.join(o, 'ic_launcher_bg.png'))
+    afg.resize((lp, lp), Image.LANCZOS).save(os.path.join(o, 'ic_launcher_fg.png'))
+o = os.path.join(B, 'res', 'mipmap-anydpi-v26'); os.makedirs(o, exist_ok=True)
+open(os.path.join(o, 'ic_launcher.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="utf-8"?>\n'
+    '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+    '    <background android:drawable="@mipmap/ic_launcher_bg" />\n    <foreground android:drawable="@mipmap/ic_launcher_fg" />\n</adaptive-icon>\n')
 print('bundle ready')
