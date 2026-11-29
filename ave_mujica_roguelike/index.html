@@ -2828,11 +2828,20 @@ const CHT={on:0};
    slide— a chain of small diamonds across lanes: keep a finger (or key) on the lane as each one passes, or tap it.
    Every finger is tracked on its own, so two thumbs pressing at once both count. */
 const CHL=4,CHCOL=['#ff7ab8','#f6d27a','#7fe0d0','#b98cff'],CHKEY=['D','F','J','K'];
+/* 2.3.1: the sound reaches the ears later than the song's position says (most on phones): unless the player calibrated an
+   offset in the settings, the chart runs that much behind the song so a note lands on the line when its beat is heard */
+function chAL(){if(settings.lat)return 0;const c=A.ctx;if(!c)return 0;const v=(c.outputLatency||0)+(c.baseLatency||0);return v>0?Math.min(.15,v):0}
 function chClock(){const now=performance.now();if(!CHT.ck){const mk=!!(MF.el&&MF.bpm&&settings.music),live=mfLive()||!!(A.ctx&&MUS.src&&settings.music&&MUS.bpm),bps=mk?MF.bpm/60:live?MUS.bpm/60:2;
-    CHT.ck={b:live?beatNow():mk?(MF.el.currentTime-MF.off)*MF.bpm/60-(settings.lat||0)/1000*bps:-(settings.lat||0)/1000*bps,bps,t:now,live:live?1:0,mk}}
-  /* a recorded song that was still seeking when the chart opened: lock onto it as soon as it plays */if(CHT.ck.mk&&!CHT.ck.live&&mfLive()&&Math.abs(MF.bpm/60-CHT.ck.bps)<1e-6){CHT.ck.b=beatNow();CHT.ck.live=1;CHT.ck.t=now}
-  if(CHT.ck.mk&&CHT.ck.live&&mfLive()){const d=beatNow()-CHT.ck.b;if(d>-.5){CHT.ck.b=CHT.ck.b+d;CHT.ck.t=now;return{b:CHT.ck.b,bps:CHT.ck.bps,live:1}}}
-  const k=CHT.ck,dt=Math.min(.1,Math.max(0,(now-k.t)/1000));k.b+=dt*k.bps;k.t=now;return{b:k.b,bps:k.bps,live:k.live}}
+    CHT.ck={b:live?beatNow()-chAL()*bps:mk?(MF.el.currentTime-MF.off)*MF.bpm/60-(settings.lat||0)/1000*bps-chAL()*bps:-(settings.lat||0)/1000*bps,bps,t:now,live:live?1:0,mk}}
+  /* a recorded song that was still seeking when the chart opened: lock onto it as soon as it plays, and move the notes by
+     the same whole number of beats so they keep their distance and still land on the song's beats (2.3.1: they used to
+     stay behind and were all missed) */
+  if(CHT.ck.mk&&!CHT.ck.live&&mfLive()&&Math.abs(MF.bpm/60-CHT.ck.bps)<1e-6){const nb=beatNow()-chAL()*CHT.ck.bps,sh=Math.ceil(nb-CHT.ck.b);if(CHT.notes)for(const n of CHT.notes)n.b+=sh;CHT.b0=(CHT.b0||0)+sh;CHT.lastTick=(CHT.lastTick||0)+sh;CHT.ck.b=nb;CHT.ck.live=1;CHT.ck.t=now}
+  /* 2.3.1: the clock runs on its own and leans towards the song, instead of snapping to the song's position every frame
+     (on phones that position moves in steps, which made the notes stutter and the judgement jump) */
+  const k=CHT.ck,dt=Math.min(.1,Math.max(0,(now-k.t)/1000));k.b+=dt*k.bps;k.t=now;
+  if(k.mk&&k.live&&mfLive()){const e=beatNow()-chAL()*k.bps-k.b;if(Math.abs(e)>.3*k.bps)k.b+=e;else k.b+=e*Math.min(1,dt*3)}
+  return{b:k.b,bps:k.bps,live:k.live}}
 function chPattern(bps){const span=Math.max(10,Math.min(14,Math.round(6*bps))),ns=[];let t=0,last=rint(0,3),g=0,hadHold=0,hadSlide=0;
   const other=p=>{let l;do{l=rint(0,3)}while(l===p);return l};
   while(t<span-.4){const left=span-t,r=Math.random();
@@ -2860,26 +2869,29 @@ function skChart(s){{const ft=FVT[ch().id];if(ft&&MUS.name!==ft&&!(G.feverT>0)){
   const cv2=$('chCv'),laneAt=x=>{const r=cv2.getBoundingClientRect(),L=chLayout(r.width,r.height);return clamp(Math.floor((x-r.left-L.x0)/L.lw),0,CHL-1)};
   /* touch: the whole panel is the pad; every finger is handled separately, even when two land in the same event */
   const tz=panel,ok=e=>!(e.target&&e.target.closest&&e.target.closest('button'));
-  const ts=e=>{if(!CHT.on||!ok(e))return;e.preventDefault();for(const t of e.changedTouches){const l=laneAt(t.clientX);CHT.tch[t.identifier]=l;chDown(l)}},
+  const ts=e=>{if(!CHT.on||!ok(e))return;e.preventDefault();for(const t of e.changedTouches){const l=laneAt(t.clientX);CHT.tch[t.identifier]=l;chDown(l,0,e.timeStamp)}},
     tm=e=>{if(!CHT.on)return;e.preventDefault();for(const t of e.changedTouches){const o=CHT.tch[t.identifier];if(o==null)continue;const l=laneAt(t.clientX);if(l!==o){chUp(o);CHT.tch[t.identifier]=l;chDown(l,1)}}},
     te=e=>{if(!CHT.on)return;for(const t of e.changedTouches){const o=CHT.tch[t.identifier];if(o==null)continue;delete CHT.tch[t.identifier];chUp(o)}};
   tz.addEventListener('touchstart',ts,{passive:false});tz.addEventListener('touchmove',tm,{passive:false});tz.addEventListener('touchend',te);tz.addEventListener('touchcancel',te);
-  const pd=e=>{if(e.pointerType==='touch'||!ok(e))return;e.preventDefault();const l=laneAt(e.clientX);CHT.mouseL=l;chDown(l)},pu=e=>{if(e.pointerType==='touch'||CHT.mouseL==null)return;chUp(CHT.mouseL);CHT.mouseL=null};
+  const pd=e=>{if(e.pointerType==='touch'||!ok(e))return;e.preventDefault();const l=laneAt(e.clientX);CHT.mouseL=l;chDown(l,0,e.timeStamp)},pu=e=>{if(e.pointerType==='touch'||CHT.mouseL==null)return;chUp(CHT.mouseL);CHT.mouseL=null};
   tz.addEventListener('pointerdown',pd);addEventListener('pointerup',pu);
   CHT.unbind=()=>{tz.removeEventListener('touchstart',ts);tz.removeEventListener('touchmove',tm);tz.removeEventListener('touchend',te);tz.removeEventListener('touchcancel',te);tz.removeEventListener('pointerdown',pd);removeEventListener('pointerup',pu)};
   requestAnimationFrame(chLoop)}
 const CHK=[['d','s','arrowleft','a'],['f','arrowdown','c'],['j','arrowup','n'],['k','l','arrowright',';']];
 function chKey(e){if(!CHT.on||G.modalKind!=='chart')return false;const k=e.key.toLowerCase();if(k==='escape'){e.preventDefault();e.stopPropagation();if(e.repeat||uiFresh(UIB.chartT,1000))return true;if(CHT.escT&&performance.now()-CHT.escT<1500){skChartEnd(1)}else{CHT.escT=performance.now();toast('再按一次 Esc 跳过谱面')}return true}if(e.repeat){e.preventDefault();e.stopPropagation();return true}
-  let l=CHK.findIndex(a=>a.includes(k));if(l<0&&(k===' '||k==='enter')){l=chNearestLane();CHT.keyL=CHT.keyL||{};CHT.keyL[k]=l}else if(l<0)return false;CHT.keysDown=CHT.keysDown||{};if(!CHT.keysDown[k]){CHT.keysDown[k]=l;chDown(l)}e.preventDefault();e.stopPropagation();return true}
+  let l=CHK.findIndex(a=>a.includes(k));if(l<0&&(k===' '||k==='enter')){l=chNearestLane();CHT.keyL=CHT.keyL||{};CHT.keyL[k]=l}else if(l<0)return false;CHT.keysDown=CHT.keysDown||{};if(!CHT.keysDown[k]){CHT.keysDown[k]=l;chDown(l,0,e.timeStamp)}e.preventDefault();e.stopPropagation();return true}
 addEventListener('keyup',e=>{if(!CHT.on||!CHT.keysDown)return;const k=e.key.toLowerCase(),l=CHT.keysDown[k];if(l==null)return;delete CHT.keysDown[k];chUp(l)},true);
 function chNearestLane(){const c=chClock();let best=0,bo=9;for(const n of CHT.notes){if(n.k)continue;const o=Math.abs(c.b-n.b);if(o<bo){bo=o;best=n.l}}return best}
-function chDown(l,slid){CHT.held[l]++;CHT.press[l]=performance.now();if(!slid)chPress(l);else chTrace(l)}
+function chDown(l,slid,ts){CHT.held[l]++;CHT.press[l]=performance.now();if(!slid)chPress(l,ts);else chTrace(l)}
+/* 2.3.1: how late a press reaches us: the event's own age (a busy frame) plus the usual delay of a touch screen */
+const CHLAG=()=>isTouch?.03:.01;
+function chAge(ts){const now=performance.now();return ts&&ts<=now&&now-ts<150?(now-ts)/1000:0}
 function chUp(l){CHT.held[l]=Math.max(0,CHT.held[l]-1)}
 function chJudge(n,k,tail){k=tail?k:jConvert(k);if(tail)n.tk=k;else{n.k=k;n.ht=performance.now()}CHT.cnt[k]++;G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc[k]=(G.jc[k]||0)+1;CHT.pop={k,t:performance.now()};
   if(k==='P'||k==='GR'||k==='G'){CHT.combo++;CHT.fx.push({l:n.l,k,t:performance.now()})}else CHT.combo=0;
   if(k==='P'){accent(1);S.p('pick')}else if(k==='GR'||k==='G')S.p('hit');else{if(k==='M')G.cad=0}}
-function chPress(l){if(!CHT.on||CHT.end)return;const c=chClock(),w=chWin(c.bps);let best=null,bo=9;
-  for(const n of CHT.notes){if(n.k||n.l!==l)continue;const o=Math.abs(c.b-n.b);if(o<=w[3]&&o<bo){bo=o;best=n}}
+function chPress(l,ts){if(!CHT.on||CHT.end)return;const c=chClock(),w=chWin(c.bps),pb=c.b-(chAge(ts)+CHLAG())*c.bps;let best=null,bo=9;
+  for(const n of CHT.notes){if(n.k||n.l!==l)continue;const o=Math.abs(pb-n.b);if(o<=w[3]&&o<bo){bo=o;best=n}}
   if(!best)return;if(best.type==='trace'){chJudge(best,'P');return}chJudge(best,bo<=w[0]?'P':bo<=w[1]?'GR':bo<=w[2]?'G':'B')}
 /* a finger slid onto a lane: it only collects slide diamonds */
 function chTrace(l){const c=chClock(),w=chWin(c.bps);for(const n of CHT.notes)if(!n.k&&n.type==='trace'&&n.l===l&&Math.abs(c.b-n.b)<=w[2])chJudge(n,'P')}
@@ -2889,7 +2901,7 @@ function chLoop(){if(!CHT.on)return;if(G.modalKind!=='chart'){CHT.on=0;CHT.unbin
   const c=chClock();if(!c.live){const bi=Math.floor(c.b+(settings.lat||0)/1000*c.bps);if(bi>CHT.lastTick){CHT.lastTick=bi;S.p('tick')}}chTick(c);chDraw(c)}
 function chTick(c){const w=chWin(c.bps);
   for(const n of CHT.notes){
-    if(!n.k){if(n.type==='trace'&&CHT.held[n.l]>0&&Math.abs(c.b-n.b)<=w[1])chJudge(n,'P');else if(c.b-n.b>w[3]){chJudge(n,'M');if(n.type==='hold'){chJudge(n,'M',1)}}}
+    if(!n.k){if(n.type==='trace'&&CHT.held[n.l]>0&&Math.abs(c.b-n.b)<=w[1])chJudge(n,'P');else if(c.b-n.b>w[3]+CHLAG()*c.bps){chJudge(n,'M');if(n.type==='hold'){chJudge(n,'M',1)}}}
     else if(n.type==='hold'&&!n.tk){const end=n.b+n.len;if(CHT.held[n.l]>0){if(c.b>=end-.05)chJudge(n,'P',1)}else if(c.b<end-.3)chJudge(n,'M',1);else chJudge(n,'P',1)}}
   const lastB=Math.max(...CHT.notes.map(n=>n.b+(n.len||0)));if(!CHT.end&&c.b>lastB+.3&&CHT.notes.every(n=>n.k&&(n.type!=='hold'||n.tk)))skChartEnd(0);
   const m='×'+chMul(CHT.cnt).toFixed(2);if(m!==CHT.mulShown){CHT.mulShown=m;const el=$('chMul');if(el)el.textContent=m}}
@@ -2911,10 +2923,11 @@ function chMul0(cnt){const n=cnt.P+cnt.GR+cnt.G+cnt.B+cnt.M;if(!n)return 1;const
 function skChartEnd(skip){if(CHT.end)return;CHT.end=1;const s=CHT.s,cnt=CHT.cnt,mul=skip?1:chMul(cnt),full=!skip&&cnt.P===chTotal()&&cnt.P>0,fc=!skip&&!full&&!cnt.B&&!cnt.M;
   if(full){G.pdN=(G.pdN||0)+1;S.p('clap',4);S.p('crit')}else if(fc)S.p('clap',3);CHT.res={mul,full,fc,t:performance.now()};
   const go=()=>{CHT.on=0;CHT.unbind&&CHT.unbind();UIB.closeT=performance.now();if(G.modalKind==='chart')closeModal();skCast(s,mul,skip?null:cnt)};if(skip)go();else setTimeout(go,900)}
-function chLayout(W,H){const lw=isTouch?(W-8)/CHL:Math.min(62,(W-16)/CHL),x0=(W-lw*CHL)/2,jy=H-(isTouch?22:34);return{lw,x0,jy,sp:(jy-8)/1.9}}
+/* 2.3.1: a note takes about 1.1 s to fall at any tempo (it was 1.9 beats: 1.4 s at 80 BPM but only 0.76 s at 150) */
+function chLayout(W,H,bps){const lw=isTouch?(W-8)/CHL:Math.min(62,(W-16)/CHL),x0=(W-lw*CHL)/2,jy=H-(isTouch?22:34);return{lw,x0,jy,sp:(jy-8)/(bps?clamp(1.1*bps,1.5,2.6):1.9)}}
 function chRR(x,X,Y,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,Math.max(0,Math.min(r,w/2,h/2)));else x.rect(X,Y,w,h)}
 function chDraw(c){const cv2=$('chCv');if(!cv2)return;const W=cv2.clientWidth,H=cv2.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(cv2.width!==Math.round(W*dp)||cv2.height!==Math.round(H*dp)){cv2.width=Math.round(W*dp);cv2.height=Math.round(H*dp)}
-  const x=cv2.getContext('2d'),now=performance.now();x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);const L=chLayout(W,H),{lw,x0,jy,sp}=L,w=chWin(c.bps),LW=lw*CHL,Y=b=>jy-(b-c.b)*sp;
+  const x=cv2.getContext('2d'),now=performance.now();x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);const L=chLayout(W,H,c.bps),{lw,x0,jy,sp}=L,w=chWin(c.bps),LW=lw*CHL,Y=b=>jy-(b-c.b)*sp;
   let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(20,8,14,.0)');g.addColorStop(.25,'rgba(20,8,14,.85)');g.addColorStop(1,'rgba(12,5,9,.95)');x.fillStyle=g;chRR(x,x0-6,0,LW+12,H,6);x.fill();
   for(let l=0;l<CHL;l++){const lx=x0+l*lw,pr=(now-CHT.press[l])/1000,hd=CHT.held[l]>0;g=x.createLinearGradient(0,0,0,jy);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,l%2?'rgba(255,255,255,.035)':'rgba(255,255,255,.06)');x.fillStyle=g;x.fillRect(lx,0,lw,jy);
     if(pr<.18||hd){const a=hd?.6:1-pr/.18;g=x.createLinearGradient(0,jy-130,0,jy);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,hexA(CHCOL[l],.34*a));x.fillStyle=g;x.fillRect(lx+1,jy-130,lw-2,130)}}
@@ -3008,8 +3021,10 @@ function cutBossP2(act,e){const b=e.boss,cx=VW/2,fy=VH*.8,col=p2col(e);return[
 /* =================================================================== player actions */
 function ch(){return CHARS[G.charIdx]}
 function stats(){const c=ch(),m=G.mods,lv=typeof lvOf==='function'?lvOf(c.id):1;G.lvDm=lvDmK(lv);P.maxHp=Math.round((c.hp*cr('hp')+m.maxHp)*(1+m.hpPct)*lvHpK(lv));P.hp=Math.min(P.hp,P.maxHp);P.shMax=Math.round(SHBASE[c.id]+m.shMax);P.sh=Math.min(P.sh||0,P.shMax)}
-function nearest(maxD,from=P){let b=null,bd=maxD*maxD;for(const e of G.en){if(e.dead)continue;const dd=d2(e,from);if(dd<bd){bd=dd;b=e}}return b}
-function coneT(a,R){let best=null,bd=R*R;for(const e of G.en){if(e.dead)continue;const dd=d2(e,P);if(dd<bd&&Math.abs(angDiff(Math.atan2(e.y-P.y,e.x-P.x),a))<.6){bd=dd;best=e}}return best}
+/* 2.3.1: on the open world (and in a theatre mansion) the player's auto-aim never reaches past the edge of sight */
+function lockR(){return G.ow&&!G.owArena&&!G.owIn&&typeof owSightR==='function'?owSightR()*OWT:1e9}
+function nearest(maxD,from=P){if(from===P)maxD=Math.min(maxD,lockR());let b=null,bd=maxD*maxD;for(const e of G.en){if(e.dead)continue;const dd=d2(e,from);if(dd<bd){bd=dd;b=e}}return b}
+function coneT(a,R){R=Math.min(R,lockR());let best=null,bd=R*R;for(const e of G.en){if(e.dead)continue;const dd=d2(e,P);if(dd<bd&&Math.abs(angDiff(Math.atan2(e.y-P.y,e.x-P.x),a))<.6){bd=dd;best=e}}return best}
 function aimAng(range){const ma=IN.aimA!=null?IN.aimA:mouseAim();if(ma!=null){P.face=Math.cos(ma)<0?-1:1;return ma}const t=nearest(range);if(t){P.face=t.x<P.x?-1:1;return Math.atan2(t.y-P.y,t.x-P.x)}return Math.atan2(P.dy,P.dx)}
 function cdMul(){const id=ch().id;return(1-skb('cd'))/(G.mods.aspd*(P.frenzy>0?1.7:1)*(G.feverT>0?1.6:1)*(id==='sakiko'?1+.04*(P.tempoN||0):1)*(id==='mutsumi'&&P.mortT>0?1.35:1))}
 function novaTick(){P.atkN=(P.atkN||0)+1}
@@ -3314,6 +3329,8 @@ function updProj(dt,edt){
     if(b.split&&b.t>=b.split){b.dead=1;for(let i=0;i<8;i++)eshoot(b.x,b.y,i/8*TAU,70,{dmg:b.dmg*.6,col:b.col});continue}
     b.x+=b.vx*edt;b.y+=b.vy*edt;if(b.t>b.life||b.x<SIDE-4||b.x>RW-SIDE+4||b.y<TOP-10||b.y>RH-SIDE+4){b.dead=1;continue}
     if(G.obs.some(o=>b.x>o.x&&b.x<o.x+o.w&&b.y+8>o.y&&b.y+8<o.y+o.h)){b.dead=1;continue}
+    /* 2.3.1: trees, walls, rocks and houses stop enemy fire on the open world and in the theatres, as they stop yours */
+    if(G.ow&&!G.owArena&&owSolidPx(b.x,b.y+6)){b.dead=1;burst(b.x,b.y,3,[b.col||'#ff6070'],30,.2);continue}
     if((b.x-P.x)**2+(b.y-(P.y-8))**2<(b.r+3.5)**2){if(P.inv<=0&&P.dashT<=0){b.dead=1;if(P.sh>0&&G.mods.shDeflect&&Math.random()<.3){shoot({x:b.x,y:b.y,a:Math.atan2(-b.vy,-b.vx),spd:170,dmg:b.dmg*1.5,k:'riff',pierce:1,col:'#9fd4ff',life:1,r:3});S.p('deflect');continue}hurtPlayer(b.dmg)}}
     if(!b.dead&&G.allies.length)for(const a of G.allies){if(a.down||a.inv>0)continue;if((b.x-a.x)**2+(b.y-(a.y-8))**2<(b.r+3.5)**2){b.dead=1;allyHurt(a,b.dmg*.8);break}}}
   G.eb=G.eb.filter(b=>!b.dead);if(G.eb.length>320)G.eb.splice(0,G.eb.length-320)}
@@ -3613,7 +3630,7 @@ $('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true
 /* settings: frame rate, language, music, sound effects */
 /* 更新日志 · newest first. tools/release/release.sh adds the new version's entry here when it bumps the version */
 const CHANGELOG=[
- {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次", "「轻触屏幕开始」每次启动都会先出现（以前安卓版和 Windows 版不会出现，直接跳进开场动画）", "开场动画重做：约 20 秒的哥特史诗短片——一束光、圣堂、五名人偶依次被追光点亮、Mujica 从黑暗中升起，标题落在主菜单曲的第一个重音上；可以跳过（右上角、Esc / Enter / 空格、手柄任意键）", "修复：「血月废都」打红色闪电时，那一帧后面的画面会中断"]},
+ {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次", "「轻触屏幕开始」每次启动都会先出现（以前安卓版和 Windows 版不会出现，直接跳进开场动画）", "开场动画重做：约 20 秒的哥特史诗短片——一束光、圣堂、五名人偶依次被追光点亮、Mujica 从黑暗中升起，标题落在主菜单曲的第一个重音上；可以跳过（右上角、Esc / Enter / 空格、手柄任意键）", "修复：「血月废都」打红色闪电时，那一帧后面的画面会中断", "自动锁定的范围与大世界的视野一致：看不见的敌人不会再被锁定，攻击键的近战 / 远程切换不再出错", "怪物的弹幕会被树、墙、石头和房屋挡住，不能再穿过障碍物打到你（大世界与剧场里）", "技能谱面手感：谱面时钟平稳地跟着音乐走（不再一顿一顿）；按键以手指按下的那一刻计算；自动补偿触屏和设备的音频延迟（在设置里校准过的以校准为准）；音符下落时间统一为约 1.1 秒；修复 Fever 曲晚一点响起时整段谱面被判 MISS"]},
  {name:'2.3',date:'2026-11-28',notes:["近战和远程合并成一个攻击键（所有平台）：锁定的敌人在近战范围内就近战，离得远就远程；附近没有敌人时出近战，用来砍树、敲机关","物品栏右侧新增「···」键（电脑按 B），打开 15 格背包，打开时游戏暂停；点一格再点另一格就能交换或叠放，快捷栏满了捡到的东西会放进背包","手机按键重新排列：攻击键在右下角，闪避和技能沿弧线排开，互动按钮出现在弧线中间；左下角常驻摇杆","剧情修补：剧场没有先后顺序了，台词不再提「第几章」；四个乐章收齐时才会宣告终幕开启；任务栏显示所在剧场要救的人","每次走进剧场都会提示谁被囚禁在最深处的舞台上","所有剧场 Boss 转阶段的台词重写","新增 5 格物品栏（手机与电脑相同），只放食物和药水：点格子或按 1–5 拿出来，再选「吃 / 喝」（R）或「投掷」（G）", "吃东西约 1 秒、喝药水约 0.6 秒，期间移动变慢；被打中、闪避或攻击会打断，东西不会浪费", "药水可以投掷：落地碎开，范围内的你和同伴一起受益；复苏药水还能救起倒下的同伴", "五种药水：回复、再生、守护（减伤 40%）、狂想（乐章值立刻充满，Fever 中改为延长 6 秒）、复苏；新点心：黑巧克力（Fever 延长 4 秒）、马卡龙（乐章值积攒 +60%）", "桌上的食物改为「拿走」放进物品栏；面具店新增药水与点心货架；宝箱、近战机关、精英会掉落药水和食物；开局自带 2 瓶回复药水和 2 个面包", "回血、减伤与 Fever 相关的 11 段旋律移除，交给食物和药水，旋律总数 60 → 49", "按键与格子的 HUD 重新设计：手机按键、电脑按键槽与物品栏统一为金边圆章风格", "所有对话、进门、拿东西都改为交互按键（电脑 F），不再一靠近就自动触发", "看到过的剧场会标在地图上；交战时小地图不再隐藏", "剧场周边的主题范围扩大，树木和地面变成该剧场的风格", "骑车改为手绘逐帧动画；技能谱面判定再放宽 15%；面具店的旋律降价 20%"]},
  {name:'2.2',date:'2026-11-28',notes:["大世界扩大约 1.8 倍（192×144），城镇从 1 座变为 3 座，位置每局随机，每座都有面具店", "出生点随机：可能在城镇，也可能在野外，但不会离终幕剧场太近", "开局身边停着一辆夜行机车（按 F 或「上车」）：越骑越快，高速撞上树和石头会把它们撞碎，但你会被弹开并受伤；撞到敌人会把它撞飞并造成大量伤害", "每座剧场周围的景色跟着它的主题变：门口的积水、玫瑰、碎镜、蜡烛、羽毛、铁链、棋盘地砖，以及主题色的光柱和地灯", "终幕剧场里有四色追光、飘落的彩纸和变换的光晕，进去时的音乐也换了一首", "小地图收起时更小、只显示身边；点一下（或按 M）展开整张地图", "旋律精简为 60 个：普通 24、稀有 24、传说 12，其余的不再出现（已拿到的照常生效）"]},
  {name:'2.1',date:'2026-11-28',notes:["剧场改成室内宅邸：8 种以 Ave Mujica 歌曲为主题的风格（黒のバースデイ、天球のMúsica、Alter Ego、KiLLKiSS……），有房间、家具、吊灯和窗户的光", "剧场的舞台随时能上，直接打 Boss 救同伴；随时可以从入口撤退，进度保留；落幕后还能再进去收集", "剧场里多了能互动的东西：桌上的食物、讲述剧场故事的手稿、用近战敲会有动静的道具；大世界房屋里的家具也能敲", "新增个人等级（Lv 1–90），战斗、对话、事件和剧场都给经验，升级提高生命和伤害", "除专属技能外都变成传承技能，任何人偶都能带，登台前配置", "非专属技能重做：像专属技能一样只做一件事、持续 9 秒，强度对齐专属技能", "谱面倍率按判定累积；Amoris 和 Timoris 也有了专属 Fever 曲，从高潮开始", "同伴遇到密集弹幕会离开你身边，找掩体或躲开", "角色移动更快，配合跑步动作", "困难敌人数量 +25%、非常困难 +50%；所有战斗改为 2 波，终幕敌人减少", "选人界面和左上角状态栏重新设计；字体统一为思源宋体；旋律全部整理", "移除日语和英文，游戏只保留中文", "修复：剧场里的敌人打不到、剧场落幕后地形显示错乱、Fever 曲开头画面中断"]},
