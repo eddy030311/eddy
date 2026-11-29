@@ -11,7 +11,7 @@ await p.addScriptTag({path:path.join(__dirname,process.env.DIRECTOR||'director.j
 await p.evaluate(m=>{if(m)WORLD=2},!!process.env.MASQUE);await p.evaluate(()=>new Promise(r=>prepWorld(r)));
 if(WARM){console.log('warm-up pass');await p.evaluate(fn=>window[fn](),FN);}
 await p.evaluate(()=>{auInit();localStorage.setItem('amj_mem',JSON.stringify({got:{mortis:6,doloris:4,oblivionis:3,timoris:2,amoris:2},sc:{},nw:{}}));MS.got={mortis:6,doloris:4,oblivionis:3,timoris:2,amoris:2};
-  G.rc=0;G.rcMax=0;G.jc={P:0,G:0,B:0,M:0};toTitle();document.querySelector('#pv .blk').classList.add('on')});await p.waitForTimeout(1500);
+  G.rc=0;G.rcMax=0;G.jc={P:0,G:0,B:0,M:0};toTitle();const bk=document.querySelector('#pv .blk');if(bk)bk.classList.add('on')});await p.waitForTimeout(1500);
 // audio tap on the master bus
 await p.evaluate(()=>{const d=A.ctx.createMediaStreamDestination();A.comp.connect(d);const rec=new MediaRecorder(d.stream,{mimeType:'audio/webm;codecs=opus',audioBitsPerSecond:192000});window.__ach=[];rec.ondataavailable=e=>__ach.push(e.data);window.__rec=rec});
 const cdp=await ctx.newCDPSession(p);const frames=[];let n=0;
