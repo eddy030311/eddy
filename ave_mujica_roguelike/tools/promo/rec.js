@@ -23,7 +23,10 @@ await p.evaluate(()=>{auInit();localStorage.setItem('amj_mem',JSON.stringify({go
 // audio tap on the master bus
 await p.evaluate(()=>{const d=A.ctx.createMediaStreamDestination();A.comp.connect(d);const rec=new MediaRecorder(d.stream,{mimeType:'audio/webm;codecs=opus',audioBitsPerSecond:192000});window.__ach=[];rec.ondataavailable=e=>__ach.push(e.data);window.__rec=rec;
   /* recorded songs: route every <audio> the game makes into the same master bus (their volume fades still apply) */
-  const tap=()=>{for(const el of [MF.el,...Object.values(MF.cache||{})]){if(!el||el.__tap)continue;try{A.ctx.createMediaElementSource(el).connect(A.comp);el.__tap=1}catch(e){el.__tap=-1}}};tap();setInterval(tap,100)});
+  const tap=()=>{for(const el of [MF.el,...Object.values(MF.cache||{})]){if(!el||el.__tap)continue;try{A.ctx.createMediaElementSource(el).connect(A.comp);el.__tap=1}catch(e){el.__tap=-1}}};tap();setInterval(tap,100);
+  /* the game's audio stall watchdog suspends or rebuilds the audio context when the clock looks stuck; software rendering
+     stalls the page for seconds while a theatre is built, and a rebuilt context is no longer the one being recorded */
+  audioWatch=function(){}});
 const cdp=await ctx.newCDPSession(p);const frames=[];let n=0;
 cdp.on('Page.screencastFrame',async f=>{const fn=path.join(OUT,'f',String(n++).padStart(6,'0')+'.jpg');fs.writeFileSync(fn,Buffer.from(f.data,'base64'));frames.push([fn,f.metadata.timestamp]);try{await cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId})}catch(e){}});
 await cdp.send('Page.startScreencast',{format:'jpeg',quality:93,maxWidth:W,maxHeight:H,everyNthFrame:1});
