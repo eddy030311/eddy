@@ -69,7 +69,7 @@ window.__directOW = async function () {
       /* roads only, well away from theatres, towns' props and the finale's chequered ground */
       if (G.ow.I.some(q => q.kind === 'theatre' && Math.hypot(q.x - x, q.y - y) < 360)) continue;
       if (G.ow.bld.some(b => Math.hypot((b.x + b.w / 2) * OWT - x, (b.y + b.h / 2) * OWT - y) < 200)) continue;
-      const a = route(1300, true, null, 0, x, y); if (route.score > bs) { bs = route.score; bp = { x, y, a } }
+      const a = route(1300, false, null, 0, x, y); if (route.score > bs) { bs = route.score; bp = { x, y, a } }
     }
     return bp;
   };
@@ -115,13 +115,13 @@ window.__directOW = async function () {
     await W(1500); cutB(); await W(1300);
     /* ============ 3. walking through town ============ */
     mark('walk'); cardOff(); await W(200); black(false);
-    pilot.on = true; pilot.dir = route(260, false);
+    pilot.on = true; pilot.dir = route(420, false);
     await cap('Un monde ouvert', '开放世界', '四个地区 · 三座城镇 · 五座剧场散落在地图上'); await W(4300);
     /* ============ 4. the night rider ============ */
     mark('bike'); stop(); capOff(); black(true); await W(600); cutA();
     const rs = rideSpot(); if (rs) { P.x = rs.x; P.y = rs.y } P.vx = P.vy = 0; placeAllies();
     { const v = G.ow.veh; v.x = P.x + 16; v.y = P.y + 2 } await W(400); vehToggle(); await W(300); cutB(); black(false);
-    let dir = rs ? rs.a : route(700, true); const steer = setInterval(() => { dir = route(500, true, dir, 1.1); IN.sx = Math.cos(dir); IN.sy = Math.sin(dir) }, 700);
+    let dir = rs ? rs.a : route(700, false); const steer = setInterval(() => { dir = route(600, false, dir, 1.1); IN.sx = Math.cos(dir); IN.sy = Math.sin(dir) }, 700);
     IN.sx = Math.cos(dir); IN.sy = Math.sin(dir);
     await cap('La moto de minuit', '夜行机车', '越骑越快 · 撞开挡路的树、栅栏和石头'); await W(5200);
     clearInterval(steer); log.push(['ride', rs ? Math.round(Math.hypot(P.x - rs.x, P.y - rs.y)) : -1]); IN.sx = IN.sy = 0; await W(700); vehOff(); await W(300);
