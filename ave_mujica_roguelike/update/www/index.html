@@ -1046,7 +1046,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 44, "name": "2.3.1"};</script>
+<script>window.GAME_VER={"v": 45, "name": "2.3.1"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -2813,7 +2813,7 @@ function skMenu(){if(!skReady()||uiFresh(UIB.closeT,900))return;UIB.menuT=perfor
       <span class="skm-med">${embIc(em,tone,' skm-ic')}</span><b class="skm-n">${s.n}</b>
       <span class="skm-tags">${s.sig?'<em class="t-sig">专属</em>':''}${(s.tags||[s.t]).map(k=>`<em class="t-${k}">${SKT[k]}</em>`).join('')}</span>
       <span class="skm-d">${s.d}</span>${s.from?`<span class="skm-from" style="--oc:${lgCh(s.from).col}">传承自 ${lgCh(s.from).name}</span>`:''}<span class="skm-mul">${s.t==='buff'?'谱面加成 · 持续时间':'谱面加成 · 伤害'} <i>×0.7–${settings.simple?chAPs():chAP()}</i></span></button>`};
-  openModal('skill',`<div class="skm"><div class="skm-hd"><span class="skm-eye">Mouvement</span><div class="skm-t">选择技能</div><div class="skm-sub">乐章值已满 · 打完一段短谱面后释放：${settings.simple?'简化谱面，倍率最高 ×'+chAPs():'PERFECT 大幅提高倍率，GREAT 中等，GOOD 少量，BAD 和 MISS 会扣倍率；全连（FC）最高 ×2.0，全 PERFECT（AP）×'+chAP()}</div></div>
+  openModal('skill',`<div class="skm"><div class="skm-hd"><span class="skm-eye">Mouvement</span><div class="skm-t">选择技能</div><div class="skm-sub">乐章值已满 · 打完一段短谱面后释放：${settings.simple?'简化谱面，倍率最高 ×'+chAPs():'PERFECT 大幅提高倍率，GREAT 中等，GOOD 少量，BAD 和 MISS 会扣倍率；PERFECT 占得越多，倍率越接近 ×3.25，全 PERFECT（AP）×3.25；BAD 和 MISS 只扣掉一部分'}</div></div>
     <div class="skm-cards${set.length>3?' n4':''}">${set.map(card).join('')}</div>
     <div class="skm-ft"><label class="skm-sw"><input type="checkbox" id="skSkip"${settings.skSkip?' checked':''}><i></i><span>跳过谱面，直接以 ×1.0 释放</span></label><button class="skm-back" id="skNo">返回战斗<small>Esc</small></button></div></div>`);
   $('skSkip').onchange=e=>{settings.skSkip=e.target.checked?1:0;store.set('amj_settings',settings)};$('skNo').onclick=()=>closeModal();
@@ -2899,10 +2899,14 @@ function chMul(cnt){const v=chMul0(cnt);return settings.simple||CHT.simple?Math.
 /* 2.1: every judgement moves the multiplier: PERFECT a lot, GREAT a fair amount, GOOD as before, BAD takes a little away, MISS more.
    All GOOD with a full combo is still ×1.6 as before; a full combo adds 0.2 (up to ×2.0); all PERFECT stays ×3.25 */
 const CHW={P:1.35,GR:.9,G:.67,B:-.25,M:-.6};
-/* 2.3.1: all perfect is x2.5 on the open world (x3.25 under the mask, unchanged); simplified charts scale it the same way */
-const chAP=()=>G.ow?2.5:3.25,chAPs=()=>Math.round((1+(chAP()-1)*.4)*100)/100;
+/* all perfect is x3.25; simplified charts scale it to x1.9 */
+const chAP=()=>3.25,chAPs=()=>Math.round((1+(chAP()-1)*.4)*100)/100;
+/* 2.3.1 hotfix: in every world the way up to x3.25 is a slope, not a cliff. The share of PERFECT adds up to +1.25 on top
+   (squared, so it grows fastest near the top); each BAD takes 30% of that extra away and each MISS 50%, so one slip
+   costs a little, not the whole step. */
+function chSlope(cnt,n){const pr=cnt.P/n,cl=Math.max(0,1-.3*cnt.B-.5*cnt.M);return 1.25*pr*pr*cl}
 function chMul0(cnt){const n=cnt.P+cnt.GR+cnt.G+cnt.B+cnt.M;if(!n)return 1;const fc=!cnt.B&&!cnt.M,ap=fc&&!cnt.GR&&!cnt.G,bon=(G.mods.pfMul||0)*.5;if(ap)return chAP();
-  const avg=(cnt.P*CHW.P+cnt.GR*CHW.GR+cnt.G*CHW.G+cnt.B*CHW.B+cnt.M*CHW.M)/n;let v=1+.6*avg+bon;if(fc)v=Math.min(2+bon,v+.2);return Math.round(clamp(v,.7,3.25)*100)/100}
+  const avg=(cnt.P*CHW.P+cnt.GR*CHW.GR+cnt.G*CHW.G+cnt.B*CHW.B+cnt.M*CHW.M)/n;let v=1+.6*avg+bon;if(fc)v=Math.min(2+bon,v+.2);v+=chSlope(cnt,n);return Math.round(clamp(v,.7,3.25)*100)/100}
 function skChartEnd(skip){if(CHT.end)return;CHT.end=1;const s=CHT.s,cnt=CHT.cnt,mul=skip?1:chMul(cnt),full=!skip&&cnt.P===chTotal()&&cnt.P>0,fc=!skip&&!full&&!cnt.B&&!cnt.M;
   if(full){G.pdN=(G.pdN||0)+1;S.p('clap',4);S.p('crit')}else if(fc)S.p('clap',3);CHT.res={mul,full,fc,t:performance.now()};
   const go=()=>{CHT.on=0;CHT.unbind&&CHT.unbind();UIB.closeT=performance.now();if(G.modalKind==='chart')closeModal();skCast(s,mul,skip?null:cnt)};if(skip)go();else setTimeout(go,900)}
@@ -3608,7 +3612,7 @@ $('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true
 /* settings: frame rate, language, music, sound effects */
 /* 更新日志 · newest first. tools/release/release.sh adds the new version's entry here when it bumps the version */
 const CHANGELOG=[
- {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：大世界里全 PERFECT（AP）的倍率从 ×3.25 降到 ×2.5，简化谱面最高从 ×1.9 降到 ×1.6；「假面之下」不变", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次"]},
+ {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次"]},
  {name:'2.3',date:'2026-11-28',notes:["近战和远程合并成一个攻击键（所有平台）：锁定的敌人在近战范围内就近战，离得远就远程；附近没有敌人时出近战，用来砍树、敲机关","物品栏右侧新增「···」键（电脑按 B），打开 15 格背包，打开时游戏暂停；点一格再点另一格就能交换或叠放，快捷栏满了捡到的东西会放进背包","手机按键重新排列：攻击键在右下角，闪避和技能沿弧线排开，互动按钮出现在弧线中间；左下角常驻摇杆","剧情修补：剧场没有先后顺序了，台词不再提「第几章」；四个乐章收齐时才会宣告终幕开启；任务栏显示所在剧场要救的人","每次走进剧场都会提示谁被囚禁在最深处的舞台上","所有剧场 Boss 转阶段的台词重写","新增 5 格物品栏（手机与电脑相同），只放食物和药水：点格子或按 1–5 拿出来，再选「吃 / 喝」（R）或「投掷」（G）", "吃东西约 1 秒、喝药水约 0.6 秒，期间移动变慢；被打中、闪避或攻击会打断，东西不会浪费", "药水可以投掷：落地碎开，范围内的你和同伴一起受益；复苏药水还能救起倒下的同伴", "五种药水：回复、再生、守护（减伤 40%）、狂想（乐章值立刻充满，Fever 中改为延长 6 秒）、复苏；新点心：黑巧克力（Fever 延长 4 秒）、马卡龙（乐章值积攒 +60%）", "桌上的食物改为「拿走」放进物品栏；面具店新增药水与点心货架；宝箱、近战机关、精英会掉落药水和食物；开局自带 2 瓶回复药水和 2 个面包", "回血、减伤与 Fever 相关的 11 段旋律移除，交给食物和药水，旋律总数 60 → 49", "按键与格子的 HUD 重新设计：手机按键、电脑按键槽与物品栏统一为金边圆章风格", "所有对话、进门、拿东西都改为交互按键（电脑 F），不再一靠近就自动触发", "看到过的剧场会标在地图上；交战时小地图不再隐藏", "剧场周边的主题范围扩大，树木和地面变成该剧场的风格", "骑车改为手绘逐帧动画；技能谱面判定再放宽 15%；面具店的旋律降价 20%"]},
  {name:'2.2',date:'2026-11-28',notes:["大世界扩大约 1.8 倍（192×144），城镇从 1 座变为 3 座，位置每局随机，每座都有面具店", "出生点随机：可能在城镇，也可能在野外，但不会离终幕剧场太近", "开局身边停着一辆夜行机车（按 F 或「上车」）：越骑越快，高速撞上树和石头会把它们撞碎，但你会被弹开并受伤；撞到敌人会把它撞飞并造成大量伤害", "每座剧场周围的景色跟着它的主题变：门口的积水、玫瑰、碎镜、蜡烛、羽毛、铁链、棋盘地砖，以及主题色的光柱和地灯", "终幕剧场里有四色追光、飘落的彩纸和变换的光晕，进去时的音乐也换了一首", "小地图收起时更小、只显示身边；点一下（或按 M）展开整张地图", "旋律精简为 60 个：普通 24、稀有 24、传说 12，其余的不再出现（已拿到的照常生效）"]},
  {name:'2.1',date:'2026-11-28',notes:["剧场改成室内宅邸：8 种以 Ave Mujica 歌曲为主题的风格（黒のバースデイ、天球のMúsica、Alter Ego、KiLLKiSS……），有房间、家具、吊灯和窗户的光", "剧场的舞台随时能上，直接打 Boss 救同伴；随时可以从入口撤退，进度保留；落幕后还能再进去收集", "剧场里多了能互动的东西：桌上的食物、讲述剧场故事的手稿、用近战敲会有动静的道具；大世界房屋里的家具也能敲", "新增个人等级（Lv 1–90），战斗、对话、事件和剧场都给经验，升级提高生命和伤害", "除专属技能外都变成传承技能，任何人偶都能带，登台前配置", "非专属技能重做：像专属技能一样只做一件事、持续 9 秒，强度对齐专属技能", "谱面倍率按判定累积；Amoris 和 Timoris 也有了专属 Fever 曲，从高潮开始", "同伴遇到密集弹幕会离开你身边，找掩体或躲开", "角色移动更快，配合跑步动作", "困难敌人数量 +25%、非常困难 +50%；所有战斗改为 2 波，终幕敌人减少", "选人界面和左上角状态栏重新设计；字体统一为思源宋体；旋律全部整理", "移除日语和英文，游戏只保留中文", "修复：剧场里的敌人打不到、剧场落幕后地形显示错乱、Fever 曲开头画面中断"]},
@@ -3631,7 +3635,7 @@ function showSettings(){const seg=(k,opts,cur)=>`<div class="segs">${opts.map(([
     ${isTouch?'':`<div class="setg"><div class="setl">显示</div>${seg('fs',[['w','窗口'],['f','全屏']],document.fullscreenElement?'f':'w')}<small>也可以按 F11 切换</small></div>`}
     
     <div class="setg"><div class="setl">判定偏移</div><div class="segs"><button class="seg" data-lat="-10">−</button><button class="seg on" disabled>${(settings.lat||0)>0?'+':''}${settings.lat||0} ms</button><button class="seg" data-lat="10">+</button><button class="seg" id="calBtn">校准</button></div><small>判定总是偏早就调大，偏晚就调小，或用节拍器自动校准</small></div>
-    <div class="setg"><div class="setl">简化谱面</div>${seg('simp',[['1','开'],['0','关']],settings.simple?'1':'0')}<small>谱面只有点击音符、更短；技能倍率明显降低（大世界最高 ×1.6，「假面之下」最高 ×1.9）</small></div>
+    <div class="setg"><div class="setl">简化谱面</div>${seg('simp',[['1','开'],['0','关']],settings.simple?'1':'0')}<small>谱面只有点击音符、更短；技能倍率明显降低（最高 ×1.9）</small></div>
     <div class="setg"><div class="setl">音乐</div>${seg('mus',[['1','开'],['0','关']],settings.music?'1':'0')}</div><div class="setg"><div class="setl">音效</div>${seg('sfx',[['1','开'],['0','关']],settings.sfx?'1':'0')}</div>
     <div class="setg"><div class="setl">更新日志</div><div class="segs"><button class="seg" id="logBtn">查看</button></div><small>这次和以往每个版本更新了什么</small></div>
     ${updOn()?`<div class="setg"><div class="setl">版本</div><div class="segs"><button class="seg on" disabled>v${GAME_VER.name}</button><button class="seg" id="updBtn">检查更新</button></div><small>${UPD.status?UPD.status+(UPD.last?' · '+new Date(UPD.last).toTimeString().slice(0,5):''):'有新版本时会在标题画面提示'}</small></div>`:''}
