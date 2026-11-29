@@ -1046,7 +1046,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 43, "name": "2.3"};</script>
+<script>window.GAME_VER={"v": 44, "name": "2.3.1"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -1972,6 +1972,9 @@ const QUIZ=[
   {q:'鸦羽之后盘踞在哪座剧场？',a:'鸦羽回廊',w:['烛火之厅','荆棘庭园']},{q:'假面之主的名字是？',a:'Mujica',w:['Oblivionis','Doloris']}];
 /* 2.2: the melodies were cut to sixty; the rest stay defined (old saves keep what they own) but are never offered again */
 const UPKEEP=new Set(["blade", "echo", "presto", "mask", "waltz", "petal", "fermata", "heavy", "wide", "bigshot", "shUp", "mark", "first", "momentum", "tremolo", "agile", "owSight", "owStealth", "poly", "pierce", "kiss", "thorn", "canon", "bday", "critdmg", "exec", "split", "chain", "burn", "frost", "bossbane", "skillDmg", "dashBlast", "dash2", "low", "gramo", "detonate", "owTreasure", "ave", "orbit", "moon", "symbol", "masq", "twin", "phoenix", "vortex", "aegis", "storm", "mirror"]);for(const u of UPS)if(!UPKEEP.has(u.id))u.cut=1;
+/* 2.3.1: on the open world there are no rooms or chapters, so three melodies say what they really do there (under the mask they read as before) */
+{const OWD={mark:'你先击中的那个敌人受到的伤害 +50%（它倒下后换下一个）',bday:'最大护盾 +15，脱战后的护盾恢复量 +40%',phoenix:'倒下时以 30% 生命与满护盾复活：每座剧场里一次；在大世界里，每落幕一座剧场就能再用一次'};
+  for(const u of UPS)if(OWD[u.id]){const d0=u.d,d1=OWD[u.id];Object.defineProperty(u,'d',{get:()=>G.ow?d1:d0,configurable:true})}}
 const UCAT={get off(){return UPS.filter(u=>u.s==='play'&&!u.cut).map(u=>u.id)},get def(){return UPS.filter(u=>u.s==='stage'&&!u.cut).map(u=>u.id)}};
 const TRIALS={shadow:'镜中对决',timed:'限时独奏',gauntlet:'连战试炼',duel:'骑士决斗',survive:'暗幕'};
 
@@ -2809,8 +2812,8 @@ function skMenu(){if(!skReady()||uiFresh(UIB.closeT,900))return;UIB.menuT=perfor
     return `<button class="skm-c ${s.sig?'sig':s.t}" data-i="${i}"><span class="skm-key">${i+1}</span><span class="skm-orn"></span>
       <span class="skm-med">${embIc(em,tone,' skm-ic')}</span><b class="skm-n">${s.n}</b>
       <span class="skm-tags">${s.sig?'<em class="t-sig">专属</em>':''}${(s.tags||[s.t]).map(k=>`<em class="t-${k}">${SKT[k]}</em>`).join('')}</span>
-      <span class="skm-d">${s.d}</span>${s.from?`<span class="skm-from" style="--oc:${lgCh(s.from).col}">传承自 ${lgCh(s.from).name}</span>`:''}<span class="skm-mul">${s.t==='buff'?'谱面加成 · 持续时间':'谱面加成 · 伤害'} <i>×0.7–${settings.simple?'1.9':'3.25'}</i></span></button>`};
-  openModal('skill',`<div class="skm"><div class="skm-hd"><span class="skm-eye">Mouvement</span><div class="skm-t">选择技能</div><div class="skm-sub">乐章值已满 · 打完一段短谱面后释放：${settings.simple?'简化谱面，倍率最高 ×1.9':'PERFECT 大幅提高倍率，GREAT 中等，GOOD 少量，BAD 和 MISS 会扣倍率；全连（FC）最高 ×2.0，全 PERFECT（AP）×3.25'}</div></div>
+      <span class="skm-d">${s.d}</span>${s.from?`<span class="skm-from" style="--oc:${lgCh(s.from).col}">传承自 ${lgCh(s.from).name}</span>`:''}<span class="skm-mul">${s.t==='buff'?'谱面加成 · 持续时间':'谱面加成 · 伤害'} <i>×0.7–${settings.simple?chAPs():chAP()}</i></span></button>`};
+  openModal('skill',`<div class="skm"><div class="skm-hd"><span class="skm-eye">Mouvement</span><div class="skm-t">选择技能</div><div class="skm-sub">乐章值已满 · 打完一段短谱面后释放：${settings.simple?'简化谱面，倍率最高 ×'+chAPs():'PERFECT 大幅提高倍率，GREAT 中等，GOOD 少量，BAD 和 MISS 会扣倍率；全连（FC）最高 ×2.0，全 PERFECT（AP）×'+chAP()}</div></div>
     <div class="skm-cards${set.length>3?' n4':''}">${set.map(card).join('')}</div>
     <div class="skm-ft"><label class="skm-sw"><input type="checkbox" id="skSkip"${settings.skSkip?' checked':''}><i></i><span>跳过谱面，直接以 ×1.0 释放</span></label><button class="skm-back" id="skNo">返回战斗<small>Esc</small></button></div></div>`);
   $('skSkip').onchange=e=>{settings.skSkip=e.target.checked?1:0;store.set('amj_settings',settings)};$('skNo').onclick=()=>closeModal();
@@ -2896,7 +2899,9 @@ function chMul(cnt){const v=chMul0(cnt);return settings.simple||CHT.simple?Math.
 /* 2.1: every judgement moves the multiplier: PERFECT a lot, GREAT a fair amount, GOOD as before, BAD takes a little away, MISS more.
    All GOOD with a full combo is still ×1.6 as before; a full combo adds 0.2 (up to ×2.0); all PERFECT stays ×3.25 */
 const CHW={P:1.35,GR:.9,G:.67,B:-.25,M:-.6};
-function chMul0(cnt){const n=cnt.P+cnt.GR+cnt.G+cnt.B+cnt.M;if(!n)return 1;const fc=!cnt.B&&!cnt.M,ap=fc&&!cnt.GR&&!cnt.G,bon=(G.mods.pfMul||0)*.5;if(ap)return 3.25;
+/* 2.3.1: all perfect is x2.5 on the open world (x3.25 under the mask, unchanged); simplified charts scale it the same way */
+const chAP=()=>G.ow?2.5:3.25,chAPs=()=>Math.round((1+(chAP()-1)*.4)*100)/100;
+function chMul0(cnt){const n=cnt.P+cnt.GR+cnt.G+cnt.B+cnt.M;if(!n)return 1;const fc=!cnt.B&&!cnt.M,ap=fc&&!cnt.GR&&!cnt.G,bon=(G.mods.pfMul||0)*.5;if(ap)return chAP();
   const avg=(cnt.P*CHW.P+cnt.GR*CHW.GR+cnt.G*CHW.G+cnt.B*CHW.B+cnt.M*CHW.M)/n;let v=1+.6*avg+bon;if(fc)v=Math.min(2+bon,v+.2);return Math.round(clamp(v,.7,3.25)*100)/100}
 function skChartEnd(skip){if(CHT.end)return;CHT.end=1;const s=CHT.s,cnt=CHT.cnt,mul=skip?1:chMul(cnt),full=!skip&&cnt.P===chTotal()&&cnt.P>0,fc=!skip&&!full&&!cnt.B&&!cnt.M;
   if(full){G.pdN=(G.pdN||0)+1;S.p('clap',4);S.p('crit')}else if(fc)S.p('clap',3);CHT.res={mul,full,fc,t:performance.now()};
@@ -3005,7 +3010,9 @@ function cdMul(){const id=ch().id;return(1-skb('cd'))/(G.mods.aspd*(P.frenzy>0?1
 function novaTick(){P.atkN=(P.atkN||0)+1}
 function novaBurst(){const m=G.mods;{for(let i=0;i<14;i++)shoot({x:P.x,y:P.y-8,a:i/14*TAU,spd:160,dmg:9*m.nova*m.ranged,k:'note',pierce:2,col:'#f6dc8a',life:.9,r:3});G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:60,t:0,d:.3,col:'#f6dc8a'})}}
 function atkPick(){const c=ch(),M=G.mods,reach=(c.melee.range||24)*(M.mrange||1)+12,a=IN.aimA!=null?IN.aimA:mouseAim(),t=a!=null?coneT(a,260)||nearest(reach+4):nearest(260);
-  if(!t)return'm';const d=Math.hypot(t.x-P.x,(t.y-6)-(P.y-6))-(t.r||6);return d<=reach?'m':'r'}
+  if(!t)return'm';const d=Math.hypot(t.x-P.x,(t.y-6)-(P.y-6))-(t.r||6);
+  /* 2.3.1: a doll whose ranged hits harder than her melee (Oblivionis) only swings when the target is right on her */
+  if(G.ow&&cr('rng')>cr('mel'))return d<=reach*.5?'m':'r';return d<=reach?'m':'r'}
 {const g=document.getElementById('gsMelee');if(g&&g.parentElement)g.parentElement.style.display='none'}
 let ATKK='';function atkIco(k){if(k===ATKK)return;ATKK=k;const ok=UIX.act[ch().id];for(const b of['bRanged','gsRanged']){const el=$(b);if(!el)continue;el.dataset.mode=k;if(ok)el.querySelector('.ico').style.backgroundPosition=`${(k==='m'?0:1)*100/3}% 0`}}
 function doMelee(){if(P.swim||P.ride)return;if(G.ow)owNoise(P.x,P.y,130);const c=ch(),m=c.melee,id=c.id,M=G.mods;P.meleeCd=m.cd*cdMul();setAct('melee',Math.max(.24,Math.min(.42,P.meleeCd)));
@@ -3157,7 +3164,7 @@ function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')ret
   if(G.uikaSave){G.uikaSave=0;P.inv=Math.max(P.inv,2);P.blink=2;G.nums.push({x:P.x,y:P.y-38,v:'还不能倒下',t:0,say:1});S.p('usave');burst(P.x,P.y-12,26,['#ffe9a0','#fff','#f2b6c8'],90,.6);G.flash=.3}
   if(m.thorns)for(const e of G.en)if(!e.dead&&d2(e,P)<50*50)hurtEnemy(e,24*m.thorns*(m.melee+m.ranged)/2,{kb:120,ang:Math.atan2(e.y-P.y,e.x-P.x)});
   if(P.hp<=0){
-    if(m.phoenix&&!G.phx[G.act]){G.phx[G.act]=1;P.hp=P.maxHp*.3;P.sh=P.shMax;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:130,t:0,d:.6,col:'#ff9a3a',w:3});burst(P.x,P.y-10,40,['#ff9a3a','#ffd27a','#fff'],120,.9);toast('不死鸟 · 浴火重生');S.p('pick')}
+    const thk=G.ow&&(G.ow.isTh||G.owTh),phk=G.ow?(thk?'t'+thk:'w'+(G.owDone||[]).length):G.act;if(m.phoenix&&!G.phx[phk]){G.phx[phk]=1;P.hp=P.maxHp*.3;P.sh=P.shMax;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:130,t:0,d:.6,col:'#ff9a3a',w:3});burst(P.x,P.y-10,40,['#ff9a3a','#ffd27a','#fff'],120,.9);toast('不死鸟 · 浴火重生');S.p('pick')}
     else if(m.revive>0){m.revive--;P.hp=P.maxHp*.5;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:120,t:0,d:.6,col:GOLD,w:3});toast('Ave · 再度起舞');S.p('pick')}
     else if(G.allies.some(a=>!a.down)){playerDown()}
     else{P.hp=0;gameOver()}}}
@@ -3601,6 +3608,7 @@ $('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true
 /* settings: frame rate, language, music, sound effects */
 /* 更新日志 · newest first. tools/release/release.sh adds the new version's entry here when it bumps the version */
 const CHANGELOG=[
+ {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：大世界里全 PERFECT（AP）的倍率从 ×3.25 降到 ×2.5，简化谱面最高从 ×1.9 降到 ×1.6；「假面之下」不变", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次"]},
  {name:'2.3',date:'2026-11-28',notes:["近战和远程合并成一个攻击键（所有平台）：锁定的敌人在近战范围内就近战，离得远就远程；附近没有敌人时出近战，用来砍树、敲机关","物品栏右侧新增「···」键（电脑按 B），打开 15 格背包，打开时游戏暂停；点一格再点另一格就能交换或叠放，快捷栏满了捡到的东西会放进背包","手机按键重新排列：攻击键在右下角，闪避和技能沿弧线排开，互动按钮出现在弧线中间；左下角常驻摇杆","剧情修补：剧场没有先后顺序了，台词不再提「第几章」；四个乐章收齐时才会宣告终幕开启；任务栏显示所在剧场要救的人","每次走进剧场都会提示谁被囚禁在最深处的舞台上","所有剧场 Boss 转阶段的台词重写","新增 5 格物品栏（手机与电脑相同），只放食物和药水：点格子或按 1–5 拿出来，再选「吃 / 喝」（R）或「投掷」（G）", "吃东西约 1 秒、喝药水约 0.6 秒，期间移动变慢；被打中、闪避或攻击会打断，东西不会浪费", "药水可以投掷：落地碎开，范围内的你和同伴一起受益；复苏药水还能救起倒下的同伴", "五种药水：回复、再生、守护（减伤 40%）、狂想（乐章值立刻充满，Fever 中改为延长 6 秒）、复苏；新点心：黑巧克力（Fever 延长 4 秒）、马卡龙（乐章值积攒 +60%）", "桌上的食物改为「拿走」放进物品栏；面具店新增药水与点心货架；宝箱、近战机关、精英会掉落药水和食物；开局自带 2 瓶回复药水和 2 个面包", "回血、减伤与 Fever 相关的 11 段旋律移除，交给食物和药水，旋律总数 60 → 49", "按键与格子的 HUD 重新设计：手机按键、电脑按键槽与物品栏统一为金边圆章风格", "所有对话、进门、拿东西都改为交互按键（电脑 F），不再一靠近就自动触发", "看到过的剧场会标在地图上；交战时小地图不再隐藏", "剧场周边的主题范围扩大，树木和地面变成该剧场的风格", "骑车改为手绘逐帧动画；技能谱面判定再放宽 15%；面具店的旋律降价 20%"]},
  {name:'2.2',date:'2026-11-28',notes:["大世界扩大约 1.8 倍（192×144），城镇从 1 座变为 3 座，位置每局随机，每座都有面具店", "出生点随机：可能在城镇，也可能在野外，但不会离终幕剧场太近", "开局身边停着一辆夜行机车（按 F 或「上车」）：越骑越快，高速撞上树和石头会把它们撞碎，但你会被弹开并受伤；撞到敌人会把它撞飞并造成大量伤害", "每座剧场周围的景色跟着它的主题变：门口的积水、玫瑰、碎镜、蜡烛、羽毛、铁链、棋盘地砖，以及主题色的光柱和地灯", "终幕剧场里有四色追光、飘落的彩纸和变换的光晕，进去时的音乐也换了一首", "小地图收起时更小、只显示身边；点一下（或按 M）展开整张地图", "旋律精简为 60 个：普通 24、稀有 24、传说 12，其余的不再出现（已拿到的照常生效）"]},
  {name:'2.1',date:'2026-11-28',notes:["剧场改成室内宅邸：8 种以 Ave Mujica 歌曲为主题的风格（黒のバースデイ、天球のMúsica、Alter Ego、KiLLKiSS……），有房间、家具、吊灯和窗户的光", "剧场的舞台随时能上，直接打 Boss 救同伴；随时可以从入口撤退，进度保留；落幕后还能再进去收集", "剧场里多了能互动的东西：桌上的食物、讲述剧场故事的手稿、用近战敲会有动静的道具；大世界房屋里的家具也能敲", "新增个人等级（Lv 1–90），战斗、对话、事件和剧场都给经验，升级提高生命和伤害", "除专属技能外都变成传承技能，任何人偶都能带，登台前配置", "非专属技能重做：像专属技能一样只做一件事、持续 9 秒，强度对齐专属技能", "谱面倍率按判定累积；Amoris 和 Timoris 也有了专属 Fever 曲，从高潮开始", "同伴遇到密集弹幕会离开你身边，找掩体或躲开", "角色移动更快，配合跑步动作", "困难敌人数量 +25%、非常困难 +50%；所有战斗改为 2 波，终幕敌人减少", "选人界面和左上角状态栏重新设计；字体统一为思源宋体；旋律全部整理", "移除日语和英文，游戏只保留中文", "修复：剧场里的敌人打不到、剧场落幕后地形显示错乱、Fever 曲开头画面中断"]},
@@ -3623,7 +3631,7 @@ function showSettings(){const seg=(k,opts,cur)=>`<div class="segs">${opts.map(([
     ${isTouch?'':`<div class="setg"><div class="setl">显示</div>${seg('fs',[['w','窗口'],['f','全屏']],document.fullscreenElement?'f':'w')}<small>也可以按 F11 切换</small></div>`}
     
     <div class="setg"><div class="setl">判定偏移</div><div class="segs"><button class="seg" data-lat="-10">−</button><button class="seg on" disabled>${(settings.lat||0)>0?'+':''}${settings.lat||0} ms</button><button class="seg" data-lat="10">+</button><button class="seg" id="calBtn">校准</button></div><small>判定总是偏早就调大，偏晚就调小，或用节拍器自动校准</small></div>
-    <div class="setg"><div class="setl">简化谱面</div>${seg('simp',[['1','开'],['0','关']],settings.simple?'1':'0')}<small>谱面只有点击音符、更短；技能倍率明显降低（最高 ×1.9）</small></div>
+    <div class="setg"><div class="setl">简化谱面</div>${seg('simp',[['1','开'],['0','关']],settings.simple?'1':'0')}<small>谱面只有点击音符、更短；技能倍率明显降低（大世界最高 ×1.6，「假面之下」最高 ×1.9）</small></div>
     <div class="setg"><div class="setl">音乐</div>${seg('mus',[['1','开'],['0','关']],settings.music?'1':'0')}</div><div class="setg"><div class="setl">音效</div>${seg('sfx',[['1','开'],['0','关']],settings.sfx?'1':'0')}</div>
     <div class="setg"><div class="setl">更新日志</div><div class="segs"><button class="seg" id="logBtn">查看</button></div><small>这次和以往每个版本更新了什么</small></div>
     ${updOn()?`<div class="setg"><div class="setl">版本</div><div class="segs"><button class="seg on" disabled>v${GAME_VER.name}</button><button class="seg" id="updBtn">检查更新</button></div><small>${UPD.status?UPD.status+(UPD.last?' · '+new Date(UPD.last).toTimeString().slice(0,5):''):'有新版本时会在标题画面提示'}</small></div>`:''}
@@ -8984,8 +8992,10 @@ function vehMove(dt,mx,my){const o=G.ow,v=o.veh;if(P.vehCrash>0)P.vehCrash-=dt;i
     if(!edge&&t===TL.HS&&sp>VEH.smash*1.4){const b=owBldAt(hx,hy);if(b&&!b.shop&&b.kind!=='theatre'){owRaze(b);vehRecoil(v,.5);vehHurt(P.maxHp*(.015+.02*f));return}}
     if(sp>VEH.smash*1.1&&t!==TL.WA)vehHurt(P.maxHp*.01*f);vehRecoil(v,sp>120?.35:.05);return}
   P.x=nx;P.y=ny;owBound(P);v.x=P.x;v.y=P.y;
-  if(sp>90)for(const e of G.en){if(e.dead||(e.intro>0)||e.boss)continue;const rr=e.r+11;if((e.x-P.x)**2+(e.y-6-(P.y-6))**2>rr*rr)continue;const f=sp/VEH.max,sc=1+.35*((G.act||1)-1);
-    hurtEnemy(e,(70+90*f)*sc*(e.elite?.7:1),{noMod:1});const a=Math.atan2(e.y-P.y,e.x-P.x)*.5+Math.atan2(v.vy,v.vx)*.5;e.kx=(e.kx||0)+Math.cos(a)*(260+260*f);e.ky=(e.ky||0)+Math.sin(a)*(260+260*f);e.stun=Math.max(e.stun||0,.8);
+  if(sp>90)for(const e of G.en){if(e.dead||(e.intro>0)||e.boss)continue;const rr=e.r+11;if((e.x-P.x)**2+(e.y-6-(P.y-6))**2>rr*rr)continue;
+    /* 2.3.1: the same enemy is hit at most once a second, and the hit no longer grows with the theatres you have closed */
+    if(G.time-(e.vehHitT||-9)<1)continue;e.vehHitT=G.time;const f=sp/VEH.max;
+    hurtEnemy(e,(70+90*f)*(e.elite?.7:1),{noMod:1});const a=Math.atan2(e.y-P.y,e.x-P.x)*.5+Math.atan2(v.vy,v.vx)*.5;e.kx=(e.kx||0)+Math.cos(a)*(260+260*f);e.ky=(e.ky||0)+Math.sin(a)*(260+260*f);e.stun=Math.max(e.stun||0,.8);
     v.vx*=.72;v.vy*=.72;shake(3);S.p('hit');burst(e.x,e.y-8,14,['#fff','#ff6070',GOLD],110,.45);if(e.ow&&e.ow.s!=='chase'){e.ow.s='chase';e.ow.t=1}}
   if(sp>170&&Math.random()<dt*30)G.parts.push({x:P.x-v.vx/sp*14+rnd(-3,3),y:P.y-1,vx:-v.vx*.15+rnd(-10,10),vy:rnd(-12,-2),life:.5,max:.5,col:pick(['rgba(200,190,170,.6)','rgba(150,140,130,.5)']),sz:rnd(1.2,2.4)})}
 function vehRecoil(v,k){if(k>.2)P.vehCrash=.8;v.vx*=-k;v.vy*=-k;P.x-=Math.sign(v.vx||1)*0;shake(6);S.p('slam');P.inv=Math.max(P.inv||0,.35)}
@@ -9120,12 +9130,12 @@ const ITEMS={
   cake:{n:'蛋糕',k:'food',d:'回复 10% 生命，乐章值 +25%',f:()=>{healP(.1);itFv(.25)}},
   tea:{n:'红茶',k:'food',d:'护盾回满，乐章值 +15%',f:()=>{P.sh=P.shMax;itFv(.15)}},
   wine:{n:'葡萄酒',k:'food',d:'回复 20% 生命，6 秒内攻速与移速变快',f:()=>{healP(.2);P.frenzy=Math.max(P.frenzy||0,6)}},
-  choco:{n:'黑巧克力',k:'food',d:'Fever 中延长 4 秒；不在 Fever 时乐章值 +30%',f:()=>{if(G.feverT>0)itFvT(4);else itFv(.3)}},
+  choco:{n:'黑巧克力',k:'food',d:'Fever 中延长 4 秒；不在 Fever 时乐章值 +30%（道具每次 Fever 最多共延长 8 秒）',f:()=>{if(G.feverT>0)itFvT(4);else itFv(.3)}},
   macaron:{n:'马卡龙',k:'food',d:'回复 12% 生命，10 秒内乐章值积攒 +60%',f:()=>{healP(.12);P.fvBoostT=10}},
   pHeal:{n:'回复药水',k:'pot',col:'#e0283c',d:'回复 35% 生命',t:'范围内的你和同伴回复 25% 生命',f:()=>healP(.35),a:q=>itSplashHeal(q,.25)},
   pRegen:{n:'再生药水',k:'pot',col:'#ff8ab0',d:'8 秒内持续回复 45% 生命',t:'留下一片 6 秒的回复区域',f:()=>{P.regT=8;P.regR=.45/8},a:q=>IT.zones.push({x:q.x,y:q.y,r:40,t:6,T:6,col:'#ff8ab0',k:'regen'})},
   pGuard:{n:'守护药水',k:'pot',col:'#6a9aff',d:'10 秒内受到的伤害 -40%',t:'范围内的你和同伴 8 秒内受到的伤害 -40%',f:()=>{P.guardT=10},a:q=>{if(itIn(P,q))P.guardT=Math.max(P.guardT||0,8);for(const a of G.allies)if(!a.down&&itIn(a,q))a.guardT=8}},
-  pFever:{n:'狂想药水',k:'pot',col:'#ffd27a',d:'乐章值立刻充满；Fever 中改为延长 6 秒',t:'炸开一圈音符伤害敌人，乐章值 +20%',f:()=>{if(G.feverT>0)itFvT(6);else itFv(1)},a:q=>{const sc=1+.35*((G.act||1)-1);for(const e of G.en)if(!e.dead&&itIn(e,q,8))hurtEnemy(e,70*sc,{noMod:1});if(G.feverT>0)itFvT(2);else itFv(.2);burst(q.x,q.y-6,26,['#ffd27a','#fff','#ff6070'],140,.6)}},
+  pFever:{n:'狂想药水',k:'pot',col:'#ffd27a',d:'乐章值立刻充满；Fever 中改为延长 6 秒（道具每次 Fever 最多共延长 8 秒）',t:'炸开一圈音符伤害敌人，乐章值 +20%',f:()=>{if(G.feverT>0)itFvT(6);else itFv(1)},a:q=>{for(const e of G.en)if(!e.dead&&itIn(e,q,8))hurtEnemy(e,70,{noMod:1});if(G.feverT>0)itFvT(2);else itFv(.2);burst(q.x,q.y-6,26,['#ffd27a','#fff','#ff6070'],140,.6)}},
   pLife:{n:'复苏药水',k:'pot',col:'#7af0c0',d:'回复 20% 生命，6 秒内护盾持续回复',t:'救起范围内倒下的同伴，并回复 20% 生命',f:()=>{healP(.2);P.shRegT=6},a:q=>{if(itIn(P,q))healP(.2);for(const a of G.allies){if(!itIn(a,q))continue;if(a.down){a.down=0;a.hp=a.mhp*.4;a.revT=0;a.inv=1.2;burst(a.x,a.y-10,20,[GOLD,'#fff'],80,.6)}else a.hp=Math.min(a.mhp,a.hp+a.mhp*.2)}}}};
 const ITFOOD=['bread','bread','soup','apple','cake','tea','wine','choco','macaron'],ITPOT=['pHeal','pHeal','pHeal','pRegen','pGuard','pFever','pLife'];
 const IT={sel:-1,use:null,fly:[],zones:[]};
@@ -9137,12 +9147,14 @@ function bagAdd(id,n=1){const B=bag(),K=pack(),st=q=>q&&q.id===id&&q.n<BAGMAX;le
 const bagRoom=id=>bag().concat(pack()).some(q=>!q||q.id===id&&q.n<BAGMAX);
 const itIn=(o,q,pad=0)=>(o.x-q.x)**2+((o.y-4)-q.y)**2<(q.r+pad)**2;
 function itFv(k){G.fever=Math.min(fCap(),(G.fever||0)+fCap()*k)}
-function itFvT(s){G.feverT+=s;if(P.twinT>0)P.twinT+=s;if(G.barrier)G.barrier.t+=s;G.nums.push({x:P.x,y:P.y-36,v:'Fever +'+s+'s',t:0,say:1,jc:'#ffd27a'})}
+/* 2.3.1: food and potions can stretch one Fever by at most 8 seconds in all */
+const ITFVMAX=8;function itFvLeft(){return G.fvItN===G.fvN?Math.max(0,ITFVMAX-(G.fvItX||0)):ITFVMAX}
+function itFvT(s){s=Math.min(s,itFvLeft());if(s<=0)return;if(G.fvItN!==G.fvN){G.fvItN=G.fvN;G.fvItX=0}G.fvItX+=s;G.feverT+=s;if(P.twinT>0)P.twinT+=s;if(G.barrier)G.barrier.t+=s;G.nums.push({x:P.x,y:P.y-36,v:'Fever +'+(Math.round(s*10)/10)+'s',t:0,say:1,jc:'#ffd27a'})}
 function itSplashHeal(q,k){if(itIn(P,q))healP(k);for(const a of G.allies)if(!a.down&&itIn(a,q))a.hp=Math.min(a.mhp,a.hp+a.mhp*k)}
 function itSel(i){if(!G.ow||G.state!=='play')return;IT.sel=IT.sel===i||!bag()[i]?-1:i;itCancel();S.p('tick');hbRender()}
 function itCancel(){if(IT.use){IT.use=null;hbRender()}}
 function itCur(){const s=IT.sel>=0&&bag()[IT.sel];return s?{s,I:ITEMS[s.id]}:null}
-function itUse(){const c=itCur(),now=performance.now();if(!c||IT.use||now-(IT.ut||0)<250||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;IT.ut=now;IT.use={i:IT.sel,t:0,dur:c.I.k==='pot'?.65:1.05,v:P.hp+(P.sh||0)};S.p(c.I.k==='pot'?'tick':'pick');hbRender()}
+function itUse(){const c=itCur(),now=performance.now();if(!c||IT.use||now-(IT.ut||0)<250||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;if(G.feverT>0&&(c.s.id==='choco'||c.s.id==='pFever')&&itFvLeft()<=0){if(now-(IT.capT||0)>900){IT.capT=now;toast('这次 Fever 已经延长到上限了')}return}IT.ut=now;IT.use={i:IT.sel,t:0,dur:c.I.k==='pot'?.65:1.05,v:P.hp+(P.sh||0)};S.p(c.I.k==='pot'?'tick':'pick');hbRender()}
 function itTake(i){const B=bag(),s=B[i];if(!s)return;s.n--;if(s.n<=0){B[i]=null;if(IT.sel===i)IT.sel=-1}hbRender()}
 function itThrow(){const c=itCur(),now=performance.now();if(!c||c.I.k!=='pot'||now-(IT.tt||0)<300||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;IT.tt=now;itCancel();
   let a=IN.aimA!=null?IN.aimA:mouseAim(),L=72;if(a==null){const t=typeof nearest==='function'&&nearest(110);a=t?Math.atan2(t.y-P.y,t.x-P.x):(P.face||1)<0?Math.PI:0;if(t)L=Math.min(96,Math.hypot(t.x-P.x,t.y-P.y))}
