@@ -1046,7 +1046,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 39, "name": "2.3"};</script>
+<script>window.GAME_VER={"v": 40, "name": "2.3"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -3368,8 +3368,16 @@ function takeDoor(d){if(G.trans)return;G.trans=1;G.nextHid=!!d.hid;G.eliteAff=d.
 
 /* =================================================================== UI */
 const modal=$('modal'),panel=$('panel');
-function openModal(kind,html){if((kind==='dead'||kind==='win')&&!G.ow&&typeof lvSum==='function'){const q=lvSum();if(q)html=html.replace(/(<p class="sub">[\s\S]*?<\/p>)/,'$1'+q)}G.paused=true;G.modalKind=kind;releaseInputs();panel.innerHTML=html;modal.hidden=false;const f=panel.querySelector('button');f&&f.focus({preventScroll:true})}
-function closeModal(force){if(G.modalKind==='upd'&&UPD.lock&&!force)return;modal.hidden=true;G.paused=false;G.modalKind=null;panel.innerHTML='';last=performance.now()}
+function openModal(kind,html){MODAL_T=performance.now();if((kind==='dead'||kind==='win')&&!G.ow&&typeof lvSum==='function'){const q=lvSum();if(q)html=html.replace(/(<p class="sub">[\s\S]*?<\/p>)/,'$1'+q)}G.paused=true;G.modalKind=kind;releaseInputs();panel.innerHTML=html;modal.hidden=false;const f=panel.querySelector('button');f&&f.focus({preventScroll:true})}
+/* input buffer for every dialog: for a moment after it opens it ignores clicks, and a tap only counts if the finger went
+   down after the dialog appeared. So the press that opened it (a key, the action button, a ghost click from the same touch)
+   can never also pick one of its answers. Held keys (auto-repeat) do nothing inside a dialog. */
+let MODAL_T=0,MODAL_PD=0;
+(()=>{const m=document.getElementById('modal');if(!m)return;m.addEventListener('pointerdown',()=>{MODAL_PD=performance.now()},true);
+  m.addEventListener('click',e=>{const now=performance.now();if(now-MODAL_T<260||(e.detail!==0&&MODAL_PD<MODAL_T)){e.stopPropagation();e.preventDefault()}},true);
+  let held=0;addEventListener('keydown',e=>{if(m.hidden)return;if((e.key==='Enter'||e.key===' ')&&(e.repeat||performance.now()-MODAL_T<300)){held=1;e.preventDefault();e.stopImmediatePropagation()}},true);
+  addEventListener('keyup',e=>{if(held&&(e.key==='Enter'||e.key===' ')){held=0;e.preventDefault();e.stopImmediatePropagation()}},true)})();
+let MODAL_CT=0;function closeModal(force){if(G.modalKind==='upd'&&UPD.lock&&!force)return;MODAL_CT=performance.now();modal.hidden=true;G.paused=false;G.modalKind=null;panel.innerHTML='';last=performance.now()}
 /* rarity odds: common is the norm, legendary is rare (hard modes: legendary only from side quests) */
 function rollUps(n,minR,bias=0){bias+=.08*((G.mods&&G.mods.luck)||0);const res=[],df=G.diff?DF():DIFFS.norm,cap=noLeg()?1:2;minR=Math.min(minR,cap);const avail=UPS.filter(u=>!u.cut&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));
   const lp=cap<2?0:(.02+bias*.15)*(df.leg==null?1:df.leg),rp=lp+(.16+bias*.55)*(df.rare||1);
@@ -7962,7 +7970,7 @@ function owExplorePct(){const o=G.ow;return Math.min(100,Math.round((o.expN||0)/
 const IA={n:null,c:null};
 function iaOffer(d,label,fn,x,y,noTag){if(!IA.n||d<IA.n.d)IA.n={d,label,fn,x,y,noTag}}
 const iaLabel=it=>it.kind==='theatre'?(it.stage?'登上舞台':owIsDone(it.k)?'再走进去':'走近剧场'):it.kind==='exitg'?'离开剧场':['traveler','doll','stranger','stall'].includes(it.kind)?'交谈':it.kind==='nest'?'靠近巢穴':'查看';
-function iaDo(){const c=IA.c;if(!c||G.state!=='play'||!modal.hidden||CUT.on||G.paused||P.down)return;IA.c=null;auInit();c.fn();vehBtn()}
+function iaDo(){const c=IA.c,now=performance.now();if(!c||G.state!=='play'||!modal.hidden||CUT.on||G.paused||P.down||now-(IA.t||0)<350||now-MODAL_CT<300)return;IA.t=now;IA.c=null;auInit();c.fn();vehBtn()}
 function iaDraw(t){const c=IA.c;if(!c||c.noTag||!modal.hidden||CUT.on)return;const pc=document.body.classList.contains('pc'),x=Math.round(c.x),y=Math.round(c.y+Math.sin(t*4)*1.2);ctx.save();ctx.font='7px "Noto Serif SC",serif';ctx.textAlign='center';
   const tw=ctx.measureText(c.label).width,kw=pc?10:0,w=Math.ceil(tw+10+kw),l=x-w/2;ctx.fillStyle='rgba(10,6,12,.8)';ctx.fillRect(l,y-8,w,11);ctx.beginPath();ctx.moveTo(x-2.5,y+3);ctx.lineTo(x+2.5,y+3);ctx.lineTo(x,y+5.5);ctx.fill();ctx.fillStyle='rgba(201,164,92,.85)';ctx.fillRect(l,y+2.4,w,.6);
   if(pc){ctx.strokeStyle='#c9a45c';ctx.lineWidth=.6;ctx.strokeRect(l+3,y-6.4,7,7);ctx.fillStyle='#ffe6b0';ctx.font='bold 5.5px Cinzel,serif';ctx.fillText('F',l+6.5,y-.9)}
@@ -9064,9 +9072,9 @@ function itSplashHeal(q,k){if(itIn(P,q))healP(k);for(const a of G.allies)if(!a.d
 function itSel(i){if(!G.ow||G.state!=='play')return;IT.sel=IT.sel===i||!bag()[i]?-1:i;itCancel();S.p('tick');hbRender()}
 function itCancel(){if(IT.use){IT.use=null;hbRender()}}
 function itCur(){const s=IT.sel>=0&&bag()[IT.sel];return s?{s,I:ITEMS[s.id]}:null}
-function itUse(){const c=itCur();if(!c||IT.use||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;IT.use={i:IT.sel,t:0,dur:c.I.k==='pot'?.65:1.05,v:P.hp+(P.sh||0)};S.p(c.I.k==='pot'?'tick':'pick');hbRender()}
+function itUse(){const c=itCur(),now=performance.now();if(!c||IT.use||now-(IT.ut||0)<250||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;IT.ut=now;IT.use={i:IT.sel,t:0,dur:c.I.k==='pot'?.65:1.05,v:P.hp+(P.sh||0)};S.p(c.I.k==='pot'?'tick':'pick');hbRender()}
 function itTake(i){const B=bag(),s=B[i];if(!s)return;s.n--;if(s.n<=0){B[i]=null;if(IT.sel===i)IT.sel=-1}hbRender()}
-function itThrow(){const c=itCur();if(!c||c.I.k!=='pot'||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;itCancel();
+function itThrow(){const c=itCur(),now=performance.now();if(!c||c.I.k!=='pot'||now-(IT.tt||0)<300||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;IT.tt=now;itCancel();
   let a=IN.aimA!=null?IN.aimA:mouseAim(),L=72;if(a==null){const t=typeof nearest==='function'&&nearest(110);a=t?Math.atan2(t.y-P.y,t.x-P.x):(P.face||1)<0?Math.PI:0;if(t)L=Math.min(96,Math.hypot(t.x-P.x,t.y-P.y))}
   else if(mouseOn()){const w=mouseWorld();L=clamp(Math.hypot(w.x-P.x,w.y-P.y+8),24,100)}
   const id=c.s.id;itTake(IT.sel);IT.fly.push({id,x0:P.x,y0:P.y-12,x1:P.x+Math.cos(a)*L,y1:P.y+Math.sin(a)*L,t:0,dur:.42});P.face=Math.cos(a)<0?-1:1;S.p('dash')}
@@ -9116,7 +9124,7 @@ function hbRender(){const hb=$('hotbar');if(!hb)return;const B=bag(),gp=document
 /* the pack: 15 slots behind the ··· key; the game waits while it is open. Tap one slot, then another, to swap them or
    merge the stacks; the bottom row is the quick bar. */
 const PK={a:null};
-function packOpen(){if(!G.ow||G.state!=='play'||!modal.hidden||CUT.on)return;itCancel();IT.sel=-1;PK.a=null;S.p('tick');openModal('pack','');packDraw()}
+function packOpen(){if(!G.ow||G.state!=='play'||!modal.hidden||CUT.on||performance.now()-MODAL_CT<300)return;itCancel();IT.sel=-1;PK.a=null;S.p('tick');openModal('pack','');packDraw()}
 function packSlot(w,i){return w==='p'?pack()[i]:bag()[i]}
 function packPut(w,i,v){if(w==='p')pack()[i]=v;else bag()[i]=v}
 function packTap(w,i){const a=PK.a;if(!a){if(packSlot(w,i))PK.a={w,i};S.p('tick');packDraw();return}
