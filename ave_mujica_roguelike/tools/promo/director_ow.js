@@ -48,15 +48,26 @@ window.__directOW = async function () {
   const clean = () => { try { if (CUT.on) endCut() } catch (e) { } const ac = $('actCard'); if (ac && !ac.hidden) ac.click(); if (!pilot.modal && !$('modal').hidden) closeModal() };
   /* ---------- the open-world map: pick a direction that stays clear of water and walls ---------- */
   const STOP = new Set([TL.WA, TL.HS, TL.WL, TL.SC, TL.PR]);
-  const route = (maxPx, trees, from, spread) => {
-    let best = 0, bs = -1;
+  const route = (maxPx, trees, from, spread, ox = P.x, oy = P.y) => {
+    let best = 0, bs = -1, bd = 0;
     for (let i = 0; i < 24; i++) {
       const a = i / 24 * TAU; if (from != null && Math.abs(Math.atan2(Math.sin(a - from), Math.cos(a - from))) > spread) continue;
       let d = 0, tr = 0;
-      for (; d < maxPx; d += 8) { const t = owTile(Math.floor((P.x + Math.cos(a) * d) / OWT), Math.floor((P.y + Math.sin(a) * d) / OWT)); if (STOP.has(t) || (!trees && (t === TL.TR || t === TL.RK || t === TL.FN))) break; if (t === TL.TR) tr++ }
-      const s = d + tr * (trees ? 10 : 0); if (s > bs) { bs = s; best = a }
+      for (; d < maxPx; d += 8) { const t = owTile(Math.floor((ox + Math.cos(a) * d) / OWT), Math.floor((oy + Math.sin(a) * d) / OWT)); if (STOP.has(t) || (!trees && (t === TL.TR || t === TL.RK || t === TL.FN))) break; if (t === TL.TR) tr++ }
+      const s = d + tr * (trees ? 10 : 0); if (s > bs) { bs = s; best = a; bd = d }
     }
-    return best;
+    route.score = bs; route.dist = bd; return best;
+  };
+  /* an open stretch of country for the bike: long and straight, with trees and fences to smash on the way */
+  const rideSpot = () => {
+    let bp = null, bs = -1;
+    for (let i = 0; i < 400; i++) {
+      const tx = 8 + Math.floor(Math.random() * (OWW - 16)), ty = 8 + Math.floor(Math.random() * (OWH - 16)), t = owTile(tx, ty);
+      if (OWSOLID[t] || t === TL.WA) continue; const x = tx * OWT + 8, y = ty * OWT + 8;
+      if (G.ow.I.some(q => q.kind === 'theatre' && Math.hypot(q.x - x, q.y - y) < 160)) continue;
+      const a = route(1300, true, null, 0, x, y); if (route.score > bs) { bs = route.score; bp = { x, y, a } }
+    }
+    return bp;
   };
   /* ---------- autopilot: walks, fights with the one attack key, keeps everyone alive ---------- */
   const pilot = { on: false, modal: false, fill: false, dir: null, goal: null };
@@ -84,7 +95,7 @@ window.__directOW = async function () {
   }, 4);
   try {
     /* ============ 1. title ============ */
-    mark('title'); toTitle(); await W(300); black(false); bars.classList.add('on'); await W(3600);
+    mark('title'); try { runClear() } catch (e) { } toTitle(); await W(300); black(false); bars.classList.add('on'); await W(3600);
     /* ============ 2. card · a new world every run ============ */
     mark('card'); black(true); await W(700);
     card('<b>一整片大地，五座剧场。</b><s>开 放 世 界 · 每 局 重 新 生 成</s><i>Le monde entier est une scène.</i>');
@@ -93,17 +104,19 @@ window.__directOW = async function () {
     await until(() => { clean(); return G.ow && G.state === 'play' && !CUT.on && $('modal').hidden }, 90000, 200);
     await W(600); clean();
     /* start in front of a mask shop, in town, at midday */
-    { const o = G.ow, b = o.bld.find(q => q.shop); if (b) { P.x = (b.x + b.w / 2) * OWT; P.y = (b.y + b.h) * OWT + 12 } if (o.clock != null) o.clock = 0.35 * 420 }
-    for (const id of ['mortis', 'timoris']) addAlly(id); placeAllies();
+    { const o = G.ow, b = o.bld.find(q => q.shop); if (b) { P.x = (b.x + b.w / 2) * OWT; P.y = (b.y + b.h) * OWT + 12 } if (o.clock != null) o.clock = OWDAY * .18 }
+    const th = G.ow.I.find(q => q.kind === 'theatre' && q.k !== 5 && !q.done) || G.ow.I.find(q => q.kind === 'theatre');
+    for (const id of G.caps.filter((c, i) => i !== th.k - 1).slice(0, 2)) addAlly(id); placeAllies();
     await W(1500); cutB(); await W(1300);
     /* ============ 3. walking through town ============ */
     mark('walk'); cardOff(); await W(200); black(false);
     pilot.on = true; pilot.dir = route(260, false);
     await cap('Un monde ouvert', '开放世界', '四个地区 · 三座城镇 · 五座剧场散落在地图上'); await W(4300);
     /* ============ 4. the night rider ============ */
-    mark('bike'); stop();
-    { const v = G.ow.veh; v.x = P.x + 16; v.y = P.y + 2; P.vx = P.vy = 0 } await W(200); vehToggle();
-    let dir = route(700, true); const steer = setInterval(() => { dir = route(500, true, dir, 1.1); IN.sx = Math.cos(dir); IN.sy = Math.sin(dir) }, 700);
+    mark('bike'); stop(); capOff(); black(true); await W(600); cutA();
+    const rs = rideSpot(); if (rs) { P.x = rs.x; P.y = rs.y } P.vx = P.vy = 0; placeAllies();
+    { const v = G.ow.veh; v.x = P.x + 16; v.y = P.y + 2 } await W(400); vehToggle(); await W(300); cutB(); black(false);
+    let dir = rs ? rs.a : route(700, true); const steer = setInterval(() => { dir = route(500, true, dir, 1.1); IN.sx = Math.cos(dir); IN.sy = Math.sin(dir) }, 700);
     IN.sx = Math.cos(dir); IN.sy = Math.sin(dir);
     await cap('La moto de minuit', '夜行机车', '越骑越快 · 撞开挡路的树、栅栏和石头'); await W(5200);
     clearInterval(steer); IN.sx = IN.sy = 0; await W(700); vehOff(); await W(300);
@@ -117,11 +130,12 @@ window.__directOW = async function () {
     G.feverPrev = MUS.name; G.fvPre = 1; setTrack('fever', 1);
     await until(() => mfLive(), 4000, 50);
     pilot.modal = true; stop(); G.fever = fCap(); UIB.closeT = 0; skMenu();
-    await cap('Mouvement', '乐章值攒满 · 选择技能', '每名人偶三个技能，还能继承别人的技能', true); await W(2200);
+    await cap('Mouvement', '选择技能', '乐章值攒满就能放 · 每名人偶三个技能'); await W(2200);
     capOff(); skChoose(skSet()[1]); await W(400);
-    await cap('Partition', '四键下落谱面', 'PERFECT 越多，倍率越接近 ×3.25', true);
+    await cap('Partition', '四键谱面', 'PERFECT 越多，倍率越接近 ×3.25');
     await until(() => CHT.res, 20000, 50); await W(700); capOff();
     await until(() => G.feverT > 0, 4000, 50); pilot.modal = false; pilot.on = true;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, e = owMake(pick(['mari', 'mask', 'crow', 'knight']), P.x + Math.cos(a) * 95, P.y + Math.sin(a) * 65, false); if (e) e.intro = 0 }
     await cap('Fever', '释放技能 · 进入 Fever', '流星雨落满整片战场'); await W(4200);
     /* ============ 7. items ============ */
     mark('items'); pilot.fill = false; stop(); for (const e of G.en) if (!e.dead && (e.x - P.x) ** 2 + (e.y - P.y) ** 2 < 260 * 260) { e.dead = 1; e.hp = 0 }
@@ -133,7 +147,7 @@ window.__directOW = async function () {
     /* ============ 8. the big map ============ */
     mark('map'); capOff(); IT.sel = -1; hbRender();
     for (const it of G.ow.I) if (it.kind === 'theatre') it.seen = 1; if (G.ow.exp) G.ow.exp.fill(1);
-    owMapBig(1); await cap('Carte', '展开地图', '看过的剧场都会标在上面', true); await W(2800); owMapBig(0); capOff();
+    owMapBig(1); await cap('Carte', '展开地图', '看过的剧场都会标在上面'); await W(2800); owMapBig(0); capOff();
     /* ============ 9. the mask shop ============ */
     mark('shop'); black(true); await W(700); cutA();
     { const b = G.ow.bld.find(q => q.shop); if (b) { P.x = (b.x + b.w / 2) * OWT; P.y = (b.y + b.h) * OWT + 6; owEnterHouse(b) } }
@@ -143,7 +157,6 @@ window.__directOW = async function () {
     /* ============ 10. inside a theatre ============ */
     mark('theatre'); black(true); await W(700); cutA(); closeModal(); pilot.modal = false; owLeaveHouse();
     await until(() => !G.owIn && G.state === 'play', 15000, 100); await W(600);
-    const th = G.ow.I.find(q => q.kind === 'theatre' && q.k !== 5 && !q.done) || G.ow.I.find(q => q.kind === 'theatre');
     P.x = th.x; P.y = th.y + 30; thEnter(th.k);
     await until(() => { clean(); return G.owW && !CUT.on && $('modal').hidden && G.state === 'play' }, 30000, 150); await W(1200); cutB(); black(false);
     pilot.on = true; pilot.dir = route(200, false);
@@ -152,7 +165,7 @@ window.__directOW = async function () {
     mark('stage'); stop(); capOff(); black(true); await W(700); cutA();
     thStageGo(th.k);
     await until(() => { clean(); return G.owArena && G.state === 'play' && (G.ots || G.boss) }, 30000, 100); cutB(); black(false);
-    await until(() => !G.ots, 3500, 100); if (G.ots) otsEnd(); clean();
+    await until(() => { clean(); return G.boss && !G.ots }, 9000, 100);
     pilot.on = true;
     await cap('La scène', '最深处的舞台', '打倒 Boss，救出关在金色鸟笼里的同伴'); await W(5200);
     /* ============ 12. end card ============ */
