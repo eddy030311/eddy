@@ -98,6 +98,9 @@
 生成的怪物精灵、房间、图标会存入 IndexedDB，之后启动直接读取；战斗中不再进行任何 3D 构建，首次进入某个世界前会显示「调音中」进度条一次。手机端关闭全屏柔光与胶片颗粒。
 
 ## 宣传短片
+- v2.3 开放世界短片：`dist/AveMujica_promo_v2.3.mp4`（1280×720 · 30fps · 约 80 秒，封面 `dist/AveMujica_promo_v2.3_cover.jpg`），全程游戏内实录（蓝夜之城，Doloris 带两名同伴）：标题页 → 城镇漫步 → 夜行机车 → 一个攻击键的战斗 → 技能菜单与四键谱面（全 PERFECT ×3.25）→ Fever 流星雨 → 药水与点心 → 展开地图 → 面具店 → 剧场宅邸 → 最深处的舞台与 Boss 登场 → 结尾卡。重录：`DIRECTOR=director_ow.js DIRFN=__directOW node tools/promo/rec.js <输出目录> 1280 720 nowarm`，再 `python3 tools/promo/build.py <输出目录> out.mp4`。
+  - `rec.js` 现在用本地 HTTP 服务器打开游戏，并把录好的曲子（标题曲、各人偶的 Fever 曲等 `<audio>`）接进录音总线；以前用 `file://` 录，这些曲子都录不进去。录制时会关掉游戏的音频卡死看门狗（软件渲染生成剧场时页面会卡几秒，看门狗会重建音频，录音就断了）。
+  - 用 `nowarm`：同一个页面里连开两局大世界，软件渲染下第二局的地图画布可能是空的。
 - 「假面之下」短片：`dist/AveMujica_SousLeMasque.mp4`（1280×720 · 30fps · 约 87 秒，封面 `dist/AveMujica_SousLeMasque_cover.jpg`），全程游戏内实录：标题页 → 三条支线的分岔页 → 祥子的夜（雨夜城市、战斗、戴着假面的她们自己）→ 星之约（初华同行、夏日祭、「完美的笑容」）→ 镜中的睦（镜中人偶 Fever、「说错话的我」）。重录：`DIRECTOR=director_masque.js DIRFN=__directMasque MASQUE=1 node tools/promo/rec.js <输出目录>`，再用 `build.py` 合成。
 - `dist/AveMujica_promo.mp4`（1280×720 · 30fps · 约 70 秒），封面 `dist/AveMujica_promo_cover.jpg`。
 - 全部为游戏内实时录制（画面 + 游戏实际合成的音乐与音效），文字为录制时叠加的字幕；Boss 段落会特写新版的金色鸟笼与笼门打开。
