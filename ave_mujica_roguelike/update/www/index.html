@@ -431,7 +431,7 @@ body:not(.gp) #bSkill.ready::before,#gsSkill.ready::before,body:not(.gp) #bSkill
 #owMapBg[hidden]{display:none}
 #owMapTags{position:fixed;left:50%;top:53%;transform:translate(-50%,-50%);width:min(calc(88*var(--vw,1vw)),calc(76*var(--vh,1vh)*4/3));aspect-ratio:4/3;z-index:63;pointer-events:none}#owMapTags[hidden]{display:none}
 #owMapTags span{position:absolute;transform:translate(-50%,calc(-100% - 7px));white-space:nowrap;font-size:10px;letter-spacing:.08em;color:#f4e6cc;background:rgba(10,6,12,.82);border:1px solid var(--c);padding:1px 6px 2px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.6)}#owMapTags span.fin{font-size:11px;color:#ffd0dc}#owMapTags span.dn{color:#9a8c95;border-color:#5a5260}#owMapTags span.shop{font-size:9px;color:#ffe6a8;transform:translate(-50%,calc(-100% - 4px))}
-.omb-l i.th{transform:rotate(45deg) scale(.85);border-radius:0}.omb-h{text-align:center;color:#f4e6cc;line-height:1.2}.omb-h small{display:block;font:italic 11px var(--f-display);letter-spacing:.3em;color:rgba(201,164,92,.75)}.omb-h b{font-size:15px;letter-spacing:.5em;text-indent:.5em}.omb-h span{display:block;font-size:10px;color:#9a8c95;letter-spacing:.1em}
+.omb-l i.th{transform:rotate(45deg) scale(.85);border-radius:0}.omb-h{text-align:center;color:#f4e6cc;line-height:1.2}.omb-h small{display:block;font:italic 11px var(--f-display);letter-spacing:.3em;color:rgba(201,164,92,.75)}.omb-h b{font-size:15px;letter-spacing:.5em;text-indent:.5em}.omb-h span{display:block;font-size:10px;color:#9a8c95;letter-spacing:.1em}.omb-l .omb-z{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}.omb-z button{width:30px;height:24px;border:1px solid rgba(201,164,92,.6);background:rgba(16,10,16,.85);color:#f4e6cc;font:600 15px var(--f-body);line-height:1;cursor:pointer;border-radius:2px}.omb-z button:active{background:rgba(201,164,92,.25)}
 .omb-l{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font-size:10.5px;color:#c8bcc2;letter-spacing:.06em}.omb-l i{display:inline-block;width:6px;height:6px;margin-right:4px;background:var(--c);box-shadow:0 0 4px var(--c)}
 #game.ow #quests{display:none}
 .shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 10px;max-height:calc(52*var(--vh,1vh));overflow-y:auto;padding:2px 4px 2px 2px;text-align:left}
@@ -1049,7 +1049,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 50, "name": "2.3.1"};</script>
+<script>window.GAME_VER={"v": 51, "name": "2.3.1"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -2003,6 +2003,7 @@ const SHBASE={doloris:30,mortis:20,timoris:28,amoris:42,oblivionis:22,uika:28,mu
 const IN={keys:{},sx:0,sy:0,melee:false,ranged:false,dashQ:false,skillQ:false,kMelee:false,kRanged:false};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(CUT.on){if(k===' '||k==='enter'||k==='j'||k==='k'){cutNext();e.preventDefault()}else if(k==='escape')endCut();return}IN.keys[k]=true;if(G.state!=='play')return;
   if(k==='f'&&G.ow)iaDo();if(G.ow&&G.state==='play'&&modal.hidden&&k.length===1&&k>='1'&&k<='5')itSel(+k-1);if(k==='r'&&G.ow)itUse();if(k==='b'&&G.ow){if(G.modalKind==='pack'){closeModal();hbRender()}else packOpen()}if(k==='g'&&G.ow)itThrow();if(k==='m'&&G.ow)owMapBig(!$('owMap').classList.contains('big'));if(k==='j')IN.kMelee=true;if(k==='k')IN.kRanged=true;if(k==='l'||k==='shift'||k===' '){IN.dashQ=true;e.preventDefault()}if(k==='i'||k==='e'||k==='q')IN.skillQ=true;
+  if((k==='='||k==='+'||k==='-')&&$('owMap')&&$('owMap').classList.contains('big')){owMapZoom(k==='-'?1/1.35:1.35);return}
   if((k==='escape'||k==='p')&&$('owMap')&&$('owMap').classList.contains('big')){owMapBig(0);return}
   if(k==='escape'||k==='p'){if(!$('modal').hidden&&G.modalKind==='pause')closeModal();else if($('modal').hidden)showPause()}});
 addEventListener('keydown',e=>{if(e.key==='F11'&&!isTouch&&/Electron/.test(navigator.userAgent)){e.preventDefault();try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(er){}}});
@@ -2478,7 +2479,7 @@ function allyPlan(a,i,t,live){const crowd=live.filter(e=>d2(e,a)<64*64).length;
   if(t&&(a.id==='mortis'||a.id==='amoris'||a.id==='mutsumi')){const base=Math.atan2(a.y-t.y,a.x-t.x),others=G.allies.filter(q=>q!==a&&q.tgt===t).length,ang=base+(i%2?.6:-.6)*Math.min(1,others);return[t.x+Math.cos(ang)*(t.r+11),t.y+Math.sin(ang)*(t.r+9)]}
   return null}
 function placeAllies(){G.allies.forEach((a,i)=>{const o=ALLYOFF[i%4];a.x=clamp(P.x+o[0],SIDE+6,RW-SIDE-6);a.y=clamp(P.y+o[1],TOP+6,RH-SIDE-6);a.act=null})}
-function updAllies(dt){const sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&(!G.ow||G.owArena||!e.ow||(e.ow.s==='chase'||e.ow.s==='alert')&&d2(e,P)<170*170)),bo=G.boss&&!G.boss.dead&&G.en.includes(G.boss)?G.boss:null,
+function updAllies(dt){const sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)&&(!G.ow||G.owArena||!e.ow||e.ow.s==='chase'||e.ow.s==='alert')),bo=G.boss&&!G.boss.dead&&G.en.includes(G.boss)?G.boss:null,
     mode=(live.length>=6||!live.length)?'tight':'engage';P.revA=null;
   const fallen=[...(P.down?[P]:[]),...G.allies.filter(a=>a.down)],resc=new Map();
   for(const f of fallen){let best=null,bd=1e9;for(const a of G.allies){if(a.down||a===f||[...resc.values()].includes(a))continue;if(f!==P&&a.hp<a.mhp*.3&&live.some(e=>d2(e,f)<45*45))continue;const dd=(a.x-f.x)**2+(a.y-f.y)**2;if(dd<bd){bd=dd;best=a}}if(best)resc.set(f,best)}
@@ -2513,7 +2514,7 @@ function spawnMirrors(n,opt){opt=opt||{};G.mirrors=G.mirrors||[];const c=CHARS.f
   for(let i=0;i<n;i++){if(G.mirrors.length>=(opt.max||MIRMAX))G.mirrors.shift();const a=(G.mirrors.length+i)*2.1;
     G.mirrors.push({x:clamp(P.x+Math.cos(a)*22,SIDE+8,RW-SIDE-8),y:clamp(P.y+Math.sin(a)*14,TOP+8,RH-SIDE-8),hp:mhp,mhp,sh:shm,shMax:shm,face:1,mCd:.2+i*.15,rCd:.4,ct:0,fl:0,animT:Math.random()*3,walk:0,moving:false,act:null,slot:G.mirrors.length+i,born:G.time,life:opt.life,dm:opt.dm});
     G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:30,t:0,d:.4,col:'#cdd3c3',w:2})}}
-function updMirrors(dt){const L=G.mirrors;if(!L||!L.length)return;const c=CHARS.find(x=>x.id==='mortis'),sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e.intro>0));
+function updMirrors(dt){const L=G.mirrors;if(!L||!L.length)return;const c=CHARS.find(x=>x.id==='mortis'),sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e));
   L.forEach((q,i)=>{q.animT+=dt;for(const k of['mCd','rCd','ct','fl'])q[k]=Math.max(0,q[k]-dt);if(q.act){q.act.t+=dt;if(q.act.t>=q.act.d)q.act=null}
     let t=null,bd=1e9;for(const e of live){const d=d2(e,q);if(d<bd){bd=d;t=e}}
     const a=i/Math.max(1,L.length)*TAU+G.time*.4,hx=P.x+Math.cos(a)*26,hy=P.y+Math.sin(a)*16;let tx=hx,ty=hy;
@@ -2550,7 +2551,7 @@ function allyRanged(a,c,ang,sc){const r=c.ranged,dmg=r.dmg*sc,b={x:a.x,y:a.y-8,s
   else if(a.id==='amoris')shoot({...b,a:ang,k:'stick',pierce:0,col:'#e8d8c0',life:1.3,r:3,bounce:1});
   else shoot({...b,a:ang,k:'key',pierce:0,col:'#fff',life:1.6,r:3,homing:1});S.p('ashot')}
 function allySkill(a,c,sc){G.nums.push({x:a.x,y:a.y-38,v:SKN[a.id],t:0,say:1});S.p('summon');
-  if(a.id==='doloris'){G.en.filter(e=>!e.dead).slice(0,5).forEach((e,i)=>{const x=e.x,y=e.y;later(i*.1,()=>{G.fx.push({k:'starfall',x,y,t:0,d:.35});later(.3,()=>{aoe(x,y,20,22*sc,'#ffe9a0',{noMod:1});burst(x,y,8,['#ffe9a0','#fff'],60,.4)})})})}
+  if(a.id==='doloris'){G.en.filter(e=>!e.dead&&inSight(e)).slice(0,5).forEach((e,i)=>{const x=e.x,y=e.y;later(i*.1,()=>{G.fx.push({k:'starfall',x,y,t:0,d:.35});later(.3,()=>{aoe(x,y,20,22*sc,'#ffe9a0',{noMod:1});burst(x,y,8,['#ffe9a0','#fff'],60,.4)})})})}
   else if(a.id==='mortis'){a.frz=4;burst(a.x,a.y-10,14,['#ff6fae','#cdd3c3'],60,.5)}
   else if(a.id==='timoris'){G.fx.push({k:'ring',x:a.x,y:a.y,r0:6,r1:80,t:0,d:.45,col:'#4ccac2',w:2});for(const e of G.en){if(e.dead||d2(e,a)>80*80)continue;hurtEnemy(e,28*sc,{kb:140,ang:Math.atan2(e.y-a.y,e.x-a.x),noMod:1});e.stun=Math.max(e.stun||0,1.2)}}
   else if(a.id==='amoris'){for(let i=0;i<12;i++)shoot({x:a.x,y:a.y-8,a:i/12*TAU,spd:150,dmg:9*sc,k:'heart',pierce:1,col:'#ff6a9a',life:1,r:3,noMod:1})}
@@ -2716,7 +2717,7 @@ function drawLane(){if(G.state!=='play'||CUT.on||G.ots||P.down)return;const d=cv
     ctx.fillStyle='#000';ctx.fillText(q.label,hx+.8*z,y-3.2*z);ctx.fillStyle=q.c;ctx.fillText(q.label,hx,y-4*z);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.globalAlpha=1}}}
 function drawBeatRing(){if(P.down||G.state!=='play')return;const b=beatNow(),f=b-Math.floor(b),win=Math.min(f,1-f)<=jWin()[0];if(win!==G.bWin){G.bWin=win;document.body.classList.toggle('onbeat',win)}}
 function perfectFx(){if(G.time-(G.pfT||0)<.35)return;G.pfT=G.time;bsGain(.3);lanePop('P');G.beatGlow=1}
-function feverAdd(n){if(G.feverT>0||G.state!=='play'||!inCombat())return;const was=(G.fever||0)>=fCap();G.fever=Math.max(0,Math.min(fCap(),(G.fever||0)+(n>0?n*(G.bsL>=4?1.15:1)*(P.fvBoostT>0?1.6:1)*(1+(G.mods.fvGain||0))/(G.mods.skillCd||1):n)));}
+function feverAdd(n){if(G.feverT>0||G.state!=='play'||!inCombat())return;const was=(G.fever||0)>=fCap();G.fever=Math.max(0,Math.min(fCap(),(G.fever||0)+(n>0?n*(G.bsL>=4?1.15:1)*(P.fvBoostT>0?1.5:1)*(1+.12*((G.potB&&G.potB.pFever)||0))*(1+(G.mods.fvGain||0))/(G.mods.skillCd||1):n)));}
 function feverStart(s,tm,dm){s=s||skSig();tm=tm||1;G.skDm=dm||1;bsGain(10);{const m=G.mods;G.fvKillU=0;if(m.fvHeal)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*m.fvHeal);if(m.fvNova)for(let i=0;i<16;i++)shoot({x:P.x,y:P.y-8,a:i/16*TAU,spd:180,dmg:10*m.ranged*m.fvNova,k:'note',pierce:1,col:'#f6dc8a',life:.8,r:3})}G.fvN=(G.fvN||0)+1;G.fever=0;G.feverT=G.feverMax=(s.sig?(FDUR[ch().id]||8)+(G.mods.fvDur||0):(s.dur||9)+(G.mods.fvDur||0))*tm;G.fvExtU=0;if(!G.fvPre)G.feverPrev=MUS.name;G.fvPre=0;setTrack('fever',1);if((G.world||1)>=2)P.sh=P.shMax;G.flash=.45;doSkill(s);shake(5);S.p('skill',ch().id);G.fbeat=Math.floor(beatPos());
   const el=$('fever');el.querySelector('span').textContent=s.n;el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(feverStart.t);feverStart.t=setTimeout(()=>el.hidden=true,1700);$('game').classList.add('fv')}
 function feverEnd(){if(!G.feverT&&!$('game').classList.contains('fv'))return;G.skb=null;G.skAtk=null;P.orb=null;P.twinT=0;G.barrier=null;P.bsk=null;if(G.tsOwn&&G.timeStop>0)G.timeStop=0;if(G.mods&&G.mods.after)G.afterT=G.time+4;G.feverT=0;if(G.mods&&G.mods.fvKeep&&G.state==='play'&&!G.fvPause)G.fever=fCap()*.3;$('game').classList.remove('fv');const p=G.feverPrev;G.feverPrev=null;
@@ -2726,7 +2727,7 @@ function feverCashOut(){G.skb=null;if(!(G.feverT>0))return;const frac=Math.min(1
   const v=Math.min(fCap()*.8,fCap()*frac+(G.mods.fvKeep?fCap()*.3:0));G.fever=Math.max(G.fever||0,v)}
 function feverReset(){G.skb=null;G.skAtk=null;G.rc=0;G.fever=0;G.feverT=0;G.feverPrev=null;$('game').classList.remove('fv');$('fever').hidden=true}
 function feverPassive(pow){const id=ch().id,sc=pow*(1+.35*(G.act-1));
-  if(id==='doloris'){for(const a of G.allies)if(!a.down&&a.hp<a.mhp){a.hp=Math.min(a.mhp,a.hp+a.mhp*.03);if(Math.random()<.5)burst(a.x,a.y-12,3,['#ffe9a0','#9ad8a0','#ff9ad0'],30,.4)}const live=G.en.filter(e=>!e.dead&&!(e.intro>0));if(live.length){const e=pick(live),x0=e.x,y0=e.y;G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.25,()=>{aoe(x0,y0,18,12*sc,'#ffe9a0');burst(x0,y0,8,['#ffe9a0','#fff'],60,.4)})}}
+  if(id==='doloris'){for(const a of G.allies)if(!a.down&&a.hp<a.mhp){a.hp=Math.min(a.mhp,a.hp+a.mhp*.03);if(Math.random()<.5)burst(a.x,a.y-12,3,['#ffe9a0','#9ad8a0','#ff9ad0'],30,.4)}const live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e));if(live.length){const e=pick(live),x0=e.x,y0=e.y;G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.25,()=>{aoe(x0,y0,18,12*sc,'#ffe9a0');burst(x0,y0,8,['#ffe9a0','#fff'],60,.4)})}}
   else if(id==='timoris'){G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:10,r1:82,t:0,d:.4,col:'#4ccac2',w:3});for(const e of G.en){if(e.dead||(e.x-P.x)**2+(e.y-P.y)**2>82*82)continue;hurtEnemy(e,6*sc,{kb:140,ang:Math.atan2(e.y-P.y,e.x-P.x)});if(!e.boss)e.stun=Math.max(e.stun||0,.4)}}
   else if(id==='oblivionis'){let n=0;for(const b of G.eb)if(!b.dead&&(b.x-P.x)**2+(b.y-P.y+8)**2<70*70){b.dead=1;n++;if(n<12)burst(b.x,b.y,2,['#babef6','#fff'],20,.3)}G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:70,r1:20,t:0,d:.3,col:'#babef6',w:2})}}
 function feverBeat(){G.beatGlow=1;const pow=(G.mods.melee+G.mods.ranged)/2,col=FVC[G.fbeat%FVC.length];if(!P.down)feverPassive(pow);aoe(P.x,P.y-6,48,8*pow*(1+.35*(G.act-1)),null);G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:6,r1:48,t:0,d:.32,col,w:2});
@@ -2913,7 +2914,7 @@ function chTick(c){const w=chWin(c.bps);
   const lastB=Math.max(...CHT.notes.map(n=>n.b+(n.len||0)));if(!CHT.end&&c.b>lastB+.3&&CHT.notes.every(n=>n.k&&(n.type!=='hold'||n.tk)))skChartEnd(0);
   const m='×'+chMul(CHT.cnt).toFixed(2);if(m!==CHT.mulShown){CHT.mulShown=m;const el=$('chMul');if(el)el.textContent=m}}
 /* judgement windows in milliseconds, turned into beats */
-function chWin(bps){const m=G.mods||{},a=(1+.15*(m.metro||0))*(G.owTune?1.15:1);return[42,75,115,160].map(v=>v*1.15*1.15*a/1000*bps)}
+function chWin(bps){const m=G.mods||{},a=(1+.15*(m.metro||0))*(G.owTune?1.15:1)*(P.teaT>0?1.2:1);return[42,75,115,160].map(v=>v*1.15*1.15*a/1000*bps)}
 /* multiplier: x1.0-1.6 by accuracy; a full combo (no BAD or MISS) x1.6-2.0; all perfect x3.25 */
 function chMul(cnt){const v=chMul0(cnt);return settings.simple||CHT.simple?Math.round((1+(v-1)*.4)*100)/100:v}
 /* 2.1: every judgement moves the multiplier: PERFECT a lot, GREAT a fair amount, GOOD as before, BAD takes a little away, MISS more.
@@ -2973,7 +2974,7 @@ function chDraw(c){const cv2=$('chCv');if(!cv2)return;const W=cv2.clientWidth,H=
 function skCast(s,mul,cnt){if(G.state!=='play'||P.down)return;const m=G.mods,buff=s.t==='buff',dm=buff?1:mul*(1+.2*(m.downbeat||0)),tm=(buff?mul:1)*(1+(m.gMul||0));
   G.skDm=dm;G.skLast={id:s.id,n:s.n,mul};feverStart(s,tm,dm);
   G.nums.push({x:P.x,y:P.y-52,v:s.n+' ×'+mul.toFixed(2),t:0,say:1,jc:mul>=1.5?'#9fd4ff':'#ffe07a'})}
-function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm,sc=1+.35*(G.act-1),live=()=>G.en.filter(e=>!e.dead&&!(e.intro>0)),first=!rep,id=s.id;
+function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm,sc=1+.35*(G.act-1),live=()=>G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)),first=!rep,id=s.id;
   if(s.ivl&&first)G.skAtk={s,dur,dm,next:G.time+s.ivl,ivl:s.ivl};
   const heal=k=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*k*cr('heal'));G.nums.push({x:P.x,y:P.y-44,v:'+'+Math.round(P.maxHp*k),t:0,heal:1});S.p('heal')},
     buff=o=>{G.skb={id,t:dur,...o}},near=n=>live().sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,n),
@@ -3027,9 +3028,11 @@ function cutBossP2(act,e){const b=e.boss,cx=VW/2,fy=VH*.8,col=p2col(e);return[
 
 /* =================================================================== player actions */
 function ch(){return CHARS[G.charIdx]}
-function stats(){const c=ch(),m=G.mods,lv=typeof lvOf==='function'?lvOf(c.id):1;G.lvDm=lvDmK(lv);P.maxHp=Math.round((c.hp*cr('hp')+m.maxHp)*(1+m.hpPct)*lvHpK(lv));P.hp=Math.min(P.hp,P.maxHp);P.shMax=Math.round(SHBASE[c.id]+m.shMax);P.sh=Math.min(P.sh||0,P.shMax)}
+function stats(){const c=ch(),m=G.mods,lv=typeof lvOf==='function'?lvOf(c.id):1;G.lvDm=lvDmK(lv);P.maxHp=Math.round((c.hp*cr('hp')+m.maxHp)*(1+m.hpPct)*lvHpK(lv)*(1+.08*((G.potB&&G.potB.pHeal)||0)));P.hp=Math.min(P.hp,P.maxHp);P.shMax=Math.round(SHBASE[c.id]+m.shMax);P.sh=Math.min(P.sh||0,P.shMax)}
 /* 2.3.1: on the open world (and in a theatre mansion) the player's auto-aim never reaches past the edge of sight */
 function lockR(){return G.ow&&!G.owArena&&!G.owIn&&typeof owSightR==='function'?owSightR()*OWT:1e9}
+/* allies and skills only go after what the player can see */
+const inSight=e=>d2(e,P)<=lockR()**2;
 function nearest(maxD,from=P){if(from===P)maxD=Math.min(maxD,lockR());let b=null,bd=maxD*maxD;for(const e of G.en){if(e.dead)continue;const dd=d2(e,from);if(dd<bd){bd=dd;b=e}}return b}
 function coneT(a,R){R=Math.min(R,lockR());let best=null,bd=R*R;for(const e of G.en){if(e.dead)continue;const dd=d2(e,P);if(dd<bd&&Math.abs(angDiff(Math.atan2(e.y-P.y,e.x-P.x),a))<.6){bd=dd;best=e}}return best}
 function aimAng(range){const ma=IN.aimA!=null?IN.aimA:mouseAim();if(ma!=null){P.face=Math.cos(ma)<0?-1:1;return ma}const t=nearest(range);if(t){P.face=t.x<P.x?-1:1;return Math.atan2(t.y-P.y,t.x-P.x)}return Math.atan2(P.dy,P.dx)}
@@ -3142,10 +3145,10 @@ function doSkill(s){const c=ch(),id=c.id,m=G.mods;P.skillCd=0;setAct('skill',.85
 function aoe(x,y,r,dmg,col,o={}){for(const e of G.en){if(e.dead)continue;if((e.x-x)**2+(e.y-y)**2<(r+e.r)**2)hurtEnemy(e,dmg,{kb:80,ang:Math.atan2(e.y-y,e.x-x),...o})}if(col)G.fx.push({k:'ring',x,y,r0:2,r1:r,t:0,d:.2,col})}
 const SCL=[1,1.6,2.4,3.4,4.6];
 function hurtEnemy(e,dmg,o={}){if(e.sleepT)e.sleepT=0;if(e.dead||(e.intro>0)||e.trans)return;const m=G.mods,mod=!o.noMod;if(mod&&!o.dot&&!o.inh){G.pTarget=e;if(G.call&&G.call.e===e)ensRespond(e)}
-  let crit=o.crit||(mod&&!o.dot&&(Math.random()<m.crit+(G.perk==='amoris'&&G.rc>=30?.15:0)+(m.fvCrit&&G.feverT>0?.25*m.fvCrit:0)+skb('crit')||(m.pfCrit&&G.time-(G.pfT||-9)<.5)));
+  let crit=o.crit||(mod&&!o.dot&&(Math.random()<m.crit+(P.macT>0?.15:0)+(G.perk==='amoris'&&G.rc>=30?.15:0)+(m.fvCrit&&G.feverT>0?.25*m.fvCrit:0)+skb('crit')||(m.pfCrit&&G.time-(G.pfT||-9)<.5)));
   if(mod){if(m.first&&e.hp>=e.mhp-.01)dmg*=1+.4*m.first;if(m.exec&&e.hp<e.mhp*.3)dmg*=1+.5*m.exec;if(m.boss&&(e.boss||e.elite))dmg*=1+.3*m.boss;if(m.low&&P.hp<P.maxHp*.3)dmg*=1+.35*m.low;
     if(m.shFull&&P.shMax>0&&P.sh>=P.shMax-.5)dmg*=1+.2*m.shFull;if(m.fvDmg&&G.feverT>0)dmg*=1+.35*m.fvDmg;if(m.cresc)dmg*=1+Math.min(.3,.03*(G.roomKills||0)*m.cresc);if(P.inLight)dmg*=1.3;
-    if(G.skb){if(o.melee){dmg*=1+skb('mel');if(skb('ls'))P.hp=Math.min(P.maxHp,P.hp+skb('ls'))}dmg*=1+skb('dmg')}if(mod&&G.lvDm)dmg*=G.lvDm;if(m.comboDmg)dmg*=1+Math.min(.3,.03*Math.floor((G.rc||0)/10))*m.comboDmg;if(ch().id==='uika'){dmg*=1+.05*(P.ustarN||0);if(o.melee)e.starT=G.time+4}if(ch().id==='sakiko'&&o.melee&&!o.dot){P.tempoN=Math.min(6,(P.tempoN||0)+1);P.tempoT=G.time}if(ch().id==='mutsumi'&&P.mortT>0&&o.melee)P.hp=Math.min(P.maxHp,P.hp+.6);if(!o.dot&&!o.inh&&G.pfBoost){dmg*=1.4;G.pfBoost=0}if(!o.dot&&!o.inh&&G.cadReady){dmg*=1.8;G.cadReady=0}
+    if(G.skb){if(o.melee){dmg*=1+skb('mel');if(skb('ls'))P.hp=Math.min(P.maxHp,P.hp+skb('ls'))}dmg*=1+skb('dmg')}if(mod&&G.lvDm)dmg*=G.lvDm;if(mod&&P.chocoT>0)dmg*=1.15;if(m.comboDmg)dmg*=1+Math.min(.3,.03*Math.floor((G.rc||0)/10))*m.comboDmg;if(ch().id==='uika'){dmg*=1+.05*(P.ustarN||0);if(o.melee)e.starT=G.time+4}if(ch().id==='sakiko'&&o.melee&&!o.dot){P.tempoN=Math.min(6,(P.tempoN||0)+1);P.tempoT=G.time}if(ch().id==='mutsumi'&&P.mortT>0&&o.melee)P.hp=Math.min(P.maxHp,P.hp+.6);if(!o.dot&&!o.inh&&G.pfBoost){dmg*=1.4;G.pfBoost=0}if(!o.dot&&!o.inh&&G.cadReady){dmg*=1.8;G.cadReady=0}
     {const mv=Math.hypot(IN.mvx||0,IN.mvy||0)>=.1;if(m.still&&!mv)dmg*=1+.25*m.still;if(m.moveDmg&&mv)dmg*=1+.12*m.moveDmg}if(m.normDmg&&!e.boss&&!e.elite)dmg*=1+.15*m.normDmg;if(m.hiDmg&&e.hp>e.mhp*.7)dmg*=1+.25*m.hiDmg;
     if(m.hpDmg&&P.hp>P.maxHp*.8)dmg*=1+.2*m.hpDmg;if(m.petalDmg)dmg*=1+Math.min(.24,.03*Math.floor((G.petals||0)/50));if(m.after&&G.time<(G.afterT||0))dmg*=1+.25*m.after;
     if(m.sfz&&!o.dot&&!o.inh&&!G.sfzUsed){G.sfzUsed=1;dmg*=2.5}if(m.coda&&G.feverT>0&&G.feverT<2)dmg*=1+.4*m.coda;if(m.mark){if(!G.markE||G.markE.dead)G.markE=e;if(G.markE===e)dmg*=1.5}if(m.finale&&!e.boss&&!G.pending&&!G.waves.length&&G.en.filter(q=>!q.dead).length===1)dmg*=2;
@@ -3168,7 +3171,7 @@ function onProjHit(b,e){const m=G.mods,cur=Math.atan2(b.vy,b.vx);
   if(m.split&&!b.child)for(const s of[-.6,.6]){const c=shoot({x:b.x,y:b.y,a:cur+s,spd:b.spd*.8,dmg:b.dmg*.4*m.split,k:'riff',pierce:0,col:b.col,life:.45,r:2,child:1});c.hit.add(e)}
   if(m.chain&&Math.random()<.2*m.chain){let best=null,bd=70*70;for(const o of G.en){if(o.dead||o===e)continue;const dd=d2(o,e);if(dd<bd){bd=dd;best=o}}
     if(best){G.fx.push({k:'bolt',x:e.x,y:e.y-8,x2:best.x,y2:best.y-8,t:0,d:.2});hurtEnemy(best,b.dmg*.6,{noMod:1});S.p('deflect')}}}
-function killEnemy(e){if(G.ow&&G.world===1&&!e.dead&&(e.mini||e.boss&&G.act<5)&&!e.mj)dropRelic(e.x,e.y-6,e.mini?.3:.45);else if(G.ow&&!G.owArena&&e.elite&&!e.dead)dropRelic(e.x,e.y-6,.08);if(G.ow&&G.world===1&&!e.dead&&(e.elite||e.mini)&&Math.random()<.4)itDrop(e.x,e.y,1);if(G.ow&&!G.owArena&&!e.boss&&!e.dead)owLoot(e);if(e.boss&&!e.mini&&G.act===5&&NL()>=9&&!e.sw&&!(e.mj&&e.form<5)){e.sw=1;e.hp=e.mhp*.3;G.flash=.5;shake(8);S.p('boss');toast('终焉 · 它重新站了起来');burst(e.x,e.y-20,30,['#fff','#e0283c'],90,.7);return}
+function killEnemy(e){if(P.appleT>0&&!e.dead&&!P.down)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.02);if(G.ow&&G.world===1&&!e.dead&&(e.mini||e.boss&&G.act<5)&&!e.mj)dropRelic(e.x,e.y-6,e.mini?.3:.45);else if(G.ow&&!G.owArena&&e.elite&&!e.dead)dropRelic(e.x,e.y-6,.08);if(G.ow&&G.world===1&&!e.dead&&(e.elite||e.mini)&&Math.random()<.4)itDrop(e.x,e.y,1);if(G.ow&&!G.owArena&&!e.boss&&!e.dead)owLoot(e);if(e.boss&&!e.mini&&G.act===5&&NL()>=9&&!e.sw&&!(e.mj&&e.form<5)){e.sw=1;e.hp=e.mhp*.3;G.flash=.5;shake(8);S.p('boss');toast('终焉 · 它重新站了起来');burst(e.x,e.y-20,30,['#fff','#e0283c'],90,.7);return}
   if(e.aff){if(e.aff.includes('split'))for(let i=0;i<3;i++){const k=pick(Object.keys(EN));later(.05,()=>makeEnemy0(k,clamp(e.x+rnd(-14,14),SIDE+8,RW-SIDE-8),clamp(e.y+rnd(-10,10),TOP+8,RH-14)))}if(e.aff.includes('venge'))for(let i=0;i<10;i++)eshoot(e.x,e.y-8,i/10*TAU,70,{col:'#ff5a6a'})}
   e.dead=1;G.kills++;feverAdd(e.boss?0:(e.elite||e.mini)?10:3);bsGain(e.boss?(e.mini?15:60):e.elite?4:1);if(e.boss)G.bossK=(G.bossK||0)+1;G.roomKills=(G.roomKills||0)+1;{const m=G.mods;if(m.shKill)P.sh=Math.min(P.shMax,P.sh+4*m.shKill);if((e.elite||e.mini)&&m.eliteReset)feverAdd(30);if(m.killFever)feverAdd(m.killFever);if(m.fvKill&&G.feverT>0&&(G.fvKillU||0)<3){G.feverT+=.3;G.fvKillU=(G.fvKillU||0)+.3}
     if(m.boomK&&Math.random()<.25*m.boomK)later(.05,()=>aoe(e.x,e.y-6,24,30*m.melee,'#ffb070'));const xp=(m.killPetal||0)+(m.fvPetal&&G.feverT>0?2*m.fvPetal:0);for(let i=0;i<xp;i++)G.picks.push({k:'petal',x:e.x,y:e.y-4,vx:rnd(-50,50),vy:rnd(-60,10),t:0,v:1})}S.p('kill');const cols=e.boss?['#fff','#e0283c',GOLD]:{mari:['#c79a6a','#ece4d8','#4a2236'],mask:['#ece4d8',GOLD,'#6a3a7a'],rose:['#a01a32','#2f6a34','#e05a70'],crow:['#18131c','#2a2232','#e0283c'],knight:['#4a4a5a','#9b1b30','#c8ccd8']}[e.t];
@@ -3181,7 +3184,7 @@ function killEnemy(e){if(G.ow&&G.world===1&&!e.dead&&(e.mini||e.boss&&G.act<5)&&
   if(e.boss&&!e.mini&&!e.mj&&G.field)setField(null);if(e.boss&&e.mj){setDeb(0);for(const h of e.hands)G.fx.push({k:'crumble',x:h.x,y:h.y,s:h.s,t:0,d:1.3})}
   if(e.boss&&G.cage){G.cage.broken=1;burst(G.cage.x,G.cage.y-14,30,[GOLD,'#fff'],110,.8)}
   if(e.boss){G.hitstop=.35;shake(10);S.p('bossdie');G.flash=.5;$('bossBar').hidden=true;G.eb.forEach(b=>b.dead=1);G.etimers=[];G.pending=0;G.fx=G.fx.filter(f=>!f.en);G.en.forEach(o=>{if(!o.dead&&o!==e){o.dead=1;burst(o.x,o.y,8,['#fff'],50,.4)}})}}
-function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')return;const m=G.mods;if(P.guardT>0)dmg*=.6;if(G.barrier&&(P.x-G.barrier.x)**2+(P.y-G.barrier.y)**2<G.barrier.r**2)dmg*=.7;
+function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')return;const m=G.mods;if(P.guardT>0)dmg*=.6;if(G.potB&&G.potB.pGuard)dmg*=1-.06*G.potB.pGuard;if(G.barrier&&(P.x-G.barrier.x)**2+(P.y-G.barrier.y)**2<G.barrier.r**2)dmg*=.7;
   if(m.under&&!G.underUsed){G.underUsed=1;P.inv=.5;G.nums.push({x:P.x,y:P.y-30,v:'替身',t:0,say:1});return}if(m.comboDR&&G.rc>=30)dmg*=.8;if(m.fvDR&&G.feverT>0)dmg*=.7;if(m.dashDR&&G.time<(G.dashDRT||0))dmg*=.6;
   if(ch().id==='oblivionis'&&G.feverT>0&&Math.random()<.3){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'忘却',t:0,say:1});return}
   if(m.evade&&Math.random()<.15*m.evade){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'MISS',t:0,heal:1});return}
@@ -3197,6 +3200,7 @@ function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')ret
   if(P.hp<=0){
     const thk=G.ow&&(G.ow.isTh||G.owTh),phk=G.ow?(thk?'t'+thk:'w'+(G.owDone||[]).length):G.act;if(m.phoenix&&!G.phx[phk]){G.phx[phk]=1;P.hp=P.maxHp*.3;P.sh=P.shMax;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:130,t:0,d:.6,col:'#ff9a3a',w:3});burst(P.x,P.y-10,40,['#ff9a3a','#ffd27a','#fff'],120,.9);toast('不死鸟 · 浴火重生');S.p('pick')}
     else if(m.revive>0){m.revive--;P.hp=P.maxHp*.5;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:120,t:0,d:.6,col:GOLD,w:3});toast('Ave · 再度起舞');S.p('pick')}
+    else if(G.potB&&G.potB.pLife>0){G.potB.pLife--;P.hp=P.maxHp*.4;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:120,t:0,d:.6,col:'#7af0c0',w:3});burst(P.x,P.y-10,30,['#7af0c0','#fff'],100,.8);toast('复苏药水 · 再一次站起来');S.p('pick')}
     else if(G.allies.some(a=>!a.down)){playerDown()}
     else{P.hp=0;gameOver()}}}
 
@@ -3641,7 +3645,7 @@ $('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true
 /* settings: frame rate, language, music, sound effects */
 /* 更新日志 · newest first. tools/release/release.sh adds the new version's entry here when it bumps the version */
 const CHANGELOG=[
- {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次", "「轻触屏幕开始」每次启动都会先出现（以前安卓版和 Windows 版不会出现，直接跳进开场动画）", "开场动画重做：约 20 秒的哥特史诗短片——一束光、圣堂、五名人偶依次被追光点亮、Mujica 从黑暗中升起，标题落在主菜单曲的第一个重音上；可以跳过（右上角、Esc / Enter / 空格、手柄任意键）", "修复：「血月废都」打红色闪电时，那一帧后面的画面会中断", "自动锁定的范围与大世界的视野一致：看不见的敌人不会再被锁定，攻击键的近战 / 远程切换不再出错", "怪物的弹幕会被树、墙、石头和房屋挡住，不能再穿过障碍物打到你（大世界与剧场里）", "技能谱面手感：谱面时钟平稳地跟着音乐走（不再一顿一顿）；按键以手指按下的那一刻计算；自动补偿触屏和设备的音频延迟（在设置里校准过的以校准为准）；音符下落时间统一为约 1.1 秒；修复 Fever 曲晚一点响起时整段谱面被判 MISS", "五名人偶的介绍台词改为更接近动画的说法：「我，无畏悲伤」「我，无畏死亡」「我，无畏恐惧本身」「我，无畏爱」「我，无畏忘却」；选人页、邂逅问答、回忆卡、Boss 副标题和剧情台词里的同一句话一并更正", "新的应用图标：画面铺满整个图标，安卓 8 起由桌面自己裁成圆形或圆角方形，不再被放进白色底板（图标在安装包里，需要安装新的安卓 / Windows 安装包才能看到）", "难度调整：原「非常困难」改为「默认」，是基本起步游玩的地方；原「困难」改为「狂欢」——敌人的生命和数量在默认的基础上再 +50%，花瓣收入 −50%，传说旋律只在面具店出售、价格 +25%。之前选「默认」或「困难」的会自动换成新的「默认」（「假面之下」不受影响）", "Fever 开始时不再补满护盾，Fever 期间也不再减少受到的伤害（「假面之下」不变）", "被可以砍断的树或石头挡住时，按攻击键会直接朝挡路的方向近战，即使已经锁定了敌人", "地图重新绘制：更清楚的地图配色，树林有树冠、河流有岸线、道路有描边、房屋和城墙有轮廓、田地有条纹，没去过的地方是暗纹；面具店、营地、剧场和你的位置都有专门的图标，展开地图时有指北针", "剧场里每道可以通过的门都更醒目了：两侧点起烛火，地面有光，门上浮着金色菱形（门后的房间还没去过时会更亮），走近时地面会出现指向门外的箭头", "修复：电脑版展开地图会超出屏幕"]},
+ {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次", "「轻触屏幕开始」每次启动都会先出现（以前安卓版和 Windows 版不会出现，直接跳进开场动画）", "开场动画重做：约 20 秒的哥特史诗短片——一束光、圣堂、五名人偶依次被追光点亮、Mujica 从黑暗中升起，标题落在主菜单曲的第一个重音上；可以跳过（右上角、Esc / Enter / 空格、手柄任意键）", "修复：「血月废都」打红色闪电时，那一帧后面的画面会中断", "自动锁定的范围与大世界的视野一致：看不见的敌人不会再被锁定，攻击键的近战 / 远程切换不再出错", "怪物的弹幕会被树、墙、石头和房屋挡住，不能再穿过障碍物打到你（大世界与剧场里）", "技能谱面手感：谱面时钟平稳地跟着音乐走（不再一顿一顿）；按键以手指按下的那一刻计算；自动补偿触屏和设备的音频延迟（在设置里校准过的以校准为准）；音符下落时间统一为约 1.1 秒；修复 Fever 曲晚一点响起时整段谱面被判 MISS", "五名人偶的介绍台词改为更接近动画的说法：「我，无畏悲伤」「我，无畏死亡」「我，无畏恐惧本身」「我，无畏爱」「我，无畏忘却」；选人页、邂逅问答、回忆卡、Boss 副标题和剧情台词里的同一句话一并更正", "新的应用图标：画面铺满整个图标，安卓 8 起由桌面自己裁成圆形或圆角方形，不再被放进白色底板（图标在安装包里，需要安装新的安卓 / Windows 安装包才能看到）", "难度调整：原「非常困难」改为「默认」，是基本起步游玩的地方；原「困难」改为「狂欢」——敌人的生命和数量在默认的基础上再 +50%，花瓣收入 −50%，传说旋律只在面具店出售、价格 +25%。之前选「默认」或「困难」的会自动换成新的「默认」（「假面之下」不受影响）", "Fever 开始时不再补满护盾，Fever 期间也不再减少受到的伤害（「假面之下」不变）", "被可以砍断的树或石头挡住时，按攻击键会直接朝挡路的方向近战，即使已经锁定了敌人", "地图重新绘制：更清楚的地图配色，树林有树冠、河流有岸线、道路有描边、房屋和城墙有轮廓、田地有条纹，没去过的地方是暗纹；面具店、营地、剧场和你的位置都有专门的图标，展开地图时有指北针", "剧场里每道可以通过的门都更醒目了：两侧点起烛火，地面有光，门上浮着金色菱形（门后的房间还没去过时会更亮），走近时地面会出现指向门外的箭头", "修复：电脑版展开地图会超出屏幕", "地图可以缩放了：滚轮、双指或地图下方的「－ / ＋」缩放，放大后拖动平移；点击地图外面关闭", "同伴和技能只会锁定你视野内的敌人", "药水改为本局一直有效（每种有上限）：生命药水 最大生命 +8%（5 瓶）、再生药水 每秒回复 0.5% 生命（3 瓶）、守护药水 受到的伤害 −6%（5 瓶）、狂想药水 乐章值积攒 +12%（5 瓶）、复苏药水 多一次倒下后立刻复活（2 瓶）；喝到上限后会提示，不会浪费", "食物改为一段时间内的效果，每种各管一件事：面包 20 秒内持续回血、热汤 30 秒内持续恢复护盾、苹果 30 秒内击倒敌人回血、蛋糕 30 秒内乐章值积攒 +50%、红茶 30 秒内技能谱面判定放宽 20%、葡萄酒 15 秒内攻击和移动变快、黑巧克力 30 秒内伤害 +15%、马卡龙 30 秒内暴击率 +15%", "药水不能再投掷；面具店的药水价格随效果调整；开局自带的东西改为 2 个面包和 1 碗热汤"]},
  {name:'2.3',date:'2026-11-28',notes:["近战和远程合并成一个攻击键（所有平台）：锁定的敌人在近战范围内就近战，离得远就远程；附近没有敌人时出近战，用来砍树、敲机关","物品栏右侧新增「···」键（电脑按 B），打开 15 格背包，打开时游戏暂停；点一格再点另一格就能交换或叠放，快捷栏满了捡到的东西会放进背包","手机按键重新排列：攻击键在右下角，闪避和技能沿弧线排开，互动按钮出现在弧线中间；左下角常驻摇杆","剧情修补：剧场没有先后顺序了，台词不再提「第几章」；四个乐章收齐时才会宣告终幕开启；任务栏显示所在剧场要救的人","每次走进剧场都会提示谁被囚禁在最深处的舞台上","所有剧场 Boss 转阶段的台词重写","新增 5 格物品栏（手机与电脑相同），只放食物和药水：点格子或按 1–5 拿出来，再选「吃 / 喝」（R）或「投掷」（G）", "吃东西约 1 秒、喝药水约 0.6 秒，期间移动变慢；被打中、闪避或攻击会打断，东西不会浪费", "药水可以投掷：落地碎开，范围内的你和同伴一起受益；复苏药水还能救起倒下的同伴", "五种药水：回复、再生、守护（减伤 40%）、狂想（乐章值立刻充满，Fever 中改为延长 6 秒）、复苏；新点心：黑巧克力（Fever 延长 4 秒）、马卡龙（乐章值积攒 +60%）", "桌上的食物改为「拿走」放进物品栏；面具店新增药水与点心货架；宝箱、近战机关、精英会掉落药水和食物；开局自带 2 瓶回复药水和 2 个面包", "回血、减伤与 Fever 相关的 11 段旋律移除，交给食物和药水，旋律总数 60 → 49", "按键与格子的 HUD 重新设计：手机按键、电脑按键槽与物品栏统一为金边圆章风格", "所有对话、进门、拿东西都改为交互按键（电脑 F），不再一靠近就自动触发", "看到过的剧场会标在地图上；交战时小地图不再隐藏", "剧场周边的主题范围扩大，树木和地面变成该剧场的风格", "骑车改为手绘逐帧动画；技能谱面判定再放宽 15%；面具店的旋律降价 20%"]},
  {name:'2.2',date:'2026-11-28',notes:["大世界扩大约 1.8 倍（192×144），城镇从 1 座变为 3 座，位置每局随机，每座都有面具店", "出生点随机：可能在城镇，也可能在野外，但不会离终幕剧场太近", "开局身边停着一辆夜行机车（按 F 或「上车」）：越骑越快，高速撞上树和石头会把它们撞碎，但你会被弹开并受伤；撞到敌人会把它撞飞并造成大量伤害", "每座剧场周围的景色跟着它的主题变：门口的积水、玫瑰、碎镜、蜡烛、羽毛、铁链、棋盘地砖，以及主题色的光柱和地灯", "终幕剧场里有四色追光、飘落的彩纸和变换的光晕，进去时的音乐也换了一首", "小地图收起时更小、只显示身边；点一下（或按 M）展开整张地图", "旋律精简为 60 个：普通 24、稀有 24、传说 12，其余的不再出现（已拿到的照常生效）"]},
  {name:'2.1',date:'2026-11-28',notes:["剧场改成室内宅邸：8 种以 Ave Mujica 歌曲为主题的风格（黒のバースデイ、天球のMúsica、Alter Ego、KiLLKiSS……），有房间、家具、吊灯和窗户的光", "剧场的舞台随时能上，直接打 Boss 救同伴；随时可以从入口撤退，进度保留；落幕后还能再进去收集", "剧场里多了能互动的东西：桌上的食物、讲述剧场故事的手稿、用近战敲会有动静的道具；大世界房屋里的家具也能敲", "新增个人等级（Lv 1–90），战斗、对话、事件和剧场都给经验，升级提高生命和伤害", "除专属技能外都变成传承技能，任何人偶都能带，登台前配置", "非专属技能重做：像专属技能一样只做一件事、持续 9 秒，强度对齐专属技能", "谱面倍率按判定累积；Amoris 和 Timoris 也有了专属 Fever 曲，从高潮开始", "同伴遇到密集弹幕会离开你身边，找掩体或躲开", "角色移动更快，配合跑步动作", "困难敌人数量 +25%、非常困难 +50%；所有战斗改为 2 波，终幕敌人减少", "选人界面和左上角状态栏重新设计；字体统一为思源宋体；旋律全部整理", "移除日语和英文，游戏只保留中文", "修复：剧场里的敌人打不到、剧场落幕后地形显示错乱、Fever 曲开头画面中断"]},
@@ -8139,46 +8143,54 @@ function owMapBase(o){const W=OWW*MAPS,H=OWH*MAPS;if(!o.mapBase||o.mapBase.width
   /* where the explored land meets the dark, a soft edge */
   bx.save();bx.globalAlpha=.35;bx.fillStyle='#120c14';for(let ty=0;ty<OWH;ty++)for(let tx=0;tx<OWW;tx++){const i=ty*OWW+tx;if(!E[i])continue;
     if((tx>0&&!E[i-1])||(tx<OWW-1&&!E[i+1])||(ty>0&&!E[i-OWW])||(ty<OWH-1&&!E[i+OWW]))bx.fillRect(tx*MAPS,ty*MAPS,MAPS,MAPS)}bx.restore()}
-function owMapTick(){const cv2=$('owMap');if(!cv2||cv2.hidden)return;const o=G.ow,x=cv2.getContext('2d'),big=cv2.classList.contains('big');
-  if(cv2.width!==OWW*MAPS||cv2.height!==OWH*MAPS){cv2.width=OWW*MAPS;cv2.height=OWH*MAPS}
-  let n=0;for(let i=0;i<o.exp.length;i++)n+=o.exp[i];if(n!==o.mapN||!o.mapBase||G.time-(o.mapAt||-9)>2||big&&!o.mapBig){o.mapN=n;o.mapAt=G.time;owMapBase(o)}o.mapBig=big;
-  x.imageSmoothingEnabled=false;x.drawImage(o.mapBase,0,0);
-  const M=v=>v/OWT*MAPS,seen=(px,py)=>o.exp[owI(clamp(Math.floor(px/OWT),0,OWW-1),clamp(Math.floor(py/OWT),0,OWH-1))];
-  /* out of sight: a little dimmer */{const r=(typeof owSightR==='function'?owSightR():9)*MAPS;x.save();x.beginPath();x.rect(0,0,cv2.width,cv2.height);x.arc(M(P.x),M(P.y),r,0,TAU,true);x.fillStyle='rgba(8,4,10,.22)';x.fill('evenodd');x.restore()}
+/* the view of the opened map: zoom 1 shows the whole land; zoomed in, a window that follows where you pan */
+function owMapView(o,big){const FW=OWW*MAPS,FH=OWH*MAPS,z=big?clamp(o.mapZ||1,1,5):1;if(z===1){o.mapV={x:0,y:0,w:FW,h:FH,z:1};return o.mapV}
+  const w=FW/z,h=FH/z;if(o.mapCx==null){o.mapCx=P.x/OWT*MAPS;o.mapCy=P.y/OWT*MAPS}o.mapCx=clamp(o.mapCx,w/2,FW-w/2);o.mapCy=clamp(o.mapCy,h/2,FH-h/2);
+  o.mapV={x:o.mapCx-w/2,y:o.mapCy-h/2,w,h,z};return o.mapV}
+/* zoom by a factor around a point of the canvas (0..1 across), keeping that point where it is */
+function owMapZoom(f,ux=.5,uy=.5){const o=G.ow,cv2=$('owMap');if(!o||!cv2||!cv2.classList.contains('big'))return;const V=o.mapV||owMapView(o,true),FW=OWW*MAPS,FH=OWH*MAPS;
+  const px=V.x+ux*V.w,py=V.y+uy*V.h,z0=o.mapZ||1,z=clamp(z0*f,1,5);if(Math.abs(z-z0)<1e-3)return;o.mapZ=z;const w=FW/z,h=FH/z;o.mapCx=px-ux*w+w/2;o.mapCy=py-uy*h+h/2;S.p('tick');owMapTick()}
+function owMapTick(){const cv2=$('owMap');if(!cv2||cv2.hidden)return;const o=G.ow,big=cv2.classList.contains('big'),FW=OWW*MAPS,FH=OWH*MAPS;
+  if(cv2.width!==FW||cv2.height!==FH){cv2.width=FW;cv2.height=FH}const x=cv2.getContext('2d');
+  let n=0;for(let i=0;i<o.exp.length;i++)n+=o.exp[i];if(n!==o.mapN||!o.mapBase||G.time-(o.mapAt||-9)>2||big&&!o.mapBig){o.mapN=n;o.mapAt=G.time;owMapBase(o)}if(big&&!o.mapBig){o.mapZ=o.mapZ||1;o.mapCx=null}o.mapBig=big;
+  const V=owMapView(o,big),z=V.z;x.imageSmoothingEnabled=false;x.fillStyle='#0a080c';x.fillRect(0,0,FW,FH);x.drawImage(o.mapBase,V.x,V.y,V.w,V.h,0,0,FW,FH);
+  /* world px -> canvas px, tile -> canvas px */const MX=v=>(v/OWT*MAPS-V.x)*z,MY=v=>(v/OWT*MAPS-V.y)*z,TX=t=>(t*MAPS-V.x)*z,TY=t=>(t*MAPS-V.y)*z;
+  const seen=(px,py)=>o.exp[owI(clamp(Math.floor(px/OWT),0,OWW-1),clamp(Math.floor(py/OWT),0,OWH-1))];
+  /* out of sight: a little dimmer */{const r=(typeof owSightR==='function'?owSightR():9)*MAPS*z;x.save();x.beginPath();x.rect(0,0,FW,FH);x.arc(MX(P.x),MY(P.y),r,0,TAU,true);x.fillStyle='rgba(8,4,10,.22)';x.fill('evenodd');x.restore()}
   const ring=(px,py,r,fill,line='#120a10',lw=1.5)=>{x.beginPath();x.arc(px,py,r,0,TAU);x.fillStyle=fill;x.fill();x.lineWidth=lw;x.strokeStyle=line;x.stroke()};
   const diamond=(px,py,r,fill)=>{x.beginPath();x.moveTo(px,py-r);x.lineTo(px+r,py);x.lineTo(px,py+r);x.lineTo(px-r,py);x.closePath();x.fillStyle=fill;x.fill();x.lineWidth=1.5;x.strokeStyle='#120a10';x.stroke()};
   const P0=o.P0||{},mk2=o.marks||{};
-  /* the camp: a little fire */if(P0.camp&&P0.camp.x>0){const cx=P0.camp.x*MAPS,cy=P0.camp.y*MAPS;x.save();x.globalAlpha=.5;x.fillStyle='#ffb060';x.beginPath();x.arc(cx,cy,7,0,TAU);x.fill();x.restore();
+  /* the camp: a little fire */if(P0.camp&&P0.camp.x>0){const cx=TX(P0.camp.x),cy=TY(P0.camp.y);x.save();x.globalAlpha=.5;x.fillStyle='#ffb060';x.beginPath();x.arc(cx,cy,7,0,TAU);x.fill();x.restore();
     x.beginPath();x.moveTo(cx,cy-6);x.quadraticCurveTo(cx+5,cy,cx,cy+4);x.quadraticCurveTo(cx-5,cy,cx,cy-6);x.fillStyle='#ffb060';x.fill();x.lineWidth=1.2;x.strokeStyle='#3a1608';x.stroke();x.fillStyle='#fff0b0';x.fillRect(cx-1,cy-1,2,3)}
-  if((mk2.grove||G.mods.owTreasure)&&P0.grove&&P0.grove.x>0)diamond(P0.grove.x*MAPS,P0.grove.y*MAPS,4,'#ffd27a');
-  /* mask shops: a gold mask */for(const b of o.bld||[]){if(!b.shop||b.razed)continue;const cx=(b.x+b.w/2)*MAPS,cy=(b.y+b.h/2)*MAPS;if(!seen(cx/MAPS*OWT,cy/MAPS*OWT))continue;
+  if((mk2.grove||G.mods.owTreasure)&&P0.grove&&P0.grove.x>0)diamond(TX(P0.grove.x),TY(P0.grove.y),4,'#ffd27a');
+  /* mask shops: a gold mask */for(const b of o.bld||[]){if(!b.shop||b.razed)continue;const tx=b.x+b.w/2,ty=b.y+b.h/2;if(!seen(tx*OWT,ty*OWT))continue;const cx=TX(tx),cy=TY(ty);
     x.beginPath();x.ellipse(cx,cy,7,5,0,0,TAU);x.fillStyle='#f2c75c';x.fill();x.lineWidth=1.5;x.strokeStyle='#2a1608';x.stroke();x.fillStyle='#2a1608';x.beginPath();x.ellipse(cx-2.6,cy-.6,1.7,1.1,.3,0,TAU);x.ellipse(cx+2.6,cy-.6,1.7,1.1,-.3,0,TAU);x.fill()}
-  for(const it of o.I)if(it.kind!=='theatre'&&!it.done&&!it.hidden&&(it.known||seen(it.x,it.y)))diamond(M(it.x),M(it.y),4,'#c8a0ff');
-  if(G.mods.owTreasure)for(const p of G.picks)if(p.k==='chest'&&!p.open){x.fillStyle='#ffd27a';x.fillRect(M(p.x)-3,M(p.y)-3,6,6);x.strokeStyle='#2a1608';x.lineWidth=1;x.strokeRect(M(p.x)-3,M(p.y)-3,6,6)}
-  for(const nn of o.npcs||[])if(owNpcVisible(nn)&&seen(nn.x,nn.y))ring(M(nn.x),M(nn.y),2.6,'#7af0c0');
-  for(const e of G.en)if(!e.dead&&e.ow&&(e.ow.s==='chase'||e.ow.s==='alert'))ring(M(e.x),M(e.y),3,'#ff4050','#2a0408');
-  owMapTheatres(x,big);
-  if(o.veh&&!P.ride&&!o.isTh){const bx=M(o.veh.x),by=M(o.veh.y);x.fillStyle='#120a10';x.fillRect(bx-7,by-4,14,8);x.fillStyle='#6ad8ff';x.fillRect(bx-6,by-3,12,4);x.fillStyle='#fff2d0';x.fillRect(bx+3,by-3,2,2);x.fillStyle='#2a2028';x.fillRect(bx-6,by+1,4,2);x.fillRect(bx+2,by+1,4,2)}
-  /* you: an arrow the way you face, with a breathing ring */{const px=M(P.x),py=M(P.y),a=Math.atan2(P.dy||0,(P.dx||(P.face||1))),pu=.5+.5*Math.sin(G.time*4);
+  for(const it of o.I)if(it.kind!=='theatre'&&!it.done&&!it.hidden&&(it.known||seen(it.x,it.y)))diamond(MX(it.x),MY(it.y),4,'#c8a0ff');
+  if(G.mods.owTreasure)for(const p of G.picks)if(p.k==='chest'&&!p.open){x.fillStyle='#ffd27a';x.fillRect(MX(p.x)-3,MY(p.y)-3,6,6);x.strokeStyle='#2a1608';x.lineWidth=1;x.strokeRect(MX(p.x)-3,MY(p.y)-3,6,6)}
+  for(const nn of o.npcs||[])if(owNpcVisible(nn)&&seen(nn.x,nn.y))ring(MX(nn.x),MY(nn.y),2.6,'#7af0c0');
+  for(const e of G.en)if(!e.dead&&e.ow&&(e.ow.s==='chase'||e.ow.s==='alert'))ring(MX(e.x),MY(e.y),3,'#ff4050','#2a0408');
+  owMapTheatres(x,big,TX,TY);
+  if(o.veh&&!P.ride&&!o.isTh){const bx=MX(o.veh.x),by=MY(o.veh.y);x.fillStyle='#120a10';x.fillRect(bx-7,by-4,14,8);x.fillStyle='#6ad8ff';x.fillRect(bx-6,by-3,12,4);x.fillStyle='#fff2d0';x.fillRect(bx+3,by-3,2,2);x.fillStyle='#2a2028';x.fillRect(bx-6,by+1,4,2);x.fillRect(bx+2,by+1,4,2)}
+  /* you: an arrow the way you face, with a breathing ring */{const px=MX(P.x),py=MY(P.y),a=Math.atan2(P.dy||0,(P.dx||(P.face||1))),pu=.5+.5*Math.sin(G.time*4);
     x.save();x.globalAlpha=.25+.25*pu;x.strokeStyle='#ffffff';x.lineWidth=2;x.beginPath();x.arc(px,py,9+pu*3,0,TAU);x.stroke();x.restore();
     x.save();x.translate(px,py);x.rotate(a);x.beginPath();x.moveTo(8,0);x.lineTo(-5,5.5);x.lineTo(-2,0);x.lineTo(-5,-5.5);x.closePath();x.fillStyle='#ffffff';x.fill();x.lineWidth=1.6;x.strokeStyle='#120a10';x.stroke();x.restore()}
-  /* the opened map gets a compass */if(big){const cx=cv2.width-26,cy=26;x.save();x.globalAlpha=.85;x.beginPath();x.arc(cx,cy,15,0,TAU);x.fillStyle='rgba(16,10,16,.7)';x.fill();x.strokeStyle='#c9a45c';x.lineWidth=1.2;x.stroke();
+  /* the opened map gets a compass and the zoom */if(big){const cx=FW-26,cy=26;x.save();x.globalAlpha=.85;x.beginPath();x.arc(cx,cy,15,0,TAU);x.fillStyle='rgba(16,10,16,.7)';x.fill();x.strokeStyle='#c9a45c';x.lineWidth=1.2;x.stroke();
     x.beginPath();x.moveTo(cx,cy-12);x.lineTo(cx+4,cy);x.lineTo(cx,cy+12);x.lineTo(cx-4,cy);x.closePath();x.fillStyle='#f4e6cc';x.fill();x.beginPath();x.moveTo(cx,cy-12);x.lineTo(cx+4,cy);x.lineTo(cx-4,cy);x.closePath();x.fillStyle='#e0283c';x.fill();
-    x.fillStyle='#f4e6cc';x.font='bold 9px Cinzel,serif';x.textAlign='center';x.fillText('N',cx,cy-15);x.restore()}
-  {const mi=$('owMini');if(mi&&!mi.hidden){const mx=mi.getContext('2d'),TW=48,TH=36;if(mi.width!==TW*MAPS){mi.width=TW*MAPS;mi.height=TH*MAPS}const sx=clamp(P.x/OWT-TW/2,0,Math.max(0,OWW-TW)),sy=clamp(P.y/OWT-TH/2,0,Math.max(0,OWH-TH));
+    x.fillStyle='#f4e6cc';x.font='bold 9px Cinzel,serif';x.textAlign='center';x.fillText('N',cx,cy-15);if(z>1.01){x.font='bold 11px Cinzel,serif';x.textAlign='left';x.fillStyle='rgba(16,10,16,.7)';x.fillRect(8,8,44,18);x.fillStyle='#f4e6cc';x.fillText('×'+z.toFixed(1),14,21)}x.restore()}
+  if(!big){const mi=$('owMini');if(mi&&!mi.hidden){const mx=mi.getContext('2d'),TW=48,TH=36;if(mi.width!==TW*MAPS){mi.width=TW*MAPS;mi.height=TH*MAPS}const sx=clamp(P.x/OWT-TW/2,0,Math.max(0,OWW-TW)),sy=clamp(P.y/OWT-TH/2,0,Math.max(0,OWH-TH));
     mx.imageSmoothingEnabled=false;mx.fillStyle='#0a080c';mx.fillRect(0,0,mi.width,mi.height);mx.drawImage(cv2,sx*MAPS,sy*MAPS,Math.min(TW,OWW)*MAPS,Math.min(TH,OWH)*MAPS,0,0,Math.min(TW,OWW)*MAPS,Math.min(TH,OWH)*MAPS);mi.classList.toggle('fight',cv2.classList.contains('fight'))}}}
 /* theatres you have laid eyes on stay marked on the map: a diamond in the theatre's colour (grey once its curtain is down),
-   and on the opened map a name tag over it */
-function owMapTheatres(x,big){const o=G.ow,tags=[];for(const it of o.I){if(it.kind!=='theatre')continue;const tx=Math.floor(it.x/OWT),ty=Math.floor(it.y/OWT);
+   and on the opened map a name tag over it (tags follow the zoom; those out of the view are left out) */
+function owMapTheatres(x,big,TX=t=>t*MAPS,TY=t=>t*MAPS){const o=G.ow,tags=[],FW=OWW*MAPS,FH=OWH*MAPS,tag=(cx,cy,cls,col,txt)=>{if(cx<4||cy<14||cx>FW-4||cy>FH)return;tags.push(`<span class="${cls}" style="left:${cx/FW*100}%;top:${cy/FH*100}%;--c:${col}">${txt}</span>`)};
+  for(const it of o.I){if(it.kind!=='theatre')continue;const tx=Math.floor(it.x/OWT),ty=Math.floor(it.y/OWT);
     if(!it.seen)for(let dy=-3;dy<=3&&!it.seen;dy++)for(let dx=-3;dx<=3;dx++){const xx=tx+dx,yy=ty+dy;if(xx>=0&&yy>=0&&xx<OWW&&yy<OWH&&o.exp[owI(xx,yy)]){it.seen=1;if(G.state==='play')toast(`「${ACTS[it.k-1].name}」已标在地图上`);break}}
-    if(!it.seen)continue;const done=owIsDone(it.k),cx=(tx+.5)*MAPS,cy=(ty-1)*MAPS,r=(it.k===5?4.5:3.6)*MAPS*.55,c=done?'#8a8290':nc(thSiteCol(it.k));
+    if(!it.seen)continue;const done=owIsDone(it.k),cx=TX(tx+.5),cy=TY(ty-1),r=(it.k===5?4.5:3.6)*MAPS*.55,c=done?'#8a8290':nc(thSiteCol(it.k));
     if(!done){x.save();x.globalAlpha=.35;x.fillStyle=c;x.beginPath();x.arc(cx,cy,r*1.9,0,TAU);x.fill();x.restore()}
     x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='#120a10';x.stroke();
     x.fillStyle=done?'#c8c0cc':'#fff6e0';x.beginPath();x.arc(cx,cy,r*.28,0,TAU);x.fill();
-    if(big)tags.push(`<span class="${done?'dn':''}${it.k===5?' fin':''}" style="left:${(tx+.5)/OWW*100}%;top:${(ty-1-r/MAPS)/OWH*100}%;--c:${c}">${ACTS[it.k-1].name}${done?' · 已落幕':''}</span>`)}
-  if(big)for(const b of o.bld||[]){if(!b.shop||b.razed)continue;const cx=b.x+b.w/2,cy=b.y+b.h/2;if(!o.exp[owI(clamp(Math.floor(cx),0,OWW-1),clamp(Math.floor(cy),0,OWH-1))])continue;
-    tags.push(`<span class="shop" style="left:${cx/OWW*100}%;top:${(cy-1.6)/OWH*100}%;--c:#f2c75c">面具店</span>`)}
-  let el=$('owMapTags');if(!el&&big){el=document.createElement('div');el.id='owMapTags';$('game').appendChild(el)}if(el){el.hidden=!big;if(big){const v=o.veh;if(v&&!P.ride&&!o.isTh)tags.push(`<span class="bike" style="left:${(v.x/OWT)/OWW*100}%;top:${(v.y/OWT-2)/OWH*100}%;--c:#6ad8ff">机车</span>`);el.innerHTML=tags.join('')}}}
+    if(big)tag(cx,cy-r,`${done?'dn':''}${it.k===5?' fin':''}`,c,`${ACTS[it.k-1].name}${done?' · 已落幕':''}`)}
+  if(big)for(const b of o.bld||[]){if(!b.shop||b.razed)continue;const tx=b.x+b.w/2,ty=b.y+b.h/2;if(!o.exp[owI(clamp(Math.floor(tx),0,OWW-1),clamp(Math.floor(ty),0,OWH-1))])continue;tag(TX(tx),TY(ty)-6,'shop','#f2c75c','面具店')}
+  let el=$('owMapTags');if(!el&&big){el=document.createElement('div');el.id='owMapTags';$('game').appendChild(el)}if(el){el.hidden=!big;if(big){const v=o.veh;if(v&&!P.ride&&!o.isTh)tag(TX(v.x/OWT),TY(v.y/OWT-2),'bike','#6ad8ff','机车');el.innerHTML=tags.join('')}}}
 function owExplorePct(){const o=G.ow;return Math.min(100,Math.round((o.expN||0)/o.walk*100))}
 
 /* ------------------------------------------------------------------ per-frame */
@@ -8378,13 +8390,13 @@ function owHouseTalk(d){const st=G.owIn.st,F=FOLK[d.fk]||FOLK.fan,n={name:d.name
     opts.push({ic:'✚',r:1,t:'坐下来歇一会儿',d:'回复 25% 生命',fn:()=>{st.gift=1;healP(.25)}});if(F.gift==='petal')opts.push({ic:'✿',t:'收下花瓣',d:'对方硬要塞给你',fn:()=>{st.gift=1;G.petals+=owCoin(15);S.p('pick')}})}
   opts.push(owBye);const line=st.met?(F.lines[1]||F.lines[0]):HLINE[st.line||0];st.met=1;owTalkModal(n,line,opts)}
 /* the shop: every melody you could learn right now, at a steep price */
-const ITSHOP=['pHeal','pRegen','pGuard','pFever','pLife','choco','macaron'],ITPRICE={pHeal:60,pRegen:75,pGuard:85,pFever:110,pLife:120,choco:45,macaron:55};
+const ITSHOP=['pHeal','pRegen','pGuard','pFever','pLife','choco','macaron'],ITPRICE={pHeal:120,pRegen:140,pGuard:150,pFever:150,pLife:220,choco:45,macaron:55};
 const itPrice=id=>Math.round((ITPRICE[id]||50)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1));
 function owShopList(){const cap=noLeg()&&!CARN()?1:2;return UPS.filter(u=>!u.cut&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))&&!u.curse).sort((a,b)=>b.r-a.r||String(a.n).localeCompare(String(b.n),'zh'))}
 function owShopPrice(u){return Math.round([130,260,460][u.r]*.8*(1+.35*(G.ups[u.id]||0))*(CARN()&&u.r===2?1.25:1)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1))}
 function owShop(d){const inv=owInvValue(),L=owShopList(),ic=u=>{const i=UPIDX(u.id);return UI.ups&&i>=0&&i<UI.upsN?`<i class="ci" style="${upPos(i)}"></i>`:`<span class="sic">${u.ic||'♪'}</span>`};
   openModal('shop',`<h3>${d.name}</h3><p class="sub">「想要什么就拿吧——只要你付得起。这里的旋律，都是从剧场后台流出来的。」<br><span class="spet">✿ ${Math.floor(G.petals)}</span></p>
-    <div class="shopk"><small>药水与点心 · 放进物品栏</small><div class="shopq">${ITSHOP.map(id=>{const I=ITEMS[id],p=itPrice(id);return`<button class="shopit" data-id="${id}" ${G.petals<p||!bagRoom(id)?'disabled':''}><img src="${itIconURL(id)}" alt=""><b>${I.n}</b><span>${I.k==='pot'?'喝：'+I.d+'<br>投：'+I.t:I.d}</span><u>✿ ${p}</u></button>`}).join('')}</div><small>旋律</small></div>
+    <div class="shopk"><small>药水与点心 · 放进物品栏</small><div class="shopq">${ITSHOP.map(id=>{const I=ITEMS[id],p=itPrice(id);return`<button class="shopit" data-id="${id}" ${G.petals<p||!bagRoom(id)?'disabled':''}><img src="${itIconURL(id)}" alt=""><b>${I.n}</b><span>${I.d}</span><u>✿ ${p}</u></button>`}).join('')}</div><small>旋律</small></div>
     <div class="shopg">${L.map((u,i)=>{const p=owShopPrice(u),own=G.ups[u.id]||0;return`<button class="shopi r${u.r}" data-i="${i}" ${G.petals<p?'disabled':''}>${ic(u)}<b>${u.n}${own?` <em>×${own}</em>`:''}</b><span>${u.d}</span>${u.fl&&LANG==='zh'?`<i class="fl">${u.fl}</i>`:''}<u>✿ ${p}</u></button>`}).join('')}</div>
     <div class="row">${inv.n?`<button class="ghost" id="shSell">出售战利品 · ✿${inv.v}</button>`:''}<button class="cta" id="shBye">离开柜台</button></div>`);
   panel.querySelectorAll('.shopi').forEach(btn=>btn.onclick=()=>{const u=L[+btn.dataset.i],p=owShopPrice(u);if(G.petals<p)return;G.petals-=p;applyUp(u);S.p('pick');toast('买下了「'+u.n+'」');const sc=panel.querySelector('.shopg').scrollTop;owShop(d);const g=panel.querySelector('.shopg');if(g)g.scrollTop=sc});
@@ -9279,10 +9291,20 @@ function owDeath(){const got=owRunEnd(false),sum=owSummary(got);setTimeout(()=>{
 (function(){const mp=document.createElement('canvas');mp.id='owMap';mp.width=OWW;mp.height=OWH;mp.hidden=true;$('game').appendChild(mp);
   /* 2.2: the corner shows a small window around you; tap it for the whole map */
   const mi=document.createElement('canvas');mi.id='owMini';mi.width=48;mi.height=36;mi.hidden=true;$('game').appendChild(mi);
-  const bg=document.createElement('div');bg.id='owMapBg';bg.hidden=true;bg.innerHTML='<div class="omb-h"><small>Carte</small><b>地图</b><span>点击任意处关闭 · M</span></div><div class="omb-l"><i style="--c:#fff"></i>你 <i style="--c:#ffb060"></i>营地 <i class="th" style="--c:#e8b0c0"></i>剧场 <i style="--c:#6ad8ff"></i>机车 <i style="--c:#f2c75c"></i>面具店 <i style="--c:#c8a0ff"></i>事件 <i style="--c:#7af0c0"></i>路人 <i style="--c:#ff4050"></i>追来的敌人</div>';$('game').appendChild(bg);
+  const bg=document.createElement('div');bg.id='owMapBg';bg.hidden=true;bg.innerHTML='<div class="omb-h"><small>Carte</small><b>地图</b><span>点击地图外关闭 · M · 滚轮 / 双指 / ＋－ 缩放，拖动平移</span></div><div class="omb-l"><i style="--c:#fff"></i>你 <i style="--c:#ffb060"></i>营地 <i class="th" style="--c:#e8b0c0"></i>剧场 <i style="--c:#6ad8ff"></i>机车 <i style="--c:#f2c75c"></i>面具店 <i style="--c:#c8a0ff"></i>事件 <i style="--c:#7af0c0"></i>路人 <i style="--c:#ff4050"></i>追来的敌人<span class="omb-z"><button type="button" data-z="out">－</button><button type="button" data-z="in">＋</button></span></div>';$('game').appendChild(bg);
   new MutationObserver(()=>{mi.hidden=mp.hidden;if(mp.hidden)owMapBig(0)}).observe(mp,{attributes:true,attributeFilter:['hidden']});
   mi.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();owMapBig(1)});
-  for(const el of[bg,mp])el.addEventListener('pointerdown',e=>{if(!mp.classList.contains('big'))return;e.preventDefault();e.stopPropagation();owMapBig(0)})})();
+  bg.addEventListener('pointerdown',e=>{if(!mp.classList.contains('big'))return;if(e.target.closest&&e.target.closest('.omb-z'))return;e.preventDefault();e.stopPropagation();owMapBig(0)});
+  /* 2.3.1: zoom and pan the opened map: wheel, two fingers, the ＋/－ buttons; drag to pan */
+  bg.querySelectorAll('.omb-z button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();owMapZoom(b.dataset.z==='in'?1.35:1/1.35)}));
+  {const pts=new Map();let d0=0,z0=1;
+    mp.addEventListener('pointerdown',e=>{if(!mp.classList.contains('big'))return;e.preventDefault();e.stopPropagation();try{mp.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);z0=G.ow.mapZ||1}});
+    mp.addEventListener('pointermove',e=>{const p0=pts.get(e.pointerId);if(!p0||!mp.classList.contains('big')||!G.ow)return;const o=G.ow,r=mp.getBoundingClientRect();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size>=2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(d0>0)owMapZoom(z0*d/d0/(o.mapZ||1),((a.x+b.x)/2-r.left)/r.width,((a.y+b.y)/2-r.top)/r.height);return}
+      const V=o.mapV;if(V&&V.z>1){o.mapCx-=(e.clientX-p0.x)/r.width*V.w;o.mapCy-=(e.clientY-p0.y)/r.height*V.h;owMapTick()}});
+    const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0};mp.addEventListener('pointerup',up);mp.addEventListener('pointercancel',up);
+    mp.addEventListener('wheel',e=>{if(!mp.classList.contains('big'))return;e.preventDefault();const r=mp.getBoundingClientRect();owMapZoom(e.deltaY<0?1.25:.8,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false})}})();
 function owMapBig(on){const mp=$('owMap'),bg=$('owMapBg');if(!mp||!bg)return;on=!!on&&!mp.hidden&&G.state==='play'&&!!G.ow&&modal.hidden&&!CUT.on;if(on===mp.classList.contains('big'))return;mp.classList.toggle('big',on);bg.hidden=!on;{const tg=$('owMapTags');if(tg&&!on)tg.hidden=true}S.p('tick');if(on){releaseInputs();G.paused=true;owMapTick()}else if(modal.hidden&&!CUT.on){G.paused=false;last=performance.now()}}
 
 
@@ -9292,7 +9314,7 @@ function owMapBig(on){const mp=$('owMap'),bg=$('owMapBg');if(!mp||!bg)return;on=
    whole (map, fog, monsters, NPCs, chests, loot) every 20 seconds and whenever the game is hidden or closed.
    Death, a win, or giving up clears the save; a new run asks before replacing it. */
 const RUNKEY='amj_run',RUNVER=1;
-const RUNG=['legacy','hardRun','owDone','owNext','world','nl','diff','revUsed','bench','route','mods','ups','bonds','fvN','duetN','eliteK','pdN','grades','jc','rc','rcMax','met','curseAct','quests','qQueue','offered','seenEv','relics','dark','audDone','reflOn','inter','bossK','frags','caps','petals','act','room','roomsDone','kills','score','w1order','w2order','owTheme','lsAct','uikaAct','underUsed'];
+const RUNG=['potB','legacy','hardRun','owDone','owNext','world','nl','diff','revUsed','bench','route','mods','ups','bonds','fvN','duetN','eliteK','pdN','grades','jc','rc','rcMax','met','curseAct','quests','qQueue','offered','seenEv','relics','dark','audDone','reflOn','inter','bossK','frags','caps','petals','act','room','roomsDone','kills','score','w1order','w2order','owTheme','lsAct','uikaAct','underUsed'];
 const plain=v=>JSON.parse(JSON.stringify(v===undefined?null:v));
 function runHas(){const s=store.get(RUNKEY,null);return s&&s.ver===RUNVER?s:null}
 function runClear(){try{localStorage.removeItem(RUNKEY)}catch(e){}runTitleBtn()}
@@ -9325,23 +9347,27 @@ function runGuard(go){const sv=runHas();if(!sv){go();return}openModal('confirm',
    second; taking a hit, dashing or attacking cuts it short and keeps the item. Healing, damage reduction and Fever now
    come from here, not from melodies. */
 const BAGN=5,BAGMAX=9,PACKN=15;
+/* 2.3.1: food works for a while, potions for the rest of the run (each kind up to a cap); nothing overlaps, nothing is thrown */
+const POTCAP={pHeal:5,pRegen:3,pGuard:5,pFever:5,pLife:2};
+const potN=k=>(G.potB&&G.potB[k])||0;
+function potAdd(k){G.potB=G.potB||{};G.potB[k]=(G.potB[k]||0)+1}
 const ITEMS={
-  bread:{n:'面包',k:'food',d:'回复 15% 生命',f:()=>healP(.15)},
-  soup:{n:'热汤',k:'food',d:'回复 25% 生命',f:()=>healP(.25)},
-  apple:{n:'苹果',k:'food',d:'回复 8% 生命，护盾回满',f:()=>{healP(.08);P.sh=P.shMax}},
-  cake:{n:'蛋糕',k:'food',d:'回复 10% 生命，乐章值 +25%',f:()=>{healP(.1);itFv(.25)}},
-  tea:{n:'红茶',k:'food',d:'护盾回满，乐章值 +15%',f:()=>{P.sh=P.shMax;itFv(.15)}},
-  wine:{n:'葡萄酒',k:'food',d:'回复 20% 生命，6 秒内攻速与移速变快',f:()=>{healP(.2);P.frenzy=Math.max(P.frenzy||0,6)}},
-  choco:{n:'黑巧克力',k:'food',d:'Fever 中延长 4 秒；不在 Fever 时乐章值 +30%（道具每次 Fever 最多共延长 8 秒）',f:()=>{if(G.feverT>0)itFvT(4);else itFv(.3)}},
-  macaron:{n:'马卡龙',k:'food',d:'回复 12% 生命，10 秒内乐章值积攒 +60%',f:()=>{healP(.12);P.fvBoostT=10}},
-  pHeal:{n:'回复药水',k:'pot',col:'#e0283c',d:'回复 35% 生命',t:'范围内的你和同伴回复 25% 生命',f:()=>healP(.35),a:q=>itSplashHeal(q,.25)},
-  pRegen:{n:'再生药水',k:'pot',col:'#ff8ab0',d:'8 秒内持续回复 45% 生命',t:'留下一片 6 秒的回复区域',f:()=>{P.regT=8;P.regR=.45/8},a:q=>IT.zones.push({x:q.x,y:q.y,r:40,t:6,T:6,col:'#ff8ab0',k:'regen'})},
-  pGuard:{n:'守护药水',k:'pot',col:'#6a9aff',d:'10 秒内受到的伤害 -40%',t:'范围内的你和同伴 8 秒内受到的伤害 -40%',f:()=>{P.guardT=10},a:q=>{if(itIn(P,q))P.guardT=Math.max(P.guardT||0,8);for(const a of G.allies)if(!a.down&&itIn(a,q))a.guardT=8}},
-  pFever:{n:'狂想药水',k:'pot',col:'#ffd27a',d:'乐章值立刻充满；Fever 中改为延长 6 秒（道具每次 Fever 最多共延长 8 秒）',t:'炸开一圈音符伤害敌人，乐章值 +20%',f:()=>{if(G.feverT>0)itFvT(6);else itFv(1)},a:q=>{for(const e of G.en)if(!e.dead&&itIn(e,q,8))hurtEnemy(e,70,{noMod:1});if(G.feverT>0)itFvT(2);else itFv(.2);burst(q.x,q.y-6,26,['#ffd27a','#fff','#ff6070'],140,.6)}},
-  pLife:{n:'复苏药水',k:'pot',col:'#7af0c0',d:'回复 20% 生命，6 秒内护盾持续回复',t:'救起范围内倒下的同伴，并回复 20% 生命',f:()=>{healP(.2);P.shRegT=6},a:q=>{if(itIn(P,q))healP(.2);for(const a of G.allies){if(!itIn(a,q))continue;if(a.down){a.down=0;a.hp=a.mhp*.4;a.revT=0;a.inv=1.2;burst(a.x,a.y-10,20,[GOLD,'#fff'],80,.6)}else a.hp=Math.min(a.mhp,a.hp+a.mhp*.2)}}}};
+  bread:{n:'面包',k:'food',d:'20 秒内持续回复共 25% 生命',f:()=>{P.regT=20;P.regR=.25/20}},
+  soup:{n:'热汤',k:'food',d:'30 秒内每秒恢复 4% 最大护盾',f:()=>{P.shRegT=30;P.shRegR=.04}},
+  apple:{n:'苹果',k:'food',d:'30 秒内每击倒一名敌人回复 2% 生命',f:()=>{P.appleT=30}},
+  cake:{n:'蛋糕',k:'food',d:'30 秒内乐章值积攒 +50%',f:()=>{P.fvBoostT=30}},
+  tea:{n:'红茶',k:'food',d:'30 秒内技能谱面的判定窗口 +20%',f:()=>{P.teaT=30}},
+  wine:{n:'葡萄酒',k:'food',d:'15 秒内攻击和移动都变快',f:()=>{P.frenzy=Math.max(P.frenzy||0,15)}},
+  choco:{n:'黑巧克力',k:'food',d:'30 秒内造成的伤害 +15%',f:()=>{P.chocoT=30}},
+  macaron:{n:'马卡龙',k:'food',d:'30 秒内暴击率 +15%',f:()=>{P.macT=30}},
+  pHeal:{n:'生命药水',k:'pot',col:'#e0283c',d:'本局最大生命 +8%，并回复这么多生命',f:()=>{potAdd('pHeal');const h0=P.maxHp;stats();P.hp=Math.min(P.maxHp,P.hp+P.maxHp-h0)}},
+  pRegen:{n:'再生药水',k:'pot',col:'#ff8ab0',d:'本局每秒回复 0.5% 最大生命',f:()=>potAdd('pRegen')},
+  pGuard:{n:'守护药水',k:'pot',col:'#6a9aff',d:'本局受到的伤害 −6%',f:()=>potAdd('pGuard')},
+  pFever:{n:'狂想药水',k:'pot',col:'#ffd27a',d:'本局乐章值积攒 +12%',f:()=>potAdd('pFever')},
+  pLife:{n:'复苏药水',k:'pot',col:'#7af0c0',d:'本局多一次：倒下时立刻以 40% 生命复活',f:()=>potAdd('pLife')}};
 const ITFOOD=['bread','bread','soup','apple','cake','tea','wine','choco','macaron'],ITPOT=['pHeal','pHeal','pHeal','pRegen','pGuard','pFever','pLife'];
 const IT={sel:-1,use:null,fly:[],zones:[]};
-function bag(){if(!G.bag){G.bag=Array(BAGN).fill(null);G.bag[0]={id:'pHeal',n:2};G.bag[1]={id:'bread',n:2}}return G.bag}
+function bag(){if(!G.bag){G.bag=Array(BAGN).fill(null);G.bag[0]={id:'bread',n:2};G.bag[1]={id:'soup',n:1}}return G.bag}
 function pack(){if(!G.pack)G.pack=Array(PACKN).fill(null);return G.pack}
 /* new things stack onto what you already carry (quick slots first), else take an empty quick slot, else go into the pack */
 function bagAdd(id,n=1){const B=bag(),K=pack(),st=q=>q&&q.id===id&&q.n<BAGMAX;let s=B.find(st),w='bar';if(!s){s=K.find(st);w='pack'}
@@ -9356,14 +9382,15 @@ function itSplashHeal(q,k){if(itIn(P,q))healP(k);for(const a of G.allies)if(!a.d
 function itSel(i){if(!G.ow||G.state!=='play')return;IT.sel=IT.sel===i||!bag()[i]?-1:i;itCancel();S.p('tick');hbRender()}
 function itCancel(){if(IT.use){IT.use=null;hbRender()}}
 function itCur(){const s=IT.sel>=0&&bag()[IT.sel];return s?{s,I:ITEMS[s.id]}:null}
-function itUse(){const c=itCur(),now=performance.now();if(!c||IT.use||now-(IT.ut||0)<250||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;if(G.feverT>0&&(c.s.id==='choco'||c.s.id==='pFever')&&itFvLeft()<=0){if(now-(IT.capT||0)>900){IT.capT=now;toast('这次 Fever 已经延长到上限了')}return}IT.ut=now;IT.use={i:IT.sel,t:0,dur:c.I.k==='pot'?.65:1.05,v:P.hp+(P.sh||0)};S.p(c.I.k==='pot'?'tick':'pick');hbRender()}
+function itUse(){const c=itCur(),now=performance.now();if(!c||IT.use||now-(IT.ut||0)<250||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;if(c.I.k==='pot'&&POTCAP[c.s.id]&&potN(c.s.id)>=POTCAP[c.s.id]){if(now-(IT.capT||0)>900){IT.capT=now;toast(`${c.I.n}的效果已经到上限了（${POTCAP[c.s.id]} 瓶）`)}return}IT.ut=now;IT.use={i:IT.sel,t:0,dur:c.I.k==='pot'?.65:1.05,v:P.hp+(P.sh||0)};S.p(c.I.k==='pot'?'tick':'pick');hbRender()}
 function itTake(i){const B=bag(),s=B[i];if(!s)return;s.n--;if(s.n<=0){B[i]=null;if(IT.sel===i)IT.sel=-1}hbRender()}
-function itThrow(){const c=itCur(),now=performance.now();if(!c||c.I.k!=='pot'||now-(IT.tt||0)<300||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;IT.tt=now;itCancel();
+function itThrow(){return;const c=itCur(),now=performance.now();if(!c||c.I.k!=='pot'||now-(IT.tt||0)<300||now-MODAL_CT<300||P.down||G.state!=='play'||!modal.hidden||CUT.on)return;IT.tt=now;itCancel();
   let a=IN.aimA!=null?IN.aimA:mouseAim(),L=72;if(a==null){const t=typeof nearest==='function'&&nearest(110);a=t?Math.atan2(t.y-P.y,t.x-P.x):(P.face||1)<0?Math.PI:0;if(t)L=Math.min(96,Math.hypot(t.x-P.x,t.y-P.y))}
   else if(mouseOn()){const w=mouseWorld();L=clamp(Math.hypot(w.x-P.x,w.y-P.y+8),24,100)}
   const id=c.s.id;itTake(IT.sel);IT.fly.push({id,x0:P.x,y0:P.y-12,x1:P.x+Math.cos(a)*L,y1:P.y+Math.sin(a)*L,t:0,dur:.42});P.face=Math.cos(a)<0?-1:1;S.p('dash')}
 function itTick(dt){if(!G.ow)return;
-  if(P.regT>0){P.regT-=dt;P.hp=Math.min(P.maxHp,P.hp+P.maxHp*P.regR*dt*cr('heal'))}if(P.guardT>0)P.guardT-=dt;if(P.fvBoostT>0)P.fvBoostT-=dt;if(P.shRegT>0){P.shRegT-=dt;P.sh=Math.min(P.shMax||0,(P.sh||0)+dt*6)}
+  if(P.regT>0){P.regT-=dt;P.hp=Math.min(P.maxHp,P.hp+P.maxHp*P.regR*dt*cr('heal'))}if(P.guardT>0)P.guardT-=dt;if(P.fvBoostT>0)P.fvBoostT-=dt;if(P.shRegT>0){P.shRegT-=dt;P.sh=Math.min(P.shMax||0,(P.sh||0)+dt*(P.shRegR?(P.shMax||0)*P.shRegR:6))}for(const k of['appleT','teaT','chocoT','macT'])if(P[k]>0)P[k]-=dt;
+  if(potN('pRegen')&&!P.down)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.005*potN('pRegen')*dt);
   for(const a of G.allies)if(a.guardT>0)a.guardT-=dt;
   const u=IT.use;if(u){const c=bag()[u.i],I=c&&ITEMS[c.id],hv=P.hp+(P.sh||0);
     if(!I||P.down||hv<u.v-.5||P.dashT>0||P.atkT>.05&&u.t>.1){IT.use=null;if(I&&hv<u.v-.5)G.nums.push({x:P.x,y:P.y-34,v:'被打断了',t:0,say:1});hbRender()}
@@ -9373,7 +9400,7 @@ function itTick(dt){if(!G.ow)return;
   for(const z of IT.zones){z.t-=dt;if(z.k==='regen'){if(itIn(P,z))P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.06*dt*cr('heal'));for(const a of G.allies)if(!a.down&&itIn(a,z))a.hp=Math.min(a.mhp,a.hp+a.mhp*.06*dt)}}
   IT.zones=IT.zones.filter(z=>z.t>0);
   if(IT.sel>=0&&!bag()[IT.sel]){IT.sel=-1;hbRender()}if(!IT.use&&hbProg)hbProgSet(0);else if(IT.use)hbProgSet(IT.use.t/IT.use.dur)}
-function itReset(){IT.sel=-1;IT.use=null;IT.fly=[];IT.zones=[];P.regT=P.guardT=P.fvBoostT=P.shRegT=0}
+function itReset(){IT.sel=-1;IT.use=null;IT.fly=[];IT.zones=[];P.regT=P.guardT=P.fvBoostT=P.shRegT=P.appleT=P.teaT=P.chocoT=P.macT=0;P.shRegR=0}
 /* world: the splash zones, potions in flight, what you hold and how far through eating it you are */
 function itDraw(t){if(!G.ow)return;
   for(const z of IT.zones){const a=z.k==='ring'?z.t/z.T:Math.min(1,z.t/1)*.8;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35*a;ctx.drawImage(glow(z.col),z.x-z.r*1.2,z.y-z.r*.75,z.r*2.4,z.r*1.5);ctx.globalAlpha=.8*a;ctx.strokeStyle=z.col;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r*(z.k==='ring'?1.1-a*.3:1),z.r*.55*(z.k==='ring'?1.1-a*.3:1),0,0,TAU);ctx.stroke();
@@ -9403,7 +9430,7 @@ function hbRender(){const hb=$('hotbar');if(!hb)return;const B=bag(),gp=document
   {const m=$('hbMore'),n=pack().filter(Boolean).length;if(m)m.querySelector('s').textContent=n?n:''}
   hb.querySelectorAll('.hs:not(.more)').forEach((el,i)=>{const s=B[i];el.classList.toggle('sel',IT.sel===i);el.classList.toggle('em',!s);el.querySelector('img').src=s?itIconURL(s.id):'data:image/gif;base64,R0lGODlhAQABAAAAACw=';el.querySelector('img').style.visibility=s?'visible':'hidden';el.querySelector('u').textContent=s&&s.n>1?s.n:''});
   const c=itCur(),a=$('hbAct');if(!c){a.hidden=true;return}a.hidden=false;const I=c.I,pot=I.k==='pot',u=IT.use;
-  a.innerHTML=`<div class="hba-t"><b>${I.n}</b><span>${pot?'喝：':''}${I.d}${pot?`<br>投：${I.t}`:''}</span></div><div class="hba-b"><button data-a="use" class="${u?'on':''}"><i>${pc?K1:''}</i>${u?(pot?'喝下中…':'吃着…'):pot?'喝':'吃'}</button>${pot?`<button data-a="throw"><i>${pc?K2:''}</i>投掷</button>`:''}</div>`;
+  a.innerHTML=`<div class="hba-t"><b>${I.n}</b><span>${I.d}${pot&&POTCAP[c.s.id]?`<br>已喝 ${potN(c.s.id)} / ${POTCAP[c.s.id]}`:''}</span></div><div class="hba-b"><button data-a="use" class="${u?'on':''}"><i>${pc?K1:''}</i>${u?(pot?'喝下中…':'吃着…'):pot?'喝':'吃'}</button></div>`;
   a.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();if(b.dataset.a==='use')itUse();else itThrow()}))}
 /* the pack: 15 slots behind the ··· key; the game waits while it is open. Tap one slot, then another, to swap them or
    merge the stacks; the bottom row is the quick bar. */
@@ -9419,7 +9446,7 @@ function packDraw(){if(G.modalKind!=='pack')return;const a=PK.a,cell=(w,i)=>{con
   const sel=a&&packSlot(a.w,a.i),I=sel&&ITEMS[sel.id];
   panel.innerHTML=`<div class="pk"><h3>背包</h3><p class="sub">点一格，再点另一格：交换位置，或者把同样的东西叠在一起。最下面一排是快捷栏。</p>
     <div class="pk-body"><div class="pk-grid">${Array.from({length:PACKN},(_,i)=>cell('p',i)).join('')}</div><div class="pk-side">
-    <div class="pk-info">${I?`<b>${I.n} <em>×${sel.n}</em></b><span>${I.k==='pot'?'喝：'+I.d+'　投：'+I.t:I.d}</span>`:`<span>${pack().some(Boolean)||bag().some(Boolean)?'选一样东西':'背包是空的'}</span>`}</div>
+    <div class="pk-info">${I?`<b>${I.n} <em>×${sel.n}</em></b><span>${I.d}${I.k==='pot'&&POTCAP[sel.id]?`　已喝 ${potN(sel.id)} / ${POTCAP[sel.id]}`:''}</span>`:`<span>${pack().some(Boolean)||bag().some(Boolean)?'选一样东西':'背包是空的'}</span>`}</div>
     <div class="pk-bar"><small>快捷栏</small><div>${Array.from({length:BAGN},(_,i)=>cell('b',i)).join('')}</div></div>
     <div class="row"><button class="cta" id="pkOk">收起</button></div></div></div></div>`;
   panel.querySelectorAll('.pk-s').forEach(b=>b.onclick=()=>packTap(b.dataset.w,+b.dataset.i));$('pkOk').onclick=()=>{closeModal();hbRender()};
