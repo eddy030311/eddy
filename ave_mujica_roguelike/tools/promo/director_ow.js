@@ -54,7 +54,8 @@ window.__directOW = async function () {
     for (let i = 0; i < 24; i++) {
       const a = i / 24 * TAU; if (from != null && Math.abs(Math.atan2(Math.sin(a - from), Math.cos(a - from))) > spread) continue;
       let d = 0, tr = 0, rd = 0;
-      for (; d < maxPx; d += 8) { const t = owTile(Math.floor((ox + Math.cos(a) * d) / OWT), Math.floor((oy + Math.sin(a) * d) / OWT)); if (STOP.has(t) || (!trees && (t === TL.TR || t === TL.RK || t === TL.FN))) break; if (t === TL.TR) tr++; if (t === TL.RD) rd++ }
+      for (; d < maxPx; d += 8) { const t = owTile(Math.floor((ox + Math.cos(a) * d) / OWT), Math.floor((oy + Math.sin(a) * d) / OWT)); if (STOP.has(t) || (!trees && (t === TL.TR || t === TL.RK || t === TL.FN))) break;
+        if (G.ow && !G.owW && d % 64 === 0) { const px = ox + Math.cos(a) * d, py = oy + Math.sin(a) * d; if (G.ow.I.some(q => q.kind === 'theatre' && Math.hypot(q.x - px, q.y - py) < 300)) break } if (t === TL.TR) tr++; if (t === TL.RD) rd++ }
       const s = d + tr * (trees ? 10 : 0) + rd * 4; if (s > bs) { bs = s; best = a; bd = d }
     }
     route.score = bs; route.dist = bd; return best;
