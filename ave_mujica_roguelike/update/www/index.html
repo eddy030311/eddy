@@ -311,6 +311,8 @@ body.gp button:focus{outline:3px solid var(--gold);outline-offset:2px;box-shadow
 /* ---- tap-to-begin gate ---- */
 #gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#1c0a12 0%,#07040a 70%);cursor:pointer;transition:opacity .7s}
 #gate[hidden]{display:none}#gate.out{opacity:0;pointer-events:none}
+#epic{position:fixed;inset:0;z-index:95;background:#000;transition:opacity .7s}#epic[hidden]{display:none}#epic.out{opacity:0;pointer-events:none}#epicCv{display:block;width:100%;height:100%}
+#epicSkip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);border:0;background:none;box-shadow:inset 0 -1px 0 rgba(201,164,92,.5);color:var(--gold);font-size:13px;padding:6px 12px;letter-spacing:.12em;opacity:0;transition:opacity .8s;pointer-events:none}#epicSkip.on{opacity:.85;pointer-events:auto}
 #gate .g-in{text-align:center;animation:tIn 1.6s ease both}
 #gate .g-eye{font-family:var(--f-display);color:var(--gold);font-size:clamp(12px,calc(2.6*var(--vh,1vh)),17px);opacity:.8}
 #gate .g-logo{font-family:var(--f-display);font-size:min(calc(11*var(--vw,1vw)),calc(20*var(--vh,1vh)));line-height:1;color:var(--bone);text-shadow:0 0 28px rgba(155,27,48,.6),0 5px 0 #000}
@@ -1040,13 +1042,14 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
 <div id="fade"></div><div id="curtain"><i class="cvL"></i><i class="cvR"></i><b class="cvT"></b></div><div id="owBan" hidden><small></small><b></b><em></em></div>
 <div id="gpHint"><b class="k ka">A</b>确认　<b class="k kb">B</b>返回　十字键 / 左摇杆 选择</div>
 <div id="veil" hidden><div><b>调音中</b><i><s></s></i><small></small></div></div>
+<div id="epic" hidden><canvas id="epicCv"></canvas><button id="epicSkip" type="button">跳过 ››</button></div>
 <div id="gate" hidden><div class="g-in"><div class="g-eye">Welcome to the world of</div><div class="g-logo">Ave Mujica</div><div class="g-tap">轻触屏幕开始</div><div class="g-sub">Touch to begin · タップしてスタート</div></div></div>
 <div id="otsCard" hidden></div><div id="cut" hidden><button id="cutSkip" type="button">跳过 ››</button><div id="cutSub"><b id="cutWho"></b><span id="cutTxt" data-noi18n></span></div></div>
 <div id="rotate"><svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="44" rx="4"/><path d="M29 46h6"/><path d="M10 40a24 24 0 0 0 14 16M54 24A24 24 0 0 0 40 8"/><path d="M40 4l0 6 6 0"/></svg>
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 45, "name": "2.3.1"};</script>
+<script>window.GAME_VER={"v": 46, "name": "2.3.1"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -3612,7 +3615,7 @@ $('updT').onclick=()=>{auInit();S.p('tick');if(UPD.m)updAsk();else updCheck(true
 /* settings: frame rate, language, music, sound effects */
 /* 更新日志 · newest first. tools/release/release.sh adds the new version's entry here when it bumps the version */
 const CHANGELOG=[
- {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次"]},
+ {name:'2.3.1',date:'2026-11-29',notes:["合并攻击键：远程比近战强的人偶（Oblivionis）只有敌人贴到身边时才近战，其余时候都用远程", "技能谱面：倍率不再在全 PERFECT 时一下子跳到 ×3.25，而是 PERFECT 占得越多越高、平滑升到 ×3.25；BAD 和 MISS 只扣掉一部分加成（所有世界，包括「假面之下」）", "黑巧克力和狂想药水在一次 Fever 里最多共延长 8 秒；到上限后不能再吃 / 喝，东西不会浪费", "骑车撞敌：伤害不再随落幕的剧场数增加（满速 160），同一个敌人 1 秒内只会被撞一次；狂想药水投掷的伤害也不再增加", "「标记」「黑色生日」「不死鸟」在大世界里的描述改成实际效果；「不死鸟」改为每座剧场一次，在大世界里每落幕一座剧场就能再用一次", "「轻触屏幕开始」每次启动都会先出现（以前安卓版和 Windows 版不会出现，直接跳进开场动画）", "开场动画重做：约 20 秒的哥特史诗短片——一束光、圣堂、五名人偶依次被追光点亮、Mujica 从黑暗中升起，标题落在主菜单曲的第一个重音上；可以跳过（右上角、Esc / Enter / 空格、手柄任意键）", "修复：「血月废都」打红色闪电时，那一帧后面的画面会中断"]},
  {name:'2.3',date:'2026-11-28',notes:["近战和远程合并成一个攻击键（所有平台）：锁定的敌人在近战范围内就近战，离得远就远程；附近没有敌人时出近战，用来砍树、敲机关","物品栏右侧新增「···」键（电脑按 B），打开 15 格背包，打开时游戏暂停；点一格再点另一格就能交换或叠放，快捷栏满了捡到的东西会放进背包","手机按键重新排列：攻击键在右下角，闪避和技能沿弧线排开，互动按钮出现在弧线中间；左下角常驻摇杆","剧情修补：剧场没有先后顺序了，台词不再提「第几章」；四个乐章收齐时才会宣告终幕开启；任务栏显示所在剧场要救的人","每次走进剧场都会提示谁被囚禁在最深处的舞台上","所有剧场 Boss 转阶段的台词重写","新增 5 格物品栏（手机与电脑相同），只放食物和药水：点格子或按 1–5 拿出来，再选「吃 / 喝」（R）或「投掷」（G）", "吃东西约 1 秒、喝药水约 0.6 秒，期间移动变慢；被打中、闪避或攻击会打断，东西不会浪费", "药水可以投掷：落地碎开，范围内的你和同伴一起受益；复苏药水还能救起倒下的同伴", "五种药水：回复、再生、守护（减伤 40%）、狂想（乐章值立刻充满，Fever 中改为延长 6 秒）、复苏；新点心：黑巧克力（Fever 延长 4 秒）、马卡龙（乐章值积攒 +60%）", "桌上的食物改为「拿走」放进物品栏；面具店新增药水与点心货架；宝箱、近战机关、精英会掉落药水和食物；开局自带 2 瓶回复药水和 2 个面包", "回血、减伤与 Fever 相关的 11 段旋律移除，交给食物和药水，旋律总数 60 → 49", "按键与格子的 HUD 重新设计：手机按键、电脑按键槽与物品栏统一为金边圆章风格", "所有对话、进门、拿东西都改为交互按键（电脑 F），不再一靠近就自动触发", "看到过的剧场会标在地图上；交战时小地图不再隐藏", "剧场周边的主题范围扩大，树木和地面变成该剧场的风格", "骑车改为手绘逐帧动画；技能谱面判定再放宽 15%；面具店的旋律降价 20%"]},
  {name:'2.2',date:'2026-11-28',notes:["大世界扩大约 1.8 倍（192×144），城镇从 1 座变为 3 座，位置每局随机，每座都有面具店", "出生点随机：可能在城镇，也可能在野外，但不会离终幕剧场太近", "开局身边停着一辆夜行机车（按 F 或「上车」）：越骑越快，高速撞上树和石头会把它们撞碎，但你会被弹开并受伤；撞到敌人会把它撞飞并造成大量伤害", "每座剧场周围的景色跟着它的主题变：门口的积水、玫瑰、碎镜、蜡烛、羽毛、铁链、棋盘地砖，以及主题色的光柱和地灯", "终幕剧场里有四色追光、飘落的彩纸和变换的光晕，进去时的音乐也换了一首", "小地图收起时更小、只显示身边；点一下（或按 M）展开整张地图", "旋律精简为 60 个：普通 24、稀有 24、传说 12，其余的不再出现（已拿到的照常生效）"]},
  {name:'2.1',date:'2026-11-28',notes:["剧场改成室内宅邸：8 种以 Ave Mujica 歌曲为主题的风格（黒のバースデイ、天球のMúsica、Alter Ego、KiLLKiSS……），有房间、家具、吊灯和窗户的光", "剧场的舞台随时能上，直接打 Boss 救同伴；随时可以从入口撤退，进度保留；落幕后还能再进去收集", "剧场里多了能互动的东西：桌上的食物、讲述剧场故事的手稿、用近战敲会有动静的道具；大世界房屋里的家具也能敲", "新增个人等级（Lv 1–90），战斗、对话、事件和剧场都给经验，升级提高生命和伤害", "除专属技能外都变成传承技能，任何人偶都能带，登台前配置", "非专属技能重做：像专属技能一样只做一件事、持续 9 秒，强度对齐专属技能", "谱面倍率按判定累积；Amoris 和 Timoris 也有了专属 Fever 曲，从高潮开始", "同伴遇到密集弹幕会离开你身边，找掩体或躲开", "角色移动更快，配合跑步动作", "困难敌人数量 +25%、非常困难 +50%；所有战斗改为 2 波，终幕敌人减少", "选人界面和左上角状态栏重新设计；字体统一为思源宋体；旋律全部整理", "移除日语和英文，游戏只保留中文", "修复：剧场里的敌人打不到、剧场落幕后地形显示错乱、Fever 曲开头画面中断"]},
@@ -4760,14 +4763,102 @@ function buildW2Sprites(){const D=WD;
   D.eye(x,11,11.4,.8,'#c8203a',.3);D.eye(x,17,11.4,.8,'#c8203a',.3);D.E(x,14,14,.8,.8,'#c9a45c',0)});
 }
 function w2th(){return G.world===4?'m4':G.world===3?W3D[G.act-1].th:G.world===2&&G.w2order?W2[G.w2order[G.act-1]].th:null}
-function cutOpening(){const cx=VW/2,fy=VH*.76,TH=['悲伤','死亡','恐惧','爱','忘却'],row=o=>CHARS.slice(0,5).map((c,i)=>({k:'ch',id:c.id,x:cx+(i-2)*46,y:fy+(i%2)*6,face:i<2?1:i>2?-1:1,sc:1.25,...o}));return[
-  {d:3.4,bg:'void',fadeIn:1,music:'title',actors:[],sub:{text:'幕布的后面，有一个只属于人偶的世界。'}},
-  {d:3.6,bg:'void',actors:[{k:'mj',x:cx,y:VH*.82,sc:.42,alpha:0,a1:.45,dur:2.6}],sub:{text:'在那里，人偶戴着假面歌唱——为了不被遗忘，为了不被丢弃。'}},
-  ...CHARS.slice(0,5).map((c,i)=>({d:2.3,bg:'stage',z0:1.12,z1:1.22,actors:[{k:'ch',id:c.id,x:cx,y:fy,face:1,sc:1.6,alpha:0,a1:1,dur:.7}],sub:{who:`${c.name} · ${TH[i]}`,text:`「${c.motto}」`}})),
-  {d:3.6,bg:'stage',actors:row({alpha:0,a1:1,dur:1.2}),sub:{text:'五具人偶，五张假面。悲伤、死亡、恐惧、爱、忘却。'}},
-  {d:3.8,bg:'void',flash:.45,sfx:'boss',actors:[{k:'mj',f:1,x:cx,y:VH*.84,sc:.45,alpha:0,a1:1,dur:1.6}],sub:{who:'Mujica',text:'「Welcome to the world of Ave Mujica.」'}},
-  {d:4,bg:'stage',fadeOut:1,actors:[...row({}),{k:'curtain'}],sub:{text:'—— 假面回廊，开演 ——'}}]}
-function playOpening(){G.state='title';show(null);setTrack('title');playCut(cutOpening(),()=>toTitle())}
+/* =================================================================== 2.3.1 the opening: a 20-second gothic film
+   Plays after the tap-to-begin card, on its own full-resolution canvas over everything, cut to the menu song: a shaft of
+   light, a cathedral nave, five spotlit dolls, Mujica rising out of the dark, and the title on the song's first big hit
+   (16 s). It follows the song's own clock when the song plays; skippable (button, Esc / Enter / Space, any pad button). */
+const EPIC={on:0};
+const EPD={A:4.5,B:8.5,C:13.5,D:16,END:20.6};
+function epicPlay(done){
+  const el=$('epic'),cvs=$('epicCv'),sk=$('epicSkip');if(!el||!cvs){done&&done();return}
+  EPIC.on=1;el.hidden=false;el.classList.remove('out');sk.classList.remove('on');
+  const x=cvs.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v,sm=k=>{k=cl(k,0,1);return k*k*(3-2*k)},win=(t,a,b,f=.5)=>sm((t-a)/f)*sm((b-t)/f);
+  let W=0,H=0,dp=1;const fit=()=>{dp=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cvs.width=Math.round(W*dp);cvs.height=Math.round(H*dp)};fit();addEventListener('resize',fit);
+  const dust=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),z:R(.3,1),s:R(.4,1.6),p:R(0,6.3)}));
+  const embers=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:R(.03,.11),s:R(.6,2.2),p:R(0,6.3),c:Math.random()<.7?'#ff8a3a':'#ffd27a'}));
+  const DOLL=CHARS.slice(0,5),TH=['悲 伤','死 亡','恐 惧','爱','忘 却'];
+  const frameOf=(id,t)=>{const fr=ART.fr&&ART.fr[id];if(fr){const a=fr.idle||Object.values(fr)[0];if(a&&a.length)return a[Math.floor(t*5)%a.length]}const s=SPR['ch_'+id];return s&&s.f&&s.f[0]};
+  /* the clock: hold at 0 until the song starts (up to 1.5 s), then follow the song, else the wall clock */
+  try{setTrack('title')}catch(e){}
+  let t=0,lastNow=performance.now(),started=performance.now(),done1=0,hits={};
+  const songT=()=>MF&&MF.name==='title'&&MF.el&&!MF.el.paused&&MF.el.readyState>2&&MF.el.currentTime>0?MF.el.currentTime:null;
+  const hit=(k,at,fn)=>{if(!hits[k]&&t>=at){hits[k]=1;try{fn()}catch(e){}}};
+  const finish=()=>{if(done1)return;done1=1;EPIC.on=0;removeEventListener('resize',fit);removeEventListener('keydown',key,true);el.classList.add('out');setTimeout(()=>{el.hidden=true;x.clearRect(0,0,cvs.width,cvs.height)},700);done&&done()};
+  const key=e=>{if(!EPIC.on)return;if(['Escape','Enter',' '].includes(e.key)&&t>1){e.preventDefault();e.stopPropagation();finish()}};addEventListener('keydown',key,true);
+  sk.onclick=e=>{e.stopPropagation();if(t>.6)finish()};
+  /* -- drawing helpers */
+  const glowAt=(gx,gy,r,col,a)=>{const g=x.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;x.fillRect(gx-r,gy-r,r*2,r*2);x.globalAlpha=1};
+  const shaft=(sx,top,bot,w0,w1,col,a)=>{const g=x.createLinearGradient(0,top,0,bot);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.moveTo(sx-w0,top);x.lineTo(sx+w0,top);x.lineTo(sx+w1,bot);x.lineTo(sx-w1,bot);x.closePath();x.fill();x.globalAlpha=1};
+  const text=(s,tx,ty,font,col,a,ls=0,blur=0)=>{if(a<=.01)return;x.save();x.globalAlpha=a;x.font=font;x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;if(ls)x.letterSpacing=ls+'px';if(blur){x.shadowColor='rgba(0,0,0,.95)';x.shadowBlur=blur}x.fillText(s,tx,ty);x.restore()};
+  const U=()=>W/100; /* one unit = 1% of a 16:9 frame that fits the screen */
+  function shotA(){/* a single shaft of light and the dust in it */
+    const u=U(),k=sm(t/1.6),cx=W/2+Math.sin(t*.3)*u*.6;shaft(cx,-H*.1,H*1.05,u*5,u*17,'rgba(255,236,200,.55)',.75*k);
+    glowAt(cx,H*.86,u*26,'rgba(255,220,170,.22)',k);x.globalCompositeOperation='lighter';
+    for(const d of dust){const px=cx+(d.x-.5)*u*30*(.4+d.y*.6),py=((d.y+t*.018*d.z)%1)*H,inS=1-Math.abs(px-cx)/(u*(5+12*py/H));if(inS<=0)continue;x.globalAlpha=k*inS*(.35+.4*Math.sin(t*1.7+d.p)**2);x.fillStyle='#fff2d8';x.fillRect(px+Math.sin(t*.6+d.p)*u*.6,py,d.s*dp*.7,d.s*dp*.7)}
+    x.globalAlpha=1;x.globalCompositeOperation='source-over';
+    const ta=win(t,.9,EPD.A-.2,.7);text('PROLOGUS',W/2,H*.40,`600 ${u*1.35}px Cinzel,serif`,'#c9a45c',ta*.85,u*.9,8);
+    text('幕布之后，有一个只属于人偶的世界。',W/2,H*.48,`700 ${u*2.6}px "Noto Serif SC",serif`,'#efe4d2',ta,u*.35,14)}
+  function shotB(){/* the nave: pillars marching to a crimson rose window, candles on both sides, a slow push in */
+    const u=U(),lt=t-EPD.A,k=sm(lt/1.1),z=1+.16*sm(lt/(EPD.B-EPD.A)),vx=W/2,vy=H*.46;x.save();x.translate(vx,vy);x.scale(z,z);x.translate(-vx,-vy);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a0508');g.addColorStop(.55,'#140810');g.addColorStop(1,'#050204');x.fillStyle=g;x.fillRect(0,0,W,H);
+    /* the rose window */const rr=u*7.5,rx=vx,ry=vy-u*2.5,pul=.8+.2*Math.sin(lt*2.2);glowAt(rx,ry,rr*3.4,'rgba(170,20,40,.55)',k*pul);
+    x.save();x.globalAlpha=k;x.fillStyle='#3a0610';x.beginPath();x.arc(rx,ry,rr,0,TAU);x.fill();x.strokeStyle='rgba(255,170,120,.75)';x.lineWidth=u*.22;
+    for(let i=0;i<12;i++){const a=i/12*TAU+lt*.05;x.beginPath();x.moveTo(rx,ry);x.lineTo(rx+Math.cos(a)*rr,ry+Math.sin(a)*rr);x.stroke();x.beginPath();x.arc(rx+Math.cos(a)*rr*.62,ry+Math.sin(a)*rr*.62,rr*.22,0,TAU);x.stroke()}
+    x.beginPath();x.arc(rx,ry,rr,0,TAU);x.stroke();x.beginPath();x.arc(rx,ry,rr*.3,0,TAU);x.fillStyle=`rgba(255,120,90,${.55*pul})`;x.fill();x.restore();
+    /* rays from the window */x.globalCompositeOperation='lighter';for(let i=-3;i<=3;i++)shaft(rx+i*u*1.4,ry,H*1.1,u*.6,u*(7+Math.abs(i)*2),'rgba(200,40,60,.32)',k*.55*(1-Math.abs(i)*.12)*pul);x.globalCompositeOperation='source-over';
+    /* the floor: a chequer running to the vanishing point */const fy=vy+u*7;x.globalAlpha=k*.9;for(let r=0;r<14;r++){const a0=r/14,a1=(r+1)/14,y0=fy+(H-fy)*a0*a0,y1=fy+(H-fy)*a1*a1;for(let c=-9;c<9;c++){if((r+c)&1)continue;const w0=(y0-fy)*1.6,w1=(y1-fy)*1.6;x.fillStyle='rgba(60,30,40,.55)';x.beginPath();x.moveTo(vx+c/9*w0,y0);x.lineTo(vx+(c+1)/9*w0,y0);x.lineTo(vx+(c+1)/9*w1,y1);x.lineTo(vx+c/9*w1,y1);x.fill()}}x.globalAlpha=1;
+    /* pillars and arches, far to near */for(let i=6;i>=0;i--){const d=1/(1+i*.55),px=W*.5*d*.95,top=vy-u*26*d,bot=fy+(H-fy)*d*d*.9+u*2,w=u*2.6*d,shade=`rgb(${8+i*3},${4+i*2},${7+i*3})`;
+      for(const s of[-1,1]){const cx=vx+s*px;x.fillStyle=shade;x.fillRect(cx-w*.5,top,w,bot-top);
+        /* candles */const cy=bot-u*1.6*d,fl=.7+.3*Math.sin(lt*14+i*3+s);glowAt(cx-s*w*1.6,cy-u*1.2*d,u*4*d,'rgba(255,170,80,.6)',k*fl);x.globalAlpha=k;x.fillStyle='#e8dcc8';x.fillRect(cx-s*w*1.6-u*.18*d,cy-u*1.1*d,u*.36*d,u*1.1*d);x.fillStyle='#ffcf70';x.beginPath();x.ellipse(cx-s*w*1.6,cy-u*1.45*d,u*.2*d,u*.42*d*fl,0,0,TAU);x.fill();x.globalAlpha=1}}
+    x.restore();
+    const ta=win(t,EPD.A+.6,EPD.B-.15,.6);text('SANCTUARIUM',W/2,H*.75,`600 ${u*1.35}px Cinzel,serif`,'#c9a45c',ta*.85,u*.9,8);
+    text('她们戴着假面歌唱——为了不被遗忘，为了不被丢弃。',W/2,H*.81,`700 ${u*2.4}px "Noto Serif SC",serif`,'#efe4d2',ta,u*.3,14)}
+  function shotC(){/* five spotlights, one per beat, a doll in each */
+    const u=U(),lt=t-EPD.B,fy=H*.74;x.fillStyle='#050305';x.fillRect(0,0,W,H);
+    const fl=x.createLinearGradient(0,fy,0,H);fl.addColorStop(0,'#1c1014');fl.addColorStop(1,'#060304');x.fillStyle=fl;x.fillRect(0,fy,W,H-fy);x.fillStyle='rgba(201,164,92,.55)';x.fillRect(0,fy,W,Math.max(1,dp*.6));
+    const gap=Math.min(W*.17,u*17);for(let i=0;i<5;i++){const on=lt-i,a=sm(on/.22)*(1-.35*sm((on-1)/.6))+.35*sm((lt-4.3)/.3),px=W/2+(i-2)*gap,c=DOLL[i];if(on<0)continue;
+      x.globalCompositeOperation='lighter';shaft(px,-H*.05,fy+u*2,u*1.4,u*7,'rgba(255,240,215,.55)',a*.8);glowAt(px,fy,u*8,'rgba(255,235,200,.35)',a);glowAt(px,fy-u*9,u*10,c.col+'55',a*.6);x.globalCompositeOperation='source-over';
+      const f=frameOf(c.id,t);if(f){const sh=Math.min(H*.3,u*26),sw=sh*f.width/f.height;x.save();x.imageSmoothingEnabled=false;x.globalAlpha=sm(on/.3);x.drawImage(f,px-sw/2,fy-sh+u*.6,sw,sh);x.restore();
+        x.globalAlpha=sm(on/.3)*.5;x.fillStyle='#000';x.beginPath();x.ellipse(px,fy+u*.3,sw*.32,u*.7,0,0,TAU);x.fill();x.globalAlpha=1}
+      const na=sm((on-.08)/.3);text(c.name,px,fy+u*3.6,`${u*2.5}px UnifrakturMaguntia,serif`,c.col,na,0,10);text(TH[i],px,fy+u*6.6,`700 ${u*1.6}px "Noto Serif SC",serif`,'#e8dccc',na*.85,u*.5,8)}
+    const ta=win(t,EPD.B+.1,EPD.C-.1,.4);text('QUINQUE PERSONAE',W/2,H*.19,`600 ${u*1.35}px Cinzel,serif`,'#c9a45c',ta*.85,u*.9,8);
+    text('五具人偶，五张假面。',W/2,H*.25,`700 ${u*2.4}px "Noto Serif SC",serif`,'#efe4d2',ta,u*.35,14)}
+  function shotD(){/* the dark closes in; Mujica rises; the heart of the stage beats */
+    const u=U(),lt=t-EPD.C,dur=EPD.D-EPD.C;x.fillStyle='#030103';x.fillRect(0,0,W,H);
+    const beat=Math.max(0,...[0,.75,1.5,2.1].map(b=>{const d=lt-b;return d>=0&&d<.6?1-d/.6:0}));glowAt(W/2,H*.62,u*45,'rgba(150,10,30,.9)',.25+.55*beat);
+    const rise=sm(lt/2.2),mx=W/2,f=Math.min(W*.46,H*.95*1.33)/150,my=H*(1.16-.2*rise)+(Math.random()-.5)*u*.25*beat;
+    let drew=false;const sv=ctx;try{ctx=x;x.save();x.globalAlpha=rise;drew=mjRig(mx,my,f,t,{form:1,alpha:rise,hands:mjRest(mx,my,f,t),bf:[0,Math.floor(t*6)%4],broken:0})!==false;x.restore()}catch(e){drew=false}finally{ctx=sv}
+    if(!drew){/* a great mask, if the rig is not loaded */x.save();x.globalAlpha=rise;x.translate(mx,H*.6);x.fillStyle='#e8dcc8';x.beginPath();x.ellipse(0,0,u*11,u*14,0,0,TAU);x.fill();x.fillStyle='#120408';for(const s of[-1,1]){x.beginPath();x.ellipse(s*u*4.4,-u*2,u*2.6,u*1.3,s*.25,0,TAU);x.fill()}x.fillStyle='#9b1b30';x.beginPath();x.ellipse(0,u*6.5,u*2.2,u*.7,0,0,TAU);x.fill();x.restore()}
+    const ta=sm((lt-.4)/.8)*(1-sm((lt-(dur-.18))/.12)),s='Welcome to the world of',n=Math.floor(cl((lt-.4)/1.4,0,1)*s.length);
+    text(s.slice(0,n),W/2,H*.22,`${u*3}px UnifrakturMaguntia,serif`,'#c9a45c',ta,u*.2,12)}
+  function shotE(){/* the title, on the song's first great chord */
+    const u=U(),lt=t-EPD.D,k=sm(lt/.5);x.fillStyle='#050204';x.fillRect(0,0,W,H);
+    x.save();x.translate(W/2,H*.47);x.rotate(lt*.04);x.globalCompositeOperation='lighter';for(let i=0;i<18;i++){const a=i/18*TAU,l=Math.max(W,H)*.9;x.globalAlpha=k*(.10+.06*Math.sin(lt*2+i*1.7));x.fillStyle=i%3?'#c9a45c':'#9b1b30';x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a-.045)*l,Math.sin(a-.045)*l);x.lineTo(Math.cos(a+.045)*l,Math.sin(a+.045)*l);x.closePath();x.fill()}x.restore();
+    glowAt(W/2,H*.47,u*30,'rgba(155,27,48,.75)',k);x.globalCompositeOperation='lighter';
+    for(const e of embers){const py=H-((e.y+lt*e.v)%1)*H,px=e.x*W+Math.sin(lt*1.3+e.p)*u*1.5;x.globalAlpha=k*(.4+.4*Math.sin(lt*3+e.p)**2);x.fillStyle=e.c;x.fillRect(px,py,e.s*dp*.8,e.s*dp*.8)}x.globalAlpha=1;x.globalCompositeOperation='source-over';
+    const s=1.08-.08*sm(lt/2.4),la=sm(lt/.35);x.save();x.translate(W/2,H*.45);x.scale(s,s);
+    text('Welcome to the world of',0,-u*8.4,`${u*2.5}px UnifrakturMaguntia,serif`,'#c9a45c',la*.95,u*.2,10);
+    x.save();x.globalAlpha=la;x.font=`${u*11}px UnifrakturMaguntia,serif`;x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(155,27,48,.9)';x.shadowBlur=u*3;x.fillStyle='#000';x.fillText('Ave Mujica',u*.25,u*.6);x.shadowBlur=u*4;x.fillStyle='#f4ece0';x.fillText('Ave Mujica',0,0);x.restore();
+    text('假 面 回 廊',0,u*8.2,`900 ${u*2.7}px "Noto Serif SC",serif`,'#e8c8d0',sm((lt-.5)/.6),u*1.4,12);
+    text('LE CORRIDOR DES MASQUES',0,u*11.6,`600 ${u*1.15}px Cinzel,serif`,'#8d8497',sm((lt-1)/.6),u*1.1,6);x.restore();
+    const fa=1-sm(lt/.6);if(fa>0){x.globalAlpha=fa;x.fillStyle='#fff6e6';x.fillRect(0,0,W,H);x.globalAlpha=1}}
+  function frame(now){if(!EPIC.on)return;requestAnimationFrame(frame);const dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;
+    const st=songT();if(st!=null)t=st;else if(now-started>1500||!settings.music)t+=dt;
+    /* any pad button skips */try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(p=>p);if(gp&&t>1&&gp.buttons.some(b=>b&&b.pressed)){finish();return}}catch(e){}
+    if(t>1.2)sk.classList.add('on');
+    hit('b',EPD.A,()=>S.p('door'));for(let i=0;i<5;i++)hit('s'+i,EPD.B+i,()=>S.p('slam'));hit('d1',EPD.C+.75,()=>S.p('warn'));hit('d2',EPD.C+1.5,()=>S.p('warn'));hit('e',EPD.D,()=>S.p('boss'));
+    x.setTransform(dp,0,0,dp,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,W,H);
+    /* everything is framed 16:9 inside the screen (a portrait phone gets black above and below) */
+    const FW=W,FH=H,SW=Math.min(W,H*16/9),SH=SW*9/16,ox=(W-SW)/2,oy=(H-SH)/2;W=SW;H=SH;x.translate(ox,oy);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();
+    if(t<EPD.A)shotA();else if(t<EPD.B)shotB();else if(t<EPD.C)shotC();else if(t<EPD.D)shotD();else shotE();
+    /* cuts dip through black; the whole film fades in and out */const edge=[EPD.A,EPD.B,EPD.C].map(c=>1-sm(Math.abs(t-c)/.28)).reduce((a,b)=>Math.max(a,b),0),fin=1-sm(t/1),fout=sm((t-(EPD.END-1.1))/1.1);
+    const dark=Math.max(edge*.9,fin,fout);if(dark>0){x.globalAlpha=dark;x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=1}
+    /* vignette, grain and the letterbox */const vg=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.75)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+    x.globalAlpha=.06;for(let i=0;i<120;i++){x.fillStyle=Math.random()<.5?'#fff':'#000';x.fillRect(Math.random()*W,Math.random()*H,1.2,1.2)}x.globalAlpha=1;
+    const bar=Math.max(0,(H-W/2.35)/2)*sm(t/.8);x.fillStyle='#000';x.fillRect(0,0,W,bar);x.fillRect(0,H-bar,W,bar);x.restore();W=FW;H=FH;
+    if(t>=EPD.END)finish()}
+  requestAnimationFrame(frame)}
+function playOpening(){G.state='title';show(null);epicPlay(()=>toTitle())}
 /* =================================================================== first world: hi-res gothic models (replace the old pixel sprites; Mujica untouched) */
 function buildW1Sprites(){const D=WD,GD='#c9a45c',PO=['#fffaf2','#ece4d8','#b8a894'],WINE=['#9b1b30','#6e0f1e','#3a0810'];
  const porc=(x,cx,cy,rx,ry)=>D.E(x,cx,cy,rx,ry,D.rg(x,cx-rx*.35,cy-ry*.4,Math.max(rx,ry)*1.3,PO));
@@ -6977,7 +7068,7 @@ async function updCheck(manual){if(!updOn()){if(manual)toast('网页版总是最
     if(manual)updAsk();else{UPD.pending=1;updMaybeAsk()}}
   finally{UPD.checking=0}}
 const updNeed=()=>updOn()&&!!(UPD.m&&UPD.m.v>GAME_VER.v);
-const updCanAsk=()=>!UPD.busy&&!CUT.on&&modal.hidden&&(G.state==='title'||G.state==='select')&&(!$('actCard')||$('actCard').hidden)&&!(!$('gate').hidden);
+const updCanAsk=()=>!UPD.busy&&!CUT.on&&!EPIC.on&&modal.hidden&&(G.state==='title'||G.state==='select')&&(!$('actCard')||$('actCard').hidden)&&!(!$('gate').hidden);
 /* every update is required: once one is found, the prompt comes back on the title / select screen and cannot be closed */
 function updMaybeAsk(){if(updNeed()&&G.modalKind!=='upd'&&updCanAsk())updAsk()}
 function updBadge(){const b=$('updT');if(!b)return;const on=!!(UPD.m&&UPD.m.v>GAME_VER.v);b.hidden=!on;if(on)b.querySelector('small').textContent=`v${UPD.m.name} 必须更新`}
@@ -7000,7 +7091,9 @@ $('cut').addEventListener('click',()=>cutNext());$('cutSkip').addEventListener('
 addEventListener('pointerdown',()=>{if(!A.ctx||A.ctx.state!=='running')auInit()},true);addEventListener('keydown',()=>{if(!A.ctx||A.ctx.state!=='running')auInit()},true);
 function startGate(){let toT=location.hash==='#skip';try{if(sessionStorage.getItem('amj_toTitle')){sessionStorage.removeItem('amj_toTitle');toT=true}}catch(e){}
   const go=()=>{if(toT)toTitle();else playOpening()};try{auInit()}catch(e){}if(location.hash==='#skip'){go();return}
-  setTimeout(()=>{if(A.ctx&&A.ctx.state==='running'){go();return}const g=$('gate');g.hidden=false;let done=0;const f=()=>{if(done)return;done=1;auInit();g.classList.add('out');setTimeout(()=>{g.hidden=true},700);go()};
+  /* 2.3.1: the tap-to-begin card always comes first (it only showed when the browser blocked sound, so the APK and the
+     Windows build went straight into the opening); after an update reload it is only needed when sound is blocked */
+  setTimeout(()=>{if(toT&&A.ctx&&A.ctx.state==='running'){go();return}const g=$('gate');g.hidden=false;let done=0;const f=()=>{if(done)return;done=1;auInit();g.classList.add('out');setTimeout(()=>{g.hidden=true},700);go()};
     g.addEventListener('pointerdown',f);addEventListener('keydown',f,{once:true})},150)}
 function boot(){resize();buildSprites();buildW1Sprites();buildNCSprites();buildW2Sprites();try{regDoorPh()}catch(e){}try{M5.install()}catch(e){console.warn('m3',e)}try{buildDoorArt();charIcons()}catch(e){console.warn('gild',e)}setTimeout(()=>{try{embAtlas()}catch(e){console.warn('emblems',e)}try{UIX.cached()}catch(e){}},400);loadArt();buildTabs();selChar(0);startGate();setTimeout(()=>updCheck(false),6000);if(!isTouch){document.body.classList.add('pc');$('kbdHint').textContent='键鼠：WASD 移动 · 鼠标瞄准 · 左键 远程 · 右键 近战 · 空格 闪避 · Esc 暂停';kbGly();resize()}requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G.state==='play'&&!CUT.on&&modal.hidden&&$('actCard').hidden)showPause();if(A.ctx)A.ctx.suspend()}else if(A.ctx)A.ctx.resume()});
@@ -8104,8 +8197,8 @@ function owEpic(cam,t){const o=G.ow,K=owSkyK(),p=(o.clock%OWDAY)/OWDAY,sky=o.th.
   /* haze banks drifting low over the ground */
   ctx.globalCompositeOperation='source-over';for(let i=0;i<4;i++){const hx=cam.x+((i*311+t*(4+i*1.5))%(VW+400))-200,hy=cam.y+VH*(.25+.22*i)+Math.sin(t*.13+i)*20;ctx.globalAlpha=K.ha*(.7+.3*Math.sin(t*.3+i*2));ctx.drawImage(glow(K.haze),hx-160,hy-40,320,80)}
   /* light shafts from the sun (or moon) side, slowly breathing */
-  ctx.globalCompositeOperation='lighter';const S=shaftSpr(K.shaft),sunX=sky==='blue'||nf>.5?.2:sky==='blood'?.82:.12+.76*clamp(p/.5,0,1),ang=(.5-sunX)*.9;
-  for(let i=0;i<6;i++){const h=owHash(i,23),bx=cam.x+VW*(h*1.3-.15)+Math.sin(t*.05+i)*30,w=26+h*60,a=K.sa*(.55+.45*Math.sin(t*(.21+h*.2)+i*1.7));if(a<=.005)continue;ctx.globalAlpha=a;ctx.save();ctx.translate(bx,cam.y-30);ctx.rotate(ang);ctx.drawImage(S,-w/2,0,w,VH*1.6);ctx.restore()}
+  ctx.globalCompositeOperation='lighter';const SH=shaftSpr(K.shaft),sunX=sky==='blue'||nf>.5?.2:sky==='blood'?.82:.12+.76*clamp(p/.5,0,1),ang=(.5-sunX)*.9;
+  for(let i=0;i<6;i++){const h=owHash(i,23),bx=cam.x+VW*(h*1.3-.15)+Math.sin(t*.05+i)*30,w=26+h*60,a=K.sa*(.55+.45*Math.sin(t*(.21+h*.2)+i*1.7));if(a<=.005)continue;ctx.globalAlpha=a;ctx.save();ctx.translate(bx,cam.y-30);ctx.rotate(ang);ctx.drawImage(SH,-w/2,0,w,VH*1.6);ctx.restore()}
   /* dust motes caught in the light */
   for(let i=0;i<34;i++){const h=owHash(i,29),px=cam.x+((h*1733+t*(3+h*6))%(VW+20))-10,py=cam.y+((h*911+Math.sin(t*.4+i)*14+t*(1+h*2))%(VH+20))-10,tw=.5+.5*Math.sin(t*(1.5+h*2)+i);ctx.globalAlpha=(K.sa*4)*tw*.6;ctx.fillStyle=K.dust;ctx.fillRect(px,py,h<.3?1.4:.8,h<.3?1.4:.8)}
   /* bloom: soft halos around every light worth seeing */
