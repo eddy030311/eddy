@@ -8102,8 +8102,8 @@ function owEpic(cam,t){const o=G.ow,K=owSkyK(),p=(o.clock%OWDAY)/OWDAY,sky=o.th.
   /* haze banks drifting low over the ground */
   ctx.globalCompositeOperation='source-over';for(let i=0;i<4;i++){const hx=cam.x+((i*311+t*(4+i*1.5))%(VW+400))-200,hy=cam.y+VH*(.25+.22*i)+Math.sin(t*.13+i)*20;ctx.globalAlpha=K.ha*(.7+.3*Math.sin(t*.3+i*2));ctx.drawImage(glow(K.haze),hx-160,hy-40,320,80)}
   /* light shafts from the sun (or moon) side, slowly breathing */
-  ctx.globalCompositeOperation='lighter';const S=shaftSpr(K.shaft),sunX=sky==='blue'||nf>.5?.2:sky==='blood'?.82:.12+.76*clamp(p/.5,0,1),ang=(.5-sunX)*.9;
-  for(let i=0;i<6;i++){const h=owHash(i,23),bx=cam.x+VW*(h*1.3-.15)+Math.sin(t*.05+i)*30,w=26+h*60,a=K.sa*(.55+.45*Math.sin(t*(.21+h*.2)+i*1.7));if(a<=.005)continue;ctx.globalAlpha=a;ctx.save();ctx.translate(bx,cam.y-30);ctx.rotate(ang);ctx.drawImage(S,-w/2,0,w,VH*1.6);ctx.restore()}
+  ctx.globalCompositeOperation='lighter';const SH=shaftSpr(K.shaft),sunX=sky==='blue'||nf>.5?.2:sky==='blood'?.82:.12+.76*clamp(p/.5,0,1),ang=(.5-sunX)*.9;
+  for(let i=0;i<6;i++){const h=owHash(i,23),bx=cam.x+VW*(h*1.3-.15)+Math.sin(t*.05+i)*30,w=26+h*60,a=K.sa*(.55+.45*Math.sin(t*(.21+h*.2)+i*1.7));if(a<=.005)continue;ctx.globalAlpha=a;ctx.save();ctx.translate(bx,cam.y-30);ctx.rotate(ang);ctx.drawImage(SH,-w/2,0,w,VH*1.6);ctx.restore()}
   /* dust motes caught in the light */
   for(let i=0;i<34;i++){const h=owHash(i,29),px=cam.x+((h*1733+t*(3+h*6))%(VW+20))-10,py=cam.y+((h*911+Math.sin(t*.4+i)*14+t*(1+h*2))%(VH+20))-10,tw=.5+.5*Math.sin(t*(1.5+h*2)+i);ctx.globalAlpha=(K.sa*4)*tw*.6;ctx.fillStyle=K.dust;ctx.fillRect(px,py,h<.3?1.4:.8,h<.3?1.4:.8)}
   /* bloom: soft halos around every light worth seeing */

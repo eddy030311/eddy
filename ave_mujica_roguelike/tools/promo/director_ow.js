@@ -1,5 +1,6 @@
 // Runs inside the game page. A ~60s promo of the 2.x open world (first world), all real gameplay with caption overlays.
-// Record:  DIRECTOR=director_ow.js DIRFN=__directOW node tools/promo/rec.js <take dir>
+// Record:  DIRECTOR=director_ow.js DIRFN=__directOW node tools/promo/rec.js <take dir> 1280 720 nowarm
+//          (no warm-up pass: a second open-world run in the same page can leave the map canvas blank under swiftshader)
 // Build:   python3 tools/promo/build.py <take dir> dist/AveMujica_promo.mp4
 window.__directOW = async function () {
   const W = ms => new Promise(r => setTimeout(r, ms));
@@ -100,7 +101,8 @@ window.__directOW = async function () {
     mark('card'); black(true); await W(700);
     card('<b>一整片大地，五座剧场。</b><s>开 放 世 界 · 每 局 重 新 生 成</s><i>Le monde entier est une scène.</i>');
     await W(900); cutA();
-    auInit(); owStart(0);
+    /* the blue-night city: lit windows, a town full of people, and open country around it */
+    auInit(); OWLAST = 1; G.owTheme = window.__owTheme || 'night'; WORLD = 1; startRun(0, { ow: 1 });
     await until(() => { clean(); return G.ow && G.state === 'play' && !CUT.on && $('modal').hidden }, 90000, 200);
     await W(600); clean();
     /* start in front of a mask shop, in town, at midday */
