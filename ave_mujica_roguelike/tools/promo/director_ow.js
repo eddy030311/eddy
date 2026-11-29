@@ -120,6 +120,7 @@ window.__directOW = async function () {
     await W(1500); cutB(); await W(1300);
     /* ============ 3. walking through town ============ */
     mark('walk'); cardOff(); await W(200); black(false);
+    for (const e of G.en) if (!e.dead && (e.x - P.x) ** 2 + (e.y - P.y) ** 2 < 420 * 420) { e.dead = 1; e.hp = 0 }
     pilot.on = true; pilot.dir = route(420, false);
     await cap('Un monde ouvert', '开放世界', '四个地区 · 三座城镇 · 五座剧场散落在地图上'); await W(4300);
     /* ============ 4. the night rider ============ */
@@ -170,7 +171,10 @@ window.__directOW = async function () {
     mark('theatre'); black(true); await W(700); cutA(); closeModal(); pilot.modal = false; owLeaveHouse();
     await until(() => !G.owIn && G.state === 'play', 15000, 100); await W(600);
     P.x = th.x; P.y = th.y + 30; thEnter(th.k);
-    await until(() => { clean(); return G.owW && !CUT.on && $('modal').hidden && G.state === 'play' }, 30000, 150); await W(1200); cutB(); black(false);
+    await until(() => { clean(); return G.owW && !CUT.on && $('modal').hidden && G.state === 'play' }, 30000, 150);
+    /* coming in from the shop the theatre asks for the song that is already 'current' and so stays silent: start it again */
+    { const n = MUS.name || 'calm'; log.push(['thMusic', n, !!MUS.src, mfLive()]); if (!MUS.src && !mfLive()) { MUS.name = null; setTrack(n) } }
+    await until(() => MUS.src || mfLive(), 5000, 100); await W(1200); cutB(); black(false);
     pilot.on = true; pilot.dir = route(200, false);
     await cap(ACTS[th.k - 1].name, '五座剧场，任意顺序演出', '每一座都是一栋宅邸：战场、手稿、会动的机关'); await W(4300);
     /* ============ 11. the stage ============ */
