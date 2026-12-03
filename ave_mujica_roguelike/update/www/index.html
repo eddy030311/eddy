@@ -1056,7 +1056,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
 <script src="vendor/three.min.js"></script>
 <script src="vendor/v3_world_audio.js"></script>
 <script src="vendor/v3_combat_narrative.js"></script>
-<script>window.GAME_VER={"v": 60, "name": "3.0"};</script>
+<script>window.GAME_VER={"v": 61, "name": "3.0"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -2279,11 +2279,13 @@ function enterRoom(type,noCount){
     setTrack(null);{const bd=curBoss();if(!G.mkSt)renderTrack(bd.spr==='mujica'?'mj1':(bd.mus||'boss'),1)}startOts('boss');if(G.act<5&&G.world<2)G.cage={id:G.caps[G.act-1],x:96,y:TOP+86};
   }else{
     setTrack('calm');
-    if(type==='rest'){G.deco.push({k:'piano',x:RW/2,y:RH/2-30});startOts('rest')}
-    else if(type==='shop'){G.deco.push({k:'mannequin',x:RW/2,y:RH/2-30});startOts('shop')}
+    if(type==='rest'){G.deco.push({k:'piano',x:RW/2,y:RH/2-30});startOts('rest');
+      if((G.world||1)<2&&window.V3CombatNarrative){const me=window.V3CombatNarrative.MetaEndingManager;if(!me.state.pages[1]){me.state.readingPage1=true;me.state.stillTimer=0;window.V3CombatNarrative.NarrativeScriptManager.showSubtitle('残页 I《被划掉的悲叹》','红墨批注：「主角会冷漠地转身离开。」（原地静止 10 秒不动即可违背预言并收录）',4500)}if(G.act===5)me.talkToPrompter()}}
+    else if(type==='shop'){G.deco.push({k:'mannequin',x:RW/2,y:RH/2-30});startOts('shop');if((G.world||1)<2&&G.act===5&&window.V3CombatNarrative)window.V3CombatNarrative.MetaEndingManager.talkToPrompter()}
     else if(type==='treasure'){G.picks.push({k:'chest',x:RW/2,y:RH/2-20,t:0});startOts('treasure')}
-    else if(type==='event'){G.npc={x:RW/2,y:RH/2-6,ev:pickEvent(),talked:1};startOts('event')}
+    else if(type==='event'){G.npc={x:RW/2,y:RH/2-6,ev:pickEvent(),talked:1};startOts('event');if((G.world||1)<2&&G.act===5&&window.V3CombatNarrative)window.V3CombatNarrative.MetaEndingManager.talkToPrompter()}
   }
+  if((G.world||1)<2&&window.V3CombatNarrative){const me=window.V3CombatNarrative.MetaEndingManager;if(G.act>=2&&!me.state.pages[2]&&type==='combat')later(2.5,()=>me.collectPage(2));if(G.act>=4&&!me.state.pages[3])later(1.8,()=>me.collectPage(3))}
   allyRefresh(false);placeAllies();updStage();later(.35,showSection);if(typeof runSave==='function')later(.1,()=>runSave('room'));
 }
 function genWave(budget,elite){elite=false;const pool=ACTS[G.act-1].pool,w=[];if(elite){w.push({t:pick(G.act>=3?['knight','mask','rose']:['mari','mask','rose']),elite:true});budget-=4}
@@ -2301,7 +2303,13 @@ function makeEnemy0(t,x,y,elite){const d=EN[t],hm=EHP()*((G.diff&&DF().ehp)||1)*
   G.en.push(e);return e}
 function curBoss(){if(G.world>=2)return G.act===5?W2FINAL:BOSSES[G.act-1];return G.act===5&&G.route==='b'?BOSSB:BOSSES[G.act-1]}
 function spawnBoss(ov){const b=ov||curBoss();cdxBoss(b,'boss');const hm=STORYK()*(G.act===5?.75:1)*((G.diff&&DF().ehp)||1)*1.2*EHP();
-  if(!ov&&G.act===5&&G.route!=='b'&&G.world<2)return spawnMK(hm);
+  if(!ov&&G.act===5&&G.route!=='b'&&G.world<2){
+    if(window.V3CombatNarrative){
+      if(window.V3CombatNarrative.MetaEndingManager.canTriggerWriterBoss())return window.V3CombatNarrative.MetaEndingManager.triggerRebellionAndSpawnWriter();
+      window.V3CombatNarrative.NarrativeScriptManager.playSequence(window.V3CombatNarrative.NarrativeScriptManager.FINAL_BOSS_INTRO);
+    }
+    return spawnMK(hm);
+  }
   const e={t:'boss',phase:1,boss:b,x:RW/2,y:TOP+70,r:b.r,hp:b.hp*hm,mhp:b.hp*hm,spd:b.spd,dmg:15*EDM(),elite:false,d:{spr:b.spr,h:b.h,float:b.float},st:'idle',stT:1.5,fl:0,kx:0,ky:0,stun:0,an:0,face:1,hitCd:new Map(),sc:1,pi:0,intro:1.6};
   if(b.spr==='blank'){e.sc=1.3;e.y=TOP+92;e.r=20}
   if(b.spr==='audience'){e.sc=1.5;e.y=TOP+86;e.r=26}
@@ -2911,7 +2919,7 @@ function dodgeJudge(){const b=beatNow(),f=b-Math.floor(b),o=Math.min(f,1-f),w=jW
   if(!th)for(const e of G.en){if(!e.dead&&!(e.intro>0)&&d2(e,P)<(e.r+P.r+16)**2){th=true;break}}
   if(!th)return;
   G.jNB.d=nb;G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc.P++;G.pdN=(G.pdN||0)+1;comboUp();G.lastJ={k:'P',mul:1.5,t:G.time};pfExtra();if(G.mods.echoBeat)G.autoP=1;
-  P.inv=Math.max(P.inv,.6);G.slowT=.4;G.beatGlow=1;feverAdd(8);perfPassive('d');
+  P.inv=Math.max(P.inv,.6);G.slowT=.4;G.beatGlow=1;feverAdd(8);perfPassive('d');if(window.V3CombatNarrative)window.V3CombatNarrative.BackstageAuraSystem.onPerfectDodge();
   for(const q of G.eb)if(!q.dead&&(q.x-px)**2+(q.y-py)**2<36*36){q.dead=1;burst(q.x,q.y,3,['#ffe07a','#fff'],30,.3)}
   const pw=(G.mods.melee+G.mods.ranged)/2;later(.1,()=>aoe(P.x,P.y-6,48,16*pw,'#ffe07a',{kb:140}));
   G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:54,t:0,d:.35,col:'#ffe07a'});S.p('deflect');S.p('crit');
@@ -4096,7 +4104,7 @@ const BOSSEND=['伯爵的烛台一盏接一盏灭了。最后一缕烟往上飘�
   '荆棘一根根松开，底下是一朵早就枯了的玫瑰。守了这么久，守的就是这个。'];
 const rsGot=act=>new Set([...owDoneL().filter(q=>q<5),act]).size;
 function cutRescue(act,cap){const me=ch().id,b=BOSSES[act-1],cx=VW/2,fy=VH*.74,mq=MAINQ[act-1],lines=mq.after.split('\n'),bd=cap&&BONDS[cap],sh=[
-  {d:3.4,bg:'room',fadeIn:1,shake:1.2,init:()=>cutBurst(cx,fy-36,50,['#fff',GOLD,'#e0283c'],100),actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:b.spr.startsWith('w2b')?1.45:2.2,a1:0,sink:14,shake:1}],sub:{who:b.name,text:lines[0]}},
+  {d:3.4,bg:'room',fadeIn:1,shake:1.2,init:()=>{cutBurst(cx,fy-36,50,['#fff',GOLD,'#e0283c'],100);if((G.world||1)<2&&cap&&window.V3CombatNarrative){const rd=window.V3CombatNarrative.NarrativeScriptManager.RESCUE_DIALOGUE[bid(me)];if(rd&&rd[cap])window.V3CombatNarrative.NarrativeScriptManager.playSequence(rd[cap])}},actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:b.spr.startsWith('w2b')?1.45:2.2,a1:0,sink:14,shake:1}],sub:{who:b.name,text:lines[0]}},
   {d:3.6,bg:'void',flash:.5,sfx:'shbreak',init:()=>{for(let i=0;i<60;i++)CUT.parts.push({x:cx+rnd(-50,50),y:fy-30+rnd(-30,20),vx:rnd(-40,40),vy:rnd(-50,10),life:rnd(1.5,3),max:3,col:pick([GOLD,'#fff','#e0283c']),sz:2,g:20})},actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:2.2,alpha:.7,a1:0,dur:2.4}],sub:{who:inTh()?`${ACTS[act-1].name} · 终`:G.world===2?`第${CN[act-1]}章 · 终`:`第${CN[act-1]}乐章 · 终`,text:BOSSEND[act-1]}}];
   if(cap){sh.push({d:3.4,bg:'room',z0:1.05,z1:1.2,actors:[{k:'cage',id:cap,x:cx,y:fy,sc:1.9,breakAt:1.4}],sub:{text:lines[1]&&!/「/.test(lines[1])?lines[1]:'笼门应声而开。'}},
     {d:3.6,bg:'room',actors:[{k:'ch',id:me,x:cx-70,y:fy,face:1,sc:1.5},{k:'ch',id:cap,x:cx+90,x1:cx+40,y:fy,face:-1,anim:'run',animEnd:'idle',sc:1.5,dur:1.6}],sub:{who:cname(cap),text:RESCUE[cap]}},
@@ -8152,7 +8160,7 @@ function owBegin(res){const th=OWTH[res?res.ow.th:G.owTheme]||OWTH.forest;if(res
   if(res){runRestoreG(res);if(!res.G.owDone)G.owDone=null;owDoneL();G.owNext=G.owDone.length+1;G.act=Math.min(5,G.owNext);G.room=0;owRestore(res.ow);allyRestore(res.allies)}else{const W=owGen(th);Object.assign(G.ow,W);G.ow.walk=0;for(const t of G.ow.g)if(!OWSOLID[t])G.ow.walk++;G.ow.walk++}
   if(!res){const q=owSpawnPoint(G.ow);P.x=q.x;P.y=q.y;stats();P.sh=P.shMax;owVehInit(G.ow)}P.ride=0;P.vx=P.vy=0;P.inv=1;
   if(!res){owPopulate();owCaches()}owTheatres();if(!res)for(let k=1;k<=5;k++)owGuards(k);G.bg=owPaint();owFogInit();const m=$('owMap');if(m)m.hidden=false;$('game').classList.add('ow');
-  if(window.V3WorldAudio){window.V3WorldAudio.OverworldAudioManager.init();G.v3Assign=window.V3WorldAudio.TheaterAssignmentManager.assignForStarter(ch().id);const imp=window.V3CombatNarrative&&window.V3CombatNarrative.MASK_ENHANCEMENTS.find(e=>e.id===G.v3Assign.starterImprintId);if(imp&&!res){imp.a(G.mods,P);G.ups[imp.id]=1}}
+  if(window.V3WorldAudio){window.V3WorldAudio.OverworldAudioManager.init();G.v3Assign=window.V3WorldAudio.TheaterAssignmentManager.assignForStarter(ch().id);if(!res&&G.v3Assign){G.caps=[1,2,3,4].map(k=>G.v3Assign.assignment[k]);if(G.v3Assign.dolorisAffix)later(4,()=>toast(G.v3Assign.dolorisAffix))}const imp=window.V3CombatNarrative&&window.V3CombatNarrative.MASK_ENHANCEMENTS.find(e=>e.id===G.v3Assign.starterImprintId);if(imp&&!res){imp.a(G.mods,P);G.ups[imp.id]=1}}
   if(window.V3CombatNarrative&&!res){window.V3CombatNarrative.BackstageAuraSystem.resetTheater();window.V3CombatNarrative.MetaEndingManager.reset();const mono=window.V3CombatNarrative.NarrativeScriptManager.PROLOGUE_MONOLOGUE[bid(ch().id)];if(mono)later(1.2,()=>window.V3CombatNarrative.NarrativeScriptManager.showSubtitle(ch().name,mono,4200))}
   setTrack('calm');if(window.V3WorldAudio&&(G.world||1)<2&&!G.owArena){stopMus();window.V3WorldAudio.OverworldAudioManager.active=true;window.V3WorldAudio.OverworldAudioManager.init()}updStage();$('hud').hidden=false;
   if(res){if(res.th){owEnterTheatre(res.th,res);return}if(res.thMap){try{thBuild(res.thMap.k,thSt(res.thMap.k),{tpx:res.thMap.px,tpy:res.thMap.py})}catch(e){console.warn('theatre resume',e);if(G.owW)thRestoreWorld(true)}later(.6,()=>toast('继续 · '+ACTS[res.thMap.k-1].name));return}owPlaceAllies();later(.6,()=>toast('继续漫游 · '+th.name));return}
