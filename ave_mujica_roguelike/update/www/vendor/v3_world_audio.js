@@ -147,15 +147,37 @@
       for (let i = 0; i < len; i++) {
         const t = i / sr;
         const bar = Math.floor(t / (beatSec * 4)) % 4;
+        const beatIdx = Math.floor(t / beatSec) % 16;
         const beatPhase = (t % beatSec) / beatSec;
         const f = chord[bar];
-        // 柔和低音铺底 + 轻微钟琴/管风琴泛音
-        const pad = Math.sin(2 * Math.PI * f * t) * 0.10 +
-                    Math.sin(2 * Math.PI * (f * 1.5) * t) * (isGothic ? 0.05 : 0.025);
-        const pulse = Math.exp(-beatPhase * 6) * Math.sin(2 * Math.PI * (f * 2) * t) * 0.04;
-        // 保证首尾采样平滑衔接
+        let sig = 0;
+        if (key === 'zone1_city') {
+          // 暮色现代都市：温暖电钢与低音脉冲
+          sig = Math.sin(2 * Math.PI * f * t) * 0.14 +
+                Math.sin(2 * Math.PI * (f * 2) * t) * Math.exp(-beatPhase * 4) * 0.08;
+        } else if (key === 'zone2_border') {
+          // 现实剥落边界：微失谐八音盒与弦乐
+          const arp = f * (beatIdx % 2 === 0 ? 2 : 3);
+          sig = Math.sin(2 * Math.PI * f * t) * 0.10 +
+                Math.sin(2 * Math.PI * arp * t) * Math.exp(-beatPhase * 6) * 0.09;
+        } else if (key === 'zone3_gothic') {
+          // 内环哥德箱庭：管风琴五度叠置
+          sig = (Math.sin(2 * Math.PI * f * t) + 0.5 * Math.sin(2 * Math.PI * f * 1.5 * t) + 0.35 * Math.sin(2 * Math.PI * f * 2 * t)) * 0.09;
+        } else if (key === 'theater_nw') {
+          // 枯萎温室：玻璃琴清冷泛音
+          sig = Math.sin(2 * Math.PI * f * 3 * t) * Math.exp(-beatPhase * 5) * 0.11 + Math.sin(2 * Math.PI * f * t) * 0.08;
+        } else if (key === 'theater_ne') {
+          // 停摆站台：钟楼机械报时铃
+          sig = (Math.sin(2 * Math.PI * f * 2 * t) + Math.sin(2 * Math.PI * f * 4.02 * t) * 0.4) * Math.exp(-beatPhase * 7) * 0.11;
+        } else if (key === 'theater_sw') {
+          // 破碎镜廊：华尔兹弦乐共鸣
+          sig = Math.sin(2 * Math.PI * f * 1.5 * t) * (0.08 + 0.05 * Math.sin(t * 4)) + Math.sin(2 * Math.PI * f * t) * 0.09;
+        } else {
+          // 暮色天台：宏伟管风琴低鸣
+          sig = (Math.sin(2 * Math.PI * f * 0.5 * t) + 0.6 * Math.sin(2 * Math.PI * f * t) + 0.4 * Math.sin(2 * Math.PI * f * 2 * t)) * 0.10;
+        }
         const edge = Math.min(1, i / 400, (len - 1 - i) / 400);
-        ch[i] = (pad + pulse) * edge;
+        ch[i] = Math.max(-0.9, Math.min(0.9, sig * edge));
       }
       return buf;
     }
