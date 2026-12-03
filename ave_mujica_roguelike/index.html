@@ -7556,7 +7556,16 @@ function owGen(th,opt){const mini=!!(opt&&opt.stage);const g=new Uint8Array(OWW*
       if(!area(x0-1,y0-1,w+2,h+4,(t,i)=>t===TL.GR&&!res[i]))return null;if(thSites.some(s=>Math.hypot(s.x-cx,s.y-dy)<(strict?18:12)))return null;
       if(th.settle==='town'&&Math.abs(cx-P0.town.x)<=24&&Math.abs(dy-P0.town.y)<=18)return null;if([P0.town,P0.grove,P0.shrine].some(p=>Math.hypot(p.x-cx,p.y-dy)<10))return null;
       if(Math.hypot(a.x-cx,a.y-dy)<(k===5?diag*(strict?.5:.38):14))return null;return{k,x:cx,y:dy,w,h,x0,y0}};
-    for(const k of(mini?[5]:[5,1,2,3,4])){const big=k===5,w=big?7:5,h=big?4:3;let best=null;for(let t=0;t<4000&&!best;t++)best=site(rint(6,OWW-7),rint(8,OWH-6),w,h,k,t<2500);
+    for(const k of(mini?[5]:[5,1,2,3,4])){const big=k===5,w=big?7:5,h=big?4:3;let best=null;
+      if(!mini){
+        const QPOS={5:[.5,.5],1:[.264,.264],2:[.736,.264],3:[.264,.736],4:[.736,.736]}[k];
+        if(QPOS){
+          const qx=clamp(Math.round(OWW*QPOS[0]),8,OWW-9),qy=clamp(Math.round(OWH*QPOS[1]),10,OWH-8);
+          best={k,x:qx,y:qy,w,h,x0:qx-(w>>1),y0:qy-h};
+          disc(qx,qy-1,5,(x,y)=>{const i=I(x,y);if(g[i]===TL.WA)g[i]=TL.BR;else g[i]=TL.GR;res[i]=0});
+        }
+      }
+      for(let t=0;t<4000&&!best;t++)best=site(rint(6,OWW-7),rint(8,OWH-6),w,h,k,t<2500);
       if(!best){for(let t=0;t<400&&!best;t++){const cx=rint(8,OWW-9),dy=rint(10,OWH-8);if(Math.hypot(a.x-cx,a.y-dy)<(k===5?diag*.38:14)||thSites.some(s=>Math.hypot(s.x-cx,s.y-dy)<12))continue;best={k,x:cx,y:dy,w,h,x0:cx-(w>>1),y0:dy-h};disc(cx,dy-1,4.5,(x,y)=>{const i=I(x,y);if(g[i]===TL.WA)g[i]=TL.BR;else g[i]=TL.GR;res[i]=0})}}
       fillA(best.x0,best.y0,w,h,TL.HS);for(let y=best.y;y<best.y+2;y++)for(let x=best.x-2;x<=best.x+2;x++)if(inb(x,y)){g[I(x,y)]=TL.PL;res[I(x,y)]=1}
       for(let y=best.y0-2;y<best.y+3;y++)for(let x=best.x0-2;x<best.x0+w+2;x++)if(inb(x,y))res[I(x,y)]=1;
@@ -7807,6 +7816,22 @@ function owGround(o){const th=o.th,P=th.pal||OWTH.forest.pal,W=RW,H=RH,N=owNoise
           const v=.84+nA*.3+(nB-.5)*.1;r*=v;gg*=v;bb*=v;if(h<.06){r*=.86;gg*=.86;bb*=.86}else if(h>.975){r*=1.08;gg*=1.1;bb*=1.04}
           if(w>.4){if(!th.sea&&w>.455){const pv=.9+nB*.2;r=cBank[0]*pv;gg=cBank[1]*pv;bb=cBank[2]*pv;if(h>.9){r+=34;gg+=32;bb+=28}cls[p]=7}else{r*=.84;gg*=.86;bb*=.9}}
           if(ro>=0x55){r=r*.75+cDirt[0]*.25;gg=gg*.75+cDirt[1]*.25;bb=bb*.75+cDirt[2]*.25}
+          /* v3.0 三层向心无缝异变地面（外环柏油都市 → 中环裂纹青石板 → 内环鎏金黑曜石拼花） */
+          if(!o.indoor&&(G.world||1)<2&&OWW>=140){
+            const r72=Math.hypot((px/W-.5)*7200,(py/H-.5)*7200);
+            if(r72>=2700){
+              const asp=26+nA*10+(h-.5)*8;r=r*.25+asp*.75;gg=gg*.25+(asp+4)*.75;bb=bb*.25+(asp+14)*.75;
+              if((px%18<4)&&(py%96>88)){r=195;gg=202;bb=215} /* 磨损斑马线 */
+              if(nA>.76&&nB>.62){r=r*.5+45;gg=gg*.5+35;bb=bb*.5+65} /* 积水倒影 */
+            }else if(r72>=1500){
+              const mixK=clamp((2700-r72)/1200,0,1),crk=nA>.56+(1-mixK)*.18;
+              if(crk){const row=Math.floor(py/6),off=(row%2)*6,lx3=(px+off)%12,ly3=py%6;if(lx3===0||ly3===0){r=20;gg=16;bb=26}else{r=44+nB*14;gg=40+nB*12;bb=58+nB*16}}
+              else{const asp=22+nA*8;r=r*.2+asp*.8;gg=gg*.2+(asp+2)*.8;bb=bb*.2+(asp+12)*.8}
+            }else{
+              const gx=px%16,gy=py%16,goldLine=(gx===0||gy===0||(Math.abs(gx-8)+Math.abs(gy-8)===7));
+              if(goldLine){r=168;gg=136;bb=44}else{r=12+nB*8;gg=10+nB*6;bb=18+nB*10}
+            }
+          }
           put(p,r,gg,bb)}}}}
   const gc=mk(W,H);gc.getContext('2d').putImageData(out,0,0);return{gc,cls}}
 
@@ -8112,7 +8137,7 @@ function owAtmosOver(cam,t){const o=G.ow,nf=owNight(),p=(o.clock%OWDAY)/OWDAY,gk
 /* ------------------------------------------------------------------ start / reset */
 let OWLAST=0;
 function owFreeMap(o){const kill=c=>{if(c&&c.width){c.width=1;c.height=1}};if(G.bg&&G.bg.bgS)kill(G.bg);if(o){kill(o.gc);o.gc=null;kill(o.fog);if(o.save)kill(o.save.bg)}for(const k in OWSPR)if(k.startsWith('house:')){kill(OWSPR[k].c);delete OWSPR[k]}}
-function owReset(){P.swim=false;P.ride=0;G.zoom=1;camZoom();{const hb=$('hotbar');if(hb)hb.hidden=true}itReset();{const rb=$('rideBtn');if(rb)rb.hidden=true}IA.c=IA.n=null;G.owIn=null;G.owW=null;if(G.ow)owFreeMap(G.ow);$('game').classList.remove('ow');try{curtain(0,1);$('owBan').hidden=true}catch(e){}if(G.ow||G.owArena){G.ow=null;G.owArena=0;RW=512;RH=288;const m=$('owMap');if(m)m.hidden=true}}
+function owReset(){P.swim=false;P.ride=0;G.zoom=1;camZoom();if(window.V3WorldAudio){window.V3WorldAudio.OverworldAudioManager.active=false;window.V3WorldAudio.OverworldAudioManager.fadeOutAll(0.4)}{const hb=$('hotbar');if(hb)hb.hidden=true}itReset();{const rb=$('rideBtn');if(rb)rb.hidden=true}IA.c=IA.n=null;G.owIn=null;G.owW=null;if(G.ow)owFreeMap(G.ow);$('game').classList.remove('ow');try{curtain(0,1);$('owBan').hidden=true}catch(e){}if(G.ow||G.owArena){G.ow=null;G.owArena=0;RW=512;RH=288;const m=$('owMap');if(m)m.hidden=true}}
 function owStart(i){OWLAST=1;const ks=Object.keys(OWTH),last=store.get('amj_owlast','');let th=pick(ks);if(th===last&&ks.length>1)th=pick(ks.filter(k=>k!==last));store.set('amj_owlast',th);G.owTheme=th;WORLD=1;startRun(i,{ow:1})}
 /* 2.2: you start somewhere new each time: in one of the towns or out in the wild, never near the last theatre */
 function owSpawnPoint(o){const L=(o.P0.th||[]).find(s=>s.k===5)||o.P0.lair,diag=Math.hypot(OWW,OWH),far=p=>Math.hypot(p.x/OWT-L.x,p.y/OWT-L.y)>diag*.38&&!(o.P0.th||[]).some(s=>Math.hypot(p.x/OWT-s.x,p.y/OWT-s.y)<10);
@@ -8127,7 +8152,7 @@ function owBegin(res){const th=OWTH[res?res.ow.th:G.owTheme]||OWTH.forest;if(res
   if(!res){owPopulate();owCaches()}owTheatres();if(!res)for(let k=1;k<=5;k++)owGuards(k);G.bg=owPaint();owFogInit();const m=$('owMap');if(m)m.hidden=false;$('game').classList.add('ow');
   if(window.V3WorldAudio){window.V3WorldAudio.OverworldAudioManager.init();G.v3Assign=window.V3WorldAudio.TheaterAssignmentManager.assignForStarter(ch().id);const imp=window.V3CombatNarrative&&window.V3CombatNarrative.MASK_ENHANCEMENTS.find(e=>e.id===G.v3Assign.starterImprintId);if(imp&&!res){imp.a(G.mods,P);G.ups[imp.id]=1}}
   if(window.V3CombatNarrative&&!res){window.V3CombatNarrative.BackstageAuraSystem.resetTheater();window.V3CombatNarrative.MetaEndingManager.reset();const mono=window.V3CombatNarrative.NarrativeScriptManager.PROLOGUE_MONOLOGUE[bid(ch().id)];if(mono)later(1.2,()=>window.V3CombatNarrative.NarrativeScriptManager.showSubtitle(ch().name,mono,4200))}
-  setTrack('calm');updStage();$('hud').hidden=false;
+  setTrack('calm');if(window.V3WorldAudio&&(G.world||1)<2&&!G.owArena){stopMus();window.V3WorldAudio.OverworldAudioManager.active=true;window.V3WorldAudio.OverworldAudioManager.init()}updStage();$('hud').hidden=false;
   if(res){if(res.th){owEnterTheatre(res.th,res);return}if(res.thMap){try{thBuild(res.thMap.k,thSt(res.thMap.k),{tpx:res.thMap.px,tpy:res.thMap.py})}catch(e){console.warn('theatre resume',e);if(G.owW)thRestoreWorld(true)}later(.6,()=>toast('继续 · '+ACTS[res.thMap.k-1].name));return}owPlaceAllies();later(.6,()=>toast('继续漫游 · '+th.name));return}
   playCut(cutPrologue(),()=>{later(.4,()=>toast(th.name+' · '+th.fr));later(2.8,()=>toast('五座剧场散落在这片土地上，地图上不会标出来——要自己去找。'));later(6.2,()=>toast('上空有光柱的就是剧场；亮着红光的那座是终幕，按什么顺序演都可以。'));later(9.6,()=>toast('剧场里关着同伴，救出的人越多，终幕越好打。路上遇到的人，也许知道剧场在哪。'));if(G.rareGot)later(13,()=>toast('试音 · 获得「'+G.rareGot+'」'))});
   if(OWS.runs===0)later(10,()=>toast('提示：攻击会发出声音，附近的怪物会过来查看。'));later(16,()=>toast('身边停着一辆夜行机车：按 F（或右下的「上车」）骑上它。地图很大，骑车快得多。'))}
@@ -8508,7 +8533,7 @@ function owUpdate0(dt){const o=G.ow;if(!o)return;if(!G.owArena)owSwimTick(dt);el
   if(G.owArena){o.clock+=dt;if(!G.owTh&&G.boss&&G.boss.dead&&!o.won){o.won=1;later(2.2,()=>owVictory())}return}owAllyLeash();
   o.clock+=dt;o.fogT-=dt;if(o.fogT<=0){o.fogT=.15;owFogTick()}o.mapT-=dt;if(o.mapT<=0){o.mapT=.3;owMapTick();owqTick()}
   {const mm=$('owMap');if(mm)mm.classList.toggle('fight',modal.hidden===false&&G.modalKind==='chart')}
-  const eng=owEngaged();if(eng){o.engT=G.time;if(!o.inFight){o.inFight=1;setTrack('battle')}}else if(o.inFight&&G.time-o.engT>2.5){o.inFight=0;shRestore();if(G.mods.owRest){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.06*G.mods.owRest);S.p('heal')}setTrack(o.isTh===5?'audience':'calm')}
+  const eng=owEngaged();if(eng){o.engT=G.time;if(!o.inFight){o.inFight=1;if(!window.V3WorldAudio||!window.V3WorldAudio.OverworldAudioManager.active)setTrack('battle')}}else if(o.inFight&&G.time-o.engT>2.5){o.inFight=0;shRestore();if(G.mods.owRest){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.06*G.mods.owRest);S.p('heal')}if(!window.V3WorldAudio||!window.V3WorldAudio.OverworldAudioManager.active)setTrack(o.isTh===5?'audience':'calm')}
   owUpdNpcs(dt);owCacheTick(dt);if(o.eng)owCloneTick();
   G.owTune=0;const mus=o.npcs.find(n=>n.id==='musician');if(mus&&o.mem.tune&&owNight()<.5&&d2(mus,P)<(o.mem.tune>=1?999999:110*110))G.owTune=1;
   for(const it of o.I){if(it.done&&!it.fight&&it.kind!=='theatre')continue;const dd=d2(it,P);if(dd>48*48&&!it.skip)it.arm=1;if(it.skip&&dd>60*60){it.skip=0;it.arm=1}
@@ -9667,7 +9692,7 @@ function owTheatreTalk(it){if(it.stage){thStageTalk(it);return}const k=it.k,nm=A
     ({fire:'门缝里透出烛光，还有一股蜡油烧焦的味道。',air:'台阶上落满了黑色的羽毛。门里传来很轻的脚步声。',water:'门缝里渗出水来，冰凉的，带一点咸味。',earth:'门框上缠着玫瑰，刺是新长的。门里很安静，安静得不对劲。'}[ACTS[k-1].sym]||'门口的海报被雨打湿了一半。门里有人在调弦，调了一遍又一遍。')+(G.caps&&G.caps[k-1]?`<br><span style="color:#d8c8c0">听说 ${cname(G.caps[k-1])} 被关在里面。</span>`:'');
   owTalkModal({name:nm,talkN:0},line,[{ic:'⚔',r:2,t:'走进剧场',d:(G.ow.thm&&G.ow.thm[k]&&G.ow.thm[k].seen?'回到上次离开的地方 · ':'')+'里面是一座宅邸，舞台在最深处。打不过可以从入口撤出来，进度会保留',fn:()=>thEnter(k)},{ic:'…',t:'还没准备好',d:'先去别处转转',fn:()=>{}}])}
 function owEnterTheatre(k,res){const o=G.ow;if(!o)return;
-  if(window.V3WorldAudio)window.V3WorldAudio.OverworldAudioManager.fadeOutAll(0.8);
+  if(window.V3WorldAudio){window.V3WorldAudio.OverworldAudioManager.active=false;window.V3WorldAudio.OverworldAudioManager.fadeOutAll(0.8)}
   const go=()=>{o.save={en:G.en,picks:G.picks,bg:G.bg,px:P.x,py:P.y};G.en=[];G.picks=[];G.eb=[];G.pb=[];G.fx=[];G.zones=[];G.obs=[];G.doors=[];G.owArena=1;G.owTh=k;RW=512;RH=288;G.owTune=0;
     $('owMap').hidden=true;$('game').classList.remove('ow');o.inFight=0;feverCashOut();G.act=k;G.cleared=false;P.vx=P.vy=0;
     if(res){G.room=res.G.room;G.type=res.type;G.state='play';enterRoom(res.type==='next'?'combat':res.type,true);later(.6,()=>toast(`继续演出 · ${ACTS[k-1].name}`));return}
@@ -9685,7 +9710,7 @@ function owLeaveTheatre(){const o=G.ow,k=G.owTh,s=o.save||{};lvGain(80);
   try{setField(null)}catch(e){}$('bossBar').hidden=true;RW=OWW*OWT;RH=OWH*OWT;G.owArena=0;G.owTh=0;o.save=null;G.type='ow';G.cleared=false;G.room=0;
   const D=owDoneL();if(!D.includes(k))D.push(k);G.owNext=D.length+1;G.act=Math.min(5,G.owNext);const it=o.I.find(q=>q.kind==='theatre'&&q.k===k);if(it)it.done=1;if(o.queues)o.queues=o.queues.filter(q=>q.k!==k);
   P.x=s.px!=null?s.px:P.x;P.y=(s.py!=null?s.py:P.y)+12;P.vx=P.vy=0;P.inv=1.5;owPlaceAllies();
-  $('owMap').hidden=false;$('game').classList.add('ow');o.inFight=0;setTrack('calm');updStage();curtain(1,1);$('fade').classList.remove('on');
+  $('owMap').hidden=false;$('game').classList.add('ow');o.inFight=0;setTrack('calm');if(window.V3WorldAudio&&(G.world||1)<2){stopMus();window.V3WorldAudio.OverworldAudioManager.active=true}updStage();curtain(1,1);$('fade').classList.remove('on');
   owReinforce(D.length);
   setTimeout(()=>{curtain(0);S.p('clap',4);for(let i=0;i<40;i++)G.parts.push({x:P.x+rnd(-90,90),y:P.y-rnd(60,120),vx:rnd(-12,12),vy:rnd(18,40),life:2.6,max:2.6,col:pick(['#c8102e','#f4e6cc','#e05a78',GOLD]),sz:rnd(1,2)});{const left=[1,2,3,4].filter(q=>!owIsDone(q)).length;owBanner('Rideau',`「${ACTS[k-1].name}」落幕`,left?`还有 ${left} 座剧场 · 终幕随时可以开演`:'只剩下最后的剧场了')}},450);later(1,()=>runSave('auto'))}
 function owPlaceAllies(){G.allies.forEach((a,i)=>{const q=owRandFree(P.x/OWT,P.y/OWT,2.5,.5);a.x=q?q.x:P.x+(i%2?14:-14);a.y=q?q.y:P.y+6;a.vx=a.vy=0})}
