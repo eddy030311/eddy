@@ -1054,7 +1054,9 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 56, "name": "2.3.1"};</script>
+<script src="vendor/v3_world_audio.js"></script>
+<script src="vendor/v3_combat_narrative.js"></script>
+<script>window.GAME_VER={"v": 57, "name": "3.0"};</script>
 <script>
 'use strict';
 /* =================================================================== i18n: Chinese source text is translated on output
@@ -1754,7 +1756,8 @@ const PHC={blank:['#e8e4f0','#c8304a','#6a70be','#ffffff'],audience:['#ffd27a','
 const PHN=['','第二乐章','第三乐章','第四乐章','终章'];
 const BOSSD={name:'无尽的观众',mus:'audience',sub:'Le Public · 永不落幕',spr:'audience',hp:1900,r:22,spd:0,pats:['ring','rain','stream','summon','spiral','fanRing','shades','spikes'],sum:['mari','mask','crow'],h:44};
 const ENDS={a:{t:'第一结局 · 剪断的丝线',h:'击败 Mujica。'},b:{t:'第二结局 · 自己选择的演出',h:'旅途中集齐三件神秘物品，在邂逅里跟随老人偶师。'},
-  c:{t:'第三结局 · 新的假面之主',h:'在旅途中做出至少两次「黑暗的选择」（大地图上的泪之泉、血之祭坛，或乌鸦的契约），再击败 Mujica。'},d:{t:'第四结局 · 帷幕之外（真结局）',h:'在后台商店买下偶尔出现的「失落的第五乐章」，再一次走向舞台背面。'}};
+  c:{t:'第三结局 · 新的假面之主',h:'在旅途中做出至少两次「黑暗的选择」（大地图上的泪之泉、血之祭坛，或乌鸦的契约），再击败 Mujica。'},d:{t:'第四结局 · 帷幕之外（真结局）',h:'在后台商店买下偶尔出现的「失落的第五乐章」，再一次走向舞台背面。'},
+  e:{t:'第五结局 · 幕布之外的执笔者',h:'集齐三张《被涂改的终幕残页》，交由舞台乐池阴影中的「无名提词人」装订成《违禁定稿》，在终幕撕碎幕布击败「执笔者」。'}};
 const OLDMETA={hp:30,sh:30,dmg:45,pet:25,fev:40,shop:35,dash:35,rare:150,pick:220,ave:260,score:300};
 let MT=Object.assign({ap:0,lv:{},inv:{}},store.get('amj_meta',{}));MT.inv=MT.inv||{};
 {let rf=0;for(const k in MT.lv||{}){const c=OLDMETA[k]||0;for(let l=1;l<=MT.lv[k];l++)rf+=c*l}if(rf){MT.ap+=rf;MT.refund=rf}MT.lv={}}
@@ -3430,7 +3433,7 @@ function killEnemy(e){if(G.ow&&!G.owArena&&!G.owW&&!G.owIn&&!e.boss&&!e.dead&&ty
   if(e.elite||e.mini){qProg('elites');G.eliteK=(G.eliteK||0)+1;if(Math.random()<.2)memDrop(e.x,e.y-4)}
   if(e.boss&&!e.mini&&!e.mj&&G.field)setField(null);if(e.boss&&e.mj){setDeb(0);for(const h of e.hands)G.fx.push({k:'crumble',x:h.x,y:h.y,s:h.s,t:0,d:1.3})}
   if(e.boss&&G.cage){G.cage.broken=1;burst(G.cage.x,G.cage.y-14,30,[GOLD,'#fff'],110,.8)}
-  if(e.boss){G.hitstop=.35;shake(10);S.p('bossdie');G.flash=.5;$('bossBar').hidden=true;G.eb.forEach(b=>b.dead=1);G.etimers=[];G.pending=0;G.fx=G.fx.filter(f=>!f.en);G.en.forEach(o=>{if(!o.dead&&o!==e){o.dead=1;burst(o.x,o.y,8,['#fff'],50,.4)}})}}
+  if(e.boss){if(e.writer&&window.V3CombatNarrative)window.V3CombatNarrative.MetaEndingManager.onWriterDefeated();G.hitstop=.35;shake(10);S.p('bossdie');G.flash=.5;$('bossBar').hidden=true;G.eb.forEach(b=>b.dead=1);G.etimers=[];G.pending=0;G.fx=G.fx.filter(f=>!f.en);G.en.forEach(o=>{if(!o.dead&&o!==e){o.dead=1;burst(o.x,o.y,8,['#fff'],50,.4)}})}}
 function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')return;const m=G.mods;if(P.guardT>0)dmg*=.6;if(G.potB&&G.potB.pGuard)dmg*=Math.pow(.97,G.potB.pGuard);if(G.barrier&&(P.x-G.barrier.x)**2+(P.y-G.barrier.y)**2<G.barrier.r**2)dmg*=.7;
   if(m.under&&!G.underUsed){G.underUsed=1;P.inv=.5;G.nums.push({x:P.x,y:P.y-30,v:'替身',t:0,say:1});return}if(m.comboDR&&G.rc>=30)dmg*=.8;if(m.fvDR&&G.feverT>0)dmg*=.7;if(m.dashDR&&G.time<(G.dashDRT||0))dmg*=.6;
   if(ch().id==='oblivionis'&&G.feverT>0&&Math.random()<.3){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'忘却',t:0,say:1});return}
@@ -3445,6 +3448,7 @@ function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')ret
   if(G.uikaSave){G.uikaSave=0;P.inv=Math.max(P.inv,2);P.blink=2;G.nums.push({x:P.x,y:P.y-38,v:'还不能倒下',t:0,say:1});S.p('usave');burst(P.x,P.y-12,26,['#ffe9a0','#fff','#f2b6c8'],90,.6);G.flash=.3}
   if(m.thorns)for(const e of G.en)if(!e.dead&&d2(e,P)<50*50)hurtEnemy(e,24*m.thorns*(m.melee+m.ranged)/2,{kb:120,ang:Math.atan2(e.y-P.y,e.x-P.x)});
   if(P.hp<=0){
+    if(window.V3CombatNarrative&&window.V3CombatNarrative.MetaEndingManager.onPlayerFatalHit())return;
     const thk=G.ow&&(G.ow.isTh||G.owTh),phk=G.ow?(thk?'t'+thk:'w'+(G.owDone||[]).length):G.act;if(m.phoenix&&!G.phx[phk]){G.phx[phk]=1;P.hp=P.maxHp*.3;P.sh=P.shMax;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:130,t:0,d:.6,col:'#ff9a3a',w:3});burst(P.x,P.y-10,40,['#ff9a3a','#ffd27a','#fff'],120,.9);toast('不死鸟 · 浴火重生');S.p('pick')}
     else if(m.revive>0){m.revive--;P.hp=P.maxHp*.5;P.inv=2;G.eb.forEach(b=>b.dead=1);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:120,t:0,d:.6,col:GOLD,w:3});toast('Ave · 再度起舞');S.p('pick')}
     else if(G.allies.some(a=>!a.down)){playerDown()}
@@ -3820,10 +3824,11 @@ function winGame(route){if(typeof runClear==='function')runClear();if(G.ow&&type
   const got=[];const apn=award(route);
   const un=got.length?`<div class="bond got">解锁新角色：${got.map(cname).join('、')}</div>`:'';
   const WB={c:'<p class="sub">镜中的你倒下了，她说：我已经没办法替你哭了。<br>你戴上碎片拼成的假面，丝线从指尖垂下，温柔地系上了她们的手腕。<br>掌声响起。这一次没有人会离开，也再没有人能够离开。</p>',
-    d:'<p class="sub">握笔的，从来是那片不肯散场的黑暗。<br>掌声终于稀了，观众像一场雨那样散去。五个人推开后台的门，外面是清晨，风很凉。<br>Ave Mujica 不再是一场演出，只是五个人在晨光里，一起唱的歌。</p>'};
+    d:'<p class="sub">握笔的，从来是那片不肯散场的黑暗。<br>掌声终于稀了，观众像一场雨那样散去。五个人推开后台的门，外面是清晨，风很凉。<br>Ave Mujica 不再是一场演出，只是五个人在晨光里，一起唱的歌。</p>',
+    e:'<p class="sub">假面化作漫天流光，天鹅绒幕布在创作虚空中轰然撕裂。<br>《违禁定稿》刺穿了黑曜石钢笔尖，写满宿命的手稿燃成灰烬。<br>从今往后，不再有任何幕布外的执笔者能够书写她们的命运。</p>'};
   const body=WB[route]||(route==='b'?'<p class="sub">空白的面具碎成一场迟到的雪，写好的结局被融化了。<br>丝线松开，Mujica 第一次看见台下坐着真正的人。<br>没有剧本，也没有观众。五个人摘下假面，又亲手把它重新戴上。<br>这一次，是她们自己写下的序曲。</p>'
     :'<p class="sub">假面碎了，后面只站着一个小小的人偶，手腕上还缠着线。<br>你们替她剪断了那根线。四个乐章在掌心合拢，五个人的声音终于不再缺一块。<br>帷幕落下之前，有人轻声说：再见，Ave Mujica。</p>');
-  openModal('win',`<h3 class="big">${{a:'Ave Mujica',b:'Sans Visage',c:'Nouvelle Mujica',d:'Au-delà du rideau'}[route]}</h3><p class="sub" style="color:var(--gold)">${ENDS[route].t}</p>${body}${un}${summaryHtml()}
+  openModal('win',`<h3 class="big">${{a:'Ave Mujica',b:'Sans Visage',c:'Nouvelle Mujica',d:'Au-delà du rideau',e:'Au-delà du rideau · 执笔者'}[route]}</h3><p class="sub" style="color:var(--gold)">${ENDS[route].t}</p>${body}${un}${summaryHtml()}
    <div class="row"><button class="cta" id="again">再演一场</button></div><div class="row"><button class="ghost" id="toT">回到标题</button></div>`);
   $('again').onclick=()=>{closeModal();toSelect()};$('toT').onclick=()=>{closeModal();toTitle()}}
 let toastT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),1400)}
@@ -7021,7 +7026,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050305';ctx.fill
       ctx.fillStyle=fl>.5?'#ffb040':'#ff8a2a';ctx.fillRect(d.x-.5,d.y-4.5-(fl>.7?.5:0),1.5,3);ctx.fillStyle='#fff0b0';ctx.fillRect(d.x,d.y-3.5,.5,1.5)}}
   if(CHAP[G.act-1].feat.k==='stage'&&fightRoom()){for(const sp of spotPos()){const g=ctx.createRadialGradient(sp.x,sp.y,2,sp.x,sp.y,28);g.addColorStop(0,'rgba(255,243,220,.32)');g.addColorStop(1,'rgba(255,243,220,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(sp.x,sp.y,30,18,0,0,TAU);ctx.fill()}}
   if(G.vortex){const v=G.vortex;ctx.strokeStyle='rgba(192,138,255,.6)';ctx.lineWidth=1;for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(v.x,v.y,10+i*10+Math.sin(t*6+i)*3,t*4+i,t*4+i+4);ctx.stroke()}}
-  drawDoors(t);if(G.ow&&!G.owArena)owDrawUnder(t);else{cineReflect(t);cineShadows()}drawBarrier(t);drawBeatRing();drawFieldZones();
+  drawDoors(t);if(G.ow&&!G.owArena)owDrawUnder(t);else{cineReflect(t);cineShadows()}if(window.V3WorldAudio)window.V3WorldAudio.GrandTheaterStageRenderer.renderStageUnder(ctx,t);drawBarrier(t);drawBeatRing();drawFieldZones();
   for(const f of G.fx)if(f.k==='warnC'||f.k==='warnR'||f.k==='line'||f.k==='sum')drawFx(f);
   for(const p of G.picks)drawPick(p,t);
   const list=[];for(const e of G.en)if(!G.ow||G.owArena||Math.abs(e.x-P.x)<VW&&Math.abs(e.y-P.y)<VH)list.push({y:e.y,e});if(G.ow&&!G.owArena)owList(list);list.push({y:P.y,p:1});for(const o of G.obs)list.push({y:o.y+o.h,o});
@@ -7035,6 +7040,8 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050305';ctx.fill
   for(const f of G.fx)if(!(f.k==='warnC'||f.k==='warnR'||f.k==='line'||f.k==='sum'))drawFx(f);
   for(const p of G.parts){ctx.globalAlpha=clamp(p.life/p.max*1.5,0,1);ctx.fillStyle=p.col;const s=p.sz||1;ctx.fillRect(Math.round(p.x),Math.round(p.y),s,s)}ctx.globalAlpha=1;
   if((!G.ow||G.owArena)&&!G.owIn)fogDraw(t);lightsDraw(cam,t);bloomDraw(t);if(G.ow&&!G.owArena)owOverlay(cam,t);else if(G.owIn){owHouseOver(cam,t);iaDraw(t)}if(G.ow)itDraw(t);
+  if(window.V3WorldAudio){window.V3WorldAudio.SeamlessWorldRenderer.renderWorldOverlay(ctx,cam,t);window.V3WorldAudio.SeamlessInteriorRenderer.renderRevealAndPatrol(ctx,cam,t);window.V3WorldAudio.GrandTheaterStageRenderer.renderStageOver(ctx,cam,t)}
+  if(window.V3CombatNarrative)window.V3CombatNarrative.MetaEndingManager.renderOverlay(ctx,cam,t);
   drawAmb(t);
   ctx.textAlign='center';for(const n of G.nums){if(n.say||n.heal||n.shb||n.jc||typeof n.v!=='number')continue;/* 2.3: only damage numbers; no words popping over anyone */const k=n.t/.7;ctx.globalAlpha=1-k*k;ctx.font=n.jc?'700 8px Cinzel,"Noto Serif SC",serif':n.say?'bold 7px "Noto Serif SC",serif':`700 ${n.crit?10:n.burn||n.ally||n.ah?7:8}px Cinzel,"Noto Serif SC",serif`;ctx.fillStyle='#000';ctx.fillText(n.v,n.x+.6,n.y-k*12+.6);
     ctx.fillStyle=n.jc?n.jc:n.ah?'#ff8a9a':n.heal?'#7ad0a0':n.say?GOLD:n.shb?'#9fd4ff':n.burn?'#ff9a3a':n.ally?'#d8c8e8':n.crit?'#ffe066':'#fff';ctx.fillText(n.v,n.x,n.y-k*12)}ctx.globalAlpha=1;
@@ -7441,6 +7448,7 @@ const OWUP=[
   {id:'owCloneLife',n:'镜中余温',d:'分身多存在 5 秒，召唤冷却 -4 秒',r:1,ic:'◫',a:m=>m.owCloneLife=(m.owCloneLife||0)+1,max:2,ow:1,char:['mortis']},
   {id:'owTreasure',n:'寻宝直觉',d:'隐藏通道和宝箱会显示在小地图上',r:1,ic:'✧',a:m=>m.owTreasure=1,max:1,ow:1,unl:'treasure'}];
 UPS.push(...OWUP);for(const u of OWUP)if(!UPKEEP.has(u.id))u.cut=1;
+if(window.V3CombatNarrative)window.V3CombatNarrative.EnhancementPoolManager.injectIntoUPS();
 /* 2.1: every melody gets a line of its own (shown in Chinese), a few names that clashed with skills and mechanics are changed, the weak ones are stronger */
 const UPREV={"blade": {"fl": "琴弦断了，就用断口去唱。"}, "echo": {"fl": "声音走得比人更远。"}, "presto": {"fl": "心跳先一步对准了节拍。"}, "mask": {"fl": "只要戴着，就不会被看穿。"}, "waltz": {"fl": "一、二、三，转身。"}, "petal": {"fl": "散场后，满地都是没人捡的玫瑰。"}, "tea": {"fl": "演出之间，总要有一杯茶的时间。"}, "fermata": {"fl": "在这一拍上，多停留一会儿。"}, "poly": {"fl": "同一段旋律，有好几个声部。"}, "pierce": {"fl": "穿过人群，只唱给一个人听。"}, "kiss": {"fl": "吻落下的那一拍，躲不开。"}, "thorn": {"fl": "玫瑰从不主动刺人。"}, "canon": {"fl": "每一次挥击，都有回声追着跑。"}, "blood": {"fl": "契约写在血里，读的时候要小心。"}, "encore": {"fl": "台下在喊：再一曲。", "n": "再一曲"}, "bday": {"fl": "黑色的蛋糕上，没有点蜡烛。"}, "ave": {"fl": "帷幕落下之前，人偶不会倒下。"}, "orbit": {"fl": "银十字绕着你转，像一首没唱完的圣歌。"}, "moon": {"fl": "月亮碎了，碎片还在发光。"}, "symbol": {"fl": "这一个符号，就是全部。"}, "masq": {"fl": "换一张脸的瞬间，谁也碰不到你。"}, "rapid": {"fl": "错开半拍，反而刚刚好。"}, "heavy": {"fl": "这一下，要整个大厅都听见。"}, "wide": {"fl": "和弦张开双臂，把所有人都抱进去。"}, "bigshot": {"fl": "不用喊，整座剧场也听得见。", "n": "宏亮的音色"}, "shUp": {"fl": "镜面越亮，越照不出伤痕。"}, "armor": {"fl": "冰冷的铁，护着温热的心。"}, "regen": {"fl": "每一个装饰音，都是一次喘息。"}, "roomHeal": {"fl": "鞠躬的时候，顺便把伤口藏起来。"}, "greed": {"fl": "假面后面的笑，是讨价还价用的。"}, "first": {"fl": "第一个音符，最响。"}, "critdmg": {"fl": "终止式之后，没有下一句。"}, "exec": {"fl": "休止符也是乐谱的一部分。"}, "rebound": {"fl": "声音撞到墙，又回来找你。"}, "split": {"fl": "一个音，分成了两个声部。"}, "chain": {"fl": "一根弦响了，整架琴都在共鸣。"}, "burn": {"fl": "烧完的乐谱，只剩余温。"}, "frost": {"fl": "冬天的舞台，连呼吸都很慢。"}, "cresc": {"fl": "越往后，越响。"}, "bossbane": {"fl": "终幕的刀，留给最后的观众。"}, "skillDmg": {"fl": "华彩乐段，属于独奏者。"}, "eliteReset": {"fl": "强敌倒下的那一刻，台下在喊安可。"}, "dashBlast": {"fl": "你经过的地方，风还没停。"}, "dashShot": {"fl": "转身的时候，把音符撒向四周。"}, "dash2": {"fl": "舞伴不只一个。"}, "nova": {"fl": "第八拍，整个大厅一起震动。"}, "shBreak": {"fl": "镜子碎的时候，碎片也会伤人。"}, "shKill": {"fl": "每一阵掌声，都是一层护壁。"}, "evade": {"fl": "你看到的，只是残影。"}, "low": {"fl": "最后一首歌，要唱得最响。"}, "iframe": {"fl": "受伤之后，先站稳这一拍。"}, "luck": {"fl": "今晚的玫瑰，开得特别好。"}, "gramo": {"fl": "留声机会替你把歌唱完。"}, "twin": {"fl": "背后，还有一个你在演奏。"}, "echoL": {"fl": "同一句歌词，唱两遍。", "n": "叠句"}, "phoenix": {"fl": "灰烬里，有人在重新调音。"}, "vortex": {"fl": "终焉的声音，会把一切都卷进来。"}, "aegis": {"fl": "圣盾之下，演出继续。"}, "storm": {"fl": "雷声，是天空在打拍子。"}, "mirror": {"fl": "镜子里的你，会替你还手。"}, "slowmo": {"fl": "慢一点。再慢一点。"}, "tempo": {"fl": "稳住，别抢拍。", "d": "技能谱面的最终倍率 +0.1"}, "count": {"fl": "一、二、三、四，重新数一遍。"}, "comboX": {"fl": "音符连成线，线连成歌。"}, "maestro": {"fl": "指挥棒一挥，错音也变成了伏笔。"}, "impro": {"fl": "没写在谱上的，就即兴吧。"}, "absolute": {"fl": "每一个音，都在它该在的地方。"}, "longf": {"fl": "把最后一个音拉长。"}, "fvKeep": {"fl": "歌停了，余韵还在。"}, "fvDmg": {"fl": "狂热烧到了最旺。"}, "fvExt": {"fl": "只要节拍不停，舞台就不落幕。"}, "grace": {"fl": "在主音之前，先轻轻碰一下。"}, "tremolo": {"fl": "颤动的弦，挡下了冲击。"}, "cadenza": {"fl": "积攒到第三次，一口气唱出来。"}, "downbeat": {"fl": "第一拍，要踩得最重。"}, "legato": {"fl": "音与音之间，不留空隙。", "d": "所有技能的 Fever 持续时间 +15%"}, "harmonic": {"fl": "泛音会自己找到方向。"}, "resonance": {"fl": "共振之后，下一击更沉。"}, "beatShield": {"fl": "节奏稳了，人也就稳了。"}, "heartbeat": {"fl": "心跳和节拍合在一起。"}, "breath": {"fl": "换口气，继续唱。"}, "echoBeat": {"fl": "闪开之后，正好落在拍子上。"}, "ostinato": {"fl": "同一个音型，一遍又一遍。"}, "prelude": {"fl": "前奏响起，台下就安静了。"}, "accel": {"fl": "越来越快，停不下来。"}, "rapture": {"fl": "登场的那一刻，疼痛都忘了。"}, "harvest": {"fl": "狂热里倒下的，都化成了时间。"}, "embers": {"fl": "每一个倒下的敌人，都留下一点火。"}, "feverEye": {"fl": "狂热中的眼睛，只看得见要害。"}, "feverArmor": {"fl": "狂热是最好的铠甲。"}, "curtainFv": {"fl": "大幕落下，台下还在喊返场。", "d": "房间清空后，乐章值补充 35%", "r": 1}, "bloom": {"fl": "技能绽开的时候，音符像花瓣一样散开。"}, "gilded": {"fl": "镀金的时刻，连掉下的东西都闪闪发光。"}, "afterglow": {"fl": "聚光灯熄灭后，余晖还在。"}, "still": {"fl": "站定，开口，全场都在听。"}, "sweep": {"fl": "普通的观众，留不住你。"}, "giant": {"fl": "越高的墙，倒得越响。"}, "momentum": {"fl": "停下来，就会被追上。"}, "detonate": {"fl": "最后一个音，炸开了。"}, "mark": {"fl": "先看中的那一个，就不放过。"}, "stiletto": {"fl": "细针一样的高音，刺得最深。"}, "overkill": {"fl": "多出来的力气，留给下一个。"}, "agile": {"fl": "手指在弦上，比心跳还快。"}, "hammer": {"fl": "定音锤落下，地面都在震。"}, "finale": {"fl": "最后一个观众，享受全部的掌声。"}, "vibrato": {"fl": "揉一下弦，声音就多了一层。"}, "corset": {"fl": "束紧的腰身，撑得住一整场。"}, "ledger": {"fl": "每一片花瓣，都记在账上。"}, "bandage": {"fl": "下一幕开场前，把伤口缠好。"}, "quickstep": {"fl": "脚步越快，护壁越厚。"}, "danceDR": {"fl": "舞步之间，没有破绽。"}, "presence": {"fl": "站在台中央的人，气势不一样。"}, "bows": {"fl": "谢幕礼成，台下撒来花瓣。"}, "vampire": {"fl": "红色的华尔兹，越跳越有精神。"}, "wealth": {"fl": "口袋里的花瓣，也会唱歌。"}, "lastStand": {"fl": "倒下之前，再站起来一次。"}, "understudy": {"fl": "替身替你挨下了第一刀。"}, "sforzando": {"fl": "第一下，就要震住全场。"}, "coda": {"fl": "尾声，才是最响的地方。"}, "cloak": {"fl": "斗篷一甩，人已经不在原地。"}, "owSight": {"fl": "站高一点，就能看见更远的剧场。"}, "owStealth": {"fl": "脚步轻得像落下的羽毛。"}, "owForage": {"fl": "没人走过的路上，总有遗落的东西。"}, "owRest": {"fl": "篝火边坐一会儿，伤就好一点。"}, "owTrade": {"fl": "战利品要卖给识货的人。"}, "owSense": {"fl": "地底下有东西在唱歌。"}, "owTrust": {"fl": "温柔的声音，谁都愿意听。"}, "owCloneLife": {"fl": "镜子里的余温，散得慢一些。"}, "owTreasure": {"fl": "藏起来的东西，总会被你找到。"}};for(const u of UPS){const r=UPREV[u.id];if(r)Object.assign(u,r)}Object.assign(EMBUP,{owTrade:'coins',owSense:'notes',owTrust:'heart',owCloneLife:'masks',owSight:'eye',owStealth:'moon',owForage:'coins',owRest:'ember',owTreasure:'sparkle'});
 const owUpOk=u=>!u.unl||!!OWS.unl[u.unl];
@@ -8078,6 +8086,8 @@ function owBegin(res){const th=OWTH[res?res.ow.th:G.owTheme]||OWTH.forest;if(res
   if(res){runRestoreG(res);if(!res.G.owDone)G.owDone=null;owDoneL();G.owNext=G.owDone.length+1;G.act=Math.min(5,G.owNext);G.room=0;owRestore(res.ow);allyRestore(res.allies)}else{const W=owGen(th);Object.assign(G.ow,W);G.ow.walk=0;for(const t of G.ow.g)if(!OWSOLID[t])G.ow.walk++;G.ow.walk++}
   if(!res){const q=owSpawnPoint(G.ow);P.x=q.x;P.y=q.y;stats();P.sh=P.shMax;owVehInit(G.ow)}P.ride=0;P.vx=P.vy=0;P.inv=1;
   if(!res){owPopulate();owCaches()}owTheatres();if(!res)for(let k=1;k<=5;k++)owGuards(k);G.bg=owPaint();owFogInit();const m=$('owMap');if(m)m.hidden=false;$('game').classList.add('ow');
+  if(window.V3WorldAudio){window.V3WorldAudio.OverworldAudioManager.init();G.v3Assign=window.V3WorldAudio.TheaterAssignmentManager.assignForStarter(ch().id);const imp=window.V3CombatNarrative&&window.V3CombatNarrative.MASK_ENHANCEMENTS.find(e=>e.id===G.v3Assign.starterImprintId);if(imp&&!res){imp.a(G.mods,P);G.ups[imp.id]=1}}
+  if(window.V3CombatNarrative&&!res){window.V3CombatNarrative.BackstageAuraSystem.resetTheater();window.V3CombatNarrative.MetaEndingManager.reset();const mono=window.V3CombatNarrative.NarrativeScriptManager.PROLOGUE_MONOLOGUE[bid(ch().id)];if(mono)later(1.2,()=>window.V3CombatNarrative.NarrativeScriptManager.showSubtitle(ch().name,mono,4200))}
   setTrack('calm');updStage();$('hud').hidden=false;
   if(res){if(res.th){owEnterTheatre(res.th,res);return}if(res.thMap){try{thBuild(res.thMap.k,thSt(res.thMap.k),{tpx:res.thMap.px,tpy:res.thMap.py})}catch(e){console.warn('theatre resume',e);if(G.owW)thRestoreWorld(true)}later(.6,()=>toast('继续 · '+ACTS[res.thMap.k-1].name));return}owPlaceAllies();later(.6,()=>toast('继续漫游 · '+th.name));return}
   playCut(cutPrologue(),()=>{later(.4,()=>toast(th.name+' · '+th.fr));later(2.8,()=>toast('五座剧场散落在这片土地上，地图上不会标出来——要自己去找。'));later(6.2,()=>toast('上空有光柱的就是剧场；亮着红光的那座是终幕，按什么顺序演都可以。'));later(9.6,()=>toast('剧场里关着同伴，救出的人越多，终幕越好打。路上遇到的人，也许知道剧场在哪。'));if(G.rareGot)later(13,()=>toast('试音 · 获得「'+G.rareGot+'」'))});
@@ -8449,6 +8459,8 @@ function iaDraw(t){const c=IA.c;if(!c||c.noTag||!modal.hidden||CUT.on)return;con
   if(pc){ctx.strokeStyle='#c9a45c';ctx.lineWidth=.6;ctx.strokeRect(l+3,y-6.4,7,7);ctx.fillStyle='#ffe6b0';ctx.font='bold 5.5px Cinzel,serif';ctx.fillText('F',l+6.5,y-.9)}
   ctx.font='7px "Noto Serif SC",serif';ctx.fillStyle='#ffe6c8';ctx.fillText(c.label,x+kw/2,y);ctx.restore()}
 function owUpdate(dt){IA.n=null;owUpdate0(dt);const o=G.ow;
+  if(window.V3WorldAudio&&o&&!G.owArena&&!o.indoor&&(G.world||1)<2)window.V3WorldAudio.OverworldAudioManager.update(P.x,P.y);
+  if(window.V3CombatNarrative){window.V3CombatNarrative.BackstageAuraSystem.update(dt);window.V3CombatNarrative.MetaEndingManager.update(dt)}
   if(o&&!G.owIn&&!G.owArena&&!o.isTh&&o.veh){if(P.ride)IA.n={d:0,label:'下车',fn:vehOff,x:P.x,y:P.y-50,noTag:1};else if(vehNear())iaOffer(d2(o.veh,P),'骑上机车',vehToggle,o.veh.x,o.veh.y-30)}
   IA.c=G.state==='play'&&modal.hidden&&!CUT.on&&!P.down?IA.n:null;vehBtn();itTick(dt);hbShow();owRockFx(dt);owCollapseTick();
   /* on the bike the camera pulls back: about 30% more of the world on screen */{const tz=G.mkSt&&G.owArena?.76:P.ride&&o&&!G.owArena&&!G.owIn?.76:1,z=G.zoom||1;if(Math.abs(z-tz)>.002){G.zoom=Math.abs(z-tz)<.004?tz:z+(tz-z)*Math.min(1,dt*2.4);camZoom()}}}
@@ -9616,6 +9628,7 @@ function owTheatreTalk(it){if(it.stage){thStageTalk(it);return}const k=it.k,nm=A
     ({fire:'门缝里透出烛光，还有一股蜡油烧焦的味道。',air:'台阶上落满了黑色的羽毛。门里传来很轻的脚步声。',water:'门缝里渗出水来，冰凉的，带一点咸味。',earth:'门框上缠着玫瑰，刺是新长的。门里很安静，安静得不对劲。'}[ACTS[k-1].sym]||'门口的海报被雨打湿了一半。门里有人在调弦，调了一遍又一遍。')+(G.caps&&G.caps[k-1]?`<br><span style="color:#d8c8c0">听说 ${cname(G.caps[k-1])} 被关在里面。</span>`:'');
   owTalkModal({name:nm,talkN:0},line,[{ic:'⚔',r:2,t:'走进剧场',d:(G.ow.thm&&G.ow.thm[k]&&G.ow.thm[k].seen?'回到上次离开的地方 · ':'')+'里面是一座宅邸，舞台在最深处。打不过可以从入口撤出来，进度会保留',fn:()=>thEnter(k)},{ic:'…',t:'还没准备好',d:'先去别处转转',fn:()=>{}}])}
 function owEnterTheatre(k,res){const o=G.ow;if(!o)return;
+  if(window.V3WorldAudio)window.V3WorldAudio.OverworldAudioManager.fadeOutAll(0.8);
   const go=()=>{o.save={en:G.en,picks:G.picks,bg:G.bg,px:P.x,py:P.y};G.en=[];G.picks=[];G.eb=[];G.pb=[];G.fx=[];G.zones=[];G.obs=[];G.doors=[];G.owArena=1;G.owTh=k;RW=512;RH=288;G.owTune=0;
     $('owMap').hidden=true;$('game').classList.remove('ow');o.inFight=0;feverCashOut();G.act=k;G.cleared=false;P.vx=P.vy=0;
     if(res){G.room=res.G.room;G.type=res.type;G.state='play';enterRoom(res.type==='next'?'combat':res.type,true);later(.6,()=>toast(`继续演出 · ${ACTS[k-1].name}`));return}
