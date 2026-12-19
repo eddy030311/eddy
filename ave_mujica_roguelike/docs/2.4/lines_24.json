@@ -1,0 +1,509 @@
+{
+  "v": 1,
+  "lines": [
+    {"id": "do.start.1", "ev": "start", "who": "doloris", "voice": "doloris", "text": "灯亮了。请把目光借我一会儿，只看舞台就好。"},
+    {"id": "do.start.2", "ev": "start", "who": "doloris", "voice": "doloris", "text": "只要前奏响起，胸口发紧的感觉就会暂时藏起来。"},
+    {"id": "do.melody.1", "ev": "melody", "who": "doloris", "voice": "doloris", "text": "这段音阶很亮，像很久以前夏夜窗边的微光。"},
+    {"id": "do.melody.2", "ev": "melody", "who": "doloris", "voice": "doloris", "text": "收好它吧，等五个人凑齐，一定能唱出答案。"},
+    {"id": "do.lowhp.1", "ev": "lowhp", "who": "doloris", "voice": "doloris", "text": "没关系……换气再深一点，还能继续撑住副歌。"},
+    {"id": "do.lowhp.2", "ev": "lowhp", "who": "doloris", "voice": "doloris", "text": "视线有点晃了。别担心，笑脸还没掉下来。"},
+    {"id": "do.rescueOther.1", "ev": "rescueOther", "who": "doloris", "voice": "doloris", "text": "抓紧我的手，还不到你独自留在暗处的时候。"},
+    {"id": "do.rescueOther.2", "ev": "rescueOther", "who": "doloris", "voice": "doloris", "text": "把力气借我一半，下一段副歌要一起唱完。"},
+    {"id": "do.rescued.1", "ev": "rescued", "who": "doloris", "voice": "doloris", "text": "谢谢你拉我一把……刚才差一点就松开琴颈了。"},
+    {"id": "do.rescued.2", "ev": "rescued", "who": "doloris", "voice": "doloris", "text": "抱歉让你停拍了，我的嗓音还能跟上。"},
+    {"id": "do.enterTheatre.1", "ev": "enterTheatre", "who": "doloris", "voice": "doloris", "text": "空座比想象中更冷清，好像有很多目光还没走。"},
+    {"id": "do.enterTheatre.2", "ev": "enterTheatre", "who": "doloris", "voice": "doloris", "text": "幕布味道有点陌生，却让人忍不住想开口试音。"},
+    {"id": "do.bossFace.1", "ev": "bossFace", "who": "doloris", "voice": "doloris", "text": "别拿那种悲伤当筹码，它是我自己咽下去的东西。"},
+    {"id": "do.bossFace.2", "ev": "bossFace", "who": "doloris", "voice": "doloris", "text": "就算这束光来得太晚，我也不打算把舞台让给你。"},
+    {"id": "do.win.1", "ev": "win", "who": "doloris", "voice": "doloris", "text": "唱完了……听见余音还在颤吗？我们撑过这一幕了。"},
+    {"id": "do.win.2", "ev": "win", "who": "doloris", "voice": "doloris", "text": "汗水凉下来了，可台下好像真的有光落进来。"},
+    {"id": "do.lose.1", "ev": "lose", "who": "doloris", "voice": "doloris", "text": "对不起，我没能替你接住最后那个和弦……"},
+    {"id": "do.lose.2", "ev": "lose", "who": "doloris", "voice": "doloris", "text": "笑脸没能撑到谢幕，下次请再等我唱完好吗。"},
+
+    {"id": "mo.start.1", "ev": "start", "who": "mortis", "voice": "mutsumi", "text": "……琴调好了。站在后面，听你的。"},
+    {"id": "mo.start.2", "ev": "start", "who": "mortis", "voice": "mortis", "text": "灯光正好。这一场，别指望我会轻易退场。"},
+    {"id": "mo.melody.1", "ev": "melody", "who": "mortis", "voice": "mutsumi", "text": "这个音……像雨打在玻璃顶棚上的声音。"},
+    {"id": "mo.melody.2", "ev": "melody", "who": "mortis", "voice": "mortis", "text": "挺华丽的一小节，很适合用来遮住喘息声。"},
+    {"id": "mo.lowhp.1", "ev": "lowhp", "who": "mortis", "voice": "mutsumi", "text": "手有点重……还不能停在这里。"},
+    {"id": "mo.lowhp.2", "ev": "lowhp", "who": "mortis", "voice": "mortis", "text": "呵，真狼狈。再往前一步，就换我接管身体了。"},
+    {"id": "mo.rescueOther.1", "ev": "rescueOther", "who": "mortis", "voice": "both", "text": "站起来吧……你的戏份，可还没到谢幕的时候。"},
+    {"id": "mo.rescueOther.2", "ev": "rescueOther", "who": "mortis", "voice": "mutsumi", "text": "……别躺在这里。地上很冷。"},
+    {"id": "mo.rescued.1", "ev": "rescued", "who": "mortis", "voice": "mutsumi", "text": "……谢谢。刚才，听不见周围的声音了。"},
+    {"id": "mo.rescued.2", "ev": "rescued", "who": "mortis", "voice": "mortis", "text": "总算拉回来了。再晚一拍，我就要自己掀幕布了。"},
+    {"id": "mo.enterTheatre.1", "ev": "enterTheatre", "who": "mortis", "voice": "mutsumi", "text": "这里太安静，像冬天没人浇水的花棚。"},
+    {"id": "mo.enterTheatre.2", "ev": "enterTheatre", "who": "mortis", "voice": "mortis", "text": "木头地板在吱呀作响，看来上一批演员演砸了。"},
+    {"id": "mo.bossFace.1", "ev": "bossFace", "who": "mortis", "voice": "mortis", "text": "照着别人的脸演戏，你不觉得呼吸发闷吗？"},
+    {"id": "mo.bossFace.2", "ev": "bossFace", "who": "mortis", "voice": "both", "text": "这把琴不是道具，我们会亲手弹完属于我们的部分。"},
+    {"id": "mo.win.1", "ev": "win", "who": "mortis", "voice": "both", "text": "安静下来了……刚才那一拍，弹得不错。"},
+    {"id": "mo.win.2", "ev": "win", "who": "mortis", "voice": "mutsumi", "text": "……结束了。琴弦没有断，真好。"},
+    {"id": "mo.lose.1", "ev": "lose", "who": "mortis", "voice": "mutsumi", "text": "……抱歉。我又没能替大家撑住。"},
+    {"id": "mo.lose.2", "ev": "lose", "who": "mortis", "voice": "mortis", "text": "幕布落太早了。下次别拦着我，让我多演一会儿。"},
+
+    {"id": "ti.start.1", "ev": "start", "who": "timoris", "voice": "timoris", "text": "音准、节拍、退路都确认过了。随时可以开始。"},
+    {"id": "ti.start.2", "ev": "start", "who": "timoris", "voice": "timoris", "text": "我不保证热闹，但我保证这一段低音不会塌。"},
+    {"id": "ti.melody.1", "ev": "melody", "who": "timoris", "voice": "timoris", "text": "编排很扎实，放在中段托底刚刚好。"},
+    {"id": "ti.melody.2", "ev": "melody", "who": "timoris", "voice": "timoris", "text": "难得的好曲段，希望这次别半途就作废。"},
+    {"id": "ti.lowhp.1", "ev": "lowhp", "who": "timoris", "voice": "timoris", "text": "失血量偏高，请先往后撤半步，防线交给我。"},
+    {"id": "ti.lowhp.2", "ev": "lowhp", "who": "timoris", "voice": "timoris", "text": "节奏乱了一拍。深呼吸，我还能补上缺口。"},
+    {"id": "ti.rescueOther.1", "ev": "rescueOther", "who": "timoris", "voice": "timoris", "text": "别急着起身。确认意识清醒，我替你挡住左边。"},
+    {"id": "ti.rescueOther.2", "ev": "rescueOther", "who": "timoris", "voice": "timoris", "text": "重心压低，先跟我的拍子退回安全线。"},
+    {"id": "ti.rescued.1", "ev": "rescued", "who": "timoris", "voice": "timoris", "text": "失策了……承蒙照应，这份人情我不会忘了。"},
+    {"id": "ti.rescued.2", "ev": "rescued", "who": "timoris", "voice": "timoris", "text": "谢谢。是我低估了侧面火力，接下来会更谨慎。"},
+    {"id": "ti.enterTheatre.1", "ev": "enterTheatre", "who": "timoris", "voice": "timoris", "text": "音响回声偏重，要注意角落里突然冒出的动静。"},
+    {"id": "ti.enterTheatre.2", "ev": "enterTheatre", "who": "timoris", "voice": "timoris", "text": "门轴上全是旧灰，这地方很久没迎来像样的排练了。"},
+    {"id": "ti.bossFace.1", "ev": "bossFace", "who": "timoris", "voice": "timoris", "text": "我见惯了散场的场面，但不打算在你这里认输。"},
+    {"id": "ti.bossFace.2", "ev": "bossFace", "who": "timoris", "voice": "timoris", "text": "规矩很简单——谁挡住去路，我就让谁闭嘴。"},
+    {"id": "ti.win.1", "ev": "win", "who": "timoris", "voice": "timoris", "text": "结束了。各位状态如何？先清点一遍再走吧。"},
+    {"id": "ti.win.2", "ev": "win", "who": "timoris", "voice": "timoris", "text": "这一幕算站稳了。设备完好，没有掉队的人。"},
+    {"id": "ti.lose.1", "ev": "lose", "who": "timoris", "voice": "timoris", "text": "判断失误。下次换我走更稳妥的路线。"},
+    {"id": "ti.lose.2", "ev": "lose", "who": "timoris", "voice": "timoris", "text": "防线还是松了半拍……抱歉，我应该守住的。"},
+
+    {"id": "am.start.1", "ev": "start", "who": "amoris", "voice": "amoris", "text": "灯光给足点，既然要打，就打得所有人都记住。"},
+    {"id": "am.start.2", "ev": "start", "who": "amoris", "voice": "amoris", "text": "别拖我后腿啊，这场戏可没有重录的机会。"},
+    {"id": "am.melody.1", "ev": "melody", "who": "amoris", "voice": "amoris", "text": "嗯，够狠够炸，配我的鼓点勉强及格吧。"},
+    {"id": "am.melody.2", "ev": "melody", "who": "amoris", "voice": "amoris", "text": "这一段放在高潮，绝对能让全场脊背发麻。"},
+    {"id": "am.lowhp.1", "ev": "lowhp", "who": "amoris", "voice": "amoris", "text": "啧，差点蹭花妆……才这点疼，还差得远。"},
+    {"id": "am.lowhp.2", "ev": "lowhp", "who": "amoris", "voice": "amoris", "text": "喘什么喘，手腕还没麻呢，还能再敲十拍！"},
+    {"id": "am.rescueOther.1", "ev": "rescueOther", "who": "amoris", "voice": "amoris", "text": "喂，地上凉死了，赶紧起来，少一人没法开演。"},
+    {"id": "am.rescueOther.2", "ev": "rescueOther", "who": "amoris", "voice": "amoris", "text": "手伸过来，别指望我替你扛完整段独奏。"},
+    {"id": "am.rescued.1", "ev": "rescued", "who": "amoris", "voice": "amoris", "text": "……谢啦。刚才那一幕绝对不准给我传出去。"},
+    {"id": "am.rescued.2", "ev": "rescued", "who": "amoris", "voice": "amoris", "text": "行，算我欠你一次。下一段我加倍敲回来。"},
+    {"id": "am.enterTheatre.1", "ev": "enterTheatre", "who": "amoris", "voice": "amoris", "text": "破得连滤镜都救不回来，气氛倒是挺渗人。"},
+    {"id": "am.enterTheatre.2", "ev": "enterTheatre", "who": "amoris", "voice": "amoris", "text": "回音大成这样，刚好省得我买混响设备了。"},
+    {"id": "am.bossFace.1", "ev": "bossFace", "who": "amoris", "voice": "amoris", "text": "少装腔作势了，聚光灯中心今天归我管。"},
+    {"id": "am.bossFace.2", "ev": "bossFace", "who": "amoris", "voice": "amoris", "text": "敢抢我的风头？看我把你敲得连台词都忘光！"},
+    {"id": "am.win.1", "ev": "win", "who": "amoris", "voice": "amoris", "text": "漂亮！这才叫压轴，连心跳声都卡在拍点上。"},
+    {"id": "am.win.2", "ev": "win", "who": "amoris", "voice": "amoris", "text": "看见没有，没有镜头对着我也照样赢给你看。"},
+    {"id": "am.lose.1", "ev": "lose", "who": "amoris", "voice": "amoris", "text": "烦死了……手腕都酸透了，还是差了口气。"},
+    {"id": "am.lose.2", "ev": "lose", "who": "amoris", "voice": "amoris", "text": "别摆那副可惜脸。重排一遍，下回绝不丢这人。"},
+
+    {"id": "ob.start.1", "ev": "start", "who": "oblivionis", "voice": "oblivionis", "text": "站到各自的位置。演出一旦开始，便不容退缩。"},
+    {"id": "ob.start.2", "ev": "start", "who": "oblivionis", "voice": "oblivionis", "text": "将杂念留在幕布之外，今夜只许听从我的节拍。"},
+    {"id": "ob.melody.1", "ev": "melody", "who": "oblivionis", "voice": "oblivionis", "text": "尚可一用。补进第三小节，结构会完整许多。"},
+    {"id": "ob.melody.2", "ev": "melody", "who": "oblivionis", "voice": "oblivionis", "text": "缺失的声部正在归位，不要放慢脚步。"},
+    {"id": "ob.lowhp.1", "ev": "lowhp", "who": "oblivionis", "voice": "oblivionis", "text": "失礼了……这点擦伤，还不至于扰乱我的指法。"},
+    {"id": "ob.lowhp.2", "ev": "lowhp", "who": "oblivionis", "voice": "oblivionis", "text": "呼吸要稳。我若乱了，整支乐队都会失控。"},
+    {"id": "ob.rescueOther.1", "ev": "rescueOther", "who": "oblivionis", "voice": "oblivionis", "text": "借你一次肩膀。站稳之后，立刻回到阵型里。"},
+    {"id": "ob.rescueOther.2", "ev": "rescueOther", "who": "oblivionis", "voice": "oblivionis", "text": "把手给我。只要我还没倒下，就不许有人退场。"},
+    {"id": "ob.rescued.1", "ev": "rescued", "who": "oblivionis", "voice": "oblivionis", "text": "多谢。刚才是我大意了，接下来不会再有下次。"},
+    {"id": "ob.rescued.2", "ev": "rescued", "who": "oblivionis", "voice": "oblivionis", "text": "失态了……谢谢。请继续替我盯住侧翼。"},
+    {"id": "ob.enterTheatre.1", "ev": "enterTheatre", "who": "oblivionis", "voice": "oblivionis", "text": "残破的布景掩盖不了野心。我们把这里重新点亮。"},
+    {"id": "ob.enterTheatre.2", "ev": "enterTheatre", "who": "oblivionis", "voice": "oblivionis", "text": "空气里尽是陈旧的蜡味，像是谁不肯放手过去。"},
+    {"id": "ob.bossFace.1", "ev": "bossFace", "who": "oblivionis", "voice": "oblivionis", "text": "企图替我改写剧本？先问过我指下的琴键。"},
+    {"id": "ob.bossFace.2", "ev": "bossFace", "who": "oblivionis", "voice": "oblivionis", "text": "若想夺走我的舞台，请拿出相称的觉悟来。"},
+    {"id": "ob.win.1", "ev": "win", "who": "oblivionis", "voice": "oblivionis", "text": "落幕吧。各位的表现，总算配得上这副假面。"},
+    {"id": "ob.win.2", "ev": "win", "who": "oblivionis", "voice": "oblivionis", "text": "奏得尚可。收好乐谱，这一夜尚未真正结束。"},
+    {"id": "ob.lose.1", "ev": "lose", "who": "oblivionis", "voice": "oblivionis", "text": "……是我计算失误。请再给我一次重排的机会。"},
+    {"id": "ob.lose.2", "ev": "lose", "who": "oblivionis", "voice": "oblivionis", "text": "还不许终幕。重新起拍，我不会再让节奏散架。"},
+
+    {"id": "ui.start.1", "ev": "start", "who": "uika", "voice": "uika", "text": "今天没戴假面，风吹在脸上反而有点凉呢。"},
+    {"id": "ui.melody.1", "ev": "melody", "who": "uika", "voice": "uika", "text": "这段调子好温柔，像走在放学后的商店街。"},
+    {"id": "ui.lowhp.1", "ev": "lowhp", "who": "uika", "voice": "uika", "text": "糟了，笑得有点僵……先往旁边喘口气。"},
+    {"id": "ui.rescueOther.1", "ev": "rescueOther", "who": "uika", "voice": "uika", "text": "没事吧？裤腿沾灰了，先靠着我缓一会儿。"},
+    {"id": "ui.rescued.1", "ev": "rescued", "who": "uika", "voice": "uika", "text": "谢谢……刚才好像走了下神，真不好意思。"},
+    {"id": "ui.enterTheatre.1", "ev": "enterTheatre", "who": "uika", "voice": "uika", "text": "没穿演出服走进这里，总觉得像偷溜进后台。"},
+    {"id": "ui.bossFace.1", "ev": "bossFace", "who": "uika", "voice": "uika", "text": "就算不借那束聚光灯，我也想靠自己站在这里。"},
+    {"id": "ui.win.1", "ev": "win", "who": "uika", "voice": "uika", "text": "呼……太好了，回去顺路买两瓶热饮吧。"},
+    {"id": "ui.lose.1", "ev": "lose", "who": "uika", "voice": "uika", "text": "下次再努力一点就好了……我还不想就此回家。"},
+
+    {"id": "mu.start.1", "ev": "start", "who": "mutsumi", "voice": "mutsumi", "text": "……鞋子系紧了。走吧。"},
+    {"id": "mu.melody.1", "ev": "melody", "who": "mutsumi", "voice": "mutsumi", "text": "很安静的音色。听着，心里不吵。"},
+    {"id": "mu.lowhp.1", "ev": "lowhp", "who": "mutsumi", "voice": "mutsumi", "text": "疼……再这样下去，她又要出来帮忙了。"},
+    {"id": "mu.rescueOther.1", "ev": "rescueOther", "who": "mutsumi", "voice": "mutsumi", "text": "拉住我。……别一个人倒在地上。"},
+    {"id": "mu.rescued.1", "ev": "rescued", "who": "mutsumi", "voice": "mutsumi", "text": "嗯……谢谢。你手很暖。"},
+    {"id": "mu.enterTheatre.1", "ev": "enterTheatre", "who": "mutsumi", "voice": "mutsumi", "text": "后台有点暗。……像以前去过的演播室。"},
+    {"id": "mu.bossFace.1", "ev": "bossFace", "who": "mutsumi", "voice": "mutsumi", "text": "我不擅长吵架。但这次，不想再逃了。"},
+    {"id": "mu.win.1", "ev": "win", "who": "mutsumi", "voice": "mutsumi", "text": "结束了……肩膀，好像松了一点。"},
+    {"id": "mu.lose.1", "ev": "lose", "who": "mutsumi", "voice": "mutsumi", "text": "……对不起。我还是太慢了。"},
+
+    {"id": "sk.start.1", "ev": "start", "who": "sakiko", "voice": "sakiko", "text": "赶在打工前把这里理清吧，我时间不多。"},
+    {"id": "sk.melody.1", "ev": "melody", "who": "sakiko", "voice": "sakiko", "text": "正好补上我本子里空白的那两小节。"},
+    {"id": "sk.lowhp.1", "ev": "lowhp", "who": "sakiko", "voice": "sakiko", "text": "啧……连站都快不稳了，真是太难看。"},
+    {"id": "sk.rescueOther.1", "ev": "rescueOther", "who": "sakiko", "voice": "sakiko", "text": "别愣着，快站起来。我不习惯丢下同伴。"},
+    {"id": "sk.rescued.1", "ev": "rescued", "who": "sakiko", "voice": "sakiko", "text": "……谢谢。别把刚才那副狼狈样说出去。"},
+    {"id": "sk.enterTheatre.1", "ev": "enterTheatre", "who": "sakiko", "voice": "sakiko", "text": "脱下礼服再看这些空椅子，寒意比以前更真切。"},
+    {"id": "sk.bossFace.1", "ev": "bossFace", "who": "sakiko", "voice": "sakiko", "text": "就算我眼下一无所有，也没人能替我认输。"},
+    {"id": "sk.win.1", "ev": "win", "who": "sakiko", "voice": "sakiko", "text": "勉强收场了。回去还能抽空写完尾奏。"},
+    {"id": "sk.lose.1", "ev": "lose", "who": "sakiko", "voice": "sakiko", "text": "又是差一点……果然是我还不够拼命吗。"},
+
+    {"id": "do.camp.firstLoss.1", "ev": "camp", "flag": "firstLoss", "who": "doloris", "voice": "doloris", "text": "没关系的，热饮还温着，歇一口气再唱吧。"},
+    {"id": "mo.camp.firstLoss.1", "ev": "camp", "flag": "firstLoss", "who": "mortis", "voice": "mutsumi", "text": "……输了也没关系。琴还在。"},
+    {"id": "ti.camp.firstLoss.1", "ev": "camp", "flag": "firstLoss", "who": "timoris", "voice": "timoris", "text": "第一次失利很正常，复盘完就能避开大半坑。"},
+    {"id": "am.camp.firstLoss.1", "ev": "camp", "flag": "firstLoss", "who": "amoris", "voice": "amoris", "text": "别蔫成那样啊，初演翻车算什么，下次赢回来。"},
+    {"id": "ob.camp.firstLoss.1", "ev": "camp", "flag": "firstLoss", "who": "oblivionis", "voice": "oblivionis", "text": "一次失手不必耿耿于怀。把谱面再理一遍即可。"},
+
+    {"id": "do.camp.lossStreak.1", "ev": "camp", "flag": "lossStreak", "who": "doloris", "voice": "doloris", "text": "手有点凉吧？先握一会儿暖贴，不急着上台。"},
+    {"id": "mo.camp.lossStreak.1", "ev": "camp", "flag": "lossStreak", "who": "mortis", "voice": "mortis", "text": "连着摔这么多次，连我都要替你记仇了。"},
+    {"id": "ti.camp.lossStreak.1", "ev": "camp", "flag": "lossStreak", "who": "timoris", "voice": "timoris", "text": "节拍越急越容易漏拍。这一局，先把节奏放慢。"},
+    {"id": "am.camp.lossStreak.1", "ev": "camp", "flag": "lossStreak", "who": "amoris", "voice": "amoris", "text": "喂，我手腕还撑得住，你可别先认输啊。"},
+    {"id": "ob.camp.lossStreak.1", "ev": "camp", "flag": "lossStreak", "who": "oblivionis", "voice": "oblivionis", "text": "若是疲惫就停半分钟。重整之后，我陪你再试。"},
+
+    {"id": "do.camp.firstRescue.1", "ev": "camp", "flag": "firstRescue", "who": "doloris", "voice": "doloris", "text": "后台多出了一把椅子，灯光好像没那么冷了。"},
+    {"id": "mo.camp.firstRescue.1", "ev": "camp", "flag": "firstRescue", "who": "mortis", "voice": "mutsumi", "text": "……多了一个人的声音，心里不那么空了。"},
+    {"id": "ti.camp.firstRescue.1", "ev": "camp", "flag": "firstRescue", "who": "timoris", "voice": "timoris", "text": "有人补位，排练总算像一支乐队的样子了。"},
+    {"id": "am.camp.firstRescue.1", "ev": "camp", "flag": "firstRescue", "who": "amoris", "voice": "amoris", "text": "不错嘛，总算凑到能拌嘴的搭档了。"},
+    {"id": "ob.camp.firstRescue.1", "ev": "camp", "flag": "firstRescue", "who": "oblivionis", "voice": "oblivionis", "text": "走散的声部开始归位了。很好，继续找齐她们。"},
+
+    {"id": "do.camp.firstKing.1", "ev": "camp", "flag": "firstKing", "who": "doloris", "voice": "doloris", "text": "那张巨大的假面……总觉得像照到了不想看的东西。"},
+    {"id": "mo.camp.firstKing.1", "ev": "camp", "flag": "firstKing", "who": "mortis", "voice": "both", "text": "它换脸的速度真快……可是每一张，都不像真的。"},
+    {"id": "ti.camp.firstKing.1", "ev": "camp", "flag": "firstKing", "who": "timoris", "voice": "timoris", "text": "刚才的丝线规律我记下了，下次先留出闪避位。"},
+    {"id": "am.camp.firstKing.1", "ev": "camp", "flag": "firstKing", "who": "amoris", "voice": "amoris", "text": "排场倒是挺唬人。摸清套路后，照样掀它的台。"},
+    {"id": "ob.camp.firstKing.1", "ev": "camp", "flag": "firstKing", "who": "oblivionis", "voice": "oblivionis", "text": "那就是试图重写终幕的对手吗……记住它的拍子。"},
+
+    {"id": "do.camp.firstWin.1", "ev": "camp", "flag": "firstWin", "who": "doloris", "voice": "doloris", "text": "我们真的走完了终幕。今晚终于能安心睡一会儿了。"},
+    {"id": "mo.camp.firstWin.1", "ev": "camp", "flag": "firstWin", "who": "mortis", "voice": "mutsumi", "text": "……外面的天亮了一点。这次，没有散掉。"},
+    {"id": "ti.camp.firstWin.1", "ev": "camp", "flag": "firstWin", "who": "timoris", "voice": "timoris", "text": "演完还留在原地的人……比我想象中多。谢谢。"},
+    {"id": "am.camp.firstWin.1", "ev": "camp", "flag": "firstWin", "who": "amoris", "voice": "amoris", "text": "哇，真赢下来了啊。行，今晚准许庆功多加块蛋糕。"},
+    {"id": "ob.camp.firstWin.1", "ev": "camp", "flag": "firstWin", "who": "oblivionis", "voice": "oblivionis", "text": "做得很好。……刚才那一瞬，我几乎忘了疲劳。"},
+
+    {"id": "do.camp.fullBand.1", "ev": "camp", "flag": "fullBand", "who": "doloris", "voice": "doloris", "text": "五个人都在后台挤着，喧闹得让人想悄悄哭出来。"},
+    {"id": "mo.camp.fullBand.1", "ev": "camp", "flag": "fullBand", "who": "mortis", "voice": "both", "text": "五把声音都到齐了。真吵，可是不想捂耳朵了。"},
+    {"id": "ti.camp.fullBand.1", "ev": "camp", "flag": "fullBand", "who": "timoris", "voice": "timoris", "text": "五人的谱架排成一排，看着竟有点踏实。"},
+    {"id": "am.camp.fullBand.1", "ev": "camp", "flag": "fullBand", "who": "amoris", "voice": "amoris", "text": "这下才像样嘛，少哪个我都觉得鼓声太轻。"},
+    {"id": "ob.camp.fullBand.1", "ev": "camp", "flag": "fullBand", "who": "oblivionis", "voice": "oblivionis", "text": "全员到齐。……这便是我们亲手搭起的舞台。"},
+
+    {"id": "do.camp.soloFinale.1", "ev": "camp", "flag": "soloFinale", "who": "doloris", "voice": "doloris", "text": "下次别独自走上终幕了，我不想把后背留给空椅子。"},
+    {"id": "mo.camp.soloFinale.1", "ev": "camp", "flag": "soloFinale", "who": "mortis", "voice": "mortis", "text": "一个人演独角戏？胆子挺大，可惜台下太冷清了。"},
+    {"id": "ti.camp.soloFinale.1", "ev": "camp", "flag": "soloFinale", "who": "timoris", "voice": "timoris", "text": "跳过援兵直面终幕……效率虽高，但风险太重。"},
+    {"id": "am.camp.soloFinale.1", "ev": "camp", "flag": "soloFinale", "who": "amoris", "voice": "amoris", "text": "喂，丢下我们自己去抢镜，这笔账得算清楚啊。"},
+    {"id": "ob.camp.soloFinale.1", "ev": "camp", "flag": "soloFinale", "who": "oblivionis", "voice": "oblivionis", "text": "独自承担固然干脆，但乐队不是独奏会。记住。"},
+
+    {"id": "do.camp.pactWin.1", "ev": "camp", "flag": "pactWin", "who": "doloris", "voice": "doloris", "text": "这么严苛的契约也唱完啦……你的手有没有发抖？"},
+    {"id": "mo.camp.pactWin.1", "ev": "camp", "flag": "pactWin", "who": "mortis", "voice": "mortis", "text": "加了那么多枷锁还敢赢，这出戏确实够疯的。"},
+    {"id": "ti.camp.pactWin.1", "ev": "camp", "flag": "pactWin", "who": "timoris", "voice": "timoris", "text": "在那种约束下依然零掉队，我重新评估了你的极限。"},
+    {"id": "am.camp.pactWin.1", "ev": "camp", "flag": "pactWin", "who": "amoris", "voice": "amoris", "text": "签名那刻手没抖吧？算你狠，我差点都看入迷了。"},
+    {"id": "ob.camp.pactWin.1", "ev": "camp", "flag": "pactWin", "who": "oblivionis", "voice": "oblivionis", "text": "带着裂痕与重压落幕……你确实配得上这副假面。"},
+
+    {"id": "do.camp.idle.1", "ev": "camp", "flag": "idle", "who": "doloris", "voice": "doloris", "text": "偶尔会羡慕那些不必换上别张脸也能唱歌的人。"},
+    {"id": "mo.camp.idle.1", "ev": "camp", "flag": "idle", "who": "mortis", "voice": "mutsumi", "text": "阳台那几株藤蔓抽新芽了，叶子颜色很绿。"},
+    {"id": "ti.camp.idle.1", "ev": "camp", "flag": "idle", "who": "timoris", "voice": "timoris", "text": "通讯录存了很多旧名字，偶尔会想这次能留多久。"},
+    {"id": "am.camp.idle.1", "ev": "camp", "flag": "idle", "who": "amoris", "voice": "amoris", "text": "我留下来不是为了感动谁，纯粹是不甘心。"},
+    {"id": "ob.camp.idle.1", "ev": "camp", "flag": "idle", "who": "oblivionis", "voice": "oblivionis", "text": "便利店的夜间折价饭团，其实也足够填饱肚子。"},
+
+    {"id": "ui.camp.idle.1", "ev": "camp", "flag": "idle", "who": "uika", "voice": "uika", "text": "偶尔也会怕，有人问起那个名字原本属于谁。"},
+    {"id": "mu.camp.idle.1", "ev": "camp", "flag": "idle", "who": "mutsumi", "voice": "mutsumi", "text": "摘了两条刚熟的小黄瓜，挑了最脆的给你。"},
+    {"id": "sk.camp.idle.1", "ev": "camp", "flag": "idle", "who": "sakiko", "voice": "sakiko", "text": "夜班结束后顺路听一段电车声，其实挺催眠。"},
+
+    {"id": "am-do.bond.1", "ev": "bond", "pair": "amoris|doloris", "tier": 1, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "初华，刚下台还笑得这么标准，脸颊不酸吗？"},
+      {"who": "doloris", "voice": "doloris", "text": "习惯了呢。倒是你，鼓槌快把掌心磨红了吧。"}
+    ]},
+    {"id": "am-do.bond.3", "ev": "bond", "pair": "amoris|doloris", "tier": 3, "turns": [
+      {"who": "doloris", "voice": "doloris", "text": "镜头关掉后也能这么吵闹，其实让人挺安心的。"},
+      {"who": "amoris", "voice": "amoris", "text": "切，少给我戴高帽。我只是不想冷场而已。"},
+      {"who": "doloris", "voice": "doloris", "text": "嗯，我知道。所以热饮多买了一杯无糖的。"}
+    ]},
+    {"id": "am-do.bond.5", "ev": "bond", "pair": "amoris|doloris", "tier": 5, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "大明星，你唱副歌时眼里偶尔闪过去的东西，挺吓人的。"},
+      {"who": "doloris", "voice": "doloris", "text": "你看得这么仔细呀……若麦也是，练鼓时从来不眨眼。"},
+      {"who": "amoris", "voice": "amoris", "text": "彼此彼此。台前装体面，幕后拼命咬牙，算同行吧。"}
+    ]},
+    {"id": "am-do.title", "ev": "bondTitle", "pair": "amoris|doloris", "title": "幕后同行"},
+
+    {"id": "am-mo.bond.1", "ev": "bond", "pair": "amoris|mortis", "tier": 1, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "你刚才那段扫弦真讨厌，轻易就把视线全抢走了。"},
+      {"who": "mortis", "voice": "mortis", "text": "盯着我干什么？想学这一手，就别总看观众脸色。"}
+    ]},
+    {"id": "am-mo.bond.3", "ev": "bond", "pair": "amoris|mortis", "tier": 3, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "……刚才弹得太急，是她还是你？"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……是我。手抖的时候，她会接过去。"},
+      {"who": "amoris", "voice": "amoris", "text": "算了，你肯开口说话的时候，倒是顺眼多了。"}
+    ]},
+    {"id": "am-mo.bond.5", "ev": "bond", "pair": "amoris|mortis", "tier": 5, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "以前我嫉妒你什么都不用争，现在倒觉得你累坏了。"},
+      {"who": "mortis", "voice": "mortis", "text": "哟，大忙人也会替对手操心？"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……你的鼓声，很好认。不会走丢。"},
+      {"who": "amoris", "voice": "amoris", "text": "哼，那以后就跟着我的拍子走吧，笨蛋。"}
+    ]},
+    {"id": "am-mo.title", "ev": "bondTitle", "pair": "amoris|mortis", "title": "镜面劲敌"},
+
+    {"id": "am-ob.bond.1", "ev": "bond", "pair": "amoris|oblivionis", "tier": 1, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "大小姐，下次排曲记得早点给谱，通宵会毁皮肤。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "抱怨前先把十六分音符稳住。我只看结果。"}
+    ]},
+    {"id": "am-ob.bond.3", "ev": "bond", "pair": "amoris|oblivionis", "tier": 3, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "你衣服袖口磨起毛边了，连熨斗都没空开？"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "……管好你自己便好，莫要多问私事。"},
+      {"who": "amoris", "voice": "amoris", "text": "行行行。我留着不走，纯粹是不想输给你的倔脾气。"}
+    ]},
+    {"id": "am-ob.bond.5", "ev": "bond", "pair": "amoris|oblivionis", "tier": 5, "turns": [
+      {"who": "oblivionis", "voice": "oblivionis", "text": "若麦。你其实随时可以去找更轻松的舞台。"},
+      {"who": "amoris", "voice": "amoris", "text": "少看不起人了，跳板哪有真摔过跤的地方带劲。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "……真是令我头疼。但也只有你，敢直接敲碎我的外壳。"}
+    ]},
+    {"id": "am-ob.title", "ev": "bondTitle", "pair": "amoris|oblivionis", "title": "掀幕共犯"},
+
+    {"id": "am-ti.bond.1", "ev": "bond", "pair": "amoris|timoris", "tier": 1, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "祐天寺同学，你鼓点太抢了，稍微给贝斯留点呼吸。"},
+      {"who": "amoris", "voice": "amoris", "text": "嗨嗨，管得像经纪人一样多，下次收半拍啦。"}
+    ]},
+    {"id": "am-ti.bond.3", "ev": "bond", "pair": "amoris|timoris", "tier": 3, "turns": [
+      {"who": "amoris", "voice": "amoris", "text": "海铃，你手机里存了那么多乐队群，不嫌吵吗？"},
+      {"who": "timoris", "voice": "timoris", "text": "全都静音了。唯有这一个，我没有关提醒。"},
+      {"who": "amoris", "voice": "amoris", "text": "……哦？那我也勉为其难别总抢拍好了。"}
+    ]},
+    {"id": "am-ti.bond.5", "ev": "bond", "pair": "amoris|timoris", "tier": 5, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "我喜欢把一切算清，你却偏爱在刀锋上搏一把。"},
+      {"who": "amoris", "voice": "amoris", "text": "少装正经啦，你替我补了那么多次底，早就是一伙的。"},
+      {"who": "timoris", "voice": "timoris", "text": "承蒙信任。下次你冲太前，我会提前把退路清出来。"}
+    ]},
+    {"id": "am-ti.title", "ev": "bondTitle", "pair": "amoris|timoris", "title": "底音共犯"},
+
+    {"id": "do-mo.bond.1", "ev": "bond", "pair": "doloris|mortis", "tier": 1, "turns": [
+      {"who": "doloris", "voice": "doloris", "text": "小睦，水壶放在架子边了，弹累了记得润喉。"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……嗯。初华也总是，照顾别人。"}
+    ]},
+    {"id": "do-mo.bond.3", "ev": "bond", "pair": "doloris|mortis", "tier": 3, "turns": [
+      {"who": "mortis", "voice": "mortis", "text": "别用那种哄小孩的笑看她，我可是替她盯着呢。"},
+      {"who": "doloris", "voice": "doloris", "text": "我没有看轻她哦。只是有点羡慕，她能直呼那个名字。"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……你也很重要。不用觉得自己多余。"}
+    ]},
+    {"id": "do-mo.bond.5", "ev": "bond", "pair": "doloris|mortis", "tier": 5, "turns": [
+      {"who": "doloris", "voice": "doloris", "text": "有时候真怕，自己连嫉妒都藏不进歌词里。"},
+      {"who": "mortis", "voice": "mortis", "text": "那就唱出来好了，我们两个本来就都不是省油的灯。"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……下次并排站吧。不用隔着灯看她。"},
+      {"who": "doloris", "voice": "doloris", "text": "好呀。谢谢你，小睦，还有另一个你。"}
+    ]},
+    {"id": "do-mo.title", "ev": "bondTitle", "pair": "doloris|mortis", "title": "微光与藤"},
+
+    {"id": "do-ob.bond.1", "ev": "bond", "pair": "doloris|oblivionis", "tier": 1, "turns": [
+      {"who": "doloris", "voice": "doloris", "text": "词页角我折好了，你昨晚改过的地方很适合起拍。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "辛苦你了，初华。你总能最先听懂我要的弧线。"}
+    ]},
+    {"id": "do-ob.bond.3", "ev": "bond", "pair": "doloris|oblivionis", "tier": 3, "turns": [
+      {"who": "oblivionis", "voice": "oblivionis", "text": "初华，你的和声很稳，但别总是把疲惫藏进笑里。"},
+      {"who": "doloris", "voice": "doloris", "text": "只要你还在谱纸前停步，我随时都能替你唱试听。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "……不必一直替我兜底，偶尔也可以依靠别人。"}
+    ]},
+    {"id": "do-ob.bond.5", "ev": "bond", "pair": "doloris|oblivionis", "tier": 5, "turns": [
+      {"who": "doloris", "voice": "doloris", "text": "如果有一天，你发现站在光里的名字并非原本那样……"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "莫要说傻话。站在这里唱完副歌的人，始终是你。"},
+      {"who": "doloris", "voice": "doloris", "text": "……嗯。哪怕借来的星光会晃，我也想陪你走到底。"}
+    ]},
+    {"id": "do-ob.title", "ev": "bondTitle", "pair": "doloris|oblivionis", "title": "借光执谱"},
+
+    {"id": "do-ti.bond.1", "ev": "bond", "pair": "doloris|timoris", "tier": 1, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "三角同学，嗓子快哑时记得打手势，我能压音量。"},
+      {"who": "doloris", "voice": "doloris", "text": "小海真细心呢。刚才我的手，是不是抖得很明显？"}
+    ]},
+    {"id": "do-ti.bond.3", "ev": "bond", "pair": "doloris|timoris", "tier": 3, "turns": [
+      {"who": "doloris", "voice": "doloris", "text": "谢谢你留了热饮，刚才我的手一直在微微发抖。"},
+      {"who": "timoris", "voice": "timoris", "text": "只是一件小事。我们都习惯扮演从不出错的人吧。"},
+      {"who": "doloris", "voice": "doloris", "text": "在后台能不用硬撑微笑，真是难得的事呢。"}
+    ]},
+    {"id": "do-ti.bond.5", "ev": "bond", "pair": "doloris|timoris", "tier": 5, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "如果哪天累到不想笑了，请告诉我，我不会问缘由。"},
+      {"who": "doloris", "voice": "doloris", "text": "小海总是这样克制又温柔呢。那我也替你留盏灯。"},
+      {"who": "timoris", "voice": "timoris", "text": "嗯，一言为定。下场排练，我准时到。"}
+    ]},
+    {"id": "do-ti.title", "ev": "bondTitle", "pair": "doloris|timoris", "title": "静音守候"},
+
+    {"id": "mo-ob.bond.1", "ev": "bond", "pair": "mortis|oblivionis", "tier": 1, "turns": [
+      {"who": "mortis", "voice": "mutsumi", "text": "祥，外套别脱。夜风凉，你的肩一直在发紧。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "……睦，若是太累，就停下来歇半分钟。我在。"}
+    ]},
+    {"id": "mo-ob.bond.3", "ev": "bond", "pair": "mortis|oblivionis", "tier": 3, "turns": [
+      {"who": "mortis", "voice": "mortis", "text": "别把所有担子都压给她，我可不会替你瞒着。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "我知道你有在护着她……是我此前考虑不周。"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……不用道歉。我想和祥，一起弹下去。"}
+    ]},
+    {"id": "mo-ob.bond.5", "ev": "bond", "pair": "mortis|oblivionis", "tier": 5, "turns": [
+      {"who": "oblivionis", "voice": "oblivionis", "text": "幼时的旧曲我没丢掉，只是不敢再轻易翻开。"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……现在不用回头看了。看这里就行。"},
+      {"who": "mortis", "voice": "mortis", "text": "哼，两个她都点头了，你可别再半夜一个人死撑。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "……承蒙关照。下一幕，我们并肩走完。"}
+    ]},
+    {"id": "mo-ob.title", "ev": "bondTitle", "pair": "mortis|oblivionis", "title": "旧痕双弦"},
+
+    {"id": "mo-ti.bond.1", "ev": "bond", "pair": "mortis|timoris", "tier": 1, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "若叶同学，琴颈低了一寸，需要我帮你调背带吗？"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……谢谢你没催我开口，这样很轻松。"}
+    ]},
+    {"id": "mo-ti.bond.3", "ev": "bond", "pair": "mortis|timoris", "tier": 3, "turns": [
+      {"who": "mortis", "voice": "mortis", "text": "你倒是个敏锐的看客，连换谁弹琴都听得出来。"},
+      {"who": "timoris", "voice": "timoris", "text": "职业习惯罢了。触弦力度差了三分，贝斯能听清。"},
+      {"who": "mortis", "voice": "mutsumi", "text": "……有海铃在后面，不会慌。"}
+    ]},
+    {"id": "mo-ti.bond.5", "ev": "bond", "pair": "mortis|timoris", "tier": 5, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "无论今天站出来的是哪一位，我都只管接住你们的拍。"},
+      {"who": "mortis", "voice": "both", "text": "真可靠呢……这种不逼人表态的温柔，很难得。"},
+      {"who": "timoris", "voice": "timoris", "text": "别误会，我只是不想再经历一次突然散场。"}
+    ]},
+    {"id": "mo-ti.title", "ev": "bondTitle", "pair": "mortis|timoris", "title": "无声契拍"},
+
+    {"id": "ob-ti.bond.1", "ev": "bond", "pair": "oblivionis|timoris", "tier": 1, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "丰川同学，通宵赶谱可以，但别把明天排练迟到了。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "我从不失约。倒是后勤烦你费心，省了不少顾虑。"}
+    ]},
+    {"id": "ob-ti.bond.3", "ev": "bond", "pair": "oblivionis|timoris", "tier": 3, "turns": [
+      {"who": "timoris", "voice": "timoris", "text": "既然签了约，我就不会提前收琴，放心好了。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "你无需向我许诺永远，守住眼下这一幕便足够。"},
+      {"who": "timoris", "voice": "timoris", "text": "可我难得想试试，把一份合同签到没有期限。"}
+    ]},
+    {"id": "ob-ti.bond.5", "ev": "bond", "pair": "oblivionis|timoris", "tier": 5, "turns": [
+      {"who": "oblivionis", "voice": "oblivionis", "text": "海铃，你早已看穿我其实没有退路了吧。"},
+      {"who": "timoris", "voice": "timoris", "text": "嗯。所以我才不打算再当拿钱走人的支援乐手。"},
+      {"who": "oblivionis", "voice": "oblivionis", "text": "……那么，请继续做这艘船最稳的锚吧。"}
+    ]},
+    {"id": "ob-ti.title", "ev": "bondTitle", "pair": "oblivionis|timoris", "title": "未散之约"},
+
+    {"id": "do.bub.critChain.1", "ev": "bubble", "on": "critChain", "who": "doloris", "voice": "doloris", "text": "这一句唱亮了！"},
+    {"id": "do.bub.critChain.2", "ev": "bubble", "on": "critChain", "who": "doloris", "voice": "doloris", "text": "星光全落下了。"},
+    {"id": "do.bub.critChain.3", "ev": "bubble", "on": "critChain", "who": "doloris", "voice": "doloris", "text": "听见高潮了吗！"},
+    {"id": "do.bub.graze.1", "ev": "bubble", "on": "graze", "who": "doloris", "voice": "doloris", "text": "险些碰到了。"},
+    {"id": "do.bub.graze.2", "ev": "bubble", "on": "graze", "who": "doloris", "voice": "doloris", "text": "差半步，稳住。"},
+    {"id": "do.bub.graze.3", "ev": "bubble", "on": "graze", "who": "doloris", "voice": "doloris", "text": "轻点躲过去了。"},
+    {"id": "do.bub.clear.1", "ev": "bubble", "on": "clear", "who": "doloris", "voice": "doloris", "text": "这一幕唱完啦。"},
+    {"id": "do.bub.clear.2", "ev": "bubble", "on": "clear", "who": "doloris", "voice": "doloris", "text": "台前清静了。"},
+    {"id": "do.bub.clear.3", "ev": "bubble", "on": "clear", "who": "doloris", "voice": "doloris", "text": "聚光灯还在呢。"},
+    {"id": "do.bub.revive.1", "ev": "bubble", "on": "revive", "who": "doloris", "voice": "doloris", "text": "抓紧我，站起来。"},
+    {"id": "do.bub.revive.2", "ev": "bubble", "on": "revive", "who": "doloris", "voice": "doloris", "text": "还没到谢幕呢。"},
+    {"id": "do.bub.revive.3", "ev": "bubble", "on": "revive", "who": "doloris", "voice": "doloris", "text": "我陪着你呢。"},
+    {"id": "do.bub.lowhp.1", "ev": "bubble", "on": "lowhp", "who": "doloris", "voice": "doloris", "text": "笑脸不能掉。"},
+    {"id": "do.bub.lowhp.2", "ev": "bubble", "on": "lowhp", "who": "doloris", "voice": "doloris", "text": "再撑一个副歌。"},
+    {"id": "do.bub.lowhp.3", "ev": "bubble", "on": "lowhp", "who": "doloris", "voice": "doloris", "text": "嗓子还在撑着。"},
+
+    {"id": "mo.bub.persona.1", "ev": "bubble", "on": "persona", "who": "mortis", "voice": "mortis", "text": "换我来演吧。"},
+    {"id": "mo.bub.persona.2", "ev": "bubble", "on": "persona", "who": "mortis", "voice": "mortis", "text": "别挡她的光。"},
+    {"id": "mo.bub.persona.3", "ev": "bubble", "on": "persona", "who": "mortis", "voice": "mutsumi", "text": "……我回来了。"},
+    {"id": "mo.bub.persona.4", "ev": "bubble", "on": "persona", "who": "mortis", "voice": "both", "text": "两个人一起弹。"},
+    {"id": "mo.bub.critChain.1", "ev": "bubble", "on": "critChain", "who": "mortis", "voice": "mortis", "text": "节奏正脆呢。"},
+    {"id": "mo.bub.critChain.2", "ev": "bubble", "on": "critChain", "who": "mortis", "voice": "mortis", "text": "连斩，不留空拍。"},
+    {"id": "mo.bub.critChain.3", "ev": "bubble", "on": "critChain", "who": "mortis", "voice": "both", "text": "这一拍弹透了。"},
+    {"id": "mo.bub.graze.1", "ev": "bubble", "on": "graze", "who": "mortis", "voice": "mutsumi", "text": "……擦过去了。"},
+    {"id": "mo.bub.graze.2", "ev": "bubble", "on": "graze", "who": "mortis", "voice": "mortis", "text": "太慢了，配角。"},
+    {"id": "mo.bub.graze.3", "ev": "bubble", "on": "graze", "who": "mortis", "voice": "mortis", "text": "连衣角都摸不到。"},
+    {"id": "mo.bub.clear.1", "ev": "bubble", "on": "clear", "who": "mortis", "voice": "mutsumi", "text": "……安静下来了。"},
+    {"id": "mo.bub.clear.2", "ev": "bubble", "on": "clear", "who": "mortis", "voice": "mortis", "text": "谢幕太仓促了。"},
+    {"id": "mo.bub.clear.3", "ev": "bubble", "on": "clear", "who": "mortis", "voice": "both", "text": "全都扫干净了。"},
+    {"id": "mo.bub.revive.1", "ev": "bubble", "on": "revive", "who": "mortis", "voice": "mutsumi", "text": "地上冷，起来。"},
+    {"id": "mo.bub.revive.2", "ev": "bubble", "on": "revive", "who": "mortis", "voice": "mortis", "text": "不准中途退场。"},
+    {"id": "mo.bub.revive.3", "ev": "bubble", "on": "revive", "who": "mortis", "voice": "both", "text": "戏份还没结束。"},
+    {"id": "mo.bub.lowhp.1", "ev": "bubble", "on": "lowhp", "who": "mortis", "voice": "mutsumi", "text": "……手有点重。"},
+    {"id": "mo.bub.lowhp.2", "ev": "bubble", "on": "lowhp", "who": "mortis", "voice": "mortis", "text": "真难看，让开。"},
+    {"id": "mo.bub.lowhp.3", "ev": "bubble", "on": "lowhp", "who": "mortis", "voice": "mortis", "text": "敢伤她就试试。"},
+
+    {"id": "ti.bub.critChain.1", "ev": "bubble", "on": "critChain", "who": "timoris", "voice": "timoris", "text": "低音压住了。"},
+    {"id": "ti.bub.critChain.2", "ev": "bubble", "on": "critChain", "who": "timoris", "voice": "timoris", "text": "节奏非常精准。"},
+    {"id": "ti.bub.critChain.3", "ev": "bubble", "on": "critChain", "who": "timoris", "voice": "timoris", "text": "防线全数击穿。"},
+    {"id": "ti.bub.graze.1", "ev": "bubble", "on": "graze", "who": "timoris", "voice": "timoris", "text": "完美闪避。"},
+    {"id": "ti.bub.graze.2", "ev": "bubble", "on": "graze", "who": "timoris", "voice": "timoris", "text": "在计算之内。"},
+    {"id": "ti.bub.graze.3", "ev": "bubble", "on": "graze", "who": "timoris", "voice": "timoris", "text": "结界挡下了。"},
+    {"id": "ti.bub.clear.1", "ev": "bubble", "on": "clear", "who": "timoris", "voice": "timoris", "text": "清理完毕。"},
+    {"id": "ti.bub.clear.2", "ev": "bubble", "on": "clear", "who": "timoris", "voice": "timoris", "text": "无一遗漏。"},
+    {"id": "ti.bub.clear.3", "ev": "bubble", "on": "clear", "who": "timoris", "voice": "timoris", "text": "安全确认。"},
+    {"id": "ti.bub.revive.1", "ev": "bubble", "on": "revive", "who": "timoris", "voice": "timoris", "text": "我守着左边。"},
+    {"id": "ti.bub.revive.2", "ev": "bubble", "on": "revive", "who": "timoris", "voice": "timoris", "text": "站稳，别急。"},
+    {"id": "ti.bub.revive.3", "ev": "bubble", "on": "revive", "who": "timoris", "voice": "timoris", "text": "不许掉队。"},
+    {"id": "ti.bub.lowhp.1", "ev": "bubble", "on": "lowhp", "who": "timoris", "voice": "timoris", "text": "失血偏高。"},
+    {"id": "ti.bub.lowhp.2", "ev": "bubble", "on": "lowhp", "who": "timoris", "voice": "timoris", "text": "重整防线。"},
+    {"id": "ti.bub.lowhp.3", "ev": "bubble", "on": "lowhp", "who": "timoris", "voice": "timoris", "text": "稳住呼吸。"},
+
+    {"id": "am.bub.critChain.1", "ev": "bubble", "on": "critChain", "who": "amoris", "voice": "amoris", "text": "拍点爆裂！"},
+    {"id": "am.bub.critChain.2", "ev": "bubble", "on": "critChain", "who": "amoris", "voice": "amoris", "text": "全场看过来！"},
+    {"id": "am.bub.critChain.3", "ev": "bubble", "on": "critChain", "who": "amoris", "voice": "amoris", "text": "连敲爽翻了！"},
+    {"id": "am.bub.graze.1", "ev": "bubble", "on": "graze", "who": "amoris", "voice": "amoris", "text": "差点蹭花妆！"},
+    {"id": "am.bub.graze.2", "ev": "bubble", "on": "graze", "who": "amoris", "voice": "amoris", "text": "算你打偏啦。"},
+    {"id": "am.bub.graze.3", "ev": "bubble", "on": "graze", "who": "amoris", "voice": "amoris", "text": "反应够快吧？"},
+    {"id": "am.bub.clear.1", "ev": "bubble", "on": "clear", "who": "amoris", "voice": "amoris", "text": "压轴收工！"},
+    {"id": "am.bub.clear.2", "ev": "bubble", "on": "clear", "who": "amoris", "voice": "amoris", "text": "敲得真痛快。"},
+    {"id": "am.bub.clear.3", "ev": "bubble", "on": "clear", "who": "amoris", "voice": "amoris", "text": "就这水准吗？"},
+    {"id": "am.bub.revive.1", "ev": "bubble", "on": "revive", "who": "amoris", "voice": "amoris", "text": "起来，别装睡。"},
+    {"id": "am.bub.revive.2", "ev": "bubble", "on": "revive", "who": "amoris", "voice": "amoris", "text": "少一人怎么演？"},
+    {"id": "am.bub.revive.3", "ev": "bubble", "on": "revive", "who": "amoris", "voice": "amoris", "text": "欠我一回啊。"},
+    {"id": "am.bub.lowhp.1", "ev": "bubble", "on": "lowhp", "who": "amoris", "voice": "amoris", "text": "才这点疼！"},
+    {"id": "am.bub.lowhp.2", "ev": "bubble", "on": "lowhp", "who": "amoris", "voice": "amoris", "text": "手腕还没麻。"},
+    {"id": "am.bub.lowhp.3", "ev": "bubble", "on": "lowhp", "who": "amoris", "voice": "amoris", "text": "啧，别想收工！"},
+
+    {"id": "ob.bub.critChain.1", "ev": "bubble", "on": "critChain", "who": "oblivionis", "voice": "oblivionis", "text": "正合我的乐谱。"},
+    {"id": "ob.bub.critChain.2", "ev": "bubble", "on": "critChain", "who": "oblivionis", "voice": "oblivionis", "text": "绝佳的强音。"},
+    {"id": "ob.bub.critChain.3", "ev": "bubble", "on": "critChain", "who": "oblivionis", "voice": "oblivionis", "text": "皆在掌控中。"},
+    {"id": "ob.bub.graze.1", "ev": "bubble", "on": "graze", "who": "oblivionis", "voice": "oblivionis", "text": "休想碰触我。"},
+    {"id": "ob.bub.graze.2", "ev": "bubble", "on": "graze", "who": "oblivionis", "voice": "oblivionis", "text": "徒劳无功。"},
+    {"id": "ob.bub.graze.3", "ev": "bubble", "on": "graze", "who": "oblivionis", "voice": "oblivionis", "text": "太迟缓了。"},
+    {"id": "ob.bub.clear.1", "ev": "bubble", "on": "clear", "who": "oblivionis", "voice": "oblivionis", "text": "噪声消退了。"},
+    {"id": "ob.bub.clear.2", "ev": "bubble", "on": "clear", "who": "oblivionis", "voice": "oblivionis", "text": "尘埃落定。"},
+    {"id": "ob.bub.clear.3", "ev": "bubble", "on": "clear", "who": "oblivionis", "voice": "oblivionis", "text": "下一小节。"},
+    {"id": "ob.bub.revive.1", "ev": "bubble", "on": "revive", "who": "oblivionis", "voice": "oblivionis", "text": "回到阵型里。"},
+    {"id": "ob.bub.revive.2", "ev": "bubble", "on": "revive", "who": "oblivionis", "voice": "oblivionis", "text": "不容你退场。"},
+    {"id": "ob.bub.revive.3", "ev": "bubble", "on": "revive", "who": "oblivionis", "voice": "oblivionis", "text": "站稳，跟上。"},
+    {"id": "ob.bub.lowhp.1", "ev": "bubble", "on": "lowhp", "who": "oblivionis", "voice": "oblivionis", "text": "尚不至于乱拍。"},
+    {"id": "ob.bub.lowhp.2", "ev": "bubble", "on": "lowhp", "who": "oblivionis", "voice": "oblivionis", "text": "这点擦伤……"},
+    {"id": "ob.bub.lowhp.3", "ev": "bubble", "on": "lowhp", "who": "oblivionis", "voice": "oblivionis", "text": "保持仪态。"},
+
+    {"id": "mk.intro.1", "ev": "kingIntro", "who": "king", "text": "五张面具都在等主人。来吧，把终幕演完。"},
+    {"id": "mk.intro.2", "ev": "kingIntro", "who": "king", "text": "又站回灯下了吗？这一次，看看你的拍子有没有乱。"},
+    {"id": "mk.hint.1", "ev": "kingHint", "phase": 1, "who": "king", "text": "记好了——空白面的行礼，从来不是谢幕，是反击。"},
+    {"id": "mk.hint.2", "ev": "kingHint", "phase": 2, "who": "king", "text": "别贴着我站太久。靠得越近，越容易被伸出的手抓住。"},
+    {"id": "mk.hint.3", "ev": "kingHint", "phase": 3, "who": "king", "text": "听见丝线绷紧了吗？提线会把人硬生生拉向舞台中央。"},
+    {"id": "mk.revenge.1", "ev": "kingRevenge", "who": "king", "text": "……竟然讨回来了。刚才那一幕，算你接住了。"},
+    {"id": "mk.revenge.2", "ev": "kingRevenge", "who": "king", "text": "能把败局翻过来的人偶，确实值得多给一束光。"},
+    {"id": "mk.streak.1", "ev": "kingStreak", "who": "king", "text": "三度坠幕依然重来……这份执念，快比丝线还沉了。"},
+    {"id": "mk.streak.2", "ev": "kingStreak", "who": "king", "text": "还在登台吗？这次我给你留好了前排的旧席位。"},
+    {"id": "mk.empty.1", "ev": "kingEmpty", "who": "king", "text": "空席。身后一个人都没带来，也敢敲开终幕之门？"},
+    {"id": "mk.empty.2", "ev": "kingEmpty", "who": "king", "text": "四把椅子都空着。来吧，独奏者，看看你能撑几拍。"},
+
+    {"id": "pact.aff", "ev": "pactRule", "rule": "aff", "name": "异面之蚀", "desc": "普通战场第二波多一名带词缀的精英。", "who": "mortis", "voice": "mortis", "text": "配角加了新戏码，别被抢走目光。"},
+    {"id": "pact.encore", "ev": "pactRule", "rule": "encore", "name": "加演失控", "desc": "四座普通馆的馆主额外多出一道招式。", "who": "amoris", "voice": "amoris", "text": "加了新招？行啊，看谁先敲碎谁。"},
+    {"id": "pact.pain", "ev": "pactRule", "rule": "pain", "name": "薄面易碎", "desc": "受到的伤害提高至1.15倍，失误更昂贵。", "who": "doloris", "voice": "doloris", "text": "疼一点没关系，笑脸不能掉下来。"},
+    {"id": "pact.price", "ev": "pactRule", "rule": "price", "name": "重价求谱", "desc": "面具店旋律涨价10%，豁免第五乐章。", "who": "amoris", "voice": "amoris", "text": "这报价真黑，干脆多打几场省钱。"},
+
+    {"id": "do.pact.4", "ev": "pactTier", "tier": 4, "who": "doloris", "voice": "doloris", "text": "带着约束还唱得这么稳，我有点放心不下你呢。"},
+    {"id": "mo.pact.4", "ev": "pactTier", "tier": 4, "who": "mortis", "voice": "mortis", "text": "四点契约算开了个好头，接下来别手软。"},
+    {"id": "ti.pact.4", "ev": "pactTier", "tier": 4, "who": "timoris", "voice": "timoris", "text": "前半程的约束已经扛住了，记录合格。"},
+    {"id": "am.pact.4", "ev": "pactTier", "tier": 4, "who": "amoris", "voice": "amoris", "text": "不错嘛，总算有点真本事的样子了。"},
+    {"id": "ob.pact.4", "ev": "pactTier", "tier": 4, "who": "oblivionis", "voice": "oblivionis", "text": "四点只是序章。若是觉悟足够，便继续往上加码。"},
+
+    {"id": "do.pact.8", "ev": "pactTier", "tier": 8, "who": "doloris", "voice": "doloris", "text": "满额契约也陪我唱到最后……谢谢你没有放手。"},
+    {"id": "mo.pact.8", "ev": "pactTier", "tier": 8, "who": "mortis", "voice": "both", "text": "戴着最重的假面还赢了下来，真了不起。"},
+    {"id": "ti.pact.8", "ev": "pactTier", "tier": 8, "who": "timoris", "voice": "timoris", "text": "全部条款尽数通过。这份履历，我会认真记住。"},
+    {"id": "am.pact.8", "ev": "pactTier", "tier": 8, "who": "amoris", "voice": "amoris", "text": "行，我服气了！满额压轴这风头全归你。"},
+    {"id": "ob.pact.8", "ev": "pactTier", "tier": 8, "who": "oblivionis", "voice": "oblivionis", "text": "重压之下仍未失格……我承认你与我并肩而立。"},
+
+    {"id": "lv.do.10", "ev": "lvTitle", "who": "doloris", "voice": "doloris", "lv": 10, "title": "初亮微光", "text": "能把第一段副歌稳稳唱完，心安了许多。"},
+    {"id": "lv.do.20", "ev": "lvTitle", "who": "doloris", "voice": "doloris", "lv": 20, "title": "夜窗歌者", "text": "唱着唱着，好像又想起那晚窗口外的星星。"},
+    {"id": "lv.do.30", "ev": "lvTitle", "who": "doloris", "voice": "doloris", "lv": 30, "title": "悲叹余音", "text": "就算嗓音带着沙哑，也没人叫我停下来。"},
+    {"id": "lv.do.45", "ev": "lvTitle", "who": "doloris", "voice": "doloris", "lv": 45, "title": "借名之星", "text": "借来的名字很沉，但我已经学会好好抱着它。"},
+    {"id": "lv.do.60", "ev": "lvTitle", "who": "doloris", "voice": "doloris", "lv": 60, "title": "不坠独唱", "text": "再暗的剧场里，也请把目光放心留在我身上。"},
+    {"id": "lv.do.90", "ev": "lvTitle", "who": "doloris", "voice": "doloris", "lv": 90, "title": "无畏悲伤", "text": "眼泪流完了还是会笑，这次是为了我们自己。"},
+
+    {"id": "lv.mo.10", "ev": "lvTitle", "who": "mortis", "voice": "mutsumi", "lv": 10, "title": "静默新芽", "text": "……弹错的音，比以前少了一点。"},
+    {"id": "lv.mo.20", "ev": "lvTitle", "who": "mortis", "voice": "mortis", "lv": 20, "title": "幕侧影偶", "text": "换我站上灯下的感觉，也没想象中那么糟。"},
+    {"id": "lv.mo.30", "ev": "lvTitle", "who": "mortis", "voice": "mutsumi", "lv": 30, "title": "雨棚听音", "text": "玻璃棚外的雨声……好像不再那么吓人了。"},
+    {"id": "lv.mo.45", "ev": "lvTitle", "who": "mortis", "voice": "mortis", "lv": 45, "title": "锋利替身", "text": "谁敢伸手碰她，我都替她把那只手斩开。"},
+    {"id": "lv.mo.60", "ev": "lvTitle", "who": "mortis", "voice": "both", "lv": 60, "title": "双声共鸣", "text": "不用再猜谁在说话。这把吉他，我们一起握。"},
+    {"id": "lv.mo.90", "ev": "lvTitle", "who": "mortis", "voice": "both", "lv": 90, "title": "无畏死亡", "text": "影子与自己并肩站着……没有谁会再消失。"},
+
+    {"id": "lv.ti.10", "ev": "lvTitle", "who": "timoris", "voice": "timoris", "lv": 10, "title": "准点支援", "text": "迟到零次，失误率也在可控范围内。"},
+    {"id": "lv.ti.20", "ev": "lvTitle", "who": "timoris", "voice": "timoris", "lv": 20, "title": "五弦基石", "text": "底盘稳了，前面的人就能放心去抢高潮。"},
+    {"id": "lv.ti.30", "ev": "lvTitle", "who": "timoris", "voice": "timoris", "lv": 30, "title": "冷冽守阵", "text": "三十支乐队的经验，总算派上了最好的用场。"},
+    {"id": "lv.ti.45", "ev": "lvTitle", "who": "timoris", "voice": "timoris", "lv": 45, "title": "不退过客", "text": "原本只想签一季，回神时已经留了很久。"},
+    {"id": "lv.ti.60", "ev": "lvTitle", "who": "timoris", "voice": "timoris", "lv": 60, "title": "定音结界", "text": "只要我还在低音区，散场就不会突然降临。"},
+    {"id": "lv.ti.90", "ev": "lvTitle", "who": "timoris", "voice": "timoris", "lv": 90, "title": "无畏恐惧", "text": "通讯录最顶上那个名字，终于不再需要静音。"},
+
+    {"id": "lv.am.10", "ev": "lvTitle", "who": "amoris", "voice": "amoris", "lv": 10, "title": "起拍新手", "text": "热身完毕！这点程度连出汗都算不上。"},
+    {"id": "lv.am.20", "ev": "lvTitle", "who": "amoris", "voice": "amoris", "lv": 20, "title": "强拍抢镜", "text": "聚光灯偏爱敲得最响的人，这话准没错。"},
+    {"id": "lv.am.30", "ev": "lvTitle", "who": "amoris", "voice": "amoris", "lv": 30, "title": "熬夜苦练", "text": "别问手腕贴着什么，只是昨晚多练了几遍。"},
+    {"id": "lv.am.45", "ev": "lvTitle", "who": "amoris", "voice": "amoris", "lv": 45, "title": "破镜鼓手", "text": "就算台下没架机位，我也会把这场敲到炸裂。"},
+    {"id": "lv.am.60", "ev": "lvTitle", "who": "amoris", "voice": "amoris", "lv": 60, "title": "压轴狂想", "text": "哼，谁敢抢我位置，我就用双踩碾过去。"},
+    {"id": "lv.am.90", "ev": "lvTitle", "who": "amoris", "voice": "amoris", "lv": 90, "title": "无畏爱意", "text": "不是为了热度才站在这儿……只是不想认输罢了。"},
+
+    {"id": "lv.ob.10", "ev": "lvTitle", "who": "oblivionis", "voice": "oblivionis", "lv": 10, "title": "起草总谱", "text": "第一章总算成形。接下来不容有丝毫懈怠。"},
+    {"id": "lv.ob.20", "ev": "lvTitle", "who": "oblivionis", "voice": "oblivionis", "lv": 20, "title": "冷冽指挥", "text": "各位渐入佳境。听我手势，不要乱了分寸。"},
+    {"id": "lv.ob.30", "ev": "lvTitle", "who": "oblivionis", "voice": "oblivionis", "lv": 30, "title": "孤夜编曲", "text": "深夜的稿纸写满又涂掉，终究会凑出答案。"},
+    {"id": "lv.ob.45", "ev": "lvTitle", "who": "oblivionis", "voice": "oblivionis", "lv": 45, "title": "破晓执棋", "text": "既已选择这副假面，便由我亲手改写终幕。"},
+    {"id": "lv.ob.60", "ev": "lvTitle", "who": "oblivionis", "voice": "oblivionis", "lv": 60, "title": "假面统御", "text": "失散的声部皆已归位，如今无人能动摇我。"},
+    {"id": "lv.ob.90", "ev": "lvTitle", "who": "oblivionis", "voice": "oblivionis", "lv": 90, "title": "无畏忘却", "text": "哪怕往事褪成灰白，这五人的和声永不熄灭。"},
+
+    {"id": "d5.hint", "ev": "d5", "slot": "hint", "who": "usher", "text": "若想改写最后一页，去面具店找那卷未标价的旧谱。"},
+    {"id": "d5.shelf", "ev": "d5", "slot": "shelf", "who": "narr", "text": "玻璃匣里躺着一卷泛黄的总谱，封皮写着「第五乐章」。"},
+    {"id": "d5.buy", "ev": "d5", "slot": "buy", "who": "usher", "text": "原价交给你了。它不随市场涨落，只等肯接手的人。"},
+    {"id": "d5.refuse", "ev": "d5", "slot": "refuse", "who": "usher", "text": "不急。这卷谱会一直在柜底等你，直到终幕之前。"},
+
+    {"id": "cmd.name", "ev": "commander", "slot": "name", "who": "narr", "text": "追击指挥者"},
+    {"id": "cmd.subtitle", "ev": "commander", "slot": "subtitle", "who": "narr", "text": "护卫在侧时它无懈可击；破阵之后，追上它。"},
+    {"id": "cmd.open", "ev": "commander", "slot": "open", "who": "narr", "text": "持棒者立于阵心，先斩断它的三名护卫。"},
+    {"id": "cmd.win", "ev": "commander", "slot": "win", "who": "narr", "text": "指挥棒断成两截，整场混乱的拍子终于停歇。"},
+    {"id": "cmd.fail", "ev": "commander", "slot": "fail", "who": "narr", "text": "指挥者已隐入暗幕，重整旗鼓再来吧。"}
+  ]
+}
