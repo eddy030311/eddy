@@ -1805,16 +1805,22 @@ const CPASS={
   value:{id:'value',n:'价值与秩序',sys:'经济',d:'出售战利品 +20%，商店购买 -10%，探索得到的花瓣 +15%，还能和引座员做一次特别交易',hint:'价值与秩序'}};
 const CROLE={
   doloris:{tag:'均衡 · 治疗 · 交涉',hp:1,spd:1,mel:1,rng:1,heal:1.1,talk:1.15,pass:CPASS.resonance,pro:'稳定，会治疗，擅长交涉',con:'没有特别突出的专长'},
-  mortis:{tag:'分身 · 人海 · 高级物资',hp:.8,spd:1.1,mel:.9,rng:.9,clone:{n:2,dmg:.45,life:14,cd:24,max:4},loot:1.2,pass:CPASS.mirrorloot,pro:'分身围攻、高级物资',con:'本体脆弱，很依赖分身'},
+  mortis:{tag:'分身 · 人海 · 高级物资',hp:.8,spd:1.1,mel:.9,rng:.9,loot:1.2,pass:CPASS.mirrorloot,pro:'分身围攻、高级物资',con:'本体脆弱，很依赖分身'},
   timoris:{tag:'机动 · 潜行 · 避战',hp:1,spd:1.2,mel:.95,rng:.95,dash:1.15,sight:.7,sound:.75,pass:CPASS.silent,pro:'跑得快，不容易被发现',con:'正面打起来效率普通'},
   amoris:{tag:'坚韧 · 近战 · 寻秘',hp:1.2,spd:1,mel:1.15,rng:.95,def:1.1,sense:1,pass:CPASS.hidden,pro:'血厚、近战强、找得到秘密',con:'机动和远程都普通'},
   oblivionis:{tag:'远程 · 经济',hp:.8,spd:1,mel:.75,rng:1.4,range:1.25,sell:1.2,buy:.9,coin:1.15,pass:CPASS.value,pro:'远程火力极高，攒钱快',con:'生存低，近战弱'},
   uika:{tag:'便服 · 交涉',talk:1.15,pass:CPASS.resonance,pro:'会交涉',con:'—'},
   mutsumi:{tag:'便服 · 高级物资',loot:1.2,pass:CPASS.mirrorloot,pro:'更容易拿到高级物资',con:'—'},
   sakiko:{tag:'便服 · 经济',sell:1.2,buy:.9,coin:1.15,pass:CPASS.value,pro:'攒钱快',con:'—'}};
+// 第一世界单独定义战斗被动，共用的便服与其他世界资料保持原样。
+const PASSIVE24={
+  doloris:{id:'chorus',d:'每次强音，全队各回复 10% 最大生命。',ally:'强音为全队回复 2% 最大生命，每多一位同伴再加 2%，上限 10%。'},
+  mortis:{id:'twins',d:'入场召唤两位镜中的 Mortis，战斗至生命耗尽。',ally:'入场同样召唤两位，生命耗尽后不再补召。'},
+  timoris:{id:'guard',d:'自身受到的伤害降低 40%。',ally:'全队受到的伤害降低 25%。'}};
+const mortisFever24='镜中人偶 · 9 秒：存活的镜中 Mortis 加快攻击，平分你受到的伤害';
 const crole=()=>CROLE[ch().id]||{};
-const cr=k=>{const v=crole()[k];return v==null?1:v};
-const cpas=()=>{const p=crole().pass;return p?p.id:null};
+const cr=k=>{if(G.world===1&&['sight','sound','sense','sell','buy','coin','talk','loot'].includes(k))return 1;const v=crole()[k];return v==null?1:v};
+const cpas=()=>{if(G.world===1)return PASSIVE24[ch().id]?.id||null;const p=crole().pass;return p?p.id:null};
 /* a short line over the doll when her passive does something (at most every few seconds per kind) */
 const CPH={};function cpHint(t){const k=t;if(G.time-(CPH[k]||-9)<4)return;CPH[k]=G.time;G.nums.push({x:P.x,y:P.y-40,v:t,t:0,say:1,jc:'#c8a0ff'})}
 window.CPDBG=()=>({char:ch().id,role:crole().tag,passive:cpas(),mult:['hp','spd','mel','rng','range','def','heal','dash','sight','sound','sell','buy','coin','talk','loot'].reduce((o,k)=>(o[k]=cr(k),o),{})});
@@ -2811,10 +2817,12 @@ function drawDownRing(x,y,pr,t,label){const pu=.5+.5*Math.sin(t*5);ctx.strokeSty
   ctx.globalAlpha=pr>0?1:.55+.45*pu;ctx.font='bold 6px "Noto Serif SC",serif';ctx.textAlign='center';const tx=pr>0?'救治中':label;const w=ctx.measureText(tx).width;ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(x-w/2-2,y-36,w+4,8);ctx.fillStyle=pr>0?'#9ad8a0':'#ffd27a';ctx.fillText(tx,x,y-30);ctx.globalAlpha=1}
 function allyMhp(id){return Math.round(CHARS.find(x=>x.id===id).hp*1.1*(1+.3*(G.act-1)))}
 function allyShMax(id){return Math.round(SHBASE[id]*(1+.2*(G.act-1)))}
-function addAlly(id){if(ROLE[id])later(1.2,()=>toast(`${cname(id)} · ${ROLE[id].n}：${ROLE[id].d}`));const m=allyMhp(id),sm=allyShMax(id);G.allies.push({id,x:P.x,y:P.y,r:5,face:1,mCd:1,rCd:.6,sCd:4,animT:0,walk:0,act:null,frz:0,moving:false,hp:m,mhp:m,sh:sm,shMax:sm,shT:9,down:0,downT:0,revT:0,inv:0,ct:0,fl:0})}
+function addAlly(id,restoring=false){if(ROLE[id])later(1.2,()=>toast(`${cname(id)} · ${ROLE[id].n}：${ROLE[id].d}`));const m=allyMhp(id),sm=allyShMax(id);G.allies.push({id,x:P.x,y:P.y,r:5,face:1,mCd:1,rCd:.6,sCd:4,animT:0,walk:0,act:null,frz:0,moving:false,hp:m,mhp:m,sh:sm,shMax:sm,shT:9,down:0,downT:0,revT:0,inv:0,ct:0,fl:0});
+  if(G.world===1&&id==='mortis'&&!restoring)mirrorEntry24()}
 function allyRefresh(full){G.allies.forEach(a=>{const m=allyMhp(a.id),sm=allyShMax(a.id);a.hp=full?m:Math.min(m,(a.hp||0)*m/(a.mhp||m));a.mhp=m;a.shMax=sm;a.sh=full||a.sh==null?sm:Math.min(sm,a.sh);a.shT=9;
   if(a.down||a.hp<=0){a.down=0;a.hp=Math.max(a.hp,m*.25)}a.revT=0;a.inv=0;a.fl=0})}
-function allyHurt(a,dmg){if(a.down||a.inv>0||G.state!=='play')return;if(a.guardT>0)dmg*=.6;if(a.thMiss&&Math.random()<.35)callout(a,'oops');dmg*=DF().dmg;a.shT=0;a.fl=.12;
+function teamGuard24(){return G.world===1&&G.allies.some(a=>a.id==='timoris'&&!a.down)?.75:1}
+function allyHurt(a,dmg){if(a.down||a.inv>0||G.state!=='play')return;if(a.guardT>0)dmg*=.6;if(a.thMiss&&Math.random()<.35)callout(a,'oops');dmg*=DF().dmg*teamGuard24();a.shT=0;a.fl=.12;
   if(a.sh>0){const k=Math.min(a.sh,dmg);a.sh-=k;dmg-=k}a.hp-=dmg;G.nums.push({x:a.x+rnd(-3,3),y:a.y-22,v:Math.max(1,Math.round(dmg)),t:0,ah:1});
   if(a.hp<=0){a.hp=0;a.down=1;a.downT=0;a.revT=0;a.act=null;a.moving=false;S.p('hurt');burst(a.x,a.y-8,12,['#fff',CHARS.find(c=>c.id===a.id).col],60,.5);toast(cname(a.id)+' 倒下了——靠近她进行救治');{let o=null,bd=1e9;for(const q of G.allies){if(q===a||q.down)continue;const dd=d2(q,a);if(dd<bd){bd=dd;o=q}}ensSay(o||P,cname(a.id)+'！')}}}
 
@@ -2972,12 +2980,16 @@ function updAllies(dt){const sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e
    Each Fever calls two Mortis out of the mirror. They fight beside her until their own life runs out (any number can exist),
    and while Fever lasts every hit she takes is split evenly between all of them. */
 const MIRMAX=8;
+function mirrorEntry24(saved){
+  // 空数组表示镜像已经阵亡，只有新入场或旧存档才创建满血的两位。
+  spawnMirrors(saved?saved.length:2,{dm:.45});
+  if(saved)saved.forEach((v,i)=>Object.assign(G.mirrors[i],v))}
 function spawnMirrors(n,opt){opt=opt||{};G.mirrors=G.mirrors||[];const c=CHARS.find(x=>x.id==='mortis'),mhp=Math.round(P.maxHp),shm=Math.round(P.shMax||0);
   for(let i=0;i<n;i++){if(G.mirrors.length>=(opt.max||MIRMAX))G.mirrors.shift();const a=(G.mirrors.length+i)*2.1;
-    G.mirrors.push({x:clamp(P.x+Math.cos(a)*22,SIDE+8,RW-SIDE-8),y:clamp(P.y+Math.sin(a)*14,TOP+8,RH-SIDE-8),hp:mhp,mhp,sh:shm,shMax:shm,face:1,mCd:.2+i*.15,rCd:.4,ct:0,fl:0,animT:Math.random()*3,walk:0,moving:false,act:null,slot:G.mirrors.length+i,born:G.time,life:opt.life,dm:opt.dm});
+    G.mirrors.push({r:G.world===1?5:undefined,x:clamp(P.x+Math.cos(a)*22,SIDE+8,RW-SIDE-8),y:clamp(P.y+Math.sin(a)*14,TOP+8,RH-SIDE-8),hp:mhp,mhp,sh:shm,shMax:shm,face:1,mCd:.2+i*.15,rCd:.4,ct:0,fl:0,animT:Math.random()*3,walk:0,moving:false,act:null,slot:G.mirrors.length+i,born:G.time,life:opt.life,dm:opt.dm});
     G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:30,t:0,d:.4,col:'#cdd3c3',w:2})}}
 function updMirrors(dt){const L=G.mirrors;if(!L||!L.length)return;const c=CHARS.find(x=>x.id==='mortis'),sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e));
-  L.forEach((q,i)=>{q.animT+=dt;for(const k of['mCd','rCd','ct','fl'])q[k]=Math.max(0,q[k]-dt);if(q.act){q.act.t+=dt;if(q.act.t>=q.act.d)q.act=null}
+  L.forEach((q,i)=>{if(G.world===1&&d2(q,P)>260*260){q.x=P.x;q.y=P.y}q.animT+=dt;for(const k of['mCd','rCd','ct','fl'])q[k]=Math.max(0,q[k]-dt);if(q.act){q.act.t+=dt;if(q.act.t>=q.act.d)q.act=null}
     let t=null,bd=1e9;for(const e of live){const d=d2(e,q);if(d<bd){bd=d;t=e}}
     const a=i/Math.max(1,L.length)*TAU+G.time*.4,hx=P.x+Math.cos(a)*26,hy=P.y+Math.sin(a)*16;let tx=hx,ty=hy;
     if(t&&bd<150*150){const ang=Math.atan2(q.y-t.y,q.x-t.x);tx=t.x+Math.cos(ang+i)*18;ty=t.y+Math.sin(ang+i)*12}
@@ -3139,7 +3151,14 @@ function beatNow(){const bps=mfLive()?MF.bpm/60:(A.ctx&&MUS.src&&settings.music&
 /* beat cue: a fixed target ring at the feet, an approach ring that lands on it exactly on the beat,
    and the target lights up for the PERFECT window */
 /* each member's PERFECT passive */
+function accentHeal24(id){
+  const rate=id==='doloris'?.1:G.allies.some(a=>a.id==='doloris'&&!a.down)?Math.min(.1,.02*G.allies.length):0;
+  if(!rate)return;
+  if(!P.down)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*rate);
+  for(const a of G.allies)if(!a.down)a.hp=Math.min(a.mhp,a.hp+a.mhp*rate);
+  burst(P.x,P.y-10,5,['#ffe9a0','#9ad8a0'],40,.4)}
 function perfPassive(){const id=ch().id;
+  if(G.world===1){accentHeal24(id);if(PASSIVE24[id])return}
   if(id==='uika'){if((P.ustarN||0)<5){P.ustarN=(P.ustarN||0)+1;burst(P.x,P.y-30,4,['#ffe9a0','#fff'],30,.4)}return}
   if(id==='sakiko'){const t=G.pTarget&&!G.pTarget.dead?G.pTarget:nearest(200),pw=(G.mods.melee+G.mods.ranged)/2;P.sh=Math.min(P.shMax,P.sh+3);const al=G.allies.filter(a=>!a.down&&d2(a,P)<160*160);
     if(t&&al.length){for(const a of al){G.fx.push({k:'link',x:a.x,y:a.y-10,x2:t.x,y2:t.y-8,t:0,d:.25,col:'#c8b8f0'});later(.08,()=>{if(!t.dead)hurtEnemy(t,14*pw*(1+.35*(G.act-1)),{noMod:1})})}G.nums.push({x:P.x,y:P.y-40,v:'指挥',t:0,say:1})}
@@ -3243,7 +3262,7 @@ function lgOpen(go){const c=CHARS[G.charIdx],id=c.id,n=lgSlots(id),direct=sk3Sel
     $('lgBack').onclick=()=>{closeModal();S.p('tick')};
     $('lgGo').onclick=()=>{LGS[id]=sel.slice();store.set('amj_legacy',LGS);closeModal();go()}};
   draw()}
-function skSig(){const c=ch(),f=(c.ab||[]).find(a=>a[0]==='Fever'||a[0]==='技能 Ⅰ');return{id:'sig',n:SKN[c.id],t:'buff',ic:'✦',sig:1,d:f?f[1].replace(/^[^·]*·\s*/,''):'专属技能'}}
+function skSig(){const c=ch(),f=(c.ab||[]).find(a=>a[0]==='Fever'||a[0]==='技能 Ⅰ');return{id:'sig',n:SKN[c.id],t:'buff',ic:'✦',sig:1,d:f?(G.world===1&&c.id==='mortis'?mortisFever24:f[1]).replace(/^[^·]*·\s*/,''):'专属技能'}}
 function skSet(){const id=ch().id,L=(Array.isArray(G.legacy)?G.legacy:lgGet(id)).map(q=>{const e=lgFind(q,id);return e?{...e.s,from:e.from}:null}).filter(Boolean);return[skSig(),...(sk3On()?L.slice(0,2):L)]}
 const skb=k=>sk3On()?Object.values(G.sk3buff||{}).reduce((v,b)=>v+(b[k]||0),0):G.skb&&G.skb.t>0&&G.skb[k]||0;
 /* gauge: hits (at most one gain per 0.06 s, so a wide swing counts once), kills and damage taken */
@@ -3830,7 +3849,7 @@ function doSkill(s,dur,dm){const c=ch(),id=c.id,m=G.mods;P.skillCd=0;setAct('ski
   if(m.vortex){const t=nearest(200);G.vortex={x:t?t.x:P.x+P.dx*50,y:t?t.y:P.y+P.dy*50,t:3,tk:0,pow}}
   if(s&&!s.sig){if(sk3On())skFx(s,dur,dm);else skFx(s,G.feverMax,G.skDm||1);return}
   if(id==='doloris'||id==='amoris')P.bsk={id,left:Math.max(4,Math.round((G.feverMax||FDUR[id])*((MUS.bpm||120)/60))),lb:Math.floor(beatPos()),pow};
-  else if(id==='mortis'){if(G.ow&&!G.owArena&&crole().clone){const cl=crole().clone;spawnMirrors(2,{life:(G.feverMax||9)+6,dm:cl.dmg,max:cl.max});for(const q of G.mirrors)if(q.life!=null)q.life=Math.max(q.life,(G.feverMax||9)+3)}else spawnMirrors(2);burst(P.x,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6)}
+  else if(id==='mortis'){if(G.world!==1)spawnMirrors(2);burst(P.x,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6)}
   else if(id==='uika'){P.orb={t:G.feverMax||FDUR.uika,a:0,lb:Math.floor(beatPos()),pow};burst(P.x,P.y-10,24,['#ffe9a0','#fff','#f2b6c8'],80,.6)}
   else if(id==='mutsumi'){P.twinT=G.feverMax||FDUR.mutsumi;burst(P.x-(P.face||1)*16,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6);G.nums.push({x:P.x,y:P.y-40,v:'Mortis',t:0,say:1})}
   else if(id==='sakiko')P.bsk={id,left:Math.max(4,Math.round((G.feverMax||FDUR[id])*((MUS.bpm||120)/60))),lb:Math.floor(beatPos()),pow};
@@ -3848,7 +3867,7 @@ function hurtEnemy(e,dmg,o={}){if(e.sleepT)e.sleepT=0;if(e.dead||(e.intro>0)||e.
     if(m.hpDmg&&P.hp>P.maxHp*.8)dmg*=1+.2*m.hpDmg;if(m.petalDmg)dmg*=1+Math.min(.24,.03*Math.floor((G.petals||0)/50));if(m.after&&G.time<(G.afterT||0))dmg*=1+.25*m.after;
     if(m.sfz&&!o.dot&&!o.inh&&!G.sfzUsed){G.sfzUsed=1;dmg*=2.5}if(m.coda&&G.feverT>0&&G.feverT<2)dmg*=1+.4*m.coda;if(m.mark){if(!G.markE||G.markE.dead)G.markE=e;if(G.markE===e)dmg*=1.5}if(m.finale&&!e.boss&&!G.pending&&!G.waves.length&&G.en.filter(q=>!q.dead).length===1)dmg*=2;
     if(m.vib&&!o.dot&&!o.vib&&++G.vibN%3===0){const v=dmg*.3*m.vib;later(.08,()=>{if(!e.dead)hurtEnemy(e,v,{vib:1,noMod:1})})}}
-  if(mod&&o.melee&&ch().id==='mortis'&&!e.boss&&(G.feverT>0||G.time-(P.mPfT||-9)<.35)&&e.hp-dmg<e.mhp*(G.feverT>0?.4:(G.bsL>=5?.3:.25))&&e.hp-dmg>0){dmg=e.hp+1;feverAdd(10);G.nums.push({x:e.x,y:e.y-(e.d.h||16)-6,v:'送葬',t:0,say:1});burst(e.x,e.y-8,12,['#ff6fae','#cdd3c3','#1a0a10'],70,.5)}
+  if(mod&&o.melee&&ch().id==='mortis'&&!e.boss&&(G.feverT>0||(G.world!==1&&G.time-(P.mPfT||-9)<.35))&&e.hp-dmg<e.mhp*(G.feverT>0?.4:(G.bsL>=5?.3:.25))&&e.hp-dmg>0){dmg=e.hp+1;feverAdd(10);G.nums.push({x:e.x,y:e.y-(e.d.h||16)-6,v:'送葬',t:0,say:1});burst(e.x,e.y-8,12,['#ff6fae','#cdd3c3','#1a0a10'],70,.5)}
   if(e.noteT>G.time)dmg*=1.3;if(crit){dmg*=mod?m.critMul:2;if(mod&&m.critFlat)dmg+=10*m.critFlat;if(mod&&m.critHeal)P.hp=Math.min(P.maxHp,P.hp+m.critHeal);if(mod&&ch().id==='amoris')P.hp=Math.min(P.maxHp,P.hp+(ch().id==='amoris'?(G.bsL>=5?2:1):.6))}if(G.timeStop>0){dmg*=1.5;if(G.tsOwn&&mod)e.tsAcc=(e.tsAcc||0)+dmg}
   if(e.mkG){dmg*=e.mkG;e.mkHit=1}
   {const before=e.hp;e.hp-=dmg;if(mod&&m.overkill&&!o.ov&&e.hp<0&&before>0){const over=-e.hp;let t=null,bd=1e9;for(const q of G.en){if(q===e||q.dead||(q.intro>0))continue;const d=d2(q,e);if(d<bd){bd=d;t=q}}if(t&&over>1)later(.06,()=>{if(!t.dead){hurtEnemy(t,over,{ov:1,noMod:1});G.fx.push({k:'ring',x:t.x,y:t.y-6,r0:2,r1:12,t:0,d:.2,col:'#ffb070'})}})}}e.fl=o.dot?Math.max(e.fl,.04):.1;if(!e.boss&&o.kb){const k=o.kb*(e.elite?.4:1);e.kx+=Math.cos(o.ang)*k;e.ky+=Math.sin(o.ang)*k}
@@ -3889,7 +3908,7 @@ function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')ret
   if(m.under&&!G.underUsed){G.underUsed=1;P.inv=.5;G.nums.push({x:P.x,y:P.y-30,v:'替身',t:0,say:1});return}if(m.comboDR&&G.rc>=30)dmg*=.8;if(m.fvDR&&G.feverT>0)dmg*=.7;if(m.dashDR&&G.time<(G.dashDRT||0))dmg*=.6;
   if(ch().id==='oblivionis'&&G.feverT>0&&Math.random()<.3){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'忘却',t:0,say:1});return}
   if(m.evade&&Math.random()<.15*m.evade){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'MISS',t:0,heal:1});return}
-  dmg*=DF().dmg/cr('def');if(G.feverT>0&&(G.world||1)>=2)dmg*=.5;dmg*=(ch().id==='timoris'&&G.feverT>0?.7:1)*(1-Math.min(.5,m.dr))*(1-skb('dr'));P.shT=0;skHurt();if(a6on())accGain24(-2);
+  dmg*=DF().dmg/cr('def');if(G.world===1)dmg*=ch().id==='timoris'?.6:teamGuard24();if(G.feverT>0&&(G.world||1)>=2)dmg*=.5;dmg*=(ch().id==='timoris'&&G.feverT>0?.7:1)*(1-Math.min(.5,m.dr))*(1-skb('dr'));P.shT=0;skHurt();if(a6on())accGain24(-2);
   if(ch().id==='mortis'&&G.feverT>0&&G.mirrors&&G.mirrors.length){const n=G.mirrors.length;for(const q of G.mirrors){mirHit(q,dmg/n);q.fl=.25}P.inv=.45*m.inv;G.nums.push({x:P.x,y:P.y-30,v:'分担 ÷'+n,t:0,say:1});burst(P.x,P.y-12,8,['#cdd3c3','#ff6fae'],50,.35);S.p('shield');return}
   if(P.sh>0){const ab=Math.min(P.sh,dmg);P.sh-=ab;dmg-=ab;if(ch().id==='timoris'&&ab>.5)feverAdd(2);burst(P.x,P.y-14,8,['#9fd4ff','#fff'],60,.35);
     if(P.sh<=.01){P.sh=0;S.p('shbreak');if(m.cloak)P.inv=Math.max(P.inv,1);G.nums.push({x:P.x,y:P.y-34,v:'BREAK',t:0,shb:1});if(m.shBreak){aoe(P.x,P.y-6,52,32*m.shBreak*(m.melee+m.ranged)/2,'#9fd4ff');for(const e of G.en)if(!e.dead&&!e.boss&&d2(e,P)<52*52){const a=Math.atan2(e.y-P.y,e.x-P.x);e.kx+=Math.cos(a)*160;e.ky+=Math.sin(a)*160}}}
@@ -4326,17 +4345,18 @@ function toTitle(){if($('sk3b0'))sk3Layout(false);if(typeof runTitleBtn==='funct
   $('w2btn').hidden=!fkRoutes().some(w=>fkGate(w).ok);const ne=Object.keys(best.endings||{}).length;$('best').textContent=(best.wins?`通关 ${best.wins} 次 · 结局 ${ne}/4 · `:best.act?`最远抵达第${CN[Math.min(best.act,5)-1]}章 · `:'')+`回忆 ${memTotal()}/${memMax()}`;$('memBtn').classList.toggle('hasnew',memNew()>0);updBadge();if(UPD.pending)setTimeout(updMaybeAsk,600)}
 function hdiffSync(){const h=HLV();document.querySelectorAll('#hdiff button').forEach(b=>b.classList.toggle('on',+b.dataset.h===h));const t=$('hTxt');if(t)t.textContent=WORLD>=2?'「假面之下」不分难度':['','','基本起步游玩的地方：从这里开始你的演出','狂欢：敌人的生命与数量 +50%；传说旋律只在面具店出售，价格 +25%'][h]}
 function toSelect(){try{renderNL()}catch(e){}hdiffSync();{const dv=document.querySelector('.selR .diff');if(dv)dv.style.display='none'}$('selH').textContent=WORLD===4?'镜中的睦 · Mortis':WORLD===3?'星之约 · 丰川祥子 × 三角初华':WORLD===2?'假面之下 · 丰川祥子':'选择人偶';buildTabs();if(WORLD>=2)G.charIdx=CHARS.findIndex(c=>c.id===(WORLD===4?'mortis':'oblivionis'));feverReset();$('gpBar').hidden=true;if(!isUnl(CHARS[G.charIdx].id))G.charIdx=0;G.state='select';$('game').classList.remove('playing');$('tint').style.opacity=0;tintKey='';show('select');$('hud').hidden=$('pad').hidden=$('stickZone').hidden=$('hint').hidden=true;$('bossBar').hidden=true;setTrack('title');selChar(G.charIdx)}
-function buildTabs(){const t=$('tabs');t.innerHTML='';if(HIDDEN_CH.includes((CHARS[G.charIdx]||{}).id))G.charIdx=0;CHARS.forEach((c,i)=>{if(HIDDEN_CH.includes(c.id))return;const b=document.createElement('button');const lk=!isUnl(c.id);b.className='tab'+(lk?' lock':'');b.title=lk&&WORLD<2?'未解锁':c.name;b.innerHTML=`<canvas width="40" height="58"></canvas><span>${lk&&WORLD<2?'？？？':c.name}</span>${lk?'':`<em class="tlv">Lv${lvOf(c.id)}</em>`}${lk?`<em class="lk">${WORLD===4?'仅限睦':WORLD>=2?'仅限祥子':'未解锁'}</em>`:''}`;
+function buildTabs(){const t=$('tabs');t.innerHTML='';if(HIDDEN_CH.includes((CHARS[G.charIdx]||{}).id))G.charIdx=0;CHARS.forEach((c,i)=>{if(HIDDEN_CH.includes(c.id))return;const b=document.createElement('button');const lk=!isUnl(c.id);b.className='tab'+(lk?' lock':'');b.title=lk&&WORLD<2?'未解锁':c.name;b.innerHTML=`<canvas width="40" height="58"></canvas><span>${lk&&WORLD<2?'？？？':c.name}</span>${lk||WORLD===1?'':`<em class="tlv">Lv${lvOf(c.id)}</em>`}${lk?`<em class="lk">${WORLD===4?'仅限睦':WORLD>=2?'仅限祥子':'未解锁'}</em>`:''}`;
   const x=b.querySelector('canvas').getContext('2d');const art=ART.fr[c.id];if(art){x.imageSmoothingQuality='high';x.drawImage(art.idle[0],27,0,54,72,-4,2,48,64)}else{x.imageSmoothingEnabled=false;x.drawImage(SPR['ch_'+c.id].f[0],0,0,20,29,0,0,40,58)}b.onclick=()=>{auInit();S.p('tick');selChar(i)};t.appendChild(b)})}
 function selChar(i){G.charIdx=i;const c=CHARS[i],lk=!isUnl(c.id);$('select').style.setProperty('--cc',c.col);
-  $('sName').textContent=c.name;$('sReal').textContent=`${c.real} · ${c.role}`;$('sMotto').textContent=lk?'「……」':`「${motto24(c,WORLD)}」`;$('sLv').innerHTML=lk?'':lvCard(c.id);$('sLv').hidden=lk;
-  $('sStats').innerHTML=Object.entries(c.st).map(([k,v])=>`<dt>${k}</dt><dd>${[1,2,3,4,5].map(j=>`<i class="${j<=v?'on':''}"></i>`).join('')}</dd>`).join('');
+  $('sName').textContent=c.name;$('sReal').textContent=`${c.real} · ${c.role}`;$('sMotto').textContent=lk?'「……」':`「${motto24(c,WORLD)}」`;$('sLv').hidden=lk||WORLD===1;$('sLv').innerHTML=$('sLv').hidden?'':lvCard(c.id);
+  $('sStats').hidden=WORLD===1;$('sStats').innerHTML=WORLD===1?'':Object.entries(c.st).map(([k,v])=>`<dt>${k}</dt><dd>${[1,2,3,4,5].map(j=>`<i class="${j<=v?'on':''}"></i>`).join('')}</dd>`).join('');
   $('sAbil').innerHTML=lk?WORLD===4?`<div class="sk-lock"><b>镜中的睦</b><p>这是 Mortis 和若叶睦两个人的故事。在这里，只有 Mortis 能登台。</p></div>`:WORLD===3?`<div class="sk-lock"><b>星之约</b><p>这是祥子和初华两个人的故事。祥子登台，初华会一直陪在她身边。</p></div>`:WORLD===2?`<div class="sk-lock"><b>假面之下</b><p>这是丰川祥子一个人的故事。在这里，只有 Oblivionis 能登台。</p></div>`:`<div class="sk-lock"><b>未解锁</b><p>解锁条件：${UNLOCKREQ[c.id]}</p></div>`:selAbil(c);
   $('go').disabled=lk;$('go').textContent=lk?'未 解 锁':'登 台';
   document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));{const t=document.querySelectorAll('.tab')[i];if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}G.selT=0}
 /* the programme: her signature skill first, then the three lines of how she fights, then what she leaves to the others */
-function selAbil(c){const ab=Object.fromEntries(c.ab),fv=ab.Fever||'',p=fv.split(' · '),fn=p.shift(),rest=p.join(' · '),m=rest.match(/^(\d+\s*秒)[：:]\s*([\s\S]*)$/),ro=CROLE[c.id];
-  const rows=[['近战',ab['近战']],['远程',ab['远程']],['被动',ab['被动']],ro?['探索',`「${ro.pass.n}」${ro.pass.d}`]:null].filter(r=>r&&r[1]);
+function selAbil(c){const ab=Object.fromEntries(c.ab),fv=WORLD===1&&c.id==='mortis'?mortisFever24:ab.Fever||'',p=fv.split(' · '),fn=p.shift(),rest=p.join(' · '),m=rest.match(/^(\d+\s*秒)[：:]\s*([\s\S]*)$/),ro=CROLE[c.id];
+  const passive=WORLD===1&&PASSIVE24[c.id];
+  const rows=[['近战',ab['近战']],['远程',ab['远程']],['被动',passive?passive.d:ab['被动']],passive?['同伴',passive.ally]:WORLD!==1&&ro?['探索',`「${ro.pass.n}」${ro.pass.d}`]:null].filter(r=>r&&r[1]);
   const md=memDone(c.id),direct=sk3Select(),equipped=direct?lgGet(c.id):[];
   const leg=direct?Array.from({length:2},(_,i)=>lgFind(equipped[i],c.id)):[...(c.id===bid(c.id)?(SKX[c.id]||[]).map(s=>({s})):[]),...(SK4[c.id]?[{s:SK4[c.id],mem:1}]:[])];
   return `<div class="sk-sig"><small>Signature · 专属技能</small><div><b>${fn||SKN[c.id]}</b>${m?`<em>${m[1]}</em>`:''}</div><p>${m?m[2]:rest}</p></div>
@@ -8289,7 +8309,7 @@ const OWUP=[
   {id:'owTrade',n:'精打细算',d:'出售战利品的价格 +10%',r:0,ic:'⚖',a:m=>m.owTrade=(m.owTrade||0)+1,max:2,ow:1},
   {id:'owSense',n:'敏锐的耳朵',d:'察觉埋藏宝物的距离 +40%',r:0,ic:'♪',a:m=>m.owSense=(m.owSense||0)+1,max:2,ow:1},
   {id:'owTrust',n:'温柔的声音',d:'交涉成功率 +10%',r:0,ic:'☏',a:m=>m.owTrust=(m.owTrust||0)+1,max:2,ow:1},
-  {id:'owCloneLife',n:'镜中余温',d:'分身多存在 5 秒，召唤冷却 -4 秒',r:1,ic:'◫',a:m=>m.owCloneLife=(m.owCloneLife||0)+1,max:2,ow:1,char:['mortis']},
+  {id:'owCloneLife',cut:1,n:'镜中余温',d:'分身多存在 5 秒，召唤冷却 -4 秒',r:1,ic:'◫',a:m=>m.owCloneLife=(m.owCloneLife||0)+1,max:2,ow:1,char:['mortis']},
   {id:'owTreasure',n:'寻宝直觉',d:'隐藏通道和宝箱会显示在小地图上',r:1,ic:'✧',a:m=>m.owTreasure=1,max:1,ow:1,unl:'treasure'}];
 UPS.push(...OWUP);for(const u of OWUP)if(!UPKEEP.has(u.id))u.cut=1;
 /* 2.1: every melody gets a line of its own (shown in Chinese), a few names that clashed with skills and mechanics are changed, the weak ones are stronger */
@@ -8944,6 +8964,7 @@ function owBegin(res){const th=OWTH[res?res.ow.th:G.owTheme]||OWTH.forest;if(res
     if(F24.a4)G.owq=null}
   if(res){runRestoreG(res);if(!res.G.owDone)G.owDone=null;owDoneL();if(G.owq)owqCredit24(G.owq);G.owNext=G.owDone.length+1;G.act=Math.min(5,G.owNext);G.room=0;owRestore(res.ow);allyRestore(res.allies)}else{const W=owGen(th);Object.assign(G.ow,W);G.ow.walk=0;for(const t of G.ow.g)if(!OWSOLID[t])G.ow.walk++;G.ow.walk++}
   if(!res){const q=owSpawnPoint(G.ow);P.x=q.x;P.y=q.y;stats();P.sh=P.shMax;owVehInit(G.ow)}P.ride=0;P.vx=P.vy=0;P.inv=1;
+  if(G.world===1&&(ch().id==='mortis'||G.allies.some(a=>a.id==='mortis')))mirrorEntry24(res?.G?.mirrorHp);
   if(!res){owPopulate();owCaches()}owTheatres();if(!res)for(let k=1;k<=5;k++)owGuards(k);G.bg=owPaint();owFogInit();const m=$('owMap');if(m)m.hidden=false;$('game').classList.add('ow');
   setTrack('calm');updStage();$('hud').hidden=false;
   if(res){if(res.th){owEnterTheatre(res.th,res);return}if(res.thMap){try{thBuild(res.thMap.k,thSt(res.thMap.k),{tpx:res.thMap.px,tpy:res.thMap.py})}catch(e){console.warn('theatre resume',e);if(G.owW)thRestoreWorld(true)}later(.6,()=>toast('继续 · '+ACTS[res.thMap.k-1].name));return}owPlaceAllies();later(.6,()=>toast('继续漫游 · '+th.name));return}
@@ -9097,8 +9118,8 @@ function owDrawCaches(t){const o=G.ow;if(!o.caches)return;for(const c of o.cache
     if(c.lv>=2){ctx.strokeStyle=`rgba(255,210,122,${(.25+.2*Math.sin(t*4+c.ph)).toFixed(2)})`;ctx.lineWidth=.6;ctx.beginPath();ctx.ellipse(c.x,c.y,7+Math.sin(t*3)*1.5,3,0,0,TAU);ctx.stroke()}}
   if(cpas()==='hidden'&&!o.groveOpen){const s=o.sec,x=s.x*OWT+8,y=s.y*OWT+8;if(Math.hypot(P.x-x,P.y-y)<130){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3+.2*Math.sin(t*4);ctx.drawImage(glow('#ffd27a'),x-12,y-12,24,24);ctx.restore()}}}
 
-/* ------------------------------------------------------------------ Mortis's doubles join when a fight starts (limited life, cooldown, cap) */
-function owCloneTick(){const cl=crole().clone,o=G.ow;if(!cl||P.down)return;if(o.eng>0&&G.time>=(o.cloneCd||0)){o.cloneCd=G.time+cl.cd+(G.mods.owCloneLife?-4:0);spawnMirrors(cl.n,{life:cl.life+((G.mods.owCloneLife||0)*5),dm:cl.dmg,max:cl.max});G.nums.push({x:P.x,y:P.y-40,v:'分身 ×'+cl.n,t:0,say:1,jc:'#cdd3c3'})}}
+
+
 
 /* ------------------------------------------------------------------ world events (each can be solved without fighting) */
 function owEvents(){const o=G.ow,cp=o.P0.camp,used=[cp,o.P0.lair,o.P0.grove,o.P0.town];const kinds=['score','traveler','nest','doll','stall','piano','mirror','telescope','gramophone','costume','cucumber','poster','bench','costume','bench','poster'].concat(OWW*OWH>12000?['score','stall','nest']:[]);if(OWS.unl.anomaly)kinds.push('anomaly');
@@ -9117,20 +9138,20 @@ const OWEV={
     {ic:'❤',r:1,t:'献上鲜血',d:'黑暗的选择 · 失去 25% 最大生命（不会致死），换取一段稀有以上的旋律',fn:()=>{darkStep();P.hp=Math.max(1,P.hp-P.maxHp*.25);S.p('hurt');if(hitFeedback24())HIT24.tint='';G.hurtFlash=hitFeedback24()?.28:.3;offerUps('祭品已收下','红烛的火焰变成了正着长的。挑选一段旋律。',rollUps(3,1,.3))}},
     {ic:'✿',r:2,t:pt>=40?`献上全部花瓣 · ✿${pt}`:'献上全部花瓣',d:pt>=40?`黑暗的选择 · 换取一段${LEGN()}旋律`:'至少需要 ✿40',dis:pt<40,fn:()=>{darkStep();G.petals=0;offerUps('祭品已收下',`花瓣在火里化成了金色的灰。挑选一段${LEGN()}旋律。`,rollUps(3,2))}},owBye]}},
   piano:{n:'野地里的钢琴',line:'一架三角钢琴立在草地中央，琴盖上落满了花瓣。琴凳上放着一张没写完的乐谱，署名只写了一个「祥」字。',opts:it=>[
-    {ic:'♪',r:1,t:'弹一段',d:sk3On()?'所有技能冷却 −40%'+(['sakiko','oblivionis'].includes(ch().id)?'（她弹的话：全部就绪）':''):'乐章值 +40%'+(ch().id==='sakiko'||ch().id==='oblivionis'?'（她弹的话：乐章值直接充满）':''),fn:()=>{const full=ch().id==='sakiko'||ch().id==='oblivionis';sk3On()?sk3Reduce(0,(full?1:.4)):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*(full?1:.4));S.p('pick');S.p('clap',2);toast(full?'琴声一响，整片草地都安静了下来。':'琴声有点走调，但很好听。')}},
+    {ic:'♪',r:1,t:'弹一段',d:sk3On()?'所有技能冷却 −40%':'乐章值 +40%',fn:()=>{sk3On()?sk3Reduce(0,.4):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.4);S.p('pick');S.p('clap',2);toast(['sakiko','oblivionis'].includes(ch().id)?'琴声一响，整片草地都安静了下来。':'琴声有点走调，但很好听。')}},
     {ic:'✦',t:'把乐谱带走',d:'一段旋律',fn:()=>offerUps('没写完的乐谱','最后一小节是空的，像在等谁来接着写。',rollUps(3,0))},owBye]},
   mirror:{n:'路边的穿衣镜',line:'一面金框的穿衣镜立在路边。镜子里的你没有戴面具，正在等你开口。',opts:it=>[
     {ic:'◐',r:1,t:'对着镜子说说话',d:'回复 25% 生命，镜子里会落下一块结晶',fn:()=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.25*cr('heal'));S.p('heal');owDrop('crys',it.x,it.y+10);toast(ch().id==='mutsumi'||ch().id==='mortis'?'镜子里的她小声说：「……我一直都在。」':'镜子里的你点了点头。')}},
     {ic:'✕',r:2,t:'打碎它',d:'一段稀有旋律，但镜中的东西会爬出来',fn:()=>{S.p('shbreak');offerUps('镜子的碎片','碎片里映出好多个你。',rollUps(3,1));owSpawnNear(it,'mask',3)}},owBye]},
   telescope:{n:'星空望远镜',line:it=>owNight()>.45?'望远镜对着一颗特别亮的星。旁边的小牌子上写着：「一等星，送给最重要的人」。':'一架黄铜望远镜对着天空。白天什么都看不见——晚上再来吧。',opts:it=>owNight()>.45?[
-    {ic:'✦',r:1,t:'看一会儿星星',d:'周围很大一片地图会被照亮'+(ch().id==='uika'||ch().id==='doloris'?'（她看的话：范围更大）':''),fn:()=>{const o=G.ow,R=ch().id==='uika'||ch().id==='doloris'?40:28,cx=Math.floor(it.x/OWT),cy=Math.floor(it.y/OWT);for(let y=cy-R;y<=cy+R;y++)for(let x=cx-R;x<=cx+R;x++){if(x<0||y<0||x>=OWW||y>=OWH||(x-cx)**2+(y-cy)**2>R*R)continue;const i=owI(x,y);if(!o.exp[i]){o.exp[i]=1;o.expN=(o.expN||0)+1}}S.p('ustar');toast('星光把周围的路都照亮了。')}},owBye]:[{ic:'…',t:'晚上再来',d:'',keep:1,fn:()=>{}}]},
+    {ic:'✦',r:1,t:'看一会儿星星',d:'周围很大一片地图会被照亮',fn:()=>{const o=G.ow,R=28,cx=Math.floor(it.x/OWT),cy=Math.floor(it.y/OWT);for(let y=cy-R;y<=cy+R;y++)for(let x=cx-R;x<=cx+R;x++){if(x<0||y<0||x>=OWW||y>=OWH||(x-cx)**2+(y-cy)**2>R*R)continue;const i=owI(x,y);if(!o.exp[i]){o.exp[i]=1;o.expN=(o.expN||0)+1}}S.p('ustar');toast('星光把周围的路都照亮了。')}},owBye]:[{ic:'…',t:'晚上再来',d:'',keep:1,fn:()=>{}}]},
   gramophone:{n:'留声机',line:'一台留声机摆在树桩上，唱片还在转，放的是一首很老的摇篮曲。',opts:it=>[
     {ic:'♫',r:1,t:'把音量调大',d:'附近的怪物会睡着 12 秒（被打会醒）',fn:()=>{let n=0;for(const e of G.en)if(!e.dead&&e.ow&&d2(e,it)<240*240){e.sleepT=G.time+12;n++}S.p('pick');toast(n?`${n} 个怪物在摇篮曲里睡着了。`:'附近没有谁需要哄睡。')}},
     {ic:'✦',t:'取下唱片',d:'一段旋律',fn:()=>offerUps('老唱片','唱片背面写着：「给睡不着的人偶」。',rollUps(3,0))},owBye]},
   costume:{n:'戏服箱',line:'一只皮箱半开着，里面塞满了戏服：天鹅绒披风、蕾丝手套、一副断了绳的面具。',opts:it=>[
     {ic:'?',t:'翻一翻',d:'花瓣、丝线，运气好还有别的',fn:()=>{G.petals+=owCoin(15);owDrop('silk',it.x,it.y+8);owDrop('silk',it.x+6,it.y+8);if(Math.random()<.3){owDrop('mask',it.x-6,it.y+8);toast('翻到了一块假面碎片。')}else toast('翻到了一点花瓣和丝线。')}},owBye]},
   cucumber:{n:'小温室',line:'一间小小的玻璃温室，藤上结满了黄瓜。门口的牌子上写着：「请随便摘。——若叶」',opts:it=>[
-    {ic:'✚',r:1,t:'摘一根吃',d:'回复 30% 生命'+(ch().id==='mutsumi'||ch().id==='mortis'?(sk3On()?'（她吃的话：回复 60%，所有技能冷却 −30%）':'（她吃的话：回复 60%，乐章值 +30%）'):''),fn:()=>{const mu=ch().id==='mutsumi'||ch().id==='mortis';P.hp=Math.min(P.maxHp,P.hp+P.maxHp*(mu?.6:.3)*cr('heal'));if(mu)sk3On()?sk3Reduce(0,.3):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.3);S.p('heal');toast(mu?'「……好吃。」':'很新鲜，还带着露水。')}},
+    {ic:'✚',r:1,t:'摘一根吃',d:'回复 30% 生命',fn:()=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.3*cr('heal'));S.p('heal');toast(ch().id==='mutsumi'||ch().id==='mortis'?'「……好吃。」':'很新鲜，还带着露水。')}},
     {ic:'✿',t:'摘几根带走',d:'掉出两个回复道具',fn:()=>{for(let k=0;k<2;k++)G.picks.push({k:'hp',x:it.x+rnd(-8,8),y:it.y+12,vx:rnd(-20,20),vy:-30,t:0});toast('你摘了几根放进口袋。')}},owBye]},
   poster:{n:'海报墙',line:()=>pick(['海报上是五张假面，底下印着一行字：「Welcome to the world of Ave Mujica.」有人在角落用铅笔写了「CRYCHIC」，又涂掉了。','一张褪色的海报：「今夜，黑色生日。」日期被雨水泡开了，看不清是哪一年。','海报被撕掉了一半，剩下的半张上，一只戴着蕾丝手套的手正握着另一只手。','演出预告：「人偶们将在终幕摘下面具。」下面有人写：「骗人的吧。」']),opts:it=>[
     {ic:'✿',t:'揭下一张',d:'背面夹着一点花瓣',fn:()=>{G.petals+=owCoin(8);S.p('pick')}},owBye]},
@@ -9341,7 +9362,7 @@ function owUpdate0(dt){const o=G.ow;if(!o)return;if(!G.owArena)owSwimTick(dt);el
   o.clock+=dt;o.fogT-=dt;if(o.fogT<=0){o.fogT=.15;owFogTick()}o.mapT-=dt;if(o.mapT<=0){o.mapT=.3;owMapTick();owqTick()}
   {const mm=$('owMap');if(mm)mm.classList.toggle('fight',modal.hidden===false&&G.modalKind==='chart')}
   const eng=owEngaged();if(eng){o.engT=G.time;if(!o.inFight){o.inFight=1;setTrack('battle')}}else if(o.inFight&&G.time-o.engT>2.5){o.inFight=0;shRestore();if(G.mods.owRest){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.06*G.mods.owRest);S.p('heal')}setTrack(o.isTh===5?'audience':'calm')}
-  owUpdNpcs(dt);owCacheTick(dt);if(o.eng)owCloneTick();
+  owUpdNpcs(dt);owCacheTick(dt);
   G.owTune=0;const mus=o.npcs.find(n=>n.id==='musician');if(mus&&o.mem.tune&&owNight()<.5&&d2(mus,P)<(o.mem.tune>=1?999999:110*110))G.owTune=1;
   for(const it of o.I){if(it.done&&!it.fight&&it.kind!=='theatre')continue;const dd=d2(it,P);if(dd>48*48&&!it.skip)it.arm=1;if(it.skip&&dd>60*60){it.skip=0;it.arm=1}
     if(it.kind==='anomaly'&&owNight()<.55)continue;if(it.kind==='grove'&&!o.groveOpen)continue;
@@ -10606,7 +10627,9 @@ const RUNG=['owq','potB','legacy','hardRun','owDone','owNext','world','nl','diff
 const plain=v=>JSON.parse(JSON.stringify(v===undefined?null:v));
 function runHas(){const s=store.get(RUNKEY,null);return s&&s.ver===RUNVER?s:null}
 function runClear(){try{localStorage.removeItem(RUNKEY)}catch(e){}runTitleBtn()}
-function runSnapG(){const g={};for(const k of RUNG)if(G[k]!==undefined)g[k]=plain(G[k]);if(sk3On())for(const k of ['sk3cd','sk3max','sk3hits','sk3casts'])g[k]=plain(G[k]);return g}
+function runSnapG(){const g={};
+  if(G.world===1)g.mirrorHp=(G.mirrors||[]).filter(q=>q.hp>0).map(({hp,mhp,sh,shMax})=>({hp,mhp,sh,shMax}));
+  for(const k of RUNG)if(G[k]!==undefined)g[k]=plain(G[k]);if(sk3On())for(const k of ['sk3cd','sk3max','sk3hits','sk3casts'])g[k]=plain(G[k]);return g}
 function runSave(why){try{if(G.state!=='play'||!G.mods)return;
     if(G.ow&&G.owTh&&G.owArena){if(why!=='room')return;const sv={ver:RUNVER,kind:'ow',th:G.owTh,thName:ACTS[G.owTh-1].name,type:G.type,charIdx:G.charIdx,t:Date.now(),G:runSnapG(),P:{hp:P.hp,sh:P.sh,dch:P.dch},allies:allySnap(),ow:owSnap()};if(sv.ow)store.set(RUNKEY,sv);return}
     if(G.ow){if(why==='room'||G.owArena)return;const tm=G.owW&&G.ow.isTh?{k:G.ow.isTh,px:P.x,py:P.y}:null;const sv={ver:RUNVER,kind:'ow',charIdx:G.charIdx,t:Date.now(),G:runSnapG(),P:{hp:P.hp,sh:P.sh,x:P.x,y:P.y,dch:P.dch},allies:allySnap(),thMap:tm,ow:owSnap()};if(sv.ow)store.set(RUNKEY,sv);return}
@@ -10619,7 +10642,7 @@ function runRestoreG(sv){G.__petRaw=1;for(const k of RUNG)if(sv.G[k]!==undefined
     }
     sk3Layout()}stats();P.hp=Math.min(P.maxHp,sv.P.hp);P.sh=Math.min(P.shMax,sv.P.sh||0);if(sv.P.dch!=null)P.dch=sv.P.dch;window.__w1o=undefined}
 const allySnap=()=>(G.allies||[]).map(a=>({id:a.id,hp:a.hp,sh:a.sh,down:a.down}));
-function allyRestore(L){G.allies=[];for(const a of L||[]){addAlly(a.id);const q=G.allies[G.allies.length-1];q.hp=Math.min(q.mhp,a.hp);q.sh=Math.min(q.shMax,a.sh||0);q.down=a.down?1:0}}
+function allyRestore(L){G.allies=[];for(const a of L||[]){addAlly(a.id,true);const q=G.allies[G.allies.length-1];q.hp=Math.min(q.mhp,a.hp);q.sh=Math.min(q.shMax,a.sh||0);q.down=a.down?1:0}}
 function runRestoreRoom(sv){runRestoreG(sv);allyRestore(sv.allies);
   G.zones=[];G.state='play';enterRoom(sv.type==='next'?'combat':sv.type,true);later(.6,()=>toast(`继续演出 · 第${CN[G.act-1]}章`))}
 function runResume(){const sv=runHas();if(!sv)return;const c=CHARS[sv.charIdx];if(!c){runClear();return}
