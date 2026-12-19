@@ -3,3 +3,6 @@ ave_mujica_roguelike/dist/public/*.zip
 ave_mujica_roguelike/tools/test/*.png
 ave_mujica_roguelike/tools/art24/*_preview.png
 ave_mujica_roguelike/tools/art24/src/
+ave_mujica_roguelike/tools/anim24/src/
+ave_mujica_roguelike/tools/anim24/*.gif
+ave_mujica_roguelike/tools/anim24/*.png
