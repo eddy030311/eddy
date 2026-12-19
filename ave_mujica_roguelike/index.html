@@ -1059,6 +1059,9 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
 <script src="vendor/three.min.js"></script>
 <script>
 'use strict';
+const F24={a1:1,a2:1,a3:1,a4:1};
+// TODO-24-TEXT：替换为 lines_24.json 的 d5 四句。
+const D5TEXT24={hint:'老人偶师：去面具店找第五乐章吧。',display:'这页乐谱通往帷幕之外。',buy:'收下了第五乐章。',decline:'先把乐谱留在柜台吧。'};
 /* =================================================================== i18n: Chinese source text is translated on output
    (DOM text, canvas text, cut-scene subtitles) from a phrase table; numbered phrases go through rules first. */
 /* 2.1.2: the game is Chinese only (the English and Japanese tables are gone) */
@@ -2357,6 +2360,7 @@ function mkBar(e){const q=MKP[e.ph];$('bossName').innerHTML=`Mujica · ${q.name}
 function spawnMK(hm){mkLoad();const b=BOSSES[4],hp=mkHp(1,hm);G.espd=1;
   const e={t:'boss',boss:{...b,pats:[]},mk:1,ph:1,hm,x:RW/2,y:G.mkSt?(TOP+RH)/2+8:TOP+120,r:20,hp,mhp:hp,spd:26,dmg:12*EDM(),elite:false,d:{spr:'mujica',h:80,float:0},amb:2,st:'idle',stT:2,fl:0,kx:0,ky:0,stun:0,an:0,face:1,hitCd:new Map(),sc:1,intro:1.2,
     A:null,n:0,face1:0,mim:null,H:null};
+  if(F24.a1&&G.world===1&&G.ow)e.faceCursor24=MKFACE.map(()=>0);
   G.en.push(e);G.boss=e;$('bossBar').hidden=false;mkBar(e);setTrack('mk_boss');
   playCut(cutMjIntro(),()=>{shake(6);S.p('boss');toast('终幕 · 假面之王');setField(null)})}
 /* animations: play row r of atlas k over d seconds; the boss goes back to its idle loop afterwards */
@@ -2429,9 +2433,9 @@ Object.assign(MKACT,{
 const MKPATS={1:null,2:['claw4','barrage','grab','charge'],3:['lash','sweepC','chain']};
 /* what to do next */
 function mkNext(e){e.n++;const ph=e.ph;
-  if(ph===1){if(e.n%4===0)return'mask1';if(e.n%3===0)return pick(['masq','decree']);const f=MKFACE[e.face1].pats;return f[(e.n>>0)%f.length]}
+  if(ph===1){if(e.n%4===0)return'mask1';if(e.n%3===0)return pick(['masq','decree']);const f=MKFACE[e.face1].pats;return f[(e.faceCursor24?e.faceCursor24[e.face1]++:e.n)%f.length]}
   if(ph===2){if(e.n%3===1)return'mimic';const L=MKPATS[2],d=Math.hypot(P.x-e.x,P.y-e.y);return d<70&&Math.random()<.6?pick(['claw4','grab']):L[e.n%L.length]}
-  if(e.n%3===0)return['fall','strings','solo','faceless'][(e.n/3|0)%4];return MKPATS[3][e.n%3]}
+  if(e.n%3===0)return['fall','strings','solo','faceless'][(e.n/3|0)%4];return MKPATS[3][(e.finalCursor24==null?e.n:e.finalCursor24++)%MKPATS[3].length]}
 /* phase III hands */
 function mkHandsInit(e){e.H=[-1,1].map(s=>({s,x:e.x+s*76,y:e.y-50*mkS(e),tx:0,ty:0,sp:4,st:'hover',stt:0,cd:1.4+(s>0?1.3:0),sw:0,row:0,fr:0}))}
 function mkHands(e,dt){const bs=mkBs();for(const h of e.H){const T=G.etime-h.stt;
@@ -2466,7 +2470,7 @@ function mkDown(e){if(e.trans)return;e.trans=1;setDeb(0);G.eb.forEach(b=>b.dead=
   for(const o of G.en)if(o!==e&&!o.dead){o.dead=1;burst(o.x,o.y-8,8,['#fff'],50,.4)}shake(8);S.p('bossdie');G.flash=.4;
   if(e.ph<3){const nx=e.ph+1,k=e.ph===1?'t1':'t2';mkPlay(e,k,0,1.2,.6);e.transT=2.6;toast(e.ph===1?MKLINE.t1:MKLINE.t2);laterE(1.2,()=>{mkPlay(e,k,1,1.3,1);shake(5);S.p('shbreak')});
     e.transFn=()=>{e.ph=nx;const q=MKP[nx];e.mhp=e.hp=mkHp(nx,e.hm);e.r=q.r;e.d={...e.d,h:q.h};e.n=0;e.stT=.8;e.trans=0;e.A=null;e.mim=null;G.espd=1+.08*(nx-1);
-      if(nx===3)mkHandsInit(e);setField(q.fld);mkBar(e);toast(nx===2?MKLINE.p2:MKLINE.p3);mkPlay(e,nx===2?'p2_idle':'p3_idle',2,.6)};return}
+      if(nx===3){if(e.faceCursor24)e.finalCursor24=0;mkHandsInit(e)}setField(q.fld);mkBar(e);toast(nx===2?MKLINE.p2:MKLINE.p3);mkPlay(e,nx===2?'p2_idle':'p3_idle',2,.6)};return}
   /* the end: the strings snap, the puppet falls, the five masks come down on the curtain */
   e.dying=1;e.H&&e.H.forEach(h=>G.fx.push({k:'mkcrumble',x:h.x,y:h.y,s:h.s,t:0,d:1}));e.H=null;mkPlay(e,'death',0,1.6,1);toast(MKLINE.die);laterE(1.6,()=>{mkPlay(e,'death',1,2,3);S.p('shbreak')});
   e.transT=4.4;e.transFn=()=>{e.trans=0;e.hp=0;G.fx.push({k:'mkcorpse',x:e.x,y:e.y,sc:MKP[3].sc,fl:e.face<0,t:0,d:6});killEnemy(e)}}
@@ -2890,7 +2894,7 @@ const inCombat=()=>G.state==='play'&&!G.ots&&!G.cleared&&G.time-(G.foeT??-9)<1;
 function hitJ(){const cm=1+(G.rc>=100?.2:G.rc>=50?.15:G.rc>=30?.1:G.rc>=10?.05:0)*(1+(G.mods.comboX||0));return{k:'N',mul:cm,t:G.time}}
 function judgeHit(ch0){if(!inCombat())return{k:'N',mul:1,t:G.time};const b=beatNow(),f=b-Math.floor(b),o=Math.min(f,1-f),w=jWin();
  const nb=Math.round(b);G.jNB=G.jNB||{};const dup=G.jNB[ch0||'x']===nb;G.jNB[ch0||'x']=nb;
-  let k=dup?'M':o<=w[0]?'P':o<=w[1]?'GR':o<=w[2]?'G':o<=w[3]?'B':'M';if(!dup)k=jConvert(k);if(G.autoP&&!dup&&k!=='P'){k='P';G.autoP=0}if(k!=='P')G.cad=0;const J=JUD[k];G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc[k]=(G.jc[k]||0)+1;
+  let k=dup?'M':o<=w[0]?'P':o<=w[1]?'GR':o<=w[2]?'G':o<=w[3]?'B':'M';if(!dup)k=jConvert(k);if(G.autoP&&!dup&&k!=='P'){k='P';G.autoP=0}if(k!=='P')G.cad=0;const J=JUD[k];G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc[k]=(G.jc[k]||0)+1;const local=judgeFor24();if(local)local[k]++;
   if(k==='P'||k==='GR'||k==='G')comboUp();
   else if(k==='M'){if(G.mods.breath&&(G.breathN||0)<2*G.mods.breath)G.breathN=(G.breathN||0)+1;else G.rc=0;if(NL()>=6)G.fever=Math.max(0,(G.fever||0)-5)}
   if(J.fv)feverAdd(J.fv*(J.fv>0&&G.rc>=30?1.5:1)*(J.fv>0&&ch().id==='amoris'&&G.rc>=10&&k==='P'?2:1));if(k==='P'){G.beatGlow=1;bsGain(.3);pfExtra()}
@@ -2900,7 +2904,13 @@ function pfExtra(){const m=G.mods;G.pfT=G.time;if(m.pfShield)P.sh=Math.min(P.shM
   if(m.pfShot&&Math.random()<.3*m.pfShot){let t=null,bd=1e9;for(const e of G.en){if(e.dead||(e.intro>0))continue;const d=d2(e,P);if(d<bd){bd=d;t=e}}if(t)shoot({x:P.x,y:P.y-8,a:Math.atan2(t.y-6-P.y+8,t.x-P.x),spd:200,dmg:9*m.ranged,k:'note',pierce:0,col:'#f6dc8a',life:1,r:3})}if(fx('silence'))P.sh=Math.min(P.shMax,P.sh+3);if(fx('wither'))P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.02);if(m.pfHeal)P.hp=Math.min(P.maxHp,P.hp+m.pfHeal);if(m.storm&&Math.random()<.3)P.stT=0;
   if(m.nova){G.pfN=(G.pfN||0)+1;if(G.pfN%8===0)novaBurst()}if(m.fvExt&&G.feverT>0&&(G.fvExtU||0)<4){G.feverT+=.25;G.fvExtU=(G.fvExtU||0)+.25;if(P.twinT>0)P.twinT+=.25;if(G.barrier)G.barrier.t+=.25;if(G.timeStop>0&&G.tsOwn)G.timeStop+=.25}}
 const comboTier=()=>G.rc>=100?4:G.rc>=50?3:G.rc>=30?2:G.rc>=10?1:0;
-function comboUp(){G.rcT=G.time;G.rc=(G.rc||0)+1;if(G.rc%8===0)accent();G.rcMax=Math.max(G.rcMax||0,G.rc);G.rcA=Math.max(G.rcA||0,G.rc);const i=[10,30,50,100].indexOf(G.rc);
+function comboUp(){
+  if(F24.a4&&G.world===1&&G.ow){
+    const local=judgeFor24();
+    if(local){const n=G.rc&&comboUp.room24===local?comboUp.count24+1:1;
+      comboUp.count24=n;local.mx=Math.max(local.mx,n)}
+    comboUp.room24=local}
+  G.rcT=G.time;G.rc=(G.rc||0)+1;if(G.rc%8===0)accent();G.rcMax=Math.max(G.rcMax||0,G.rc);G.rcA=Math.max(G.rcA||0,G.rc);const i=[10,30,50,100].indexOf(G.rc);
   if(i>=0){S.p('pick');S.p('clap',i+1);G.beatGlow=1;G.nums.push({x:P.x,y:P.y-42,v:G.rc+' COMBO',t:0,say:1,jc:'#ffe07a'});if(i>=2)toast(['','','舞台灯光全开','满场喝彩'][i])}}
 /* perfect dodge: dodging on the beat while something is about to hit */
 function dodgeJudge(){const b=beatNow(),f=b-Math.floor(b),o=Math.min(f,1-f),w=jWin();if(o>w[2])return;const nb=Math.round(b);G.jNB=G.jNB||{};if(G.jNB.d===nb)return;
@@ -2909,7 +2919,7 @@ function dodgeJudge(){const b=beatNow(),f=b-Math.floor(b),o=Math.min(f,1-f),w=jW
   if(!th)for(const x of G.fx){if(!x.en||x.d-x.t>.55)continue;if(x.k==='warnC'&&(P.x-x.x)**2+(P.y-x.y)**2<(x.r+P.r+8)**2){th=true;break}if(x.k==='warnR'&&P.x>x.x-8&&P.x<x.x+x.w+8&&P.y>x.y-8&&P.y<x.y+x.h+8){th=true;break}}
   if(!th)for(const e of G.en){if(!e.dead&&!(e.intro>0)&&d2(e,P)<(e.r+P.r+16)**2){th=true;break}}
   if(!th)return;
-  G.jNB.d=nb;G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc.P++;G.pdN=(G.pdN||0)+1;comboUp();G.lastJ={k:'P',mul:1.5,t:G.time};pfExtra();if(G.mods.echoBeat)G.autoP=1;
+  G.jNB.d=nb;G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc.P++;const local=judgeFor24();if(local)local.P++;G.pdN=(G.pdN||0)+1;comboUp();G.lastJ={k:'P',mul:1.5,t:G.time};pfExtra();if(G.mods.echoBeat)G.autoP=1;
   P.inv=Math.max(P.inv,.6);G.slowT=.4;G.beatGlow=1;feverAdd(8);perfPassive('d');
   for(const q of G.eb)if(!q.dead&&(q.x-px)**2+(q.y-py)**2<36*36){q.dead=1;burst(q.x,q.y,3,['#ffe07a','#fff'],30,.3)}
   const pw=(G.mods.melee+G.mods.ranged)/2;later(.1,()=>aoe(P.x,P.y-6,48,16*pw,'#ffe07a',{kb:140}));
@@ -2917,9 +2927,17 @@ function dodgeJudge(){const b=beatNow(),f=b-Math.floor(b),o=Math.min(f,1-f),w=jW
   lanePop('P','PERFECT 闪避');laneMark(nb,'P')}
 /* chapter-end performance grade */
 const JGRADE=[['SS',.95,'#9fd4ff',60,1],['S',.88,'#9fd4ff',40,0],['A',.76,'#ff9ad0',25,-1],['B',.6,'#9ab0d0',10,-1],['C',0,'#8a8090',0,-1]];
+function judgeFor24(){
+  if(!(F24.a4&&G.world===1&&G.ow))return null;
+  const k=G.ow.isTh||(G.owArena&&G.owTh);if(!k)return null;
+  const st=thSt(k);
+  return st.judge24||(st.judge24={P:0,GR:0,G:0,B:0,M:0,mx:0})}
 function jresReset(){G.jcA={...(G.jc||{P:0,GR:0,G:0,B:0,M:0})};G.rcA=G.rc||0}
-function chapRes(){const c=G.jc||{P:0,GR:0,G:0,B:0,M:0},a=G.jcA||{P:0,GR:0,G:0,B:0,M:0},r={P:c.P-a.P,GR:(c.GR||0)-(a.GR||0),G:c.G-a.G,B:c.B-a.B,M:c.M-a.M};r.n=r.P+r.GR+r.G+r.B+r.M;r.acc=r.n?(r.P+.85*r.GR+.7*r.G+.3*r.B)/r.n:0;r.mx=G.rcA||0;r.g=JGRADE.find(g=>r.acc>=g[1]);return r}
-function showJRes(done0){G.trans=1;const fin=()=>{G.trans=0;done0()};const r=chapRes(),act=G.act;jresReset();if(r.n<8){fin();return}$('fade').classList.remove('on');const done=()=>{$('fade').classList.add('on');setTimeout(fin,300)};const g=r.g;G.petals+=g[3];(G.grades=G.grades||[]).push(g[0]);
+function chapRes(){const local=judgeFor24(),zero={P:0,GR:0,G:0,B:0,M:0},c=local||G.jc||zero,a=local?zero:G.jcA||zero,r={P:c.P-a.P,GR:(c.GR||0)-(a.GR||0),G:c.G-a.G,B:c.B-a.B,M:c.M-a.M};r.n=r.P+r.GR+r.G+r.B+r.M;r.acc=r.n?(r.P+.85*r.GR+.7*r.G+.3*r.B)/r.n:0;r.mx=local?local.mx:G.rcA||0;r.g=JGRADE.find(g=>r.acc>=g[1]);return r}
+function showJRes(done0){G.trans=1;const fin=()=>{G.trans=0;done0()};const local=judgeFor24(),r=chapRes(),act=G.act;jresReset();
+  if(local&&local.settled){fin();return}
+  if(local)local.settled=1;
+  if(r.n<8){fin();return}$('fade').classList.remove('on');const done=()=>{$('fade').classList.add('on');setTimeout(fin,300)};const g=r.g;G.petals+=g[3];(G.grades=G.grades||[]).push(g[0]);
   const mg=g[0][0]==='S'?memGive(memPickChar(),1):null;const rw=[g[3]?`✿${g[3]}`:'',g[4]===1?'一段稀有旋律':g[4]===0?'一段旋律':'',mg?T('记忆碎片')+' '+memName(mg[0],mg[1]):''].filter(Boolean).join(' + ');
   openModal('jres',`<h3>${inTh()?ACTS[act-1].name:`第${act}章`} · 演出评价</h3><p class="sub">按${inTh()?'这座剧场':'本章'}技能谱面的准确率评定</p><div class="jgrade" style="color:${g[2]}">${g[0]}</div><div class="jres"><span style="color:#9fd4ff">PERFECT ${r.P}</span><span style="color:#ffe07a">GREAT ${r.GR}</span><span style="color:#ff9ad0">GOOD ${r.G}</span><span style="color:#9ab0d0">BAD ${r.B}</span><span style="color:#ff4a5a">MISS ${r.M}</span></div>
     <p class="sub">准确率 ${(r.acc*100).toFixed(1)}% · 最大连击 ${r.mx}</p><p class="sub">${rw?'评价奖励：'+rw:'评价达到 B 以上可获得奖励'}</p><div class="row"><button class="cta" id="jrOk">${g[4]>=0?'挑选旋律':'继续'}</button></div>`);
@@ -3144,6 +3162,7 @@ function chAge(ts){const now=performance.now();return ts&&ts<=now&&now-ts<150?(n
 function chUp(l){CHT.held[l]=Math.max(0,CHT.held[l]-1)}
 function chJudge(n,k,tail){k=tail?k:jConvert(k);if(tail)n.tk=k;else{n.k=k;n.ht=performance.now()}CHT.cnt[k]++;G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc[k]=(G.jc[k]||0)+1;CHT.pop={k,t:performance.now()};
   if(k==='P'||k==='GR'||k==='G'){CHT.combo++;CHT.fx.push({l:n.l,k,t:performance.now()})}else CHT.combo=0;
+  const local=judgeFor24();if(local){local[k]++;local.mx=Math.max(local.mx,CHT.combo)}
   if(k==='P'){accent(1);S.p('pick')}else if(k==='GR'||k==='G')S.p('hit');else{if(k==='M')G.cad=0}}
 function chPress(l,ts){if(!CHT.on||CHT.end)return;const c=chClock(),w=chWin(c.bps),pb=c.b-(chAge(ts)+CHLAG())*c.bps;let best=null,bo=9;
   for(const n of CHT.notes){if(n.k||n.l!==l)continue;const o=Math.abs(pb-n.b);if(o<=w[3]&&o<bo){bo=o;best=n}}
@@ -3290,20 +3309,43 @@ function novaBurst(){const m=G.mods;{for(let i=0;i<14;i++)shoot({x:P.x,y:P.y-8,a
 function owBlockAng(){if(!G.ow||G.owArena||G.owIn||G.ow.indoor||P.ride||P.swim||typeof owTile!=='function')return null;const k=IN.keys||{};
   const mx=(IN.sx||0)+(IN.gpx||0)+((k.d||k.arrowright)?1:0)-((k.a||k.arrowleft)?1:0),my=(IN.sy||0)+(IN.gpy||0)+((k.s||k.arrowdown)?1:0)-((k.w||k.arrowup)?1:0),l=Math.hypot(mx,my);if(l<.25)return null;
   const a=Math.atan2(my,mx);for(const d of[6,10,14]){const t=owTile(Math.floor((P.x+Math.cos(a)*d)/OWT),Math.floor((P.y-4+Math.sin(a)*d)/OWT));if(t===TL.TR||t===TL.RK)return a}return null}
-function atkPick(){if(owBlockAng()!=null)return'm';const c=ch(),M=G.mods,reach=(c.melee.range||24)*(M.mrange||1)+12,a=IN.aimA!=null?IN.aimA:mouseAim(),t=a!=null?coneT(a,260)||nearest(reach+4):nearest(260);
+function meleeHit24(e,a,range,arc){
+  const d=Math.sqrt(d2(e,P));
+  if(d>range+e.r)return false;
+  return !(d>e.r+4&&Math.abs(angDiff(Math.atan2(e.y-P.y,e.x-P.x),a))>arc/2)}
+function pickAttack24(){
+  const m=ch().melee,M=G.mods,fin=P.mcT>0&&P.mc>=2;
+  const range=m.range*M.mrange*(fin?1.35:1),arc=Math.min(6.2,Math.min(6,m.arc*M.marc)+(fin?.6:0));
+  const block=owBlockAng(),aim=block??IN.aimA??mouseAim();
+  // 只收紧远转近的门槛，近转远不超出真实刀光。
+  const reach=range*(cr('rng')>cr('mel')?.5:1)-(P.mode24==='r'?6:0);
+  let tgt=null,dist=Math.min(lockR(),260)**2;
+  if(block==null)for(const e of G.en){
+    if(e.dead)continue;
+    const dd=d2(e,P);if(dd>=dist)continue;
+    if(aim!=null&&Math.abs(angDiff(Math.atan2(e.y-P.y,e.x-P.x),aim))>=.6&&!meleeHit24(e,aim,reach,arc))continue;
+    tgt=e;dist=dd}
+  const a=aim??(tgt?Math.atan2(tgt.y-P.y,tgt.x-P.x):Math.atan2(P.dy,P.dx));
+  const k=!tgt||meleeHit24(tgt,a,reach,arc)?'m':'r';
+  P.mode24=tgt?k:null;
+  return {k,tgt,a,range,arc}}
+function atkPick(){if(F24.a2&&G.world===1&&G.ow)return pickAttack24();
+  if(owBlockAng()!=null)return'm';const c=ch(),M=G.mods,reach=(c.melee.range||24)*(M.mrange||1)+12,a=IN.aimA!=null?IN.aimA:mouseAim(),t=a!=null?coneT(a,260)||nearest(reach+4):nearest(260);
   if(!t)return'm';const d=Math.hypot(t.x-P.x,(t.y-6)-(P.y-6))-(t.r||6);
   /* 2.3.1: a doll whose ranged hits harder than her melee (Oblivionis) only swings when the target is right on her */
   if(G.ow&&cr('rng')>cr('mel'))return d<=reach*.5?'m':'r';return d<=reach?'m':'r'}
 {const g=document.getElementById('gsMelee');if(g&&g.parentElement)g.parentElement.style.display='none'}
 let ATKK='';function atkIco(k){if(k===ATKK)return;ATKK=k;const ok=UIX.act[ch().id];for(const b of['bRanged','gsRanged']){const el=$(b);if(!el)continue;el.dataset.mode=k;if(ok)el.querySelector('.ico').style.backgroundPosition=`${(k==='m'?0:1)*100/3}% 0`}}
-function doMelee(){if(P.swim||P.ride)return;if(G.ow)owNoise(P.x,P.y,130);const c=ch(),m=c.melee,id=c.id,M=G.mods;P.meleeCd=m.cd*cdMul();setAct('melee',Math.max(.24,Math.min(.42,P.meleeCd)));
+function doMelee(plan){if(P.swim||P.ride)return;if(G.ow)owNoise(P.x,P.y,130);const c=ch(),m=c.melee,id=c.id,M=G.mods;P.meleeCd=m.cd*cdMul();setAct('melee',Math.max(.24,Math.min(.42,P.meleeCd)));
   P.mc=(P.mcT>0?P.mc:0)+1;P.mcT=1.1;const fin=P.mc>=3;if(fin)P.mc=0;
   let range=m.range*M.mrange,arc=Math.min(6,m.arc*M.marc),dmg=m.dmg*M.melee*cr('mel'),kb=(id==='timoris'?150:85)*M.knock;
-  const ba=owBlockAng(),tgt=ba!=null?null:IN.aimA!=null?coneT(IN.aimA,range+60):nearest(range+60),a=ba!=null?ba:IN.aimA!=null?IN.aimA:tgt?Math.atan2(tgt.y-P.y,tgt.x-P.x):Math.atan2(P.dy||0,P.dx||1);if(ba!=null)P.face=Math.cos(ba)<0?-1:1;if(tgt)P.face=tgt.x<P.x?-1:1;P.atkAng=a;P.atkT=.18;novaTick();
-  if(fin){dmg*=id==='mortis'?2.6:id==='mutsumi'?2.4:2;range*=1.35;arc=Math.min(6.2,arc+.6);kb*=2}
+  let tgt,a;
+  if(plan){({tgt,a,range,arc}=plan);P.face=Math.cos(a)<0?-1:1}
+  else{const ba=owBlockAng();tgt=ba!=null?null:IN.aimA!=null?coneT(IN.aimA,range+60):nearest(range+60);a=ba!=null?ba:IN.aimA!=null?IN.aimA:tgt?Math.atan2(tgt.y-P.y,tgt.x-P.x):Math.atan2(P.dy||0,P.dx||1);if(ba!=null)P.face=Math.cos(ba)<0?-1:1;if(tgt)P.face=tgt.x<P.x?-1:1}P.atkAng=a;P.atkT=.18;novaTick();
+  if(fin){dmg*=id==='mortis'?2.6:id==='mutsumi'?2.4:2;if(!plan){range*=1.35;arc=Math.min(6.2,arc+.6)}kb*=2}
   const J=P.jM&&G.time-P.jM.t<.45?P.jM:null;P.jM=null;const pf=!!J&&J.k==='P';if(pf)P.mPfT=G.time;dmg*=J?J.mul:1;const crit=beat()||stillCrit();if(P.twinT>0){const tw=dmg*.7;later(.12,()=>twinStrike(a,tw,range,arc))}else if(P.mortT>0&&id==='mutsumi'){const tw=dmg*.45;later(.1,()=>twinStrike(a,tw,range,arc))}
   const go=()=>{const strike=(dm,big)=>{let hits=0,par=0;
-      for(const e of G.en){if(e.dead)continue;const dd=Math.sqrt(d2(e,P));if(dd>range+e.r)continue;if(dd>e.r+4&&Math.abs(angDiff(Math.atan2(e.y-P.y,e.x-P.x),a))>arc/2)continue;
+      for(const e of G.en){if(e.dead||!meleeHit24(e,a,range,arc))continue;
         hurtEnemy(e,dm,{kb,ang:a,crit,melee:1});hits++;burst(e.x,e.y-8,fin?10:5,['#fff',m.col],fin?90:60,.3)}
       for(const b of G.eb){if(b.dead)continue;const dd=Math.sqrt(d2(b,P));if(dd<range+4&&Math.abs(angDiff(Math.atan2(b.y-P.y,b.x-P.x),a))<arc/2){b.dead=1;par++;
         shoot({x:b.x,y:b.y,a:Math.atan2(b.y-P.y,b.x-P.x),spd:230,dmg:Math.max(6,b.dmg)*1.4*M.melee,k:'riff',pierce:1,col:'#ffe9a0',life:.8,r:3});burst(b.x,b.y,4,['#fff',m.col],40,.25)}}
@@ -3324,7 +3366,7 @@ function doMelee(){if(P.swim||P.ride)return;if(G.ow)owNoise(P.x,P.y,130);const c
   if(tgt){const gap=Math.sqrt(d2(tgt,P))-(tgt.r+range*.55);if(gap>4){const L=Math.min(gap,60);P.lvx=Math.cos(a)*L/.09;P.lvy=Math.sin(a)*L/.09;P.lungeT=.09;P.inv=Math.max(P.inv,.15);later(.09,go);return}}
   go()}
 function beat(){if(ch().id!=='amoris'||!(G.feverT>0))return false;P.beat=(P.beat||0)+1;if(P.beat%2===0){burst(P.x,P.y-14,6,['#ff6a9a','#ffc4d8'],30,.5);return true}return false}
-function doRanged(){if(P.swim||P.ride)return;if(G.ow)owNoise(P.x,P.y,150);const c=ch(),rg=c.ranged,id=c.id,m=G.mods;P.rangedCd=rg.cd*cdMul();if(!P.act||P.act.n!=='melee')setAct('ranged',.3);const a=aimAng(220);P.atkAng=a;P.atkT=.12;const crit=beat()||stillCrit(),J=P.jR&&G.time-P.jR.t<.45?P.jR:null;P.jR=null;const pf=!!J&&J.k==='P',jm=J?J.mul:1;
+function doRanged(plan){if(P.swim||P.ride)return;if(G.ow)owNoise(P.x,P.y,150);const c=ch(),rg=c.ranged,id=c.id,m=G.mods;P.rangedCd=rg.cd*cdMul();if(!P.act||P.act.n!=='melee')setAct('ranged',.3);const a=plan?plan.a:aimAng(220);if(plan)P.face=Math.cos(a)<0?-1:1;P.atkAng=a;P.atkT=.12;const crit=beat()||stillCrit(),J=P.jR&&G.time-P.jR.t<.45?P.jR:null;P.jR=null;const pf=!!J&&J.k==='P',jm=J?J.mul:1;
   const n=1+m.proj,sp=id==='mortis'?.1:.14;const sh=o=>{o.life*=cr('range');o.spd*=m.pspd;o.r*=m.psize;o.bounce=(o.bounce||0)+m.bounce;o.pierce=(o.pierce||0)+(G.feverT>0?1:0);o.pf=pf;return shoot(o)};
   const volley=(base,mult)=>{const dmg=rg.dmg*m.ranged*mult*jm*cr('rng'),pos={x:P.x+Math.cos(base)*6,y:P.y-8+Math.sin(base)*6,crit};
     for(let i=0;i<n;i++){const aa=base+(i-(n-1)/2)*sp;
@@ -3502,8 +3544,8 @@ function updPlayer(dt){const c=ch(),m=G.mods;if(P.down){P.downT=(P.downT||0)+dt;
   bound(P);
   /* 2.3: one attack key. Whatever is locked on (aimed at, or the nearest) decides: inside your melee reach you strike,
      beyond it you shoot; with nothing around you strike (trees, furniture and cracked stone answer to melee) */
-  {const aD=!!(IN.melee||IN.kMelee||IN.gpMelee||IN.mMelee||IN.ranged||IN.kRanged||IN.gpRanged||IN.mRanged),k=atkPick();atkIco(k);if(aD&&!P.aPrev){const j=hitJ();P.jM=P.jR=j;P.aQ=G.time}P.aPrev=aD;
-    if((P.aQ!=null&&G.time-P.aQ<.25)||aD){if(k==='m'){if(P.meleeCd<=0){P.aQ=null;doMelee()}}else if(P.rangedCd<=0){P.aQ=null;doRanged()}}}
+  {const aD=!!(IN.melee||IN.kMelee||IN.gpMelee||IN.mMelee||IN.ranged||IN.kRanged||IN.gpRanged||IN.mRanged),pick=atkPick(),plan=typeof pick==='string'?null:pick,k=plan?plan.k:pick;atkIco(k);if(aD&&!P.aPrev){const j=hitJ();P.jM=P.jR=j;P.aQ=G.time}P.aPrev=aD;
+    if((P.aQ!=null&&G.time-P.aQ<.25)||aD){if(k==='m'){if(P.meleeCd<=0){P.aQ=null;doMelee(plan)}}else if(P.rangedCd<=0){P.aQ=null;doRanged(plan)}}}
   if(IN.dashQ){IN.dashQ=false;if(P.dch>=1)doDash()}
   if(IN.skillQ){IN.skillQ=false;skMenu()}
   if(m.orbit){P.orA=(P.orA||0)+dt*3.2;for(let i=0;i<m.orbit;i++){const a=P.orA+i/m.orbit*TAU,ox=P.x+Math.cos(a)*24,oy=P.y-6+Math.sin(a)*24;
@@ -3744,7 +3786,7 @@ function evChoices(s,ev,opts,text){if(s&&s.rep)opts=opts.map(o=>{let t=o.t;for(c
   drawPortrait(ev);panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(o.can===false)return;closeModal();G.npc.done=1;o.fn()})}
 const EVX={
   route(s,ev){evChoices(s,ev,[
-      {ic:'◇',r:2,t:'跟随他，前往舞台背面',d:'改变终章的走向：最终的对手将不再是 Mujica',fn:()=>playCut(cutRoute(),()=>{G.route='b';applyRoute();toast('终章的走向改变了');openDoors()})},
+      {ic:'◇',r:2,t:'跟随他，前往舞台背面',d:'改变终章的走向：最终的对手将不再是 Mujica',fn:()=>playCut(cutRoute(),()=>{G.route='b';applyRoute();toast(F24.a3&&G.world===1&&G.ow&&!G.score?D5TEXT24.hint:'终章的走向改变了');openDoors()})},
       {ic:'…',r:0,t:'把东西还给他',d:'继续原本的演出',fn:()=>{G.route='a';showStory('老人偶师','「也好。」他把三样东西收进怀里，「有些剧本，演完了才知道是谁写的。」',openDoors)}}])},
   wheel(s,ev){const cost=15+G.act*5;evChoices(s,ev,[{ic:'✿',r:1,t:'转动轮盘',d:`花费 ✿${cost}，结果全凭运气`,can:G.petals>=cost,fn:()=>{G.petals-=cost;S.p('tick');const r=Math.random();
       if(r<.28)offerUps('轮盘 · 银格','指针停在了银色的格子上。挑选一段稀有旋律。',rollUps(3,1));
@@ -7305,7 +7347,7 @@ const COMT={
 const comName=q=>T(COMT[q.t].n).replace('{v}',q.v).replace('{c}',q.c?cname0(q.c):'');
 function comFill(){MS.com=(MS.com||[]).filter(q=>COMT[q.t]);while(MS.com.length<3){const ks=Object.keys(COMT).filter(k=>!MS.com.some(q=>q.t===k)&&(k!=='win'||best.act>=4));const t=pick(ks);MS.com.push({t,...COMT[t].g()})}saveMS()}
 function memRunEnd(win){if(G.memEnd)return;memSyncScript(true);const R={ch:ch().id,act:G.ow?(win?5:Math.min(5,(G.owDone||[]).length+1)):G.act,P:(G.jc||{}).P||0,mx:G.rcMax||0,pd:G.pdN||0,grades:G.grades||[],el:G.eliteK||0,fv:G.fvN||0,du:G.duetN||0,
-    side:Object.keys(G.quests||{}).filter(k=>G.quests[k].done&&SQ[k]&&!SQ[k].auto).length,win:!!win,nl:NL(),kills:G.kills||0,world:G.world||1};
+    side:(F24.a4&&G.world===1&&G.ow&&G.owq?G.owq.sideDone||0:0)+Object.keys(G.quests||{}).filter(k=>G.quests[k].done&&SQ[k]&&!SQ[k].auto).length,win:!!win,nl:NL(),kills:G.kills||0,world:G.world||1};
   comFill();const done=MS.com.filter(q=>COMT[q.t].ok(q,R));let ap=0;const names=done.map(q=>{ap+=COMT[q.t].ap;return comName(q)});
   MS.com=MS.com.filter(q=>!done.includes(q));
   for(const q of done){const inc=MEMC.filter(c=>!memDone(c)&&memOpen(c,R.ch)).sort((a,b)=>(MS.got[a]||0)-(MS.got[b]||0));if(inc.length)memGive(inc[0],1)}
@@ -8102,7 +8144,10 @@ function owSpawnPoint(o){const L=(o.P0.th||[]).find(s=>s.k===5)||o.P0.lair,diag=
 function owBegin(res){const th=OWTH[res?res.ow.th:G.owTheme]||OWTH.forest;if(res){const n=res.ow.g.length;OWW=res.ow.w||(n===112*84?112:144);OWH=res.ow.h||Math.round(n/OWW)}else{OWW=192;OWH=144}try{buildW34Art()}catch(e){}
   G.ow={th,g:null,P0:null,exp:new Uint8Array(OWW*OWH),clock:rnd(20,60),fogT:0,mapT:0,npcs:[],I:[],eng:0,engT:0,lastEng:0,mem:{},kills0:G.kills||0,t0:G.time,quiet:0};G.bag=null;G.pack=null;itReset();
   RW=OWW*OWT;RH=OWH*OWT;G.owArena=0;G.owTh=0;G.owNext=1;G.owDone=[];G.type='ow';G.cleared=false;G.obs=[];G.deco=[];G.doors=[];G.en=[];G.picks=[];G.zones=[];G.npc=null;G.act=1;G.room=0;
-  if(res){runRestoreG(res);if(!res.G.owDone)G.owDone=null;owDoneL();G.owNext=G.owDone.length+1;G.act=Math.min(5,G.owNext);G.room=0;owRestore(res.ow);allyRestore(res.allies)}else{const W=owGen(th);Object.assign(G.ow,W);G.ow.walk=0;for(const t of G.ow.g)if(!OWSOLID[t])G.ow.walk++;G.ow.walk++}
+  if(G.world===1&&G.ow){
+    if(F24.a2){P.mode24=null;P.mc=P.mcT=0;P.aQ=null;P.aPrev=false}
+    if(F24.a4)G.owq=null}
+  if(res){runRestoreG(res);if(!res.G.owDone)G.owDone=null;owDoneL();if(G.owq)owqCredit24(G.owq);G.owNext=G.owDone.length+1;G.act=Math.min(5,G.owNext);G.room=0;owRestore(res.ow);allyRestore(res.allies)}else{const W=owGen(th);Object.assign(G.ow,W);G.ow.walk=0;for(const t of G.ow.g)if(!OWSOLID[t])G.ow.walk++;G.ow.walk++}
   if(!res){const q=owSpawnPoint(G.ow);P.x=q.x;P.y=q.y;stats();P.sh=P.shMax;owVehInit(G.ow)}P.ride=0;P.vx=P.vy=0;P.inv=1;
   if(!res){owPopulate();owCaches()}owTheatres();if(!res)for(let k=1;k<=5;k++)owGuards(k);G.bg=owPaint();owFogInit();const m=$('owMap');if(m)m.hidden=false;$('game').classList.add('ow');
   setTrack('calm');updStage();$('hud').hidden=false;
@@ -8724,10 +8769,16 @@ function owqEv(ty,arg){if(!G.ow||(G.world||1)!==1)return;const q=owq();
   for(const s of q.side){if(s.st!=='on'||s.ty!==ty||(s.arg!=null&&s.arg!==arg))continue;s.p=Math.min(s.goal,s.p+1);if(s.p>=s.goal){s.st='ready';toast(`委托完成 ·「${s.n}」 · 回任意面具店交付`);S.p('pick')}}}
 const owqWants=ty=>{const q=owq();return q.mst==='on'&&OWQM[q.m]&&OWQM[q.m].ty===ty||q.side.some(s=>s.st==='on'&&s.ty===ty)};
 /* checked a few times a second on the open world: theatre grounds, closed theatres, the band at your side */
-function owqTick(){if(!owqOn()||G.owW||G.owIn)return;const q=owq(),c=OWQM[q.m];
+// 只追认主线，不能给探门支线伪造一次到访。
+function owqCredit24(q){
+  if(!(F24.a4&&G.world===1&&G.ow&&q.mst==='on'))return;
+  const c=OWQM[q.m],done=owDoneL();
+  if(c&&((c.ty==='close'&&done.length)||(c.ty==='visit'&&done.length>=4&&[1,2,3,4].every(k=>done.includes(k))))){
+    q.mp=c.goal;q.mst='ready';S.p('pick');toast('委托可交付 ·「'+c.t+'」')}}
+function owqTick(){if(!owqOn()||G.owW||G.owIn)return;const q=owq(),c=OWQM[q.m];owqCredit24(q);
   if(q.mst==='on'&&c){if(c.ty==='close'){const n=owDoneL().length-q.base;if(n>q.mp)owqEv('close')}if(c.ty==='allies'){const n=G.allies.length;if(n!==q.mp){q.mp=Math.min(c.goal,n);if(q.mp>=c.goal){q.mst='ready';toast(`委托完成 ·「${c.t}」 · 回营地的引座员或任意面具店交付`);S.p('pick')}}}}
   const t=owTP(P),s=owThNear(G.ow,t.x,t.y);if(s&&!owIsDone(s.k)){if(q.mst==='on'&&c&&c.ty==='visit')owqEv('visit');owqEv('visit',s.k)}}
-function owqAccept(){const q=owq();if(q.m>=OWQM.length)return;q.mst='on';q.mp=0;q.base=owDoneL().length;S.p('tick');toast(`接下委托 ·「${OWQM[q.m].t}」`)}
+function owqAccept(){const q=owq();if(q.m>=OWQM.length)return;q.mst='on';q.mp=0;q.base=owDoneL().length;S.p('tick');toast(`接下委托 ·「${OWQM[q.m].t}」`);owqCredit24(q)}
 function owqHandIn(){const q=owq(),c=OWQM[q.m];if(q.mst!=='ready'||!c)return null;const got=owqDone(c.rew);q.done++;q.m++;q.mst='';q.mp=0;if(q.m<OWQM.length)owqAccept();return{c,got}}
 /* the usher's book */
 function owqBook(n){const q=owq(),c=OWQM[q.m],L=[];
@@ -8754,18 +8805,25 @@ function owqBoard(shop){const q=owq(),c=OWQM[q.m];
     if(a==='main'){owqStory(()=>owqBoard(shop));return}
     if(a==='take'){const s=q.board.find(x=>x.id===id);if(!s||q.side.length>=2)return;q.board=q.board.filter(x=>x!==s);s.st='on';q.side.push(s);if(s.ty==='visit'){const it=G.ow.I.find(x=>x.kind==='theatre'&&x.k===s.arg);if(it)it.seen=1}toast(`接下委托 ·「${s.n}」`+(s.ty==='visit'?' · 剧场已标在地图上':s.ty==='deliver'?` · 目的地在${s.dir}`:''));S.p('tick')}
     if(a==='drop'){q.side=q.side.filter(x=>x.id!==id);S.p('tick')}
-    if(a==='in'){const s=q.side.find(x=>x.id===id);if(!s||s.st!=='ready')return;q.side=q.side.filter(x=>x!==s);q.done++;const got=owqDone(s.rew);toast(`交付「${s.n}」 · ${got}`)}
+    if(a==='in'){const s=q.side.find(x=>x.id===id);if(!s||s.st!=='ready')return;q.side=q.side.filter(x=>x!==s);q.done++;if(F24.a4&&G.world===1&&G.ow)q.sideDone=(q.sideDone||0)+1;const got=owqDone(s.rew);toast(`交付「${s.n}」 · ${got}`)}
     owqBoard(shop)})}
 /* the tracker lines */
 function owqHud(){if(!G.ow||(G.world||1)!==1)return'';const q=owq(),c=OWQM[q.m],L=[];
   if(c)L.push(q.mst==='on'?`◇ 节目单 ·「${c.t}」 ${q.mp}/${c.goal}`:q.mst==='ready'?`◇ 节目单 ·「${c.t}」 可交付`:`◇ 委托：去营地找引座员`);
   for(const s of q.side)L.push(s.st==='ready'?`◇ ${s.n} · 可交付`:`◇ ${s.n} ${s.p}/${s.goal}`);return L.map(t=>`<div class="q">${t}</div>`).join('')}
-function owShop(d){const inv=owInvValue(),L=owShopList(),ic=u=>{const i=UPIDX(u.id);return UI.ups&&i>=0&&i<UI.upsN?`<i class="ci" style="${upPos(i)}"></i>`:`<span class="sic">${u.ic||'♪'}</span>`};
+function owShop(d){
+  const price=0,offer=()=>F24.a3&&G.world===1&&G.ow&&G.route==='b'&&!G.score;
+  const inv=owInvValue(),L=owShopList(),ic=u=>{const i=UPIDX(u.id);return UI.ups&&i>=0&&i<UI.upsN?`<i class="ci" style="${upPos(i)}"></i>`:`<span class="sic">${u.ic||'♪'}</span>`};
   openModal('shop',`<h3>${d.name}</h3><p class="sub">「想要什么就拿吧——只要你付得起。这里的旋律，都是从剧场后台流出来的。」<br><span class="spet">✿ ${Math.floor(G.petals)}</span></p>
     ${NOITEMS?'':`<div class="shopk"><small>药水与点心 · 放进物品栏</small><div class="shopq">${ITSHOP.map(id=>{const I=ITEMS[id],p=itPrice(id);return`<button class="shopit" data-id="${id}" ${G.petals<p||!bagRoom(id)?'disabled':''}><img src="${itIconURL(id)}" alt=""><b>${I.n}</b><span>${I.d}</span><u>✿ ${p}</u></button>`}).join('')}</div><small>旋律</small></div>`}
-    <div class="shopg">${L.map((u,i)=>{const p=owShopPrice(u),own=G.ups[u.id]||0;return`<button class="shopi r${u.r}" data-i="${i}" ${G.petals<p?'disabled':''}>${ic(u)}<b>${u.n}${own?` <em>×${own}</em>`:''}</b><span>${u.d}</span>${u.fl&&LANG==='zh'?`<i class="fl">${u.fl}</i>`:''}<u>✿ ${p}</u></button>`}).join('')}</div>
+    <div class="shopg">${offer()?`<button class="shopi r2" id="scoreOffer24"><span class="sic">𝄞</span><b>第五乐章</b><span>${D5TEXT24.display}</span><u>${price?'✿ '+price:'免费'}</u></button>`:''}${L.map((u,i)=>{const p=owShopPrice(u),own=G.ups[u.id]||0;return`<button class="shopi r${u.r}" data-i="${i}" ${G.petals<p?'disabled':''}>${ic(u)}<b>${u.n}${own?` <em>×${own}</em>`:''}</b><span>${u.d}</span>${u.fl&&LANG==='zh'?`<i class="fl">${u.fl}</i>`:''}<u>✿ ${p}</u></button>`}).join('')}</div>
     <div class="row"><button class="ghost" id="shQ">委托板${owq().side.some(x=>x.st==='ready')||owq().mst==='ready'?' · 可交付':''}</button>${inv.n?`<button class="ghost" id="shSell">出售战利品 · ✿${inv.v}</button>`:''}<button class="cta" id="shBye">离开柜台</button></div>`);
-  panel.querySelectorAll('.shopi').forEach(btn=>btn.onclick=()=>{const u=L[+btn.dataset.i],p=owShopPrice(u);if(G.petals<p)return;G.petals-=p;applyUp(u);S.p('pick');toast('买下了「'+u.n+'」');const sc=panel.querySelector('.shopg').scrollTop;owShop(d);const g=panel.querySelector('.shopg');if(g)g.scrollTop=sc});
+  if($('scoreOffer24'))$('scoreOffer24').onclick=()=>owTalkModal({name:'第五乐章',talkN:0},D5TEXT24.display,[
+    {ic:'𝄞',r:2,t:'确认购买',d:price?'✿ '+price:'免费',fn:()=>{
+      if(offer()&&G.petals>=price){G.petals-=price;G.score=1;S.p('pick');toast(D5TEXT24.buy)}
+      owShop(d)}},
+    {t:'暂不购买',fn:()=>{toast(D5TEXT24.decline);owShop(d)}}]);
+  panel.querySelectorAll('.shopi[data-i]').forEach(btn=>btn.onclick=()=>{const u=L[+btn.dataset.i],p=owShopPrice(u);if(G.petals<p)return;G.petals-=p;applyUp(u);S.p('pick');toast('买下了「'+u.n+'」');const sc=panel.querySelector('.shopg').scrollTop;owShop(d);const g=panel.querySelector('.shopg');if(g)g.scrollTop=sc});
   panel.querySelectorAll('.shopit').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.id,p=itPrice(id);if(G.petals<p||!bagAdd(id))return;G.petals-=p;S.p('pick');toast('买下了「'+ITEMS[id].n+'」');const sc=panel.querySelector('.shopg').scrollTop;owShop(d);const g=panel.querySelector('.shopg');if(g)g.scrollTop=sc});
   if($('shSell'))$('shSell').onclick=()=>{G.petals+=inv.v;G.ow.inv={};toast(`卖掉了战利品，得到 ✿${inv.v}`);owShop(d)};$('shBye').onclick=()=>closeModal();$('shQ').onclick=()=>{S.p('tick');owq().shopD=d;owqBoard(G.owIn&&G.owIn.b)}}
 /* ---- 2.0.2 interiors: the room is painted once at 2x (moulding, damask wallpaper, panelled wainscot, glossy planks or tiles, an
@@ -9444,7 +9502,10 @@ function thGlints(t){const o=G.ow;if(!o.indoor)return;o.furn.forEach((f,i)=>{if(
 const THEMPTY=['什么也没有发生。','它晃了晃，又站稳了。','只落下了一点灰尘。','回音在房间里转了一圈，又安静了。','好像有什么东西动了一下……是错觉。','它比看上去结实。'];
 function mechRoll(){const r=Math.random();return r<.04?'chest':r<.24?'trick':r<.34?'item':r<.62?'petal':'empty'}
 function mechOutcome(kind,c,trick){const o=kind==='trick'?null:kind;if(kind==='chest'){thSecret(c,'后面藏着一个暗格');lvGain(3);return}
-  if(kind==='trick'){trick();lvGain(3);return}if(kind==='item'){itDrop(c.x,c.y-2,Math.random()<.35?1:0);burst(c.x,c.y-12,8,['#ffe0a0','#fff'],40,.4);toast('掉出了一样东西');lvGain(1);return}if(kind==='petal'){thPetals(c,rint(3,7));burst(c.x,c.y-12,6,['#ffd0da','#c8103a'],40,.4);toast('掉出了几片花瓣');lvGain(1);return}
+  if(kind==='trick'){trick();lvGain(3);return}if(kind==='item'){
+    if(F24.a3&&G.world===1&&G.ow&&NOITEMS){const before=G.petals;G.petals+=owCoin(20);toast('获得花瓣 ✿'+(G.petals-before))}
+    else{itDrop(c.x,c.y-2,Math.random()<.35?1:0);toast('掉出了一样东西')}
+    burst(c.x,c.y-12,8,['#ffe0a0','#fff'],40,.4);lvGain(1);return}if(kind==='petal'){thPetals(c,rint(3,7));burst(c.x,c.y-12,6,['#ffd0da','#c8103a'],40,.4);toast('掉出了几片花瓣');lvGain(1);return}
   burst(c.x,c.y-12,5,['#8a7a70','#c8b8a8'],30,.35);toast(pick(THEMPTY))}
 /* houses in the world: their furniture can be hit too (a smaller set of tricks) */
 const HMECH={fireplace:()=>{healP(.1);return'炉火暖烘烘的，回复了一点生命'},clockt:()=>{feverAdd(fCap()*.08);return'挂钟响了一声，乐章值涨了一点'},lamp:()=>{P.sh=P.shMax;return'灯泡闪了一下，护盾回满了'},
