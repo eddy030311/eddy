@@ -6553,7 +6553,7 @@ const EMBTONE=[{d0:'#3a0c18',d1:'#120508',ring:'#c9a45c',g0:'#fff2c8',g1:'#c9a45
   {d0:'#4a2c08',d1:'#140a02',ring:'#f6dc8a',g0:'#fffbe6',g1:'#f6dc8a',g2:'#b08020',glow:'rgba(246,220,138,.85)'},
   {d0:'#4a0c12',d1:'#140405',ring:'#ff8f7c',g0:'#fff0ea',g1:'#ff9c88',g2:'#a8382a',glow:'rgba(255,120,100,.65)'},
   {d0:'#073238',d1:'#020f10',ring:'#86e2d2',g0:'#effffc',g1:'#9fe8dc',g2:'#2a8a7a',glow:'rgba(120,230,210,.6)'}];
-function drawEmblem(x,S,key,tone=0,sch){const T=EMBTONE[tone]||EMBTONE[0],c=S/2,k=S/100;x.save();x.clearRect(0,0,S,S);
+function drawEmblem(x,S,key,tone=0,sch){if(ICON24)return drawEmblem24(x,S,key,tone);const T=EMBTONE[tone]||EMBTONE[0],c=S/2,k=S/100;x.save();x.clearRect(0,0,S,S);
   // disc with a faint guilloché: concentric rings and a rosette of fine spokes
   let g=x.createRadialGradient(c,c*.8,S*.05,c,c,S*.48);g.addColorStop(0,T.d0);g.addColorStop(1,T.d1);x.fillStyle=g;x.beginPath();x.arc(c,c,S*.47,0,TAU);x.fill();
   x.save();x.beginPath();x.arc(c,c,S*.4,0,TAU);x.clip();x.strokeStyle=T.ring;x.lineWidth=Math.max(.5,S*.004);x.globalAlpha=.09;for(let r=S*.06;r<S*.4;r+=S*.028){x.beginPath();x.arc(c,c,r,0,TAU);x.stroke()}
@@ -6637,11 +6637,77 @@ Object.assign(EMBUP,{sforzando:'sfz',coda:'coda',cloak:'cloak',grace:'gracenote'
 /* a small mark at the foot of the ring tells the school apart */
 const EMBSCH={beat:'M47 72a3 2.4 -20 1 1 0-.1M50 71V62l4 1',fever:'M50 74c-4 0-5-3-4-5 1-2 2-3 2-6 3 2 5 4 5 7 0 2-1 4-3 4z',play:'M50 61l2 3v6h-4v-6zM46 70h8',stage:'M44 66c2-2 10-2 12 0-1 3-3 4-5 3l-1-1-1 1c-2 1-4 0-5-3z'};
 
+/* =================================================================== 2.4 icon standard (docs/2.4/icon_std_24.md)
+   One frame for every emblem: a dark disc and a single gilt ring; rarity is the ring's colour plus 1 / 3 / 5 small diamonds on it
+   (no ticks, laurels, sunbursts, rubies or school seal: at 40 px they were noise, and the card already names the school).
+   Every glyph is fitted to the same optical size and drawn with the same line weight, so a one-stroke arc and a busy drawing
+   come out equally heavy. Glyphs: one or two main shapes plus at most one accent, gold only, crimson as the single accent colour.
+   ICON24=0 brings back the 2.3 emblems. */
+const ICON24=1;
+/* redrawn glyphs (100-unit box; size and position are normalised when drawn) */
+const EMB24={
+ waltz24:[['M20 64c12 0 20-6 26-16l10 5c5 3 14 3 22 9 4 4 3 10-3 10H24c-5 0-7-4-4-8z','s'],['M14 40h22M22 30h18','b']],
+ dash24:[['M34 24a6 6 0 1 1 .1 0M66 24a6 6 0 1 1 .1 0','s'],['M34 34L23 72h22zM66 34L55 72h22z','s'],['M40 46h20','b']],
+ fermata24:[['M22 66C22 26 78 26 78 66','s'],['M50 58a7 7 0 1 1 .1 0','f']],
+ first24:[['M30 28h22M30 76h22M41 28v48','s'],['M70 40c-4-6-12-2-8 4l8 8 8-8c4-6-4-10-8-4z','r']],
+ moon24:[['M58 20a30 30 0 1 0 0 60 24 24 0 1 1 0-60z','s'],['M72 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM76 56l2 4 4 2-4 2-2 4-2-4-4-2 4-2z','f']],
+ sight24:[['M14 50c14-20 58-20 72 0-14 20-58 20-72 0z','s'],['M50 50m-9 0a9 9 0 1 0 18 0 9 9 0 1 0-18 0','r']],
+ stealth24:[['M16 50c14-18 54-18 68 0-14 18-54 18-68 0z','s'],['M24 74L76 26','s']],
+ chest24:[['M24 46h52v30H24zM24 46c0-14 52-14 52 0M24 58h52M50 54v10','s'],['M78 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z','f']],
+ lips24:[['M20 50c8-10 18-12 24-6 6-6 22-4 36 6-12 14-24 18-30 18s-20-4-30-18z','s'],['M30 53c10 2 30 2 40 0-6 6-13 9-20 9s-14-3-20-9z','r']],
+ flame24:[['M50 82c-16 0-22-12-18-24 3-9 10-12 10-24 10 6 18 16 18 26 2-4 2-8 0-12 8 6 10 14 8 20-2 8-8 14-18 14z','s'],['M50 76c-6 0-8-5-6-9 1-3 3-4 3-8 4 2 7 6 7 10 0 4-2 7-4 7z','r']],
+ orb24:[['M56 50m-22 0a22 22 0 1 0 44 0 22 22 0 1 0-44 0','s'],['M56 50m-9 0a9 9 0 1 0 18 0 9 9 0 1 0-18 0','f'],['M12 40h12M8 50h14M12 60h12','b']],
+ aegis24:[['M50 16l30 10v22c0 20-14 30-30 36-16-6-30-16-30-36V26z','s'],['M50 30l16 5v12c0 11-7 18-16 22-9-4-16-11-16-22V35z','b'],['M50 40l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z','f']],
+ snow24:[['M50 20v60M24 35l52 30M24 65l52-30','s'],['M43 26l7 7 7-7M43 74l7-7 7 7','b']],
+ sun24:[['M50 50m-10 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0','f'],['M50 18v16M50 66v16M18 50h16M66 50h16','s'],['M30 30l7 7M63 63l7 7M30 70l7-7M63 37l7-7','b']],
+ split24:[['M30 50h14M44 50l20-16M44 50l20 16','s'],['M24 50m-9 0a9 9 0 1 0 18 0 9 9 0 1 0-18 0','f'],['M72 28m-6 0a6 6 0 1 0 12 0 6 6 0 1 0-12 0M72 72m-6 0a6 6 0 1 0 12 0 6 6 0 1 0-12 0','f']],
+ thorn24:[['M24 76c14-8 22-22 28-36s14-20 26-22','s'],['M36 66l-6-8M46 52l-8-4M54 38l-3-9M64 27l9 1','b']],
+ cake24:[['M26 56h48v22H26z','s'],['M26 66c8 4 16 4 24 0s16-4 24 0','b'],['M50 56V44','s'],['M50 38c-4-4 0-8 0-10 0 2 4 6 0 10z','r']],
+ bomb24:[['M44 58m-22 0a22 22 0 1 0 44 0 22 22 0 1 0-44 0M58 42l10-10','s'],['M74 18l3 6 6 2-6 3-3 6-3-6-6-3 6-2z','r']],
+ orbit24:[['M46 30h8v12h12v8H54v20h-8V50H34v-8h12z','s'],['M50 50m-34 0a34 13 -20 1 0 68 0a34 13 -20 1 0-68 0','b']],
+ heartF:[['M50 80C30 66 18 54 18 40c0-10 8-18 17-18 7 0 12 4 15 10 3-6 8-10 15-10 9 0 17 8 17 18 0 14-12 26-32 40z','s'],['M50 62c-8-6-13-11-13-17 0-4 3-7 6-7 3 0 5 2 7 5 2-3 4-5 7-5 3 0 6 3 6 7 0 6-5 11-13 17z','r']],
+ storm24:[['M30 54c-9 0-12-12-3-15 1-10 14-13 19-5 6-7 19-3 18 7 9 1 9 13-1 13z','s'],['M50 60l-8 13h8l-5 12 14-17h-8l5-8z','f']],
+ gramo24:[['M24 72h40v10H24z','s'],['M38 72V56','s'],['M38 56L60 24c10 8 14 22 6 32z','s'],['M30 66h28','b']],
+ phoenix24:[['M50 76c-4-12-4-24 0-34 4 10 4 22 0 34zM46 48C34 34 22 32 14 36c10 2 18 8 22 18M54 48c12-14 24-16 32-12-10 2-18 8-22 18','s'],['M50 42c-4-4-2-10 0-12 2 2 4 8 0 12z','r']]
+};
+/* which melodies use a redrawn glyph; every other melody keeps its 2.3 glyph, only refitted */
+const EMBUP24={waltz:'waltz24',dash2:'dash24',fermata:'fermata24',first:'first24',moon:'moon24',owSight:'sight24',owStealth:'stealth24',owTreasure:'chest24',
+ kiss:'lips24',burn:'flame24',bigshot:'orb24',aegis:'aegis24',frost:'snow24',skillDmg:'sun24',split:'split24',thorn:'thorn24',bday:'cake24',detonate:'bomb24',orbit:'orbit24',phoenix:'phoenix24',storm:'storm24',gramo:'gramo24'};
+/* the glyph's own bounding box in its 100-unit space, measured once */
+const EMBBOX24={};
+function embBox24(key,gl){if(EMBBOX24[key])return EMBBOX24[key];const N=200,O=50,c=mk(N,N),x=c.getContext('2d');x.translate(O,O);x.lineWidth=1;x.lineCap='round';x.lineJoin='round';
+  for(const[d,m]of gl){const p=new Path2D(d);if(m==='s'||m==='b')x.stroke(p);else x.fill(p)}
+  const D=x.getImageData(0,0,N,N).data;let x0=N,y0=N,x1=-1,y1=-1;for(let y=0;y<N;y++)for(let k=0;k<N;k++)if(D[(y*N+k)*4+3]>20){if(k<x0)x0=k;if(k>x1)x1=k;if(y<y0)y0=y;if(y>y1)y1=y}
+  return EMBBOX24[key]=x1<0?{x:0,y:0,w:100,h:100}:{x:x0-O,y:y0-O,w:x1-x0+1,h:y1-y0+1}}
+function drawEmblem24(x,S,key,tone=0){const T=EMBTONE[tone]||EMBTONE[0],c=S/2,R=S*.455,lv=tone===2?2:tone===0?0:1;x.save();x.clearRect(0,0,S,S);
+  // disc and a soft light from above
+  let g=x.createRadialGradient(c,c*.78,S*.04,c,c,S*.47);g.addColorStop(0,T.d0);g.addColorStop(1,T.d1);x.fillStyle=g;x.beginPath();x.arc(c,c,S*.47,0,TAU);x.fill();
+  g=x.createRadialGradient(c,c*.5,0,c,c*.5,S*.38);g.addColorStop(0,'rgba(255,230,200,.14)');g.addColorStop(1,'rgba(255,230,200,0)');x.fillStyle=g;x.fillRect(0,0,S,S);
+  // one gilt ring (legendary: a glow and a thin inner ring)
+  const rg=x.createLinearGradient(0,0,S,S);rg.addColorStop(0,T.g0);rg.addColorStop(.5,T.ring);rg.addColorStop(1,T.g2);x.strokeStyle=rg;x.lineWidth=S*.026;
+  if(lv===2){x.shadowColor=T.glow;x.shadowBlur=S*.07}x.beginPath();x.arc(c,c,R,0,TAU);x.stroke();x.shadowColor='transparent';x.shadowBlur=0;
+  if(lv===2){x.globalAlpha=.55;x.lineWidth=S*.009;x.beginPath();x.arc(c,c,R-S*.042,0,TAU);x.stroke();x.globalAlpha=1}
+  // rarity diamonds on the ring: 1 / 3 / 5
+  for(const a of[[-90],[-90,180,0],[-90,180,0,135,45]][lv]){const r=a*Math.PI/180,px=c+Math.cos(r)*R,py=c+Math.sin(r)*R,d=S*.036;
+    x.beginPath();x.moveTo(px,py-d);x.lineTo(px+d,py);x.lineTo(px,py+d);x.lineTo(px-d,py);x.closePath();x.fillStyle=T.g0;x.fill();x.lineWidth=Math.max(.6,S*.008);x.strokeStyle='rgba(20,4,10,.8)';x.stroke()}
+  // the glyph, fitted by area (a square glyph spans 42% of the disc, a flat or thin one grows up to 50% along its long side)
+  const gl=EMB24[key]||EMB[key]||EMB.note,bb=embBox24(EMB24[key]||EMB[key]?key:'note',gl),f=Math.min(S*.5/Math.max(bb.w,bb.h),S*.42/Math.sqrt(bb.w*bb.h));
+  x.translate(c-(bb.x+bb.w/2)*f,c-(bb.y+bb.h/2)*f);x.scale(f,f);x.lineCap='round';x.lineJoin='round';
+  const W=S*.05/f,Wb=S*.032/f,gold=x.createLinearGradient(bb.x,bb.y,bb.x+bb.w,bb.y+bb.h);gold.addColorStop(0,T.g0);gold.addColorStop(.45,T.g1);gold.addColorStop(1,T.g2);
+  const P=gl.map(([d,m])=>[new Path2D(d),m]);
+  const pass=(col,fillCol,alphaB)=>{for(const[p,m]of P){if(m==='s'||m==='b'){x.strokeStyle=col;x.lineWidth=m==='b'?Wb:W;x.globalAlpha=m==='b'?alphaB:1;x.stroke(p)}else{x.fillStyle=fillCol(m);x.globalAlpha=1;x.fill(p)}}x.globalAlpha=1};
+  x.shadowColor=T.glow;x.shadowBlur=S*.06;pass(gold,m=>m==='r'?'#d42a44':m==='w'?'#f4ece0':gold,.8);x.shadowColor='transparent';x.shadowBlur=0;
+  x.save();x.translate(S*.012/f,S*.014/f);pass('rgba(20,4,10,.7)',()=>'rgba(20,4,10,.6)',.7);x.restore();
+  pass(gold,m=>m==='r'?'#d42a44':m==='w'?'#f4ece0':gold,.8);
+  for(const[p,m]of P)if(m==='r'){x.strokeStyle=gold;x.lineWidth=W*.3;x.globalAlpha=.7;x.stroke(p);x.globalAlpha=1}
+  x.save();x.translate(-S*.005/f,-S*.006/f);x.globalAlpha=.5;x.strokeStyle='#fffbe8';x.lineWidth=W*.25;for(const[p,m]of P)if(m==='s')x.stroke(p);x.restore();
+  x.restore()}
 function embURL(key,tone=0,S=96){const id=key+tone;if(EMBC[id])return EMBC[id];const c=mk(S,S);drawEmblem(c.getContext('2d'),S,key,tone);return EMBC[id]=c.toDataURL()}
 const embIc=(key,tone=0,cls='')=>`<span class="ic emb${cls}" style="background-image:url(${embURL(key,tone)})"></span>`;
 /* the melody atlas, same slot order as before so saved positions still line up */
-function embAtlas(){const S=112,a=mk(UPORD.length*S,S),x=a.getContext('2d'),t=mk(S,S),tx=t.getContext('2d');
-  UPORD.forEach((id,i)=>{const u=UPS.find(q=>q.id===id);drawEmblem(tx,S,EMBUP[id]||'note',u?u.r:0,u&&u.s);x.drawImage(t,i*S,0)});
+/* 2.4: melodies added after the atlas order was fixed (the open-world ones) get slots at the end instead of a bare symbol */
+function embAtlas(){if(ICON24)for(const u of UPS)if(!UPORD.includes(u.id))UPORD.push(u.id);const S=112,a=mk(UPORD.length*S,S),x=a.getContext('2d'),t=mk(S,S),tx=t.getContext('2d');
+  UPORD.forEach((id,i)=>{const u=UPS.find(q=>q.id===id);drawEmblem(tx,S,ICON24&&EMBUP24[id]||EMBUP[id]||'note',u?u.r:0,u&&u.s);x.drawImage(t,i*S,0)});
   const st=document.createElement('style');st.textContent=`.ic.sp,.ci{background-image:url(${a.toDataURL()})!important;image-rendering:auto!important}`;document.head.appendChild(st);UI.upsN=UPORD.length;UI.ups=1;R3.iconsDone=1}
 
 /* =================================================================== gilded set pieces: character action glyphs and the seven doors */
