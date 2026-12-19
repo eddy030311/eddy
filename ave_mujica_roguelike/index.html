@@ -7854,6 +7854,12 @@ function w5level(){const buckets={},Q=(m,a,b,c,d,n,uv)=>{const B=buckets[m]||(bu
    back to the nearest one that has one, so today every direction shows the side frames of amoris.png. */
 const W5DIRS=['b','bs','s','fs','f'];
 const W5SPR={b:null,bs:null,s:'amoris',fs:null,f:null};
+/* five-direction sheets of 喵梦 (assets/w5/amoris_<dir>.png, 6x4 cells of 108x72: idle 4 · run 6 · melee 6 · throw 4);
+   loaded here, not through ART.meta, so they never show up as a selectable doll. dash borrows run, hurt and the rest borrow idle */
+function w5loadDirs(){const files={b:'back',bs:'backdiag',s:'side',fs:'frontdiag',f:'front'},rows=[['idle',4],['run',6],['melee',6],['ranged',4]];
+  for(const d in files){const im=new Image();im.onload=()=>{const fr={};rows.forEach(([a,n],r)=>{fr[a]=[];for(let k=0;k<n;k++){const c=mk(108,72);c.getContext('2d').drawImage(im,k*108,r*72,108,72,0,0,108,72);fr[a].push(c)}});
+      fr.dash=fr.run.slice(0,3);fr.hurt=fr.idle.slice(0,2);for(const a of ANIMS)if(!fr[a])fr[a]=fr.idle;const id='w5_'+files[d];ART.fr[id]=fr;W5SPR[d]=id};im.src='assets/w5/amoris_'+files[d]+'.png'}}
+if(typeof W5_ON==='undefined'||W5_ON)w5loadDirs();
 function w5sheet(dir){const k=W5DIRS.indexOf(dir);for(const d of[0,-1,1,-2,2,-3,3,-4,4]){const id=W5SPR[W5DIRS[k+d]];if(id&&ART.fr[id])return ART.fr[id]}return ART.fr.amoris}
 function w5dir(){const p=W5.P;let r=(p.faceYaw-W5.yaw)%TAU;if(r<0)r+=TAU;if(r>Math.PI)r-=TAU;return W5DIRS[Math.min(4,Math.round(Math.abs(r)/(Math.PI/4)))]}
 function w5frame(a,i,dir){const fr=w5sheet(dir||'s');if(fr&&fr[a]&&fr[a][i])return fr[a][i];
