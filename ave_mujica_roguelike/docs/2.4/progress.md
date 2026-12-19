@@ -75,3 +75,74 @@ P3 lash 27, sweepC 27, chain 26, fall 10, strings 10, solo 10, faceless 10
 ### 未做项
 
 B8 气泡留给 M4。尚未在实体手机上复核手感和性能，未做全部结局及新旧档完整回归。未发布，未推送。
+
+## A6
+
+本项由 Claude 代做（GPT 额度暂停）。基线 `6378542`，分支 `ai-codex-2.4`。下列行号对应本次提交的 `index.html`。第 1066 行的 `F24.a6` 置 0 即回退 A6-1、A6-3、A6-4 的行为改动（A6-2 只删不可达代码，不需要回退）。新逻辑都用 `a6on()`（`F24.a6 && G.world===1 && G.ow`）守卫，第二世界及以后不受影响。
+
+### A6-1 强音槽
+
+- `a6on / accGain24 / accTick24 / accTeach24 / mortAcc24 / comboPct24`（3086–3094），`skHit(fin)`（3084）。槽存 `G.acc24`（开局在 `startRun` 清零，不进存档）。
+- 命中 +1：沿用 `skHit` 的 0.06 s 节流，同一瞬间打中多个敌人只算一次。终结击 +2：`hurtEnemy` 把 `o.fin` 传给 `skHit`，这一下记 2 格（不是 1+2）。擦弹 +2：`graze24`（3456），与 B7 同一判定。受伤 −2：`hurtPlayer`（3631）里 `skHurt()` 之后，闪避、替身、忘却、幻影等免伤分支已先返回，不扣。流失：`updRhythm`（3011）调 `accTick24`，最后一次命中 3 秒后每满 1 秒扣 1 格。满 8 格 `accent()`、清零、播 `S.acc24`（1379，正弦 + 三角两声「叮」）。
+- `comboUp`（2952）里 `G.rc%8===0` 只在 `!a6on()` 时触发。谱面 PERFECT 的 `accent(1)` 保留。被动数值没改。
+- HUD：`#acc24`（985，CSS 367）放在乐章条下方，8 个菱形，满格时 0.45 s 金光；`updHud`（4055）只在格数或闪光变化时写 DOM。第一世界开局即显示，不受图形档位影响；第二世界保持 `hidden`。
+- 说明：`selAbil`（4081）在被动一行下加灰字「强音：攻击、终结击与擦弹积满 8 格时触发」（仅 `WORLD===1`）。首次触发 toast，读写 `amj_story24.flags.acc`，每次启动最多读一次存储（`ACC24` 缓存）。
+- Mortis 送葬时序：`hurtEnemy`（3585）在 `skHit` 之后检查本次命中是否刚刚填满强音槽，是则 `mortAcc24(e)` 对这一下的目标按同样门槛（25%，Fever 中 40%，非 Boss）送葬；同一挥的后续目标走原来的 `P.mPfT` 0.35 s 窗口。
+
+### A6-2 删除不可达代码（删前均全文 grep）
+
+| 删除项 | 调用者 / 证据 |
+| --- | --- |
+| `judgeHit` | 调用者：无（全文 1 处，仅定义） |
+| `dodgeJudge` | 调用者：无（全文 1 处，仅定义） |
+| `drawLane` | 调用者：无（全文 1 处，仅定义） |
+| `LANE` / `lanePop` / `laneMark` / `laneRR` | 调用者：无。`lanePop` 仅被 `judgeHit`、`dodgeJudge`、`perfectFx` 调用，`laneMark` 仅被前两者调用，`laneRR`、`LANE` 仅在 lane 函数与 `drawLane` 内；`perfectFx`（2994）去掉 `lanePop('P')` |
+| `JUD.mul` / `JUD.fv` | 调用者：无（只在 `judgeHit` 里读）；`JUD`（2938）保留 `.t` `.c`，谱面仍在用 |
+| `doMelee` / `doRanged` 的 `pf` 与弹体 `o.pf` | 调用者：无。`hitJ()` 恒返回 `k:'N'`，`pf` 恒为假；`.pf` 全文只有写入一处。`J.mul`（连击加成）保留 |
+| `stillCrit` / `stillNeed` | 调用者：无效（`stillCrit` 首句 `return false`，`P.stillT` 无写入）；两处 `beat()||stillCrit()` 改为 `beat()` |
+| `ghostOn` | 调用者：仅 `setTrack`，且恒为 `false&&…`；连同该分支删除 |
+| `m.shDelay` | 调用者：无（只写不读）。删 `bday` 里的写入、已从 `UPS` 剔除的「呼吸」卡、剔除名单里的 `'shDelay'` 与 `G.mods` 默认值；图标表 `EMBUP` 等的 `shDelay` 键未动 |
+| `perfPassive` 的 `l5` | 调用者：无。`G.bsL` 只由 `bsApply()` 写成 0 |
+| `feverAdd` 的 `G.bsL>=4` / `fvBoostT` / `potB.pFever` | 调用者：无。`bsL` 恒 0；`fvBoostT`、`pFever` 只由已关闭的道具（`NOITEMS=1`）写入 |
+| `G.perk===` 各分支（萨姬、Doloris、Amoris、Mortis、睦） | 调用者：无。`memPerkApply` 首句 `G.perk=null;return;`，现改为空函数 `function memPerkApply(){G.perk=null}`（7525）以兼容存档 |
+| `P.teaT` / `chocoT` / `macT` 的读数 | 调用者：无。只由道具写入；删 `jWin`、`hurtEnemy` 里的三处读数，道具表与计时递减保留 |
+
+与「假面之下」共用、门槛不可达的 N1–N9 与 `AFX` 门词缀分支：**未动**，只记录。另见但不在清单内、未删：`hurtEnemy` 里 Mortis 送葬线与 Amoris 暴击回血的 `G.bsL>=5`（恒假）；`jConvert` 仍被谱面 `chJudge` 使用，保留。
+
+### A6-3 文字与提示
+
+- 结算 `summaryHtml0`（4027）：`PERFECT 闪避 N` → `全 PERFECT 谱面 N`（第一世界）。
+- `drawBeatRing`（2993）在 `a6on()` 时不再切 `body.onbeat`（攻击键金光），并清掉残留的类；`drawReticle`（2064）准星固定半径、不随拍变色。
+- `upCard`（3891）流派标签 `beat` 显示为「强音」（第一世界）。`presto` `kiss` `tremolo` `storm` 的卡面已用「强音」一词，未再改。
+- `bday`（1828）卡面原本已无「护盾延迟」字样，本次删掉其不存在的 `shDelay` 效果代码。
+- `bigshot`（1838）源码名 `n:'强音'` → `'宏亮的音色'`（与 `UPREV` 显示一致）。
+- 「静默」场地文案：**未改**（只被第二世界以后使用）。
+
+### A6-4 连击
+
+`updHud`：第一世界连击计数在 `fightRoom()` 或 `inCombat()` 时都显示（大世界、剧场），数字右侧附 `comboPct24()` 的当前伤害加成（连击 10/30/50/100 档 × `comboX`，有 `comboDmg` 时一并计入），0% 时不显示。
+
+### A6-5 README
+
+顶部玩法说明改写为现状：去掉判拍攻击、节拍轨道、PERFECT 闪避、判定充 Fever、N1–N9、71 首旋律、回忆能力；写入强音槽规则、连击加成、技能谱面、难度默认 / 困难、无道具。未写 2.4 版本条目（发布时由主线写）。
+
+### 验证
+
+- 两段内联脚本分别 `node --check` 通过；新增全局名 `a6on ACC24 accGain24 accTick24 accTeach24 mortAcc24 comboPct24` 各只在第一段声明一次，第二段无同名。`git diff --check` 通过。
+- `python -I ave_mujica_roguelike/tools/test/smoke24.py ave_mujica_roguelike/index.html 15`：`state=play, hp=100, world=1, ow=True, errors 0`。
+- `node ave_mujica_roguelike/tools/test/acc24.cjs`（借 smoke24 开局后在页面同步执行）全部断言通过、页面报错 0：7 次命中 7 格不触发、第 8 次触发 1 次并清零；0.06 s 内第二次命中不计；4 次终结击触发 1 次；擦弹 +2；受伤 5→3；3 秒内不流失、第 4 秒 4 格、第 6 秒 2 格；`F24.a6=0` 时 8 次命中按旧规则触发 1 次、16 次触发 2 次。5 名本体在强音时：Doloris 回血（50→52.2）、Timoris 护盾 +3、Amoris 两次强音射出 10 颗爱心、Oblivionis 抹去近身敌弹、Mortis 填满强音槽的那一下把 30%→约 25% 以下的目标送葬（旧规则同场景不送葬）。
+- 60 秒持续战斗（第一世界开局处，自动攻击，身边保持 5 只人偶 / 面具怪，玩家生命每帧回满）。单次实测，波动较大：
+
+| 场景 | 新规则强音 | 旧规则强音 | 计数命中（新 / 旧） |
+| --- | ---: | ---: | ---: |
+| 站在怪堆里挨打（受击帧约 50） | 5 | 3 | 56 / 167 |
+| 无敌、纯输出 | 23 | 23 | 171 / 185 |
+
+  纯输出时约每 2.6 秒一次，在规格的 2–4 秒内，与旧规则相当。频繁挨打时新规则每次 −2 格，旧规则每次受伤清零连击，两者都偏少；新规则不比旧规则少。早先两次运行（脚本还在调整时）分别为挨打 12 / 0，以及挨打 7 / 2、无敌 7 / 2，同样新 ≥ 旧。
+- **第二世界**：新增 `tools/test/w2cmp24.py`。修改前页面取 `git show HEAD:…/index.html` 放在同目录，640×360 无头 Chrome、SwiftShader、高档；固定 `Math.random` 与 `performance.now`，停掉 RAF，并停掉配乐渲染（`renderTrack / pumpRender / renderNow` 会在异步计时器里取随机数，使房间布局每次不同），每次 `enterRoom` 重设种子。`WORLD=2` 以 Oblivionis 开局，跳过过场与章节卡，第一战斗房间先走 90 帧等第一波，再按住 D 走 100 帧（1/60 s），手动 `render()`，等房间横幅的 CSS 动画结束后截图。基线对基线差异 0（先验证方法可重复）；基线对新版两次都是 230400 像素中差异 **0**，两边 4 名敌人、角色坐标相同，无页面错误。结论限于该开局画面。
+
+### 已知问题与未做
+
+- 60 秒对比是单次模拟，命中数波动大；未在实体手机上试手感。
+- 强音槽 HUD 为空心菱形，较细，手机上的可读性未实测；造型如需调整等 C 线。
+- 未推送、未发布。
