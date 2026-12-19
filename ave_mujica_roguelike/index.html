@@ -808,6 +808,18 @@ body.pc .chpads{display:none}
 .fk-path::before,.fk-path::after{content:'';position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.55;transition:opacity .3s,left .3s,right .3s}
 .fk-path::before{top:0}.fk-path::after{bottom:0}
 .fk-night{--c:#7799cc}.fk-star{--c:#f6dc8a}.fk-mirror{--c:#ff8ac0}.fk-nyamu{--c:#c08aff}
+/* 2.5.3 喵梦线的章节卡、暂停与结局：沿用分岔页的标题样式，换成她的紫色 */
+.panel:has(.w5c){border-color:rgba(192,138,255,.42)!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 44px rgba(192,138,255,.16),inset 0 0 70px rgba(36,10,56,.55)!important}
+.w5c{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:560px;margin:0 auto}
+.w5c .fk-head{display:flex;flex-direction:column;align-items:center;gap:6px}
+.w5c .fk-eye{color:#c08aff;letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+.w5c .fk-t{color:#f3e8ff;text-shadow:0 0 18px rgba(192,138,255,.35)}
+.w5c .fk-sub{color:#d9b8ff}.w5c .fk-sub i{background:linear-gradient(90deg,transparent,#c08aff)}.w5c .fk-sub i:last-child{transform:scaleX(-1)}
+.w5c-body{display:flex;flex-direction:column;gap:7px;margin:6px 0 2px;max-height:38vh;overflow:auto}
+.w5c-body p{margin:0;font-size:14px;line-height:1.75;color:var(--bone);letter-spacing:.04em}
+.w5c-note{font-size:11px;line-height:1.6;color:rgba(232,220,240,.55);letter-spacing:.08em}
+.w5c .row{justify-content:center;flex-wrap:wrap;gap:8px}
+.w5c .row button.cta{background:linear-gradient(180deg,rgba(150,90,210,.55),rgba(70,30,110,.7));border-color:#c08aff}
 .fk-foot{display:flex;align-items:center;justify-content:center;gap:22px;width:100%}.fk-side{flex:none;flex-direction:row;gap:8px;padding:0 14px 0 4px}.fk-side .fk-art,.fk-side .fk-art canvas{width:40px;height:30px}.fk-side .fk-art::before{display:none}
 .fk-side .fk-txt{flex-direction:row;align-items:baseline;gap:10px}.fk-side .fk-txt b{font-size:16px;letter-spacing:.2em}.fk-side .fk-txt small{margin:0}.fk-side::before{display:none}
 #game.w5 #fvBar,#game.w5 #acc24,#game.w5 #quests,#game.w5 #petals,#game.w5 #hLv,#game.w5 #bSkill,#game.w5 #gsSkill,#game.w5 #combo,#game.w5 #hPort,#game.w5 #owMap,#game.w5 #hotbar{display:none!important}#game.w5 #cv{cursor:crosshair}#game.w5 #bMelee{display:flex!important;width:60px;height:60px;right:31px;bottom:133px}
@@ -4977,7 +4989,8 @@ function w3Branch(){auInit();openModal('fork',`<div class="fork"><div class="fk-
     <button class="fk-path fk-night${fkGate('w2').ok?'':' lock'}" id="w3a"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>祥子的夜</b><em>La Nuit de Sakiko</em><small>陪四位同伴解开心结</small>${fkReq('w2')}</span></button>
     <button class="fk-path fk-star${fkGate('w3').ok?'':' lock'}" id="w3b"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>${W3NAME}</b><em>Promesse d'étoiles</em><small>初华与祥子的五处日常</small>${fkReq('w3')}</span></button>
     <button class="fk-path fk-mirror${fkGate('w4').ok?'':' lock'}" id="w4b"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>${W4NAME}</b><em>Le Miroir</em><small>与每个自己和解</small>${fkReq('w4')}</span></button>
-    </div>${W5_ON?`<div class="fk-foot"><button class="fk-path fk-nyamu fk-side${fkGate('w5').ok?'':' lock'}" id="w5b"><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>喵梦的线</b><em>Hors Champ</em><small>镜头之外 · 五章</small>${fkReq('w5')}</span></button>`:''}<button class="fk-back" id="w3x">返回<em>Retour</em></button>${W5_ON?'</div>':''}</div>`);
+    ${W5_ON?`<button class="fk-path fk-nyamu${fkGate('w5').ok?'':' lock'}" id="w5b"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>镜头之外</b><em>Hors Champ</em><small>喵梦与镜头外的自己</small>${fkReq('w5')}</span></button>`:''}
+    </div><button class="fk-back" id="w3x">返回<em>Retour</em></button></div>`);
   const draw=(cv,ids)=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;ids.forEach((id,i)=>{const fr=ART.fr[id],s=fr?fr.idle[0]:SPR['ch_'+id].f[0];const w=fr?54:20,h=fr?72:29,sx=fr?27:0;x.drawImage(s,sx,0,w,h,4+i*(ids.length>1?28:0)+(ids.length>1?0:14),2,fr?w*.68:w*1.6,fr?h*.68:h*1.6)})};
   try{draw(panel.querySelector('.fk-night canvas'),['oblivionis']);draw(panel.querySelector('.fk-star canvas'),['oblivionis','doloris']);{const cv=panel.querySelector('.fk-mirror canvas');draw(cv,['mortis','mortis']);const x=cv.getContext('2d');x.globalCompositeOperation='source-atop';x.fillStyle='rgba(200,210,230,.35)';x.fillRect(36,0,36,54)}if(W5_ON)draw(panel.querySelector('.fk-nyamu canvas'),['amoris'])}catch(e){}
   const bind=(id,w,go)=>{$(id).onclick=()=>{const g=fkGate(w);if(!g.ok){S.p('tick');toast(g.req);return}go()}};
@@ -8151,7 +8164,8 @@ function w5sign(text,col,bg,w=128,h=32){const c=mk(w,h),x=c.getContext('2d');x.f
 function w5plane(sc,x,y,z,w,h,mat,ry=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;sc.add(m);return m}
 /* a skyline ring of lit towers around (cx,cz), bottoms sunk below y0 */
 function w5skyline(sc,cx,cz,y0,n,r0,r1,mat){let s=7;const R=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
-  for(let k=0;k<n;k++){const a=k/n*TAU+R()*.2,r=r0+R()*(r1-r0),w=4+R()*7,h=10+R()*26,m=w5bx(sc,cx+Math.cos(a)*r,y0-20,cz+Math.sin(a)*r,w,h+20,w,mat);m.rotation.y=R()*1.5}}
+  for(let k=0;k<n;k++){const a=k/n*TAU+R()*.2,r=r0+R()*(r1-r0),w=4+R()*7,h=10+R()*26;let rr=r;const hit=q=>{const X=cx+Math.cos(a)*q,Z=cz+Math.sin(a)*q,e=w*.75+1.5;for(let u=-e;u<=e;u+=1)for(let v=-e;v<=e;v+=1)if(w5at(X+u,Z+v))return true;return false};  /* 2.5.3: never stand a tower on walkable floor */
+    try{while(rr<r1+60&&hit(rr))rr+=2}catch(er){}const m=w5bx(sc,cx+Math.cos(a)*rr,y0-20,cz+Math.sin(a)*rr,w,h+20,w,mat);m.rotation.y=R()*1.5}}
 function w5tree(sc,x,y,z){w5cyl(sc,x,y,z,.16,2.2,'#3a2a1e',6);const f=new THREE.Mesh(W5.gIco,w5lam('#24482a'));f.position.set(x,y+2.6,z);f.scale.set(1.3,1.1,1.3);sc.add(f)}
 function w5lampPost(sc,x,y,z,col){w5cyl(sc,x,y,z,.06,4,'#2a2c30',6);w5bx(sc,x,y+4,z,.5,.12,.5,'#2a2c30');w5bx(sc,x,y+3.9,z,.36,.06,.36,w5glow(col))}
 function w5drums(sc,x,y,z,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;sc.add(g);
@@ -8434,7 +8448,7 @@ void main(){vec3 col=texture2D(tCol,vUv).rgb;float d=texture2D(tDep,vUv).x;vec3 
   const m2=new THREE.ShaderMaterial({defines:{DOF:q.dof?1:0,MB:q.mb?1:0},depthTest:false,depthWrite:false,toneMapped:false,
     uniforms:{tCol:{value:null},tDep:{value:null},uRes:{value:new THREE.Vector2()},uPI:{value:new THREE.Matrix4()},uVI:{value:new THREE.Matrix4()},uPrev:{value:new THREE.Matrix4()},uFocus:{value:3},uDof:{value:1},uMB:{value:.6}},
     vertexShader:W5GL_VS,fragmentShader:`${W5GL_VPOS}uniform mat4 uPrev;uniform float uFocus,uDof,uMB;
-float coc(float z,float d){return d>=1.?1.:clamp(max((z-uFocus-4.)/max(z,.1)*1.6,(uFocus*.5-z)/max(uFocus*.5,.1)),0.,1.)*uDof;}
+float coc(float z,float d){float f=max(uFocus,10.);return d>=1.?.35*uDof:clamp((z-f-8.)/max(z,.1)*1.2,0.,.45)*uDof;}
 void main(){vec2 px=1./uRes;float d=texture2D(tDep,vUv).x;vec3 P=vpos(vUv);float z=-P.z;vec3 col=texture2D(tCol,vUv).rgb;
 #if MB>0
  vec4 pc=uPrev*(uVI*vec4(P,1.));vec2 v=(vUv-(pc.xy/pc.w*.5+.5))*uMB;float vl=length(v*uRes);
@@ -8487,7 +8501,12 @@ function w5load(ch,ck){w5free3();const def=W5LV[ch];W5.ch=ch;W5.mats={};W5.tx={}
   for(const g of L.gates)if(g.mode==='exit'&&W5.enc[g.id]&&W5.enc[g.id].st<2)W5.shut[g.id]=true;
   w5gates();w5flow();w5hud(1)}
 function w5gates(){for(const id in W5.gateM)for(const m of W5.gateM[id])m.visible=!!W5.shut[id]}
-function w5free3(){if(!W5.sc)return;W5.sc.traverse(q=>{if(q.geometry)q.geometry.dispose();if(q.material)for(const m of[].concat(q.material)){if(m.map&&m.map.isCanvasTexture&&!Object.values(W5.tx).includes(m.map))m.map.dispose();m.dispose()}});
+/* 2.5.3: sprites become depth-tested billboards when the browser lets their pixels into WebGL; a tainted canvas (some file:// setups) keeps the old flat overlay */
+function w5canGL(){if(W5.gl!=null)return W5.gl;const src=w5frame('idle',0,'s');if(!src||!src.width)return 0;try{const c=mk(2,2),x=c.getContext('2d');x.drawImage(src,0,0);x.getImageData(0,0,1,1);W5.gl=1}catch(e){W5.gl=0}return W5.gl}
+function w5bb(key){W5.bb=W5.bb||{};let m=W5.bb[key];if(m)return m;const g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);
+  const t=new THREE.Texture();t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;
+  m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,alphaTest:.5,side:THREE.DoubleSide,fog:false,toneMapped:false}));m.userData.src=null;W5.sc.add(m);W5.bb[key]=m;return m}
+function w5free3(){W5.bb=null;if(!W5.sc)return;W5.sc.traverse(q=>{if(q.geometry)q.geometry.dispose();if(q.material)for(const m of[].concat(q.material)){if(m.map&&m.map.isCanvasTexture&&!Object.values(W5.tx).includes(m.map))m.map.dispose();m.dispose()}});
   for(const t of Object.values(W5.tx||{}))t.dispose();for(const k of['gCirc','gRing','gStrip','gBeam','stickGeo','orbGeo','gBox','gIco'])if(W5[k])W5[k].dispose();W5.sc=null;W5.L=null;W5.B=null}
 /* ---- people: five-direction sheets of 喵梦 (assets/w5/amoris_<dir>.png, 6x4 cells of 108x72: idle 4 · run 6 · melee 6 ·
    throw 4), loaded here, not through ART.meta, so they never show up as a selectable doll; other people use their ART sheets.
@@ -8556,6 +8575,7 @@ function w5tg(o){o.T=o.t||0;if(o.y==null)o.y=w5ground(o.x,o.z)+.05;const col=C3(
   else{const b=new THREE.Mesh(W5.gRing,M(.9));g.add(b);o.R=o.r||.5;g.scale.setScalar(o.R)}
   g.traverse(q=>q.renderOrder=6);W5.sc.add(g);o.m=g;W5.tg.push(o);return o}
 function w5tgHit(o){const p=W5.P,dx=p.x-o.x,dz=p.z-o.z,dy=Math.abs(p.y-o.y);
+  if(o.k!=='f'&&(p.y-o.y>.75||o.y-p.y>.9))return false;  /* 2.5.3: standing on a ledge above (or a floor below) a ground telegraph is safe */
   if(o.k==='c')return dx*dx+dz*dz<(o.r+.25)**2&&dy<1.6;
   if(o.k==='d'){const l=Math.hypot(dx,dz);return l>o.r0-.2&&l<o.r+.25&&dy<1.8}
   if(o.k==='l'){const fx=-Math.sin(o.a),fz=-Math.cos(o.a),al=dx*fx+dz*fz,sd=dx*-fz+dz*fx;return al>-.3&&al<o.len+.3&&Math.abs(sd)<o.w/2+.25&&dy<1.8}
@@ -8871,8 +8891,11 @@ function w5step(dt){const p=W5.P;
   for(const k of['inv','dashCd','meleeCd','rangedCd','mcT','hurtF'])if(p[k]>0)p[k]-=dt;
   if(p.act){p.act.t+=dt;if(p.act.t>=p.act.d&&p.act.n!=='death')p.act=null}
   const mv=W5.mv,ml=Math.hypot(mv[0],mv[1]);p.moving=!p.dead&&!p.dashT&&ml>.12;
-  if(p.dashT>0){p.dashT=Math.max(0,p.dashT-dt);w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){if(p.slowT>0)p.slowT-=dt;const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml)*(p.slowT>0?.6:1);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
+  if(p.dashT>0){p.dashT=Math.max(0,p.dashT-dt);w5move(p,p.dvx*dt,p.dvz*dt,.2,.3)}else if(p.moving){if(p.slowT>0)p.slowT-=dt;const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml)*(p.slowT>0?.6:1);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.2,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
   w5floor(p,dt);p.animT+=dt;if(!w5at(p.x,p.z)){const c=W5.ckRec;p.x=c.x;p.z=c.z;p.y=w5ground(c.x,c.z)}
+  {const fr=(dx,dz)=>w5free(p.x+dx,p.z+dz,.2,p.y,.3),stuck=!fr(.12,0)&&!fr(-.12,0)&&!fr(0,.12)&&!fr(0,-.12);   /* 2.5.3: unstick */
+    if(!stuck&&Math.abs(p.y-w5ground(p.x,p.z))<.15&&(p.safeT=(p.safeT||0)-dt)<=0){p.safeT=.4;p.safe=[p.x,p.y,p.z]}
+    p.stk=stuck?(p.stk||0)+dt:0;if(p.stk>.6){const s=p.safe||[W5.ckRec.x,w5ground(W5.ckRec.x,W5.ckRec.z),W5.ckRec.z];p.x=s[0];p.y=s[1];p.z=s[2];p.vy=0;p.stk=0}}
   if((p.shT+=dt)>3&&p.sh<p.shMax)p.sh=Math.min(p.shMax,p.sh+12*dt);
   if(!W5.done)w5triggers();
   if((W5.flowT-=dt)<=0){W5.flowT=.3;w5flow()}
@@ -8914,7 +8937,7 @@ function w5camera(dt){const p=W5.P,c=W5.cam,cp=Math.cos(W5.pitch),d=new THREE.Ve
   W5.camD=f<W5.camD?f:W5.camD+(f-W5.camD)*Math.min(1,dt*5);const k=W5.camD*.96;c.position.set(piv.x+(want.x-piv.x)*k,piv.y+(want.y-piv.y)*k,piv.z+(want.z-piv.z)*k);
   if(W5.shake>0){c.position.x+=(Math.random()-.5)*W5.shake*.03;c.position.y+=(Math.random()-.5)*W5.shake*.03}
   c.lookAt(c.position.clone().add(d));c.updateMatrixWorld();W5.camR=r}
-function w5res(){const r=F24.b9?GFX.res:1;return r>=2?400:r>=1.25?360:r>=1?320:240}
+function w5res(){const r=F24.b9?GFX.res:1,h=r>=1.25?540:r>=1?480:360;return Math.min(1280,Math.round(h*cv.width/Math.max(1,cv.height)))}  /* 2.5.3: width for a 360p / 480p / 540p internal picture (was 240–400 px wide) */
 /* lights, fog, sky, rain follow her: the six point lights go to the nearest lamps; outdoors raises the moon and thins the fog */
 function w5env(dt,q){const p=W5.P,L=W5.L,S=L.sky,c=w5at(p.x,p.z),out=c&&!isFinite(c.ceil)?1:0;W5.outK=W5.outK<0?out:W5.outK+(out-W5.outK)*Math.min(1,dt*2);const o=W5.outK;
   W5.dirL.intensity=S.dir[1]*(.25+.75*o);W5.hemi.intensity=S.hemi[2]*(.75+.25*o);if(W5.fogOn){W5.sc.fog.near=3+5*o;W5.sc.fog.far=24+20*o}
@@ -8947,15 +8970,27 @@ function w5render(dt){const p=W5.P,cam=W5.cam,q=w5q(),L=W5.L;
   const fx=-Math.sin(p.faceYaw),fz=-Math.cos(p.faceYaw),dot=fx*W5.camR.x+fz*W5.camR.z;if(dot>.15)p.flip=0;else if(dot<-.15)p.flip=1;
   const W=w5res(),H=Math.max(90,Math.round(W*cv.height/Math.max(1,cv.width)));cam.aspect=W/H;cam.updateProjectionMatrix();
   if((W5.aimT-=dt)<=0){W5.aimT=.15;W5.aimD=cam.position.distanceTo(w5aimPoint())}W5.focus+=(clamp(W5.aimD||3,1.5,40)-W5.focus)*Math.min(1,dt*6);
+  const GLS=w5canGL();
+  if(W5.bb)for(const k in W5.bb)W5.bb[k].visible=false;
+  if(GLS){
+  const spr=(x,y,z,src,flip,al,hgt,key)=>{if(!src||al<=.02)return;const m=w5bb(key),t=m.material.map;m.visible=true;if(m.userData.src!==src){t.image=src;t.needsUpdate=true;m.userData.src=src}
+    const ww=hgt*108/72;m.scale.set(flip?-ww:ww,hgt,1);m.position.set(x,y-hgt*.03,z);m.rotation.set(0,Math.atan2(cam.position.x-x,cam.position.z-z),0);
+    const op=al>=.99;m.material.transparent=!op;m.material.opacity=al;m.material.depthWrite=op};
+  for(const np of L.npc){const d=Math.hypot(np.x-p.x,np.z-p.z);np.a=np.a==null?1:np.a;np.a+=((np.far&&d<np.far?0:1)-np.a)*Math.min(1,dt*3);if(np.a<.03)continue;
+    const y=np.y!=null?np.y:w5ground(np.x,np.z),cp=cam.position;const k=Math.floor(G.time*4)%4,src=np.sil?w5sil(np.id,k):(ART.fr[np.id]&&ART.fr[np.id].idle[k]);spr(np.x,y,np.z,src,p.x<np.x,np.a*.95,1.7,'n'+np.id)}
+  spr(p.x,p.y,p.z,w5frame(a,i,dir),p.flip&&dir!=='b'&&dir!=='f',(W5.camD<.45?.35:1)*(p.hurtF>0&&Math.floor(p.hurtF*30)%2?.45:1),1.75,'me');
+  }
   w5env(dt,q);w5draw3d(W,H,q);
   const lo=W5.lo||(W5.lo=mk(W,H));if(lo.width!==W||lo.height!==H){lo.width=W;lo.height=H}const lx=lo.getContext('2d');lx.imageSmoothingEnabled=false;
   lx.globalAlpha=1;lx.drawImage(R3.r.domElement,0,0,R3.r.domElement.width,R3.r.domElement.height,0,0,W,H);
+  if(!GLS){
   const v1=new THREE.Vector3(),v2=new THREE.Vector3(),spr=(x,y,z,src,flip,al,hgt)=>{if(!src||al<=.02)return;v1.set(x,y,z).project(cam);v2.set(x,y+hgt,z).project(cam);if(v1.z>=1||v1.z<=-1)return;
     const sx=(v1.x+1)/2*W,sy=(1-v1.y)/2*H,hh=Math.abs((v2.y-v1.y)/2*H),ww=hh*108/72;lx.save();lx.globalAlpha=al;lx.translate(Math.round(sx),Math.round(sy+hh*.03));if(flip)lx.scale(-1,1);
     lx.drawImage(src,Math.round(-ww/2),Math.round(-hh),Math.round(ww),Math.round(hh));lx.restore()};
   for(const np of L.npc){const d=Math.hypot(np.x-p.x,np.z-p.z);np.a=np.a==null?1:np.a;np.a+=((np.far&&d<np.far?0:1)-np.a)*Math.min(1,dt*3);if(np.a<.03)continue;
     const y=np.y!=null?np.y:w5ground(np.x,np.z),cp=cam.position;if(!w5los(cp.x,cp.y,cp.z,np.x,y+1.2,np.z))continue;const k=Math.floor(G.time*4)%4,src=np.sil?w5sil(np.id,k):(ART.fr[np.id]&&ART.fr[np.id].idle[k]);spr(np.x,y,np.z,src,p.x<np.x,np.a*.95,1.7)}
   spr(p.x,p.y,p.z,w5frame(a,i,dir),p.flip&&dir!=='b'&&dir!=='f',(W5.camD<.45?.35:1)*(p.hurtF>0&&Math.floor(p.hurtF*30)%2?.45:1),1.75);
+  }
   ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(lo,0,0,W,H,0,0,cv.width,cv.height);
   /* overlay: enemy bars, damage numbers, guide mark, crosshair, subtitles, hurt tint */
   const sx=cv.width,sy=cv.height,u=sx/W,v3=new THREE.Vector3(),pr=(x,y,z)=>{v3.set(x,y,z).project(cam);return v3.z<1&&v3.z>-1?[(v3.x+1)/2*sx,(1-v3.y)/2*sy]:null};
@@ -8990,21 +9025,21 @@ function w5start(){if(!W5_ON)return;if(!r3ok()){toast('设备不支持 3D，无�
 /* go to chapter ch (fresh, with its title card) or back to a checkpoint record */
 function w5go(ch,ck){$('bossBar').hidden=true;W5.rainK=1;w5load(ch,ck);releaseInputs();hudCache={};w5hud(1);try{setTrack('calm')}catch(e){}if(ck){W5.done=0;return}W5.done=1;w5card('chap')}
 const W5CN=['','一','二','三','四','五'];
-function w5card(k){const T=w5T(),ch=W5.ch,P=a=>a.map(l=>`<p>${w5ln(l).text}</p>`).join('');let h,btn;
-  if(k==='title'){const got=clamp(best.w5ch||1,1,5);h=`<h3>喵梦的线</h3><p class="sub">${W5LINE.title} · ${W5LINE.sub}</p><p>关掉镜头、数字归零，还继续敲吗？</p>
-      <p class="sub">${isTouch?'左半屏移动 · 右半屏转镜头 · 右下 近战 / 远程 / 闪避':'WASD 移动 · 点击画面后用鼠标转镜头（Esc 释放）· 左键 远程 · 右键 / J 近战 · 空格 闪避 · Q / E 或方向键 转镜头'}</p>`;
+function w5card(k){const T=w5T(),ch=W5.ch,P=a=>a.map(l=>`<p>${w5ln(l).text}</p>`).join(''),R=['','I','II','III','IV','V'],hd=(eye,t,sub)=>`<div class="fk-head"><div class="fk-eye">${eye}</div><h3 class="fk-t">${t}</h3><div class="fk-sub"><i></i><span>${sub}</span><i></i></div></div>`;let h,btn;
+  if(k==='title'){const got=clamp(best.w5ch||1,1,5);h=`${hd('Hors Champ',W5LINE.title,W5LINE.sub)}<div class="w5c-body"><p>关掉镜头、数字归零，还继续敲吗？</p></div>
+      <p class="w5c-note">${isTouch?'左半屏移动 · 右半屏转镜头 · 右下 近战 / 远程 / 闪避':'WASD 移动 · 点击画面后用鼠标转镜头（Esc 释放）· 左键 远程 · 右键 / J 近战 · 空格 闪避 · Q / E 或方向键 转镜头'}</p>`;
     btn=`<button class="cta" id="w5c1">第一章 · 开始</button>${[2,3,4,5].filter(n=>n<=got).map(n=>`<button id="w5c${n}">第${W5CN[n]}章</button>`).join('')}<button id="w5back">返回分岔页</button>`}
-  else if(k==='chap'){h=`<h3>第${W5CN[ch]}章 · ${T.title}</h3><p class="sub">${T.subtitle}</p>${P(T.intro||[])}<p class="sub">${T.scene||''}</p>`;btn=`<button class="cta" id="w5go">开始</button>`}
-  else if(k==='outro'){h=`<h3>${T.title}</h3><p class="sub">第${W5CN[ch]}章 · 终</p>${P(T.outro||[])}`;btn=`<button class="cta" id="w5go">第${W5CN[ch+1]}章</button><button id="w5back">返回分岔页</button>`;best.w5ch=Math.max(best.w5ch||1,ch+1);store.set('amj_best',best)}
-  else if(k==='end'){h=`<h3>${W5LINE.title}</h3><p class="sub">${W5LINE.sub}</p>${P((T.outro||[]).concat(W5END))}<p class="sub">击倒 ${W5.kills} 个对手</p>`;btn=`<button class="cta" id="w5go">返回分岔页</button>`;
+  else if(k==='chap'){h=`${hd('Chapitre '+R[ch],T.title,T.subtitle)}<div class="w5c-body">${P(T.intro||[])}</div><p class="w5c-note">${T.scene||''}</p>`;btn=`<button class="cta" id="w5go">开始</button>`}
+  else if(k==='outro'){h=`${hd('Fin du chapitre '+R[ch],T.title,'第'+W5CN[ch]+'章 · 终')}<div class="w5c-body">${P(T.outro||[])}</div>`;btn=`<button class="cta" id="w5go">第${W5CN[ch+1]}章</button><button id="w5back">返回分岔页</button>`;best.w5ch=Math.max(best.w5ch||1,ch+1);store.set('amj_best',best)}
+  else if(k==='end'){h=`${hd('Fin',W5LINE.title,W5LINE.sub)}<div class="w5c-body">${P((T.outro||[]).concat(W5END))}</div><p class="w5c-note">击倒 ${W5.kills} 个对手</p>`;btn=`<button class="cta" id="w5go">返回分岔页</button>`;
     best.w5=(best.w5||0)+1;best.w5ch=5;store.set('amj_best',best)}
-  else{h=`<h3>演出中断</h3><p class="sub">喵梦的线 · 第${W5CN[ch]}章</p><p class="sub">再试一次？</p>`;btn=`<button class="cta" id="w5go">回检查点</button><button id="w5re">重开本章</button><button id="w5back">返回分岔页</button>`}
-  W5.done=1;openModal('w5'+k,h+`<div class="row">${btn}</div>`);
+  else{h=`${hd('Rideau',`演出中断`,'第'+W5CN[ch]+'章')}<div class="w5c-body"><p>再试一次？</p></div>`;btn=`<button class="cta" id="w5go">回检查点</button><button id="w5re">重开本章</button><button id="w5back">返回分岔页</button>`}
+  W5.done=1;openModal('w5'+k,`<div class="w5c">${h}<div class="row">${btn}</div></div>`);
   const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
   on('w5back',()=>w5exit());on('w5re',()=>{closeModal();w5go(ch)});
   for(let n=1;n<=5;n++)on('w5c'+n,()=>{closeModal();if(n===1&&W5.ch===1&&!W5.B){W5.done=1;w5card('chap')}else w5go(n)});
   on('w5go',()=>{closeModal();if(k==='chap')W5.done=0;else if(k==='outro')w5go(ch+1);else if(k==='end')w5exit();else w5go(ch,W5.ckRec)})}
-function w5pause(){openModal('pause',`<h3>暂停</h3><p class="sub">喵梦的线 · 第${W5CN[W5.ch]}章 ${w5T().title}</p><div class="row"><button class="cta" id="w5res">继续</button><button id="w5ck">回检查点</button><button id="w5re">重开本章</button><button id="w5q">返回分岔页</button></div>`);
+function w5pause(){openModal('pause',`<div class="w5c"><div class="fk-head"><div class="fk-eye">Entracte</div><h3 class="fk-t">暂停</h3><div class="fk-sub"><i></i><span>第${W5CN[W5.ch]}章 · ${w5T().title}</span><i></i></div></div><div class="row"><button class="cta" id="w5res">继续</button><button id="w5ck">回检查点</button><button id="w5re">重开本章</button><button id="w5q">返回分岔页</button></div></div>`);
   $('w5res').onclick=()=>closeModal();$('w5ck').onclick=()=>{closeModal();w5go(W5.ch,W5.ckRec)};$('w5re').onclick=()=>{closeModal();w5go(W5.ch)};$('w5q').onclick=()=>w5exit()}
 function w5exit(){W5.on=false;try{document.exitPointerLock&&document.pointerLockElement&&document.exitPointerLock()}catch(e){}w5free3();w5fxFree();$('game').classList.remove('w5');$('bossBar').hidden=true;closeModal(true);G.world=W5.prevWorld||1;releaseInputs();toTitle();w3Branch()}
 /* touch: the right half of the screen turns the camera; mouse: click to lock the pointer, then it turns the camera */
@@ -9012,6 +9047,10 @@ function w5exit(){W5.on=false;try{document.exitPointerLock&&document.pointerLock
   cv.addEventListener('pointerdown',e=>{if(!W5.on||e.pointerType==='mouse'||e.clientX<innerWidth/2||tid!==null)return;tid=e.pointerId;tx=e.clientX;ty=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(er){}});
   cv.addEventListener('pointermove',e=>{if(!W5.on||e.pointerId!==tid)return;W5.yaw-=(e.clientX-tx)*.009;W5.pitch=clamp(W5.pitch+(e.clientY-ty)*.006,-.45,.65);tx=e.clientX;ty=e.clientY});
   const end=e=>{if(e.pointerId===tid)tid=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  /* 2.5.3: a finger held on the attack buttons also turns the camera when it slides, so aiming needs no second finger */
+  const hold={};addEventListener('pointerdown',e=>{if(!W5.on||e.pointerType==='mouse')return;const t=e.target&&e.target.closest&&e.target.closest('#bRanged,#bMelee');if(t)hold[e.pointerId]=[e.clientX,e.clientY]},true);
+  addEventListener('pointermove',e=>{const h=hold[e.pointerId];if(!W5.on||!h)return;W5.yaw-=(e.clientX-h[0])*.009;W5.pitch=clamp(W5.pitch+(e.clientY-h[1])*.006,-.45,.65);h[0]=e.clientX;h[1]=e.clientY},true);
+  const rel=e=>{delete hold[e.pointerId]};addEventListener('pointerup',rel,true);addEventListener('pointercancel',rel,true);
   addEventListener('mousedown',e=>{if(!W5.on||isTouch||!modal.hidden||e.target!==cv||document.pointerLockElement===cv)return;try{cv.requestPointerLock()}catch(er){}e.stopPropagation()},true);
   addEventListener('mousemove',e=>{if(!W5.on||document.pointerLockElement!==cv||!modal.hidden)return;W5.yaw-=e.movementX*.0028;W5.pitch=clamp(W5.pitch+e.movementY*.0022,-.45,.65)});}
 /* graphics rows for the five 3D effects (shown in B9 图形设置; low turns them all off) */
