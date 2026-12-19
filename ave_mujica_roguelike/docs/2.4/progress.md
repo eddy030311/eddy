@@ -146,3 +146,12 @@ B8 气泡留给 M4。尚未在实体手机上复核手感和性能，未做全�
 - 60 秒对比是单次模拟，命中数波动大；未在实体手机上试手感。
 - 强音槽 HUD 为空心菱形，较细，手机上的可读性未实测；造型如需调整等 C 线。
 - 未推送、未发布。
+
+## X-002 喵梦的线 · 2.5D 越肩试玩关
+
+本项由 Claude 做。详见 `docs/tasks/X-002-nyamu-proto.result.md`。
+
+- 新代码集中在第一段脚本末尾的 `W5_ON` 块（`G.world=5`）；外部只改了 `frame()`、`showPause()`、`w3Branch()` 和 `#game.w5` 的 CSS，都有守卫。
+- `W5_ON=0` 时分岔页 HTML 与修改前一致；第二世界逐像素对比差异 0；第一、三、四世界开局 0 报错。
+- 新测试：`python -I ave_mujica_roguelike/tools/test/w5proto.py [index.html] [截图目录] [--no-time]`。
+- 人物贴图接口：`W5SPR` / `w5dir()` / `w5sheet()`，按镜头夹角分五个方向，侧向镜像；目前全部退回侧面帧，等 X-005。

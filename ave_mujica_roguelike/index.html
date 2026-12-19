@@ -807,7 +807,10 @@ body.pc .chpads{display:none}
   background:radial-gradient(ellipse 70% 60% at 50% 30%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.25));transition:transform .3s,filter .3s}
 .fk-path::before,.fk-path::after{content:'';position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.55;transition:opacity .3s,left .3s,right .3s}
 .fk-path::before{top:0}.fk-path::after{bottom:0}
-.fk-night{--c:#7799cc}.fk-star{--c:#f6dc8a}.fk-mirror{--c:#ff8ac0}
+.fk-night{--c:#7799cc}.fk-star{--c:#f6dc8a}.fk-mirror{--c:#ff8ac0}.fk-nyamu{--c:#c08aff}
+.fk-foot{display:flex;align-items:center;justify-content:center;gap:22px;width:100%}.fk-side{flex:none;flex-direction:row;gap:8px;padding:0 14px 0 4px}.fk-side .fk-art,.fk-side .fk-art canvas{width:40px;height:30px}.fk-side .fk-art::before{display:none}
+.fk-side .fk-txt{flex-direction:row;align-items:baseline;gap:10px}.fk-side .fk-txt b{font-size:16px;letter-spacing:.2em}.fk-side .fk-txt small{margin:0}.fk-side::before{display:none}
+#game.w5 #fvBar,#game.w5 #acc24,#game.w5 #quests,#game.w5 #petals,#game.w5 #hLv,#game.w5 #bSkill,#game.w5 #gsSkill,#game.w5 #combo,#game.w5 #hPort,#game.w5 #owMap,#game.w5 #hotbar{display:none!important}#game.w5 #cv{cursor:crosshair}#game.w5 #bMelee{display:flex!important;width:60px;height:60px;right:31px;bottom:133px}
 .fk-dia{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;background:var(--c);transform:rotate(45deg) scale(.5);opacity:.5;box-shadow:0 0 12px var(--c);transition:.3s}
 .fk-art{position:relative;width:144px;height:108px;display:block}
 .fk-art::before{content:'';position:absolute;left:50%;top:-10%;width:70%;height:120%;transform:translateX(-50%);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 35%,transparent),transparent 85%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:.55}
@@ -4087,7 +4090,7 @@ function questLog(){const side=Object.keys(G.quests).map(k=>{const q=G.quests[k]
   const dk=(G.dark||0)&&G.route!=='b'?`<li><b>◇ 假面的低语</b><span>${Math.min(2,G.dark)}/2</span><small>${G.dark>=2?'碎片在等你。击败 Mujica 之后，你会面临一个选择。':'你做过一次黑暗的选择。'}</small></li>`:'';
   const rl=(G.score?'<li><b>◇ 失落的第五乐章</b><span>已取得</span><small>乐谱在行囊里微微发烫。它在等一个，走到舞台背面的人。</small></li>':'')+dk+(relicN()&&!G.route?`<li><b>◇ 神秘的收集品</b><span>${relicN()}/3</span><small>${RELICS.filter(r=>G.relics[r.id]).map(r=>r.n).join('、')}。据说集齐之后，会有人认得它们。</small></li>`:G.route==='b'?'<li class="main"><b>◆ 隐藏 · 舞台背面</b><span>进行中</span><small>跟随老人偶师，揭开空白假面。</small></li>':'');
   return `<div class="qlog"><div class="qh">任务</div><ul>${rl}<li class="main"><b>◆ 主线 · 假面之下</b><span>${G.frags}/4</span><small>${mainLine()}</small></li>${side||'<li><small>还没有支线。在「邂逅」里可能遇到委托人。</small></li>'}</ul>${fragsHtml()}</div>`}
-function showPause(){if(G.state!=='play')return;const owned=Object.keys(G.ups).map(id=>{const u=UPS.find(x=>x.id===id);return `<span>${UI.ups&&UPIDX(id)>=0&&UPIDX(id)<UI.upsN?`<i class="ci" style="${upPos(UPIDX(id))}"></i>`:u.ic+' '}${u.n}${G.ups[id]>1?' ×'+G.ups[id]:''}</span>`}).join('')+Object.keys(G.bonds).map(id=>`<span class="bd">${BONDS[id].ic} ${BONDS[id].n} · ${BONDS[id].from}</span>`).join('')+(G.curseAct===G.act?'<span class="bd">✒ 乌鸦的契约</span>':'')||'<span>尚无旋律</span>';
+function showPause(){if(G.state!=='play')return;if(G.world===5&&W5.on){w5pause();return}const owned=Object.keys(G.ups).map(id=>{const u=UPS.find(x=>x.id===id);return `<span>${UI.ups&&UPIDX(id)>=0&&UPIDX(id)<UI.upsN?`<i class="ci" style="${upPos(UPIDX(id))}"></i>`:u.ic+' '}${u.n}${G.ups[id]>1?' ×'+G.ups[id]:''}</span>`}).join('')+Object.keys(G.bonds).map(id=>`<span class="bd">${BONDS[id].ic} ${BONDS[id].n} · ${BONDS[id].from}</span>`).join('')+(G.curseAct===G.act?'<span class="bd">✒ 乌鸦的契约</span>':'')||'<span>尚无旋律</span>';
   openModal('pause',`<h3>暂停</h3><p class="sub">${ch().name} · ${inTh()?'':`第${CN[G.act-1]}章`}「${ACTS[G.act-1].name}」· ${inTh()?'剧场':'本章'}特色：${CHAP[G.act-1].feat.n}</p>${G.allies.length?`<div class="chips">${G.allies.map(a=>`<span class="bd">同伴 · ${cname(a.id)}</span>`).join('')}</div>`:''}<div class="chips">${owned}</div>${questLog()}
    <div class="tog"><span><i class="u6" style="background-position:80% 0"></i> 音乐</span><button class="ghost" id="tMus">${settings.music?'开':'关'}</button></div><div class="tog"><span><i class="u6" style="background-position:100% 0"></i> 音效</span><button class="ghost" id="tSfx">${settings.sfx?'开':'关'}</button></div>
    <div class="row"><button class="cta" id="resume">继续</button></div><div class="row"><button class="ghost" id="quit">放弃本次演出</button></div>`);
@@ -4764,10 +4767,10 @@ function w3Branch(){auInit();openModal('fork',`<div class="fork"><div class="fk-
     <button class="fk-path fk-night" id="w3a"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>祥子的夜</b><em>La Nuit de Sakiko</em><small>陪伴四位同伴，走出各自的心结</small></span></button>
     <button class="fk-path fk-star${fkGate('w3').ok?'':' lock'}" id="w3b"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>${W3NAME}</b><em>Promesse d'étoiles</em><small>初华与祥子的日常，五个平凡又闪亮的地方</small>${fkReq('w3')}</span></button>
     <button class="fk-path fk-mirror${fkGate('w4').ok?'':' lock'}" id="w4b"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>${W4NAME}</b><em>Le Miroir</em><small>Mortis 走进一颗心，和每一个自己和解</small>${fkReq('w4')}</span></button>
-   </div><button class="fk-back" id="w3x">返回<em>Retour</em></button></div>`);
+   </div>${W5_ON?`<div class="fk-foot"><button class="fk-path fk-nyamu fk-side" id="w5b"><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>喵梦的线</b><em>Essai · 试玩</em><small>2.5D 越肩视角</small></span></button>`:''}<button class="fk-back" id="w3x">返回<em>Retour</em></button>${W5_ON?'</div>':''}</div>`);
   const draw=(cv,ids)=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;ids.forEach((id,i)=>{const fr=ART.fr[id],s=fr?fr.idle[0]:SPR['ch_'+id].f[0];const w=fr?54:20,h=fr?72:29,sx=fr?27:0;x.drawImage(s,sx,0,w,h,4+i*(ids.length>1?28:0)+(ids.length>1?0:14),2,fr?w*.68:w*1.6,fr?h*.68:h*1.6)})};
-  try{draw(panel.querySelector('.fk-night canvas'),['oblivionis']);draw(panel.querySelector('.fk-star canvas'),['oblivionis','doloris']);{const cv=panel.querySelector('.fk-mirror canvas');draw(cv,['mortis','mortis']);const x=cv.getContext('2d');x.globalCompositeOperation='source-atop';x.fillStyle='rgba(200,210,230,.35)';x.fillRect(36,0,36,54)}}catch(e){}
-  $('w3a').onclick=()=>{closeModal();WORLD=2;goLandscape();S.p('door');toSelect()};$('w3b').onclick=()=>{if(!fkGate('w3').ok){S.p('tick');toast('「星之约」尚未开放');return}closeModal();startW3()};$('w4b').onclick=()=>{if(!fkGate('w4').ok){S.p('tick');toast('「镜中的睦」尚未开放');return}closeModal();startW4()};$('w3x').onclick=()=>{closeModal();toTitle()}}
+  try{draw(panel.querySelector('.fk-night canvas'),['oblivionis']);draw(panel.querySelector('.fk-star canvas'),['oblivionis','doloris']);{const cv=panel.querySelector('.fk-mirror canvas');draw(cv,['mortis','mortis']);const x=cv.getContext('2d');x.globalCompositeOperation='source-atop';x.fillStyle='rgba(200,210,230,.35)';x.fillRect(36,0,36,54)}if(W5_ON)draw(panel.querySelector('.fk-nyamu canvas'),['amoris'])}catch(e){}
+  $('w3a').onclick=()=>{closeModal();WORLD=2;goLandscape();S.p('door');toSelect()};$('w3b').onclick=()=>{if(!fkGate('w3').ok){S.p('tick');toast('「星之约」尚未开放');return}closeModal();startW3()};$('w4b').onclick=()=>{if(!fkGate('w4').ok){S.p('tick');toast('「镜中的睦」尚未开放');return}closeModal();startW4()};$('w3x').onclick=()=>{closeModal();toTitle()};if(W5_ON)$('w5b').onclick=()=>w5start()}
 /* =================================================================== 第四世界 · 镜中的睦 (Mortis only)
    Mortis walks through the rooms of one heart. Every boss is another her — the silent girl, the child actress, the one who said
    the wrong thing, the one who took the stage, and finally Mutsumi herself. Nothing here is defeated; each one is made peace with.
@@ -7319,6 +7322,7 @@ let lastDraw=0,slow=0;
 function audioWatch(now){if(!A.ctx||A.ctx.state!=='running'||document.hidden)return;if(now-(A.wT||0)<1000)return;const ct=A.ctx.currentTime;
   if(A.wC!=null&&Math.abs(ct-A.wC)<1e-4){A.stall=(A.stall||0)+1;if(A.stall===1){A.ctx.suspend().then(()=>A.ctx.resume()).catch(()=>{})}else if(A.stall>=3){A.stall=0;try{A.ctx.close()}catch(e){}A.ctx=null;MUS.src=null;A.wC=null;auInit()}}else A.stall=0;A.wC=ct;A.wT=now}
 function frame(now){requestAnimationFrame(frame);try{mfSegTick()}catch(e){}try{audioWatch(now)}catch(e){}if(now-lastDraw<(settings.fps===120?7:15))return;lastDraw=now;pollPad();const prev=last,dt=clamp((now-last)/1000,0,.05);last=now;
+  if(G.world===5&&W5.on){w5Frame(dt);return}
   if(CUT.on){updCut(dt);renderCut();return}
   if(G.state==='play'&&!G.paused){if(dt>.027)slow++;else slow=Math.max(0,slow-.5);if(slow>90&&QUAL>(F24.b9?.75:1)){QUAL=F24.b9?([1.25,1,.75].find(v=>v<(QUAL===2?Math.min(2,window.devicePixelRatio||1):QUAL))||.75):1;slow=0;resize()}}
   if(G.state==='dead')P.deathT=(P.deathT||0)+dt;
@@ -7704,6 +7708,243 @@ function boot(){try{mkLoad()}catch(e){}resize();buildSprites();buildW1Sprites();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G.state==='play'&&!CUT.on&&modal.hidden&&$('actCard').hidden)showPause();if(A.ctx)A.ctx.suspend()}else if(A.ctx)A.ctx.resume()});
 /* the casual dolls fall back to their stage doll's pixel sprite until their sheet loads */
 for(const[n,b]of Object.entries(BASEOF))for(const M of[DOLLS,RIFF,REACT,MISS])if(M&&M[n]==null)M[n]=M[b];
+/* =================================================================== 第五世界（试玩）· 喵梦的线：2.5D 越肩视角
+   Old-Doom look: a 3D level of procedurally drawn low-res textures, flat pixel sprites for the people, rendered small with the
+   shared three.js renderer (R3.r) and blown up to the screen with nearest-neighbour sampling, plus distance fog.
+   W5_ON=0 removes the fork entry and nothing here ever runs. Hooks elsewhere, all behind G.world===5: frame(), showPause(),
+   the fork button in w3Branch() and the #game.w5 HUD class. Art is placeholder (amoris.png side frames, world-1 monster models). */
+const W5_ON=1;
+const W5={on:false,ft:0,fn:0};
+/* map: one char per 1×1 cell, row 0 is the south end (+z), rows run north (-z).
+   # wall · . floor · 1 2 3 steps (0.25 / 0.5 / 0.75) · s stage (1.0) · D door · E exit */
+const W5MAP=['###################'].concat(Array(16).fill('########...########'),
+  ['#.................#','#.................#','#.................#','#...#.......#.....#','#.................#','#.................#','#.................#','#.................#',
+   '#...#....123ssssss#','#........123ssssss#','#........123ssssss#','#........123ssssss#','#........123ssssss#','#.................#'],
+  ['########DDD########','########EEE########','########EEE########','###################']);
+const W5W=19,W5H=W5MAP.length;
+const W5ROOM=17,W5DOORJ=31;
+function w5cell(i,j){if(i<0||j<0||i>=W5W||j>=W5H)return null;const c=W5MAP[j][i];if(c==='#')return null;
+  const room=j>=W5ROOM&&j<W5DOORJ;return{c,h:c==='1'?.25:c==='2'?.5:c==='3'?.75:c==='s'?1:0,ceil:room?5.5:3,room,door:c==='D',exit:c==='E'}}
+const w5ij=(x,z)=>[Math.floor(x+W5W/2),Math.floor(-z)];
+function w5at(x,z){const [i,j]=w5ij(x,z);return w5cell(i,j)}
+/* can a body of radius r stand at (x,z) coming from height y (climbs at most `climb`)? */
+function w5free(x,z,r,y,climb){for(const [ox,oz] of[[-r,-r],[r,-r],[-r,r],[r,r],[0,0]]){const c=w5at(x+ox,z+oz);if(!c)return false;if(c.door&&!W5.doorOpen)return false;if(climb!=null&&c.h-y>climb)return false}return true}
+function w5move(o,dx,dz,r,climb){if(w5free(o.x+dx,o.z,r,o.y,climb))o.x+=dx;if(w5free(o.x,o.z+dz,r,o.y,climb))o.z+=dz}
+function w5floor(o,dt,fly){const c=w5at(o.x,o.z),h=c?c.h:0;if(fly!=null){o.y+=(h+fly-o.y)*Math.min(1,dt*4);return}
+  if(o.y>h+.01){o.vy=(o.vy||0)-22*dt;o.y=Math.max(h,o.y+o.vy*dt);if(o.y===h)o.vy=0}else{o.vy=0;o.y+=(h-o.y)*Math.min(1,dt*18);if(Math.abs(h-o.y)<.01)o.y=h}}
+
+/* ---- textures: tiny canvases, nearest filtering ---- */
+function w5tex(draw,n=32){const c=mk(n,n),x=c.getContext('2d');let s=11;const R=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};draw(x,n,R);
+  const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t}
+const W5TX={
+  brick:x=>{x.fillStyle='#2a1a22';x.fillRect(0,0,32,32);for(let r=0;r<4;r++)for(let k=0;k<3;k++){const ox=(r%2)*6,l=36+((r*3+k)*13%17);x.fillStyle=`hsl(345,28%,${l/2.4}%)`;x.fillRect((k*12+ox)%32+1,r*8+1,10,6);if(k*12+ox+11>32){x.fillRect(0,r*8+1,(k*12+ox+11)%32,6)}}
+    x.fillStyle='rgba(0,0,0,.25)';for(let r=0;r<4;r++)x.fillRect(0,r*8+6,32,1)},
+  plank:(x,n,R)=>{for(let k=0;k<4;k++){x.fillStyle=['#4a2c1e','#553222','#3f2618','#4d2e1f'][k];x.fillRect(0,k*8,32,8);x.fillStyle='#1d100b';x.fillRect(0,k*8+7,32,1);x.fillRect((k*11+5)%32,k*8,1,7)}
+    for(let i=0;i<40;i++){x.fillStyle=`rgba(${R()<.5?'0,0,0':'255,220,180'},.08)`;x.fillRect(R()*32|0,R()*32|0,3,1)}},
+  ceil:(x,n,R)=>{x.fillStyle='#120c12';x.fillRect(0,0,32,32);x.fillStyle='#1e141c';x.fillRect(0,0,32,4);x.fillRect(0,16,32,4);for(let i=0;i<30;i++){x.fillStyle='rgba(255,255,255,.03)';x.fillRect(R()*32|0,R()*32|0,1,1)}},
+  curtain:(x,n,R)=>{for(let i=0;i<32;i++){const v=.5+.5*Math.sin(i/32*Math.PI*6);x.fillStyle=`rgb(${70+v*90|0},${8+v*14|0},${18+v*20|0})`;x.fillRect(i,0,1,32)}x.fillStyle='rgba(214,168,78,.75)';x.fillRect(0,0,32,2);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,30,32,2)},
+  stage:x=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#d8d0c4':'#1a1418';x.fillRect(i*8,j*8,8,8)}x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,32,1);x.fillRect(0,0,1,32)},
+  riser:x=>{x.fillStyle='#2a1810';x.fillRect(0,0,32,32);x.fillStyle='#d6a84e';x.fillRect(0,0,32,2);x.fillStyle='#3a2216';for(let k=0;k<4;k++)x.fillRect(k*8+1,4,6,26)},
+  door:x=>{x.fillStyle='#3a1e14';x.fillRect(0,0,32,32);x.fillStyle='#4e2a1a';x.fillRect(2,2,12,28);x.fillRect(18,2,12,28);x.fillStyle='#d6a84e';x.fillRect(15,0,2,32);x.fillRect(0,0,32,1);x.fillRect(13,14,2,4);x.fillRect(17,14,2,4)}
+};
+/* ---- level mesh: only the faces between a floor cell and something else, split per cell for vertex lighting ---- */
+function w5level(){const buckets={},Q=(m,a,b,c,d,n,uv)=>{const B=buckets[m]||(buckets[m]={p:[],n:[],u:[],i:[]}),k=B.p.length/3;B.p.push(...a,...b,...c,...d);for(let q=0;q<4;q++)B.n.push(...n);B.u.push(...uv);B.i.push(k,k+1,k+2,k,k+2,k+3)};
+  /* vertical face along an edge from (xa,za) to (xb,zb), y0..y1, facing n; cut into ≤1 unit slices */
+  const V=(m,xa,za,xb,zb,y0,y1,n)=>{const ua=Math.abs(n[0])?za:xa,ub=Math.abs(n[0])?zb:xb;for(let y=y0;y<y1-1e-6;y=Math.min(y1,Math.floor(y+1+1e-6))){const yt=Math.min(y1,Math.floor(y+1+1e-6));
+    Q(m,[xa,y,za],[xb,y,zb],[xb,yt,zb],[xa,yt,za],n,[ua,y,ub,y,ub,yt,ua,yt])}};
+  for(let j=0;j<W5H;j++)for(let i=0;i<W5W;i++){const c=w5cell(i,j);if(!c)continue;const x0=i-W5W/2,x1=x0+1,z0=-j,z1=-j-1;
+    Q(c.c==='s'?'stage':c.h>0?'riser':'plank',[x0,c.h,z0],[x1,c.h,z0],[x1,c.h,z1],[x0,c.h,z1],[0,1,0],[x0,z0,x1,z0,x1,z1,x0,z1]);
+    Q('ceil',[x0,c.ceil,z1],[x1,c.ceil,z1],[x1,c.ceil,z0],[x0,c.ceil,z0],[0,-1,0],[x0,z1,x1,z1,x1,z0,x0,z0]);
+    const wm=c.room?'curtain':'brick';
+    /* neighbours: [di,dj, edge a, edge b, normal into this cell] */
+    for(const [di,dj,a,b,n] of[[0,-1,[x1,z0],[x0,z0],[0,0,-1]],[0,1,[x0,z1],[x1,z1],[0,0,1]],[-1,0,[x0,z0],[x0,z1],[1,0,0]],[1,0,[x1,z1],[x1,z0],[-1,0,0]]]){
+      const o=w5cell(i+di,j+dj);
+      if(!o){V(wm,a[0],a[1],b[0],b[1],c.h,c.ceil,n);continue}
+      if(o.h<c.h)V('riser',b[0],b[1],a[0],a[1],o.h,c.h,n.map(v=>-v));      // riser faces the lower neighbour
+      if(o.ceil<c.ceil)V(wm,a[0],a[1],b[0],b[1],o.ceil,c.ceil,n)}}        // header above a lower opening faces this cell
+  const g=new THREE.Group();
+  for(const m in buckets){const B=buckets[m],geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));geo.setIndex(B.i);
+    const mat=new THREE.MeshLambertMaterial({map:W5.tx[m],color:m==='ceil'?0x8a8090:0xffffff});g.add(new THREE.Mesh(geo,mat))}
+  return g}
+/* ---- player: amoris.png frames drawn in 2D over the low-res 3D frame (image-backed canvases are tainted under file://,
+   so they never go to WebGL); the shoulder camera keeps nothing between the lens and her, so on top is always right ---- */
+/* five-direction interface: the angle between her facing and the camera picks b (back) · bs (back three-quarter) · s (side) ·
+   fs (front three-quarter) · f (front); the side-facing ones are drawn facing screen-right and mirrored for the other side.
+   W5SPR names the ART id per direction (sliced by loadArt like any character sheet); a direction without its own sheet falls
+   back to the nearest one that has one, so today every direction shows the side frames of amoris.png. */
+const W5DIRS=['b','bs','s','fs','f'];
+const W5SPR={b:null,bs:null,s:'amoris',fs:null,f:null};
+function w5sheet(dir){const k=W5DIRS.indexOf(dir);for(const d of[0,-1,1,-2,2,-3,3,-4,4]){const id=W5SPR[W5DIRS[k+d]];if(id&&ART.fr[id])return ART.fr[id]}return ART.fr.amoris}
+function w5dir(){const p=W5.P;let r=(p.faceYaw-W5.yaw)%TAU;if(r<0)r+=TAU;if(r>Math.PI)r-=TAU;return W5DIRS[Math.min(4,Math.round(Math.abs(r)/(Math.PI/4)))]}
+function w5frame(a,i,dir){const fr=w5sheet(dir||'s');if(fr&&fr[a]&&fr[a][i])return fr[a][i];
+  if(!W5.ph){const c=mk(108,72),x=c.getContext('2d');x.fillStyle='#c08aff';x.fillRect(46,10,16,60);W5.ph=c}return W5.ph}
+/* ---- enemies: the world-1 three.js monster models, placed straight into the scene ---- */
+const W5EN={mari:{hp:46,spd:2.3,r:.42,h:1.55,dmg:10,b:'mari'},mask:{hp:32,spd:1.6,r:.4,h:1.05,dmg:8,b:'mask',fly:1.15},crow:{hp:24,spd:3.4,r:.36,h:.85,dmg:7,b:'crow',fly:1.5}};
+function w5proto(k){if(W5.protos[k])return W5.protos[k];const d=W5EN[k],inner=new THREE.Group();
+  try{M5.B[d.b](inner,0)}catch(e){inner.add(new THREE.Mesh(new THREE.ConeGeometry(.5,1,6),new THREE.MeshLambertMaterial({color:0x9b1b30})))}
+  const bb=new THREE.Box3().setFromObject(inner),hh=Math.max(.01,bb.max.y-bb.min.y),s=d.h/hh;inner.scale.setScalar(s);inner.position.set(-(bb.min.x+bb.max.x)/2*s,-bb.min.y*s,-(bb.min.z+bb.max.z)/2*s);
+  /* PBR materials with six point lights compile for seconds on weak GPUs: swap in Lambert, which also suits the flat retro look */
+  const L=W5.lam||(W5.lam=new Map());inner.traverse(q=>{if(!q.isMesh)return;q.castShadow=false;q.receiveShadow=false;
+    q.material=[].concat(q.material).map(m=>{if(!m.isMeshStandardMaterial&&!m.isMeshPhongMaterial)return m;let n=L.get(m);if(n)return n;
+      n=new THREE.MeshLambertMaterial({color:m.color,map:m.map||null,emissive:m.emissive||0,emissiveIntensity:m.emissiveIntensity==null?1:m.emissiveIntensity,emissiveMap:m.emissiveMap||null,
+        transparent:m.transparent,opacity:m.opacity,side:m.side,alphaTest:m.alphaTest,vertexColors:m.vertexColors,depthWrite:m.depthWrite});L.set(m,n);return n});
+    if(q.material.length===1)q.material=q.material[0]});const g=new THREE.Group();g.add(inner);return W5.protos[k]=g}
+function w5spawn(k,x,z,room){const d=W5EN[k],m=w5proto(k).clone();W5.sc.add(m);const c=w5at(x,z),e={k,d,x,z,y:(c?c.h:0)+(d.fly||0),hp:d.hp,mhp:d.hp,m,home:room,st:'idle',t:Math.random(),cd:1+Math.random(),kx:0,kz:0,fl:0,face:0};m.position.set(e.x,e.y,e.z);W5.en.push(e);return e}
+/* ---- particles, projectiles ---- */
+function w5spark(x,y,z,col,n=6,sp=3){for(let i=0;i<n;i++){if(W5.parts.length>=70)break;const s=new THREE.Sprite(W5.partMat[col]||(W5.partMat[col]=new THREE.SpriteMaterial({color:col,fog:true})));s.scale.set(.09,.09,1);s.position.set(x,y,z);W5.sc.add(s);
+  const a=Math.random()*TAU,b=Math.random()*1.2;W5.parts.push({s,vx:Math.cos(a)*sp*Math.random(),vy:Math.sin(b)*sp,vz:Math.sin(a)*sp*Math.random(),life:.45+Math.random()*.25})}}
+function w5num(x,y,z,v,col){W5.nums.push({x,y,z,v:String(v),col:col||'#f4e6cc',t:0});if(W5.nums.length>30)W5.nums.shift()}
+/* ---- player ---- */
+function w5hurt(d,src){const p=W5.P;if(p.inv>0||p.dashT>0||p.dead)return;p.shT=0;if(p.sh>0){const a=Math.min(p.sh,d);p.sh-=a;d-=a}p.hp-=d;p.inv=.6;p.hurtF=.3;p.act={n:'hurt',t:0,d:.3};S.p('hurt');w5shake(3);
+  if(p.hp<=0){p.hp=0;p.dead=1;p.act={n:'death',t:0,d:.9};later5(1.1,()=>w5card('dead'))}}
+function later5(t,fn){W5.timers.push({t,fn})}
+function w5shake(v){W5.shake=Math.max(W5.shake,v)}
+function w5dmg(e,dmg,ka,fin){if(e.dead)return;e.hp-=dmg;e.fl=.12;e.kx+=Math.cos(ka)*(fin?6:3);e.kz+=Math.sin(ka)*(fin?6:3);e.st='chase';
+  w5num(e.x,e.y+e.d.h+.2,e.z,Math.round(dmg),fin?'#ffe07a':null);w5spark(e.x,e.y+e.d.h*.6,e.z,fin?'#ffe07a':'#ffffff',fin?9:5);S.p(fin?'crit':'hit');
+  if(e.hp<=0){e.dead=1;W5.sc.remove(e.m);w5spark(e.x,e.y+e.d.h*.5,e.z,'#9b1b30',12,4);w5spark(e.x,e.y+e.d.h*.5,e.z,'#ece4d8',8,3);S.p('kill');W5.kills++}}
+function w5aimPoint(){const c=W5.cam,d=new THREE.Vector3();c.getWorldDirection(d);const o=c.position.clone();
+  for(let s=.3;s<40;s+=.2){const x=o.x+d.x*s,y=o.y+d.y*s,z=o.z+d.z*s,cl=w5at(x,z);if(!cl||(cl.door&&!W5.doorOpen)||y<cl.h||y>cl.ceil)return new THREE.Vector3(x,y,z);
+    for(const e of W5.en){if(e.dead)continue;const dy=y-(e.y+e.d.h*.5);if((x-e.x)**2+(z-e.z)**2<(e.d.r+.1)**2&&Math.abs(dy)<e.d.h*.6)return new THREE.Vector3(x,y,z)}}return o.add(d.multiplyScalar(40))}
+function w5melee(){const p=W5.P;p.mc=(p.mcT>0?p.mc:0)+1;p.mcT=.9;const fin=p.mc>=3;if(fin)p.mc=0;p.meleeCd=fin?.5:.3;p.act={n:'melee',t:0,d:.3};p.faceYaw=W5.yaw;S.p('swing','amoris');
+  later5(.08,()=>{const fx=-Math.sin(W5.yaw),fz=-Math.cos(W5.yaw),R=fin?2.4:1.9,A=fin?1.3:.95;let n=0;
+    for(const e of W5.en){if(e.dead)continue;const dx=e.x-p.x,dz=e.z-p.z,dl=Math.hypot(dx,dz);if(dl>R+e.d.r||Math.abs(e.y+e.d.h*.5-(p.y+.9))>1.6)continue;
+      if(dl>e.d.r&&Math.acos(clamp((dx*fx+dz*fz)/dl,-1,1))>A)continue;w5dmg(e,fin?30:14,Math.atan2(dz,dx),fin);n++}
+    if(n){W5.hitstop=fin?.08:.04;w5shake(fin?3:1)}if(fin)w5spark(p.x+fx*1.2,p.y+.8,p.z+fz*1.2,'#c08aff',8,3)})}
+function w5ranged(){const p=W5.P;p.rangedCd=.45;p.act={n:'ranged',t:0,d:.3};p.faceYaw=W5.yaw;S.p('shot','amoris');
+  later5(.06,()=>{const o=new THREE.Vector3(p.x+Math.cos(W5.yaw)*.25,p.y+1.15,p.z-Math.sin(W5.yaw)*.25),a=w5aimPoint(),d=a.sub(o).normalize(),m=new THREE.Mesh(W5.stickGeo,W5.stickMat);m.position.copy(o);W5.sc.add(m);
+    W5.pb.push({m,x:o.x,y:o.y,z:o.z,vx:d.x*20,vy:d.y*20,vz:d.z*20,life:1.3})})}
+function w5dash(){const p=W5.P;if(p.dashCd>0)return;const mv=W5.mv;let dx=mv[0],dz=mv[1];if(Math.hypot(dx,dz)<.1){dx=-Math.sin(W5.yaw);dz=-Math.cos(W5.yaw)}const l=Math.hypot(dx,dz);p.dvx=dx/l*13;p.dvz=dz/l*13;p.dashT=.2;p.inv=.35;p.dashCd=.7;p.act={n:'dash',t:0,d:.2};S.p('dash')}
+/* ---- start / exit ---- */
+function w5start(){if(!W5_ON)return;if(!r3ok()){toast('这台设备不支持 3D 画面，试玩关暂时打不开');return}
+  closeModal();auInit();W5.prevWorld=G.world;W5.on=true;G.world=5;G.charIdx=Math.max(0,CHARS.findIndex(c=>c.id==='amoris'));G.state='play';G.paused=false;G.time=0;
+  show(null);$('game').classList.add('playing','w5');$('hud').hidden=false;$('pad').hidden=$('stickZone').hidden=!isTouch||!!GP.seen;$('gpBar').hidden=!GP.seen;$('bossBar').hidden=true;
+  $('hWho').textContent=cname('amoris');try{applyIcons()}catch(e){}hudCache={};releaseInputs();setTrack('calm');w5build();w5card('title')}
+function w5build(){w5free3();const sc=new THREE.Scene();W5.sc=sc;W5.tx={};for(const k in W5TX)W5.tx[k]=w5tex(W5TX[k]);
+  const fogOn=!(F24.b9&&GFX.fog===0);sc.fog=new THREE.Fog(0x0b0710,fogOn?3:20,fogOn?24:60);
+  sc.add(new THREE.HemisphereLight(C3('#8a7aa0'),C3('#1a1018'),.55));const key=new THREE.DirectionalLight(C3('#ffd8b0'),.5);key.position.set(-3,8,4);sc.add(key);
+  sc.add(w5level());
+  /* torches (point lights, at most 6) and a purple wash over the stage */
+  W5.lights=[];for(const [x,z,col,I] of[[-1.4,-4,'#ffb060',1.6],[1.4,-10,'#ffb060',1.6],[-1.4,-15,'#ffb060',1.4],[-8.3,-20,'#ff9a50',2],[8.3,-21,'#ff9a50',2],[5.5,-28,'#c08aff',2.6]]){
+    const L=new THREE.PointLight(C3(col),I,x>5?9:8,2);L.position.set(x,x>5?3.6:2.2,z);sc.add(L);W5.lights.push(L);
+    if(x<=5){const f=new THREE.Mesh(new THREE.BoxGeometry(.12,.3,.12),new THREE.MeshBasicMaterial({color:C3(col)}));f.position.set(x+(x<0?-.05:.05),2.05,z);sc.add(f)}}
+  /* door */
+  const door=new THREE.Mesh(new THREE.BoxGeometry(3,3,.3),new THREE.MeshLambertMaterial({map:W5.tx.door}));W5.tx.door.repeat.set(1,1);door.position.set(0,1.5,-W5DOORJ-.5);sc.add(door);W5.door=door;
+  W5.stickGeo=new THREE.BoxGeometry(.05,.05,.55);W5.stickMat=new THREE.MeshBasicMaterial({color:C3('#5a2a6a')});W5.orbGeo=new THREE.SphereGeometry(.13,8,6);W5.orbMat=new THREE.MeshBasicMaterial({color:C3('#ff6a9a')});
+  W5.partMat={};W5.protos={};W5.lam=new Map();
+  W5.cam=new THREE.PerspectiveCamera(70,16/9,.05,60);
+  W5.P={x:0,z:-1.6,y:0,vy:0,hp:120,maxHp:120,sh:40,shMax:40,shT:9,inv:0,dashT:0,dashCd:0,mc:0,mcT:0,meleeCd:0,rangedCd:0,act:null,walk:0,animT:0,flip:0,faceYaw:0,moving:0};
+  W5.yaw=0;W5.pitch=.12;W5.en=[];W5.pb=[];W5.eb=[];W5.parts=[];W5.nums=[];W5.timers=[];W5.kills=0;W5.room=0;W5.doorOpen=0;W5.doorT=0;W5.done=0;W5.hitstop=0;W5.camD=1;W5.mv=[0,0];W5.shake=0;W5.left=0;
+  w5spawn('mari',-.5,-8.5,0);w5spawn('mask',.4,-13.5,0);
+  for(const [k,x,z] of[['mari',-5,-21],['mari',3,-22.5],['mari',-3,-27],['mask',-6,-28.5],['mask',6,-27.5],['crow',0,-24],['crow',-4,-24.5]])w5spawn(k,x,z,1);
+  w5hud(1)}
+function w5free3(){if(!W5.sc)return;W5.sc.traverse(q=>{if(q.geometry)q.geometry.dispose();if(q.material)for(const m of[].concat(q.material))m.dispose()});
+  for(const t of Object.values(W5.tx||{}))t.dispose();W5.sc=null}
+function w5exit(){W5.on=false;try{document.exitPointerLock&&document.pointerLockElement&&document.exitPointerLock()}catch(e){}w5free3();$('game').classList.remove('w5');closeModal(true);G.world=W5.prevWorld||1;releaseInputs();toTitle();w3Branch()}
+function w5card(k){const T={title:['喵梦的线','试玩关',`<p>（标题卡文字占位，剧情之后补。）</p><p class="sub">穿过走廊，清空房间里的人偶，门就会打开。</p><p class="sub">${isTouch?'左半屏移动 · 右半屏转镜头 · 右下 近战 / 远程 / 闪避':'WASD 移动 · 点击画面后用鼠标转镜头（Esc 释放）· 左键 远程 · 右键 / J 近战 · 空格 闪避 · Q / E 或方向键 转镜头'}</p>`,'开始'],
+  win:['试玩结束','喵梦的线',`<p>（结束卡文字占位。）</p><p class="sub">击倒 ${W5.kills} 名人偶</p>`,'返回分岔页'],dead:['演出中断','喵梦的线','<p class="sub">再试一次？</p>','重来']}[k];
+  W5.done=k!=='title';openModal('w5'+k,`<h3>${T[0]}</h3><p class="sub">${T[1]}</p>${T[2]}<div class="row"><button class="cta" id="w5go">${T[3]}</button>${k!=='win'?'<button id="w5back">返回分岔页</button>':''}</div>`);
+  $('w5go').onclick=()=>{closeModal();if(k==='win')w5exit();else if(k==='dead'){w5build();W5.done=0}};const b=$('w5back');if(b)b.onclick=()=>w5exit()}
+function w5pause(){openModal('pause',`<h3>暂停</h3><p class="sub">喵梦的线 · 试玩</p><div class="row"><button class="cta" id="w5res">继续</button><button id="w5re">重新开始</button><button id="w5q">返回分岔页</button></div>`);
+  $('w5res').onclick=()=>closeModal();$('w5re').onclick=()=>{closeModal();w5build()};$('w5q').onclick=()=>w5exit()}
+/* ---- per frame ---- */
+function w5input(dt){const K=IN.keys,p=W5.P;let ix=(K.d?1:0)-(K.a?1:0)+(IN.sx||0)+(IN.gpx||0),iy=(K.s?1:0)-(K.w?1:0)+(IN.sy||0)+(IN.gpy||0);const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}
+  const turn=((K.e||K.arrowright)?1:0)-((K.q||K.arrowleft)?1:0);W5.yaw-=turn*2.4*dt;const tp=((K.arrowdown)?1:0)-((K.arrowup)?1:0);W5.pitch+=tp*1.4*dt;
+  if(IN.aimA!=null&&GP.seen){W5.yaw-=Math.cos(IN.aimA)*2.6*dt;W5.pitch+=Math.sin(IN.aimA)*1.5*dt}
+  W5.pitch=clamp(W5.pitch,-.45,.65);
+  const fx=-Math.sin(W5.yaw),fz=-Math.cos(W5.yaw),rx=Math.cos(W5.yaw),rz=-Math.sin(W5.yaw);W5.mv=[rx*ix-fx*iy,rz*ix-fz*iy];
+  const mel=IN.melee||IN.kMelee||IN.mMelee||IN.gpMelee,rng=IN.ranged||IN.kRanged||IN.mRanged||IN.gpRanged;
+  if(!p.dead&&!p.dashT){if(mel&&p.meleeCd<=0)w5melee();else if(rng&&p.rangedCd<=0)w5ranged()}
+  if(IN.dashQ){IN.dashQ=false;if(!p.dead)w5dash()}}
+function w5step(dt){const p=W5.P;
+  for(let i=W5.timers.length-1;i>=0;i--){const t=W5.timers[i];t.t-=dt;if(t.t<=0){W5.timers.splice(i,1);t.fn()}}
+  if(!p.dead)w5input(dt);
+  for(const k of['inv','dashCd','meleeCd','rangedCd','mcT','hurtF'])if(p[k]>0)p[k]-=dt;
+  if(p.act){p.act.t+=dt;if(p.act.t>=p.act.d&&p.act.n!=='death')p.act=null}
+  /* move */
+  const mv=W5.mv,ml=Math.hypot(mv[0],mv[1]);p.moving=!p.dead&&!p.dashT&&ml>.12;
+  if(p.dashT>0){p.dashT-=dt;w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
+  w5floor(p,dt);p.animT+=dt;
+  if((p.shT+=dt)>3&&p.sh<p.shMax)p.sh=Math.min(p.shMax,p.sh+12*dt);
+  /* room, door, exit */
+  const [,pj]=w5ij(p.x,p.z);if(!W5.room&&pj>=W5ROOM){W5.room=1;toast('房间里的人偶醒了');try{setTrack('battle')}catch(e){}for(const e of W5.en)if(e.home&&!e.dead)e.st='chase'}
+  W5.left=W5.en.filter(e=>!e.dead&&(e.home||e.z<-W5ROOM+.5)).length;
+  if(W5.room&&!W5.doorOpen&&!W5.left){W5.doorOpen=1;toast('门开了');S.p('door');try{setTrack('calm')}catch(e){}}
+  if(W5.doorOpen&&W5.doorT<1){W5.doorT=Math.min(1,W5.doorT+dt*1.2);W5.door.position.y=1.5+W5.doorT*3.1}
+  if(!W5.done&&pj>=W5DOORJ+1&&W5.doorOpen){W5.done=1;w5card('win')}
+  /* enemies (only near ones think) */
+  for(const e of W5.en){if(e.dead)continue;const d=e.d,dx=p.x-e.x,dz=p.z-e.z,dl=Math.hypot(dx,dz)||.001;e.t+=dt;if(e.fl>0)e.fl-=dt;
+    if(dl>16&&e.st==='idle')continue;
+    if(e.st==='idle'&&(dl<(e.home&&!W5.room?3:9)))e.st='chase';
+    e.kx*=Math.pow(.02,dt);e.kz*=Math.pow(.02,dt);w5move(e,e.kx*dt,e.kz*dt,d.r,d.fly?null:.3);
+    if(e.st==='chase'&&!p.dead){e.face=Math.atan2(dx,dz);e.cd-=dt;
+      if(d.b==='mari'){if(dl>d.r+.75)w5move(e,dx/dl*d.spd*dt,dz/dl*d.spd*dt,d.r,.3);else if(e.cd<=0){e.cd=1.2;e.wind=.35}
+        if(e.wind>0){e.wind-=dt;if(e.wind<=0&&dl<d.r+1.3&&Math.abs(p.y-e.y)<1)w5hurt(d.dmg,e)}}
+      else if(d.b==='mask'){const want=5.5,s=dl>want+1?1:dl<want-1?-1:0;if(s)w5move(e,dx/dl*s*d.spd*dt,dz/dl*s*d.spd*dt,d.r,null);
+        else w5move(e,-dz/dl*d.spd*.6*dt*Math.sin(e.t*.7),dx/dl*d.spd*.6*dt*Math.sin(e.t*.7),d.r,null);
+        if(e.cd<=0&&dl<12&&W5.eb.length<24){e.cd=1.8+Math.random()*.6;const o={x:e.x,y:e.y+d.h*.5,z:e.z},ty=p.y+1,L=Math.hypot(dx,ty-o.y,dz),v=7;const m=new THREE.Mesh(W5.orbGeo,W5.orbMat);m.position.set(o.x,o.y,o.z);W5.sc.add(m);
+          W5.eb.push({m,x:o.x,y:o.y,z:o.z,vx:dx/L*v,vy:(ty-o.y)/L*v,vz:dz/L*v,life:3,dmg:d.dmg});S.p('eshot')}}
+      else if(d.b==='crow'){e.ph=e.ph||'circle';if(e.ph==='circle'){const a=Math.atan2(e.z-p.z,e.x-p.x)+dt*1.3,R=3.6,tx=p.x+Math.cos(a)*R,tz=p.z+Math.sin(a)*R,ex=tx-e.x,ez=tz-e.z,el=Math.hypot(ex,ez)||1;
+          w5move(e,ex/el*Math.min(el,d.spd*dt),ez/el*Math.min(el,d.spd*dt),d.r,null);if(e.cd<=0){e.ph='dive';e.dt=.75;e.hit=0;e.dvx=dx/dl;e.dvz=dz/dl}}
+        else{e.dt-=dt;w5move(e,e.dvx*9*dt,e.dvz*9*dt,d.r,null);if(!e.hit&&dl<.7){e.hit=1;w5hurt(d.dmg,e)}if(e.dt<=0){e.ph='circle';e.cd=1.6+Math.random()}}}}
+    w5floor(e,dt,d.fly==null?null:d.fly+(d.b==='crow'&&e.ph==='dive'?-.6:0)+Math.sin(e.t*2.4)*.08);
+    const s=1+(e.fl>0?.12:0)+(e.wind>0?.06:0);e.m.position.set(e.x,e.y,e.z);e.m.rotation.y=e.face;e.m.scale.setScalar(s)}
+  /* projectiles */
+  const hitWall=b=>{const c=w5at(b.x,b.z);return!c||(c.door&&!W5.doorOpen)||b.y<c.h||b.y>c.ceil};
+  for(const b of W5.pb){b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.life-=dt;b.m.position.set(b.x,b.y,b.z);b.m.lookAt(b.x+b.vx,b.y+b.vy,b.z+b.vz);b.m.rotateX(b.life*20);
+    if(hitWall(b)){b.life=0;w5spark(b.x,b.y,b.z,'#c08aff',4,2);continue}
+    for(const e of W5.en){if(e.dead)continue;if((b.x-e.x)**2+(b.z-e.z)**2<(e.d.r+.15)**2&&b.y>e.y-.1&&b.y<e.y+e.d.h+.1){w5dmg(e,11,Math.atan2(b.vz,b.vx),0);b.life=0;break}}}
+  for(const b of W5.eb){b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.life-=dt;b.m.position.set(b.x,b.y,b.z);if(hitWall(b)){b.life=0;continue}
+    if(!p.dead&&(b.x-p.x)**2+(b.z-p.z)**2<.16&&b.y>p.y&&b.y<p.y+1.7){b.life=0;w5hurt(b.dmg,b)}}
+  for(const L of[W5.pb,W5.eb])for(let i=L.length-1;i>=0;i--)if(L[i].life<=0){W5.sc.remove(L[i].m);L.splice(i,1)}
+  for(let i=W5.parts.length-1;i>=0;i--){const q=W5.parts[i];q.life-=dt;q.vy-=9*dt;q.s.position.x+=q.vx*dt;q.s.position.y+=q.vy*dt;q.s.position.z+=q.vz*dt;if(q.life<=0){W5.sc.remove(q.s);W5.parts.splice(i,1)}}
+  for(const n of W5.nums)n.t+=dt;W5.nums=W5.nums.filter(n=>n.t<.8);
+  G.time+=dt}
+/* over-the-shoulder camera: behind and right of her, pulled in before it would enter a wall or the ceiling */
+function w5camera(dt){const p=W5.P,c=W5.cam,cp=Math.cos(W5.pitch),d=new THREE.Vector3(-Math.sin(W5.yaw)*cp,-Math.sin(W5.pitch),-Math.cos(W5.yaw)*cp),r=new THREE.Vector3(Math.cos(W5.yaw),0,-Math.sin(W5.yaw));
+  const piv=new THREE.Vector3(p.x,p.y+1.45,p.z),want=piv.clone().addScaledVector(d,-2.7).addScaledVector(r,.75).add(new THREE.Vector3(0,.2,0));
+  const ok=(x,y,z)=>{for(const [ox,oz] of[[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]]){const cl=w5at(x+ox,z+oz);if(!cl||(cl.door&&!W5.doorOpen)||y<cl.h+.15||y>cl.ceil-.15)return false}return true};
+  let f=1;for(let s=1;s<=24;s++){const k=s/24,x=piv.x+(want.x-piv.x)*k,y=piv.y+(want.y-piv.y)*k,z=piv.z+(want.z-piv.z)*k;if(!ok(x,y,z)){f=(s-1)/24;break}}
+  W5.camD=f<W5.camD?f:W5.camD+(f-W5.camD)*Math.min(1,dt*5);const k=W5.camD*.96;c.position.set(piv.x+(want.x-piv.x)*k,piv.y+(want.y-piv.y)*k,piv.z+(want.z-piv.z)*k);
+  if(W5.shake>0){c.position.x+=(Math.random()-.5)*W5.shake*.03;c.position.y+=(Math.random()-.5)*W5.shake*.03}
+  c.lookAt(c.position.clone().add(d));W5.camR=r}
+function w5res(){const r=F24.b9?GFX.res:1;return r>=2?400:r>=1.25?360:r>=1?320:240}
+function w5render(){const p=W5.P,R=R3.r;
+  /* her frame */
+  let a='idle',i=0;const dir=w5dir(),fr=w5sheet(dir);const n=k=>fr&&fr[k]?fr[k].length:1;
+  if(p.dead){a='death';i=Math.min(n('death')-1,Math.floor((p.act?p.act.t:1)*7))}else if(p.act){a=p.act.n;i=Math.min(n(a)-1,Math.floor(p.act.t/p.act.d*n(a)))}else if(p.moving){a='run';i=Math.floor(p.walk*10)%n('run')}else i=Math.floor(p.animT*5)%n('idle');
+  const fx=-Math.sin(p.faceYaw),fz=-Math.cos(p.faceYaw),dot=fx*W5.camR.x+fz*W5.camR.z;if(dot>.15)p.flip=0;else if(dot<-.15)p.flip=1;
+  const W=w5res(),H=Math.max(90,Math.round(W*cv.height/Math.max(1,cv.width)));W5.cam.aspect=W/H;W5.cam.updateProjectionMatrix();
+  if(R.domElement.width!==W||R.domElement.height!==H)R.setSize(W,H,false);R.setClearColor(0x0b0710,1);R.render(W5.sc,W5.cam);R.setClearColor(0x000000,0);
+  const lo=W5.lo||(W5.lo=mk(W,H));if(lo.width!==W||lo.height!==H){lo.width=W;lo.height=H}const lx=lo.getContext('2d');lx.imageSmoothingEnabled=false;
+  lx.globalAlpha=1;lx.drawImage(R.domElement,0,0,R.domElement.width,R.domElement.height,0,0,W,H);
+  {const v=new THREE.Vector3(p.x,p.y,p.z).project(W5.cam),h0=new THREE.Vector3(p.x,p.y+1.75,p.z).project(W5.cam);
+    if(v.z<1){const fx=(v.x+1)/2*W,fy=(1-v.y)/2*H,hh=Math.abs((h0.y-v.y)/2*H),ww=hh*108/72,src=w5frame(a,i,dir);
+      lx.save();lx.globalAlpha=(W5.camD<.45?.35:1)*(p.hurtF>0&&Math.floor(p.hurtF*30)%2?.45:1);lx.translate(Math.round(fx),Math.round(fy+hh*.03));if(p.flip&&dir!=='b'&&dir!=='f')lx.scale(-1,1);
+      lx.drawImage(src,Math.round(-ww/2),Math.round(-hh),Math.round(ww),Math.round(hh));lx.restore()}}
+  ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(lo,0,0,W,H,0,0,cv.width,cv.height);
+  /* overlay: enemy bars, damage numbers, crosshair, hurt tint */
+  const sx=cv.width,sy=cv.height,u=sx/W,v3=new THREE.Vector3(),pr=(x,y,z)=>{v3.set(x,y,z).project(W5.cam);return v3.z<1?[(v3.x+1)/2*sx,(1-v3.y)/2*sy]:null};
+  for(const e of W5.en){if(e.dead||e.hp>=e.mhp)continue;const q=pr(e.x,e.y+e.d.h+.15,e.z);if(!q)continue;const w=14*u;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(q[0]-w/2-u,q[1]-u,w+2*u,3*u);ctx.fillStyle='#e0283c';ctx.fillRect(q[0]-w/2,q[1],w*e.hp/e.mhp,u)}
+  ctx.textAlign='center';ctx.font=`${Math.round(6*u)}px Cinzel,"Noto Serif SC",serif`;
+  for(const nn of W5.nums){const q=pr(nn.x,nn.y+nn.t*.8,nn.z);if(!q)continue;ctx.globalAlpha=Math.max(0,1-nn.t/.8);ctx.fillStyle='#000';ctx.fillText(nn.v,q[0]+u*.5,q[1]+u*.5);ctx.fillStyle=nn.col;ctx.fillText(nn.v,q[0],q[1])}ctx.globalAlpha=1;ctx.textAlign='left';
+  const cx=Math.round(sx/2),cy=Math.round(sy/2),k=Math.max(1,Math.round(u*.6));ctx.fillStyle='rgba(244,236,224,.9)';ctx.fillRect(cx-k,cy-k,2*k,2*k);ctx.fillRect(cx-7*k,cy-k/2,3*k,k);ctx.fillRect(cx+4*k,cy-k/2,3*k,k);ctx.fillRect(cx-k/2,cy-7*k,k,3*k);ctx.fillRect(cx-k/2,cy+4*k,k,3*k);
+  if(p.hurtF>0){ctx.fillStyle=`rgba(188,0,27,${(p.hurtF/.3*.35).toFixed(3)})`;ctx.fillRect(0,0,sx,sy)}}
+function w5hud(force){const p=W5.P;if(!p)return;const fr=(p.hp/p.maxHp).toFixed(3);if(force||hudCache.w5h!==fr){hudCache.w5h=fr;$('hpFill').style.transform=`scaleX(${fr})`;$('hpTxt').textContent=`${Math.ceil(p.hp)}/${p.maxHp}`}
+  const sr=(p.sh/p.shMax).toFixed(3);if(force||hudCache.w5s!==sr){hudCache.w5s=sr;$('shFill').style.transform=`scaleX(${sr})`;$('shTxt').textContent=`护盾 ${Math.ceil(p.sh)}`}
+  const st=W5.doorOpen?'门开了 · 往里走':W5.room?`房间 · 剩 ${W5.left} 名`:'走廊';if(force||hudCache.w5t!==st){hudCache.w5t=st;$('stage').textContent='喵梦的线 · 试玩 · '+st}
+  const dc=p.dashCd>0?(p.dashCd/.7).toFixed(2):'0';if(hudCache.w5d!==dc){hudCache.w5d=dc;$('bDash').style.setProperty('--cd',dc);$('gsDash').style.setProperty('--cd',dc)}}
+function w5Frame(dt){if(!W5.sc)return;const t0=performance.now();const live=modal.hidden&&!W5.done&&!document.hidden;
+  if(live){if(W5.hitstop>0)W5.hitstop-=dt;else w5step(dt)}
+  if(W5.shake>0)W5.shake=Math.max(0,W5.shake-dt*20);
+  w5camera(dt);w5render();w5hud();const c=performance.now()-t0;W5.ft+=c;W5.fn++}
+/* touch: the right half of the screen turns the camera; mouse: click to lock the pointer, then it turns the camera */
+{let tid=null,tx=0,ty=0;
+  cv.addEventListener('pointerdown',e=>{if(!W5.on||e.pointerType==='mouse'||e.clientX<innerWidth/2||tid!==null)return;tid=e.pointerId;tx=e.clientX;ty=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(er){}});
+  cv.addEventListener('pointermove',e=>{if(!W5.on||e.pointerId!==tid)return;W5.yaw-=(e.clientX-tx)*.009;W5.pitch=clamp(W5.pitch+(e.clientY-ty)*.006,-.45,.65);tx=e.clientX;ty=e.clientY});
+  const end=e=>{if(e.pointerId===tid)tid=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  addEventListener('mousedown',e=>{if(!W5.on||isTouch||!modal.hidden||e.target!==cv||document.pointerLockElement===cv)return;try{cv.requestPointerLock()}catch(er){}e.stopPropagation()},true);
+  addEventListener('mousemove',e=>{if(!W5.on||document.pointerLockElement!==cv||!modal.hidden)return;W5.yaw-=e.movementX*.0028;W5.pitch=clamp(W5.pitch+e.movementY*.0022,-.45,.65)});}
 /* 2.1.2: draw nothing with text until the bundled fonts are in, so no canvas keeps a system fallback face */
 (()=>{const F=document.fonts;if(!F||!F.load){boot();return}let done=0;const go=()=>{if(done)return;done=1;boot()};const sample='假面回廊选择技能旋律生命护盾伤害回复剧场同伴出口进屋商店谱面乐章';
   Promise.all(['16px "Noto Serif SC"','bold 16px "Noto Serif SC"','900 16px "Noto Serif SC"'].map(f=>F.load(f,sample)).concat([F.load('700 16px Cinzel','0123456789/×+-.%'),F.load('16px UnifrakturMaguntia','Doloris')])).then(go,go);setTimeout(go,2500)})();
