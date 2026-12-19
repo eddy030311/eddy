@@ -1,0 +1,47 @@
+[
+ {
+  "id": "C1",
+  "name": "Doloris（三角初华）",
+  "idle": "holds the black guitar at her hip, gentle breathing, hair and tulle train swaying",
+  "run": "guitar slung on her back",
+  "melee": "MELEE, 5 frames: grips the guitar neck with both hands and swings the guitar body horizontally like a battle axe in a wide arc: wind-up behind her, mid-swing, impact pose with the guitar fully extended in front, follow-through, recover",
+  "ranged": "RANGED, 4 frames: sings: one hand pressed to her chest, the other reaching forward with open palm, head slightly raised, mouth open",
+  "skill": "SKILL, 6 frames: raises one arm straight toward the sky with the head tilted up and eyes closed, singing; the overskirt and hair lift as if caught in an updraft, then she lowers her arm"
+ },
+ {
+  "id": "C2",
+  "name": "Mortis（若叶睦）",
+  "idle": "stands very still like a doll, guitar held loosely at her side, only the hair moving, blinks once",
+  "run": "guitar held in one hand, slightly stiff doll-like gait",
+  "melee": "MELEE, 5 frames: a quick three-hit combo using the pink guitar like a sword: upward slash, downward slash, then a heavy spinning strike with the guitar fully extended, then recover",
+  "ranged": "RANGED, 4 frames: leans forward and strums the pink guitar with aggressive fast downstrokes, hair whipping",
+  "skill": "SKILL, 6 frames: Dance of Death: her body jerks like a marionette, head snaps back, arms flung out, beret almost falling off, then she lands in a low predatory crouch holding the guitar"
+ },
+ {
+  "id": "C3",
+  "name": "Timoris（八幡海铃）",
+  "idle": "arms crossed with the bass on her back, calm and composed, weight shifting slightly",
+  "run": "bass on her back, long confident strides",
+  "melee": "MELEE, 5 frames: lifts the heavy bass overhead with both hands and slams it down into the ground in front of her: raise, peak, slam, impact crouch, recover",
+  "ranged": "RANGED, 4 frames: bass held low in playing position, she plucks the strings with firm fingers, body leaning back slightly",
+  "skill": "SKILL, 6 frames: Low Frequency of Fear: plants her boots wide, raises the bass vertically and stamps, striking a huge chord, capelet and hair blown outward by the force, then lowers the bass"
+ },
+ {
+  "id": "C4",
+  "name": "Amoris（祐天寺若麦）",
+  "idle": "twirls one drumstick between her fingers, hip cocked, playful",
+  "run": "a drumstick in each hand, light bouncy run, coat tails flapping",
+  "melee": "MELEE, 5 frames: two fast alternating drumstick strikes like a drum fill: left hand strike, right hand strike, a cross-arm finishing hit, follow-through, recover with a wink",
+  "ranged": "RANGED, 4 frames: throws a drumstick forward overhand like a dart: wind-up, throw, release with the arm extended, recover holding a new stick",
+  "skill": "SKILL, 6 frames: Beat of Love: spins on one heel twirling both drumsticks, then strikes the air rhythmically in four directions and ends blowing a kiss"
+ },
+ {
+  "id": "C5",
+  "name": "Oblivionis（丰川祥子）",
+  "idle": "stands upright with refined posture, one gloved hand resting at her waist, twin tails swaying",
+  "run": "elegant quick steps, skirt layers bouncing, twin tails streaming",
+  "melee": "MELEE, 5 frames: a sweeping backhand conductor's gesture like a fortissimo cue: arm drawn back, fast sweep across the body, arm fully extended, wrist flourish, recover",
+  "ranged": "RANGED, 4 frames: points one gloved finger forward commandingly, the other hand on her chest, chin raised",
+  "skill": "SKILL, 6 frames: Hour of Oblivion: spreads both arms wide, skirt flaring, head bowed with eyes closed, then raises her head slowly and opens her eyes"
+ }
+]

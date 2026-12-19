@@ -1,0 +1,32 @@
+{
+ "三角初华": {
+  "idle": "holds the acoustic guitar at her hip, gentle breathing, cap brim bobbing slightly, long skirt swaying",
+  "run": "a full running cycle, guitar slung on her back, one hand holding her cap down, long skirt fluttering",
+  "dash": "a fast low forward dash, body leaning hard forward, hair, ribbons and skirt streaming backward",
+  "hurt": "flinches backward from a hit with eyes shut and hair flung forward, then catches her balance",
+  "melee": "grips the acoustic guitar neck with both hands and swings the guitar body horizontally in a wide arc: wind-up behind her, mid-swing, impact pose with the guitar fully extended in front, follow-through, recover",
+  "ranged": "strums the acoustic guitar once and sings, head slightly raised, mouth open, then lowers the guitar",
+  "skill": "raises one arm straight toward the sky with the head tilted up and eyes closed, singing happily; hair and long skirt lift as if caught in a breeze, the cap tips back, then she lowers her arm",
+  "death": "she staggers, drops to her knees, slumps forward and lies still on her side, the item she was holding slipping from her hand in the last frame"
+ },
+ "若叶睦": {
+  "idle": "stands very still, guitar held loosely at her side, only her long hair moving, blinks once, one hand tucks hair behind her ear",
+  "run": "a full running cycle, guitar on her back, small quiet steps, long hair and plaid skirt flowing behind",
+  "dash": "a fast low forward dash, body leaning hard forward, hair, ribbons and skirt streaming backward",
+  "hurt": "flinches backward from a hit with eyes shut and hair flung forward, then catches her balance",
+  "melee": "a quick three-hit combo using the cream guitar like a sword: upward slash, downward slash, then a heavy spinning strike with the guitar fully extended, then recover",
+  "ranged": "leans forward and picks the guitar strings with quick precise strokes, hair swinging",
+  "skill": "closes her eyes and holds the guitar to her chest; a faint second silhouette of herself steps out beside her, then she opens her eyes and settles into a low ready stance",
+  "death": "she staggers, drops to her knees, slumps forward and lies still on her side, the item she was holding slipping from her hand in the last frame"
+ },
+ "丰川祥子": {
+  "idle": "stands gracefully with hands clasped in front holding the sheet-music folder, gentle breathing, wavy hair swaying",
+  "run": "a full running cycle, the folder held to her chest with one arm, the other hand lifting her skirt slightly, ribbons fluttering",
+  "dash": "a fast low forward dash, body leaning hard forward, hair, ribbons and skirt streaming backward",
+  "hurt": "flinches backward from a hit with eyes shut and hair flung forward, then catches her balance",
+  "melee": "snaps the closed sheet-music folder forward in a sharp horizontal sweep like a fan: wind-up, mid-swing, impact pose with the arm fully extended, follow-through, recover",
+  "ranged": "opens the sheet-music folder and thrusts it forward with one hand, the other hand raised like a pianist about to play, then closes it",
+  "skill": "raises one hand like a conductor giving the downbeat, eyes closed, skirt and hair lifting slightly, holds the pose, then lowers her hand with a composed smile",
+  "death": "she staggers, drops to her knees, slumps forward and lies still on her side, the item she was holding slipping from her hand in the last frame"
+ }
+}
