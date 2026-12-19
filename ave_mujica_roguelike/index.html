@@ -4304,7 +4304,7 @@ function showWaveTag(){const el=$('secBanner');if(!el)return;el.innerHTML=`<smal
 /* =================================================================== screens */
 function show(id){['title','select'].forEach(s=>$(s).hidden=s!==id)}
 function toTitle(){if($('sk3b0'))sk3Layout(false);if(typeof runTitleBtn==='function')setTimeout(runTitleBtn,0);G.owSel=0;if(typeof owReset==='function')owReset();feverReset();$('gpBar').hidden=true;G.state='title';$('game').classList.remove('playing');$('tint').style.opacity=0;tintKey='';show('title');$('hud').hidden=$('pad').hidden=$('stickZone').hidden=$('hint').hidden=true;$('bossBar').hidden=true;setTrack('title');G.amb=[];
-  $('w2btn').hidden=!Object.keys(best.endings||{}).length;const ne=Object.keys(best.endings||{}).length;$('best').textContent=(best.wins?`通关 ${best.wins} 次 · 结局 ${ne}/4 · `:best.act?`最远抵达第${CN[Math.min(best.act,5)-1]}章 · `:'')+`回忆 ${memTotal()}/${memMax()}`;$('memBtn').classList.toggle('hasnew',memNew()>0);updBadge();if(UPD.pending)setTimeout(updMaybeAsk,600)}
+  $('w2btn').hidden=!fkRoutes().some(w=>fkGate(w).ok);const ne=Object.keys(best.endings||{}).length;$('best').textContent=(best.wins?`通关 ${best.wins} 次 · 结局 ${ne}/4 · `:best.act?`最远抵达第${CN[Math.min(best.act,5)-1]}章 · `:'')+`回忆 ${memTotal()}/${memMax()}`;$('memBtn').classList.toggle('hasnew',memNew()>0);updBadge();if(UPD.pending)setTimeout(updMaybeAsk,600)}
 function hdiffSync(){const h=HLV();document.querySelectorAll('#hdiff button').forEach(b=>b.classList.toggle('on',+b.dataset.h===h));const t=$('hTxt');if(t)t.textContent=WORLD>=2?'「假面之下」不分难度':['','','基本起步游玩的地方：从这里开始你的演出','狂欢：敌人的生命与数量 +50%，花瓣收入 −50%；传说旋律只在面具店出售，价格 +25%'][h]}
 function toSelect(){try{renderNL()}catch(e){}hdiffSync();{const dv=document.querySelector('.selR .diff');if(dv)dv.style.display='none'}$('selH').textContent=WORLD===4?'镜中的睦 · Mortis':WORLD===3?'星之约 · 丰川祥子 × 三角初华':WORLD===2?'假面之下 · 丰川祥子':'选择人偶';buildTabs();if(WORLD>=2)G.charIdx=CHARS.findIndex(c=>c.id===(WORLD===4?'mortis':'oblivionis'));feverReset();$('gpBar').hidden=true;if(!isUnl(CHARS[G.charIdx].id))G.charIdx=0;G.state='select';$('game').classList.remove('playing');$('tint').style.opacity=0;tintKey='';show('select');$('hud').hidden=$('pad').hidden=$('stickZone').hidden=$('hint').hidden=true;$('bossBar').hidden=true;setTrack('title');selChar(G.charIdx)}
 function buildTabs(){const t=$('tabs');t.innerHTML='';if(HIDDEN_CH.includes((CHARS[G.charIdx]||{}).id))G.charIdx=0;CHARS.forEach((c,i)=>{if(HIDDEN_CH.includes(c.id))return;const b=document.createElement('button');const lk=!isUnl(c.id);b.className='tab'+(lk?' lock':'');b.title=lk&&WORLD<2?'未解锁':c.name;b.innerHTML=`<canvas width="40" height="58"></canvas><span>${lk&&WORLD<2?'？？？':c.name}</span>${lk?'':`<em class="tlv">Lv${lvOf(c.id)}</em>`}${lk?`<em class="lk">${WORLD===4?'仅限睦':WORLD>=2?'仅限祥子':'未解锁'}</em>`:''}`;
@@ -4414,8 +4414,8 @@ function showMeta(tab){tab=tab||showMeta.tab||'end';showMeta.tab=tab;try{buildW3
   const grp=(rows,f)=>{let out='',lw=0;for(const r of rows){if(r[1].w!==lw){lw=r[1].w;out+=`<div class="cdx-w">${CDXW[lw]||''}</div>`}out+=f(r)}return out};
   const empty=t=>`<p class="msub">${t}</p>`;let body='';
   if(tab==='end'){const eg=Object.keys(ENDS).map(k=>`<li class="${end[k]?'done':''}"><b>${end[k]?ENDS[k].t:'？？？'}</b><small>${end[k]?'已达成':'提示：'+ENDS[k].h}</small></li>`).join('');
-    const sw=(n,v,h)=>`<li class="${v?'done':''}"><b>${n}</b><small>${v?`已通关 ${v} 次`:h}</small></li>`,any=Object.keys(end).length;
-    body=`<div class="qlog"><div class="qh">结局 · ${Object.keys(ENDS).filter(k=>end[k]).length}/4</div><ul class="ends">${eg}</ul><div class="qh">假面之下</div><ul class="ends">${any?sw('祥子之夜',best.w2,'已开放，可从标题页进入。')+sw(W3NAME,best.w3,fkGate('w3').ok?'已开放。':'需要：达成第二结局，并集齐 Doloris 的「假面之上」回忆')+sw(W4NAME,best.w4,fkGate('w4').ok?'已开放。':'需要：达成第二结局，并集齐 Mortis 的「假面之上」回忆'):'<li><b>？？？</b><small>完成任意一个结局之后，会有另一扇门打开。</small></li>'}</ul></div>`}
+    const sw=(n,v,h)=>`<li class="${v?'done':''}"><b>${n}</b><small>${v?`已通关 ${v} 次`:h}</small></li>`;
+    body=`<div class="qlog"><div class="qh">结局 · ${Object.keys(ENDS).filter(k=>end[k]).length}/4</div><ul class="ends">${eg}</ul><div class="qh">假面之下</div><ul class="ends">${fkRoutes().map(w=>{const g=fkGate(w);return sw(g.name,best[w],g.ok?'已开放，可从标题页进入。':g.req)}).join('')}</ul></div>`}
   else if(tab==='boss'||tab==='elite'){const rows=list('b').filter(([,v])=>v.k===tab);body=rows.length?grp(rows,([,v])=>{const tg=(v.sub||'').split(' · ');return card(cvs(v),v.n,v.sub?tg[0]:'',`${tg[1]?tg[1]+'。':''}${v.d}`,`初遇：${v.at}${v.x?'<br>'+v.x:''}`)}):empty('还没有遇见过。')}
   else if(tab==='foe'){const rows=list('e');body=rows.length?grp(rows,([,v])=>card(cvs(v),v.n,v.at,(CDXE[v.t]||['',''])[1],'')):empty('还没有遇见过。')}
   else if(tab==='npc'){const rows=list('n');body=rows.length?grp(rows,([,v])=>card(cvs(v),v.n,v.at,v.d||'',v.l)):empty('还没有和谁说过话。')}
@@ -4921,19 +4921,32 @@ function winW3(){if(typeof runClear==='function')runClear();G.nlUp=nlUnlockOnWin
    <div class="row"><button class="cta" id="again">再演一场</button></div><div class="row"><button class="ghost" id="toT">回到标题</button></div>`);
   $('again').onclick=()=>{closeModal();startW3()};$('toT').onclick=()=>{closeModal();toTitle()}}
 function startW3(){WORLD=3;auInit();goLandscape();S.p('door');toSelect()}
-/* the fork behind 假面之下: two paths drawn like the title menu */
-/* 星之约 and 镜中的睦 open once the second ending is reached and that doll's three 「假面之上」 memories are found */
-function fkGate(w){const c=w==='w3'?'doloris':'mortis',e=!!(best.endings||{}).b,m=(MS.got[c]||0)>=3;return{ok:e&&m,list:[[`达成「${ENDS.b.t}」`,e],[`集齐 ${cname0(c)} 的「假面之上」回忆（${Math.min(3,MS.got[c]||0)}/3）`,m]]}}
-function fkReq(w){const g=fkGate(w);return g.ok?'':`<span class="fk-req">${g.list.map(([t,ok])=>`<i class="${ok?'ok':''}">${ok?'✓':'✗'} ${t}</i>`).join('')}</span>`}
-function w3Branch(){auInit();openModal('fork',`<div class="fork"><div class="fk-head"><div class="fk-eye">Trois chemins</div><h3 class="fk-t">假面之下</h3><div class="fk-sub"><i></i><span>Sous le masque</span><i></i></div></div>
+function fkRoutes(){return W5_ON?['w2','w3','w4','w5']:['w2','w3','w4']}
+function fkGate(w){
+  const [name,id,casual,label]={
+    w2:['祥子的夜','oblivionis','sakiko','Oblivionis 或便服祥子'],
+    w3:[W3NAME,'doloris','uika','Doloris 或便服初华'],
+    w4:[W4NAME,'mortis','mutsumi','Mortis 或便服睦'],
+    w5:['喵梦的线','amoris',null,'Amoris']
+  }[w];
+  // lvOf maps casual outfits to the stage id. Also accept separate old outfit records.
+  const ok=!!(best[w]||best.forkLegacy[w]||lvOf(id)>=10||(casual&&LVS[casual]?.l>=10));
+  return {name,ok,req:label+' 喜爱度 Lv 10 开放'}}
+function fkReq(w){const g=fkGate(w);return g.ok?'':`<span class="fk-req"><i>🔒 ${g.req}</i></span>`}
+function w3Branch(){auInit();openModal('fork',`<div class="fork"><div class="fk-head"><div class="fk-eye">${W5_ON?'Quatre':'Trois'} chemins</div><h3 class="fk-t">假面之下</h3><div class="fk-sub"><i></i><span>Sous le masque</span><i></i></div></div>
    <div class="fk-paths">
-    <button class="fk-path fk-night" id="w3a"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>祥子的夜</b><em>La Nuit de Sakiko</em><small>陪伴四位同伴，走出各自的心结</small></span></button>
+    <button class="fk-path fk-night${fkGate('w2').ok?'':' lock'}" id="w3a"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>祥子的夜</b><em>La Nuit de Sakiko</em><small>陪伴四位同伴，走出各自的心结</small>${fkReq('w2')}</span></button>
     <button class="fk-path fk-star${fkGate('w3').ok?'':' lock'}" id="w3b"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>${W3NAME}</b><em>Promesse d'étoiles</em><small>初华与祥子的日常，五个平凡又闪亮的地方</small>${fkReq('w3')}</span></button>
     <button class="fk-path fk-mirror${fkGate('w4').ok?'':' lock'}" id="w4b"><span class="fk-dia"></span><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>${W4NAME}</b><em>Le Miroir</em><small>Mortis 走进一颗心，和每一个自己和解</small>${fkReq('w4')}</span></button>
-   </div>${W5_ON?`<div class="fk-foot"><button class="fk-path fk-nyamu fk-side" id="w5b"><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>喵梦的线</b><em>Essai · 试玩</em><small>2.5D 越肩视角</small></span></button>`:''}<button class="fk-back" id="w3x">返回<em>Retour</em></button>${W5_ON?'</div>':''}</div>`);
+   </div>${W5_ON?`<div class="fk-foot"><button class="fk-path fk-nyamu fk-side${fkGate('w5').ok?'':' lock'}" id="w5b"><span class="fk-art"><canvas width="72" height="54"></canvas></span><span class="fk-txt"><b>喵梦的线</b><em>Essai · 试玩</em><small>2.5D 越肩视角</small>${fkReq('w5')}</span></button>`:''}<button class="fk-back" id="w3x">返回<em>Retour</em></button>${W5_ON?'</div>':''}</div>`);
   const draw=(cv,ids)=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;ids.forEach((id,i)=>{const fr=ART.fr[id],s=fr?fr.idle[0]:SPR['ch_'+id].f[0];const w=fr?54:20,h=fr?72:29,sx=fr?27:0;x.drawImage(s,sx,0,w,h,4+i*(ids.length>1?28:0)+(ids.length>1?0:14),2,fr?w*.68:w*1.6,fr?h*.68:h*1.6)})};
   try{draw(panel.querySelector('.fk-night canvas'),['oblivionis']);draw(panel.querySelector('.fk-star canvas'),['oblivionis','doloris']);{const cv=panel.querySelector('.fk-mirror canvas');draw(cv,['mortis','mortis']);const x=cv.getContext('2d');x.globalCompositeOperation='source-atop';x.fillStyle='rgba(200,210,230,.35)';x.fillRect(36,0,36,54)}if(W5_ON)draw(panel.querySelector('.fk-nyamu canvas'),['amoris'])}catch(e){}
-  $('w3a').onclick=()=>{closeModal();WORLD=2;goLandscape();S.p('door');toSelect()};$('w3b').onclick=()=>{if(!fkGate('w3').ok){S.p('tick');toast('「星之约」尚未开放');return}closeModal();startW3()};$('w4b').onclick=()=>{if(!fkGate('w4').ok){S.p('tick');toast('「镜中的睦」尚未开放');return}closeModal();startW4()};$('w3x').onclick=()=>{closeModal();toTitle()};if(W5_ON)$('w5b').onclick=()=>w5start()}
+  const bind=(id,w,go)=>{$(id).onclick=()=>{const g=fkGate(w);if(!g.ok){S.p('tick');toast(g.req);return}go()}};
+  bind('w3a','w2',()=>{closeModal();WORLD=2;goLandscape();S.p('door');toSelect()});
+  bind('w3b','w3',()=>{closeModal();startW3()});
+  bind('w4b','w4',()=>{closeModal();startW4()});
+  if(W5_ON)bind('w5b','w5',w5start);
+  $('w3x').onclick=()=>{closeModal();toTitle()}}
 /* =================================================================== 第四世界 · 镜中的睦 (Mortis only)
    Mortis walks through the rooms of one heart. Every boss is another her — the silent girl, the child actress, the one who said
    the wrong thing, the one who took the stage, and finally Mutsumi herself. Nothing here is defeated; each one is made peace with.
@@ -7816,6 +7829,11 @@ const MEMPERK=Object.fromEntries(Object.entries(SK4).map(([k,q])=>[k,{n:q.n,d:`�
 /* the casual dolls' memories are found only while playing them; labels differ from the stage dolls' */
 const memMax=()=>MEMC.length*6+MEM.script.length,memLbl=(c,i)=>BASEOF[c]?(i<3?'台下的日常':'心底的话'):(i<3?'假面之上':'假面之下'),memOpen=(c,me)=>!BASEOF[c]||c===me;
 let MS=Object.assign({got:{},sc:{},nw:{},com:null},store.get('amj_mem',{}));
+// Snapshot old access once so future endings and memories cannot bypass Lv 10.
+if(!best.forkLegacy){
+  const end=best.endings||{},any=Object.keys(end).length>0;
+  best.forkLegacy={w2:any,w3:!!end.b&&MS.got.doloris>=3,w4:!!end.b&&MS.got.mortis>=3,w5:any};
+  store.set('amj_best',best)}
 function saveMS(){store.set('amj_mem',MS)}
 const memDone=c=>(MS.got[c]||0)>=6;
 const memTotal=()=>MEMC.reduce((s,c)=>s+(MS.got[c]||0),0)+Object.keys(MS.sc).length;
