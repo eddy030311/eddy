@@ -1131,7 +1131,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 68, "name": "2.4.3"};</script>
+<script>window.GAME_VER={"v": 69, "name": "2.4.4"};</script>
 <script>
 'use strict';
 const F24={sk3:1,a1:1,a2:1,a3:1,a4:1,a5:1,a6:1,b6:1,b7:1,b9:1};
@@ -1980,7 +1980,7 @@ const UPS=[
   {id:'orbit',n:'银十字',d:'两枚银十字环绕身边，持续伤害敌人',r:2,ic:'✠',a:m=>m.orbit+=2,max:2},
   {id:'moon',n:'月之碎片',d:'击杀时迸发 3 枚追踪星屑',r:2,ic:'☾',a:m=>m.star+=1,max:2},
   {id:'symbol',n:'Symbol',d:'所有伤害 +25%',r:2,ic:'△',a:m=>{m.melee+=.25;m.ranged+=.25},max:2},
-  {id:'masq',n:'千面',d:'释放技能后 2 秒内无敌',r:2,ic:'☗',a:m=>m.skillInv=2,max:1},
+  {id:'masq',n:'千面',get d(){return sk3W1()?'所有技能冷却 −10%':'释放技能后 2 秒内无敌'},r:2,ic:'☗',a:m=>{if(sk3On())m.skillCd*=.9;else m.skillInv=2},max:1},
   {id:'rapid',n:'切分音',d:'技能谱面中，GOOD / GREAT 有 25% 几率升格为 PERFECT（可叠加）',r:1,ic:'≫',a:m=>m.synco=(m.synco||0)+.25,max:2},
   {id:'heavy',n:'重音',d:'近战范围 +20%',r:0,ic:'◎',a:m=>m.mrange+=.2,max:3},
   {id:'wide',n:'广域和弦',d:'近战挥击角度 +25%',r:0,ic:'◠',a:m=>m.marc+=.25,max:3},
@@ -3184,6 +3184,14 @@ const SKX={/* 2.1: like the signature skills, each one does one thing for 9 s (a
     {id:'pulse',n:'心跳加速',ic:'♡',t:'buff',tags:['buff'],dur:9,d:'9 秒：攻击间隔 -30%，移动速度 +25%'}],
   oblivionis:[{id:'erase',n:'遗忘之刻',ic:'⌛',t:'atk',tags:['atk'],dur:9,ivl:3,d:'9 秒：每 3 秒抹去全场敌弹，对 220 范围内的敌人造成 40 点伤害外加当前生命 12%（Boss 为 4%）'},
     {id:'hush',n:'无声的回响',ic:'◌',t:'buff',tags:['buff'],dur:9,d:'9 秒：身边的敌弹会被不断抹去'}]};
+/* 2.4.4: first-world (three-skill) tuning. Getters, so the 假面之下 worlds keep the old text and timing */
+const SK3T={requiem:{cd:40,d:'你和同伴立刻回复 25% 生命，倒下的同伴站起来'},wall:{cd:40,d:'护盾立刻充满'},
+  hearts:{d:'9 秒：每 1.2 秒向四周射出 10 颗追踪爱心，每颗 12 点伤害并穿透'},tide:{ivl:.8,d:'9 秒：每 0.8 秒推出一道冲击波，24 点伤害并击晕 1 秒'},
+  meteor:{d:'9 秒：每 0.8 秒向敌人落下 3 颗流星，每颗 30 点范围伤害'},strings:{cd:25,d:'9 秒：近战伤害 +50%，每次近战命中回复 10 生命'},
+  hush:{cd:20},erase:{d:'9 秒：每 3 秒抹去全场敌弹，对 220 范围内的敌人造成 40 点伤害外加当前生命 12%（Boss 同样 12%）'},
+  waltz:{cd:25,d:'9 秒：每 0.9 秒原地旋斩一圈，50 点伤害，残血的普通敌人直接送葬'}};
+function sk3W1(){return !!F24.sk3&&((G.state==='title'||G.state==='select'||!G.state)?WORLD===1:G.world===1)}
+for(const L of Object.values(SKX))for(const s of L){const T=SK3T[s.id];if(!T)continue;for(const k of ['d','ivl']){if(T[k]===undefined)continue;const o=s[k];Object.defineProperty(s,k,{get(){return sk3W1()?T[k]:o},enumerable:true,configurable:true})}}
 /* 2.0.2: collecting all of a girl's memories gives her a fourth skill (2.1: one thing, 9 s) */
 const SK4={doloris:{id:'aria',n:'一等星的咏叹',ic:'✧',t:'buff',tags:['buff'],dur:9,d:'9 秒：所有伤害 +35%，暴击率 +15%'},
   uika:{id:'summer',n:'夏夜的星图',ic:'✩',t:'buff',tags:['heal'],dur:9,d:'立刻回复 15% 生命；9 秒内每秒再回复 3%'},
@@ -3440,7 +3448,7 @@ function sk3Reduce(seconds,frac=0){
   }
 }
 /* 2.4.3: the cooldown waits until the skill's own effect is over (Fever for the signature, its buff or repeating hits for a legacy skill) */
-function sk3Active(i){const s=skSet()[i];if(!s)return false;return !!((s.sig&&G.feverT>0)||G.sk3fx[s.id]||G.sk3buff[s.id])}
+function sk3Active(i){const s=skSet()[i];return !!(s&&s.sig&&G.feverT>0)}  /* 2.4.4: only the signature waits for Fever to end; legacy skills cool down right after the cast */
 function sk3Blocked(){return G.state!=='play'||G.paused||G.trans||CUT.on||G.ots||!modal.hidden||P.down||P.ride||P.swim}
 function sk3Use(i){
   if(!sk3On())return;
@@ -3453,7 +3461,7 @@ function sk3Use(i){
   }
   const s=skSet()[i];if(!s)return;
   const boost=s.sig&&memDone(ch().id);
-  G.sk3max[i]=G.sk3cd[i]=(s.sig?SK3.signature:SK3.legacy)*(boost?SK3.discount:1)*(G.mods.skillCd||1)/(1+(G.mods.fvGain||0));
+  G.sk3max[i]=G.sk3cd[i]=(s.sig?SK3.signature:((SK3T[s.id]||{}).cd||SK3.legacy))*(boost?SK3.discount:1)*(G.mods.skillCd||1)/(1+(G.mods.fvGain||0));
   G.sk3casts++;skCast(s,SK3.power*(boost?SK3.memory:1),null)
 }
 function sk3Tick(dt){
@@ -3518,23 +3526,23 @@ function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm
   const heal=k=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*k*cr('heal'));G.nums.push({x:P.x,y:P.y-44,v:'+'+Math.round(P.maxHp*k),t:0,heal:1});S.p('heal')},
     buff=o=>{if(sk3On())G.sk3buff[id]={id,t:dur,...o};else G.skb={id,t:dur,...o}},near=n=>live().sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,n),
     ring=(r,v,col,o={})=>{G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:8,r1:r,t:0,d:.35,col,w:3});for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>(r+e.r)**2)continue;hurtEnemy(e,v*pw*sc,{kb:o.kb||0,ang:Math.atan2(e.y-P.y,e.x-P.x),noMod:1});if(o.stun&&!e.boss)e.stun=Math.max(e.stun||0,o.stun)}};
-  if(id==='meteor'){for(let i=0;i<3;i++)later(i*.12,()=>{const L=live(),e=L.length?pick(L):null,x0=e?e.x:P.x+rnd(-70,70),y0=e?e.y:P.y+rnd(-50,40);G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.26,()=>{aoe(x0,y0,22,26*pw*sc,'#ffe9a0',{noMod:1});burst(x0,y0,9,['#ffe9a0','#fff','#f6dc8a'],80,.45);S.p('hit')})})}
-  else if(id==='requiem'){heal(.25);for(const a of G.allies){if(a.down){a.down=0;a.hp=a.mhp*.3;a.revT=0;a.inv=1.5;burst(a.x,a.y-10,20,[GOLD,'#fff'],80,.6)}else a.hp=Math.min(a.mhp,a.hp+a.mhp*.25)}buff({regen:.03});burst(P.x,P.y-10,24,['#ffe9a0','#9ad8a0','#fff'],80,.6)}
+  if(id==='meteor'){for(let i=0;i<3;i++)later(i*.12,()=>{const L=live(),e=L.length?pick(L):null,x0=e?e.x:P.x+rnd(-70,70),y0=e?e.y:P.y+rnd(-50,40);G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.26,()=>{aoe(x0,y0,22,(sk3On()?30:26)*pw*sc,'#ffe9a0',{noMod:1});burst(x0,y0,9,['#ffe9a0','#fff','#f6dc8a'],80,.45);S.p('hit')})})}
+  else if(id==='requiem'){heal(.25);for(const a of G.allies){if(a.down){a.down=0;a.hp=a.mhp*.3;a.revT=0;a.inv=1.5;burst(a.x,a.y-10,20,[GOLD,'#fff'],80,.6)}else a.hp=Math.min(a.mhp,a.hp+a.mhp*.25)}if(!sk3On())buff({regen:.03});burst(P.x,P.y-10,24,['#ffe9a0','#9ad8a0','#fff'],80,.6)}
   else if(id==='aria'){buff({dmg:.35,crit:.15});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:48,t:0,d:.45,col:'#ffe9a0',w:2});S.p('crit')}
   else if(id==='summer'){heal(.15);buff({regen:.03});burst(P.x,P.y-10,24,['#ffd8f0','#fff','#9fd4ff'],80,.6)}
   else if(id==='waltz'){const r=64;G.fx.push({k:'slash',x:P.x,y:P.y-6,a:G.time*3,range:r,arc:6.2,t:0,d:.22,col:'#ff6fae',big:1});G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:8,r1:r,t:0,d:.25,col:'#cdd3c3',w:2});S.p('swing',ch().id);shake(2);
-    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>(r+e.r)**2)continue;if(!e.boss&&!e.elite&&e.hp<e.mhp*.25){hurtEnemy(e,e.hp+1,{noMod:1});G.nums.push({x:e.x,y:e.y-(e.d.h||16)-6,v:'送葬',t:0,say:1})}else hurtEnemy(e,40*pw*sc,{kb:150,ang:Math.atan2(e.y-P.y,e.x-P.x),noMod:1})}}
-  else if(id==='strings'){buff({mel:.5,ls:1});burst(P.x,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6)}
+    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>(r+e.r)**2)continue;if(!e.boss&&!e.elite&&e.hp<e.mhp*.25){hurtEnemy(e,e.hp+1,{noMod:1});G.nums.push({x:e.x,y:e.y-(e.d.h||16)-6,v:'送葬',t:0,say:1})}else hurtEnemy(e,(sk3On()?50:40)*pw*sc,{kb:150,ang:Math.atan2(e.y-P.y,e.x-P.x),noMod:1})}}
+  else if(id==='strings'){buff({mel:.5,ls:sk3On()?10:1});burst(P.x,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6)}
   else if(id==='curtain'){buff({dr:.45});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:44,t:0,d:.45,col:'#ff6fae',w:2});S.p('shield')}
   else if(id==='hothouse'){buff({regen:.04});burst(P.x,P.y-10,20,['#9ad8a0','#e8f0d0'],60,.6);S.p('heal')}
   else if(id==='tide'){ring(84,24,'#4ccac2',{kb:180,stun:1});shake(3);S.p('slam')}
-  else if(id==='wall'){P.sh=P.shMax;buff({shr:.2});G.fx.push({k:'ring',x:P.x,y:P.y,r0:6,r1:40,t:0,d:.4,col:'#9fd4ff',w:3});S.p('shield')}
+  else if(id==='wall'){P.sh=P.shMax;if(!sk3On())buff({shr:.2});G.fx.push({k:'ring',x:P.x,y:P.y,r0:6,r1:40,t:0,d:.4,col:'#9fd4ff',w:3});S.p('shield')}
   else if(id==='sonar'){const t0=nearest(280),a0=t0?Math.atan2(t0.y-P.y,t0.x-P.x):(P.face>0?0:Math.PI);for(let i=0;i<3;i++)shoot({x:P.x,y:P.y-8,a:a0+(i-1)*.14,spd:210,dmg:20*pw*sc,k:'wave',pierce:3,col:'#4ccac2',life:1,r:5,noMod:1});S.p('slam')}
-  else if(id==='hearts'){for(let i=0;i<10;i++)shoot({x:P.x,y:P.y-8,a:i/10*TAU+G.time,spd:160,dmg:12*pw*sc,k:'heart',pierce:1,col:'#ff6a9a',life:1.1,r:3,noMod:1});S.p('shot','amoris')}
+  else if(id==='hearts'){for(let i=0;i<10;i++)shoot({x:P.x,y:P.y-8,a:i/10*TAU+G.time,spd:160,dmg:12*pw*sc,k:'heart',pierce:1,col:'#ff6a9a',life:sk3On()?1.6:1.1,r:3,noMod:1,homing:sk3On()?1:0});S.p('shot','amoris')}
   else if(id==='pulse'){buff({cd:.3,spd:.25});burst(P.x,P.y-12,16,['#ff6a9a','#ffc4d8'],60,.5)}
   else if(id==='encore'){buff({crit:.4});burst(P.x,P.y-12,16,['#ff6a9a','#ffe07a'],60,.5);S.p('crit')}
   else if(id==='erase'){G.eb.forEach(b=>{b.dead=1;G.parts.push({x:b.x,y:b.y,vx:0,vy:-20,life:.6,max:.6,col:'#babef6',sz:1.5})});G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:220,t:0,d:.6,col:'#babef6',w:2});shake(4);S.p('crit');
-    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>220*220)continue;hurtEnemy(e,40*pw*sc+e.hp*(e.boss?.04:.12)*dm,{noMod:1})}}
+    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>220*220)continue;hurtEnemy(e,40*pw*sc+e.hp*(e.boss&&!sk3On()?.04:.12)*dm,{noMod:1})}}
   else if(id==='hush'){buff({erase:70});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:70,r1:10,t:0,d:.4,col:'#babef6',w:2})}
   else if(id==='crown'){buff({dmg:.4});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:48,t:0,d:.45,col:'#f6dc8a',w:2});S.p('crit')}
   else if(id==='finale'){G.eb.forEach(b=>{if(d2(b,P)<160*160)b.dead=1});ring(160,30,'#c8b8f0',{stun:1});shake(3);S.p('crit')}}
