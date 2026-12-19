@@ -7986,37 +7986,38 @@ for(const[n,b]of Object.entries(BASEOF))for(const M of[DOLLS,RIFF,REACT,MISS])if
 const W5_ON=1;
 const W5={on:false,ft:0,fn:0,ch:1};
 /* ---- text. Placeholder lines drawn from docs/2.4/nyamu/outline.md until G-004 script.json lands. Same shape as script.json
-   ({ch,title,subtitle,scene,intro[],events[],boss{name,enter[],phase[],defeat[]},outro[]}) so it can be swapped in whole;
+   ({ch,title,subtitle,scene,intro[],events[],boss{name,enter[],phase[],defeat[]},outro[]}). Text from docs/2.4/nyamu/script.json
+   (scene lines describe these levels; boss.sub from the level art; the warm ending there is replaced by the cold one, decisions.md);
    an event may be a string, {who,text} or {speaker,line}. Event k plays at the level's k-th event trigger. ---- */
 const W5LINE={title:'镜头之外',sub:'Hors Champ'};
 const W5TXT=[
- {ch:1,title:'开播之前',subtitle:'Avant le Direct',scene:'摄影走廊 → 楼顶天台 → 环形灯直播间',
-  intro:['补光灯还亮着，走廊尽头却安静得像散场以后。','数据又往下掉了一截，今晚得补录新视频。','先上天台透口气，再回直播间吧。'],
-  events:[{who:'弹幕',text:'「喵梦今天也超可爱～」'},{who:'若麦',text:'……笑得再自然一点就好。'},{who:'弹幕',text:'「最近是不是没以前好看了？」'},{who:'若麦',text:'天台的风好冷。城市倒是一直很亮。'},{who:'若麦',text:'角落那套鼓，好久没碰了。'}],
-  boss:{name:'完美环形灯',sub:"L'Anneau Parfait",enter:['必须随时好看。','必须随时讨人喜欢。'],phase:['滤镜碎了一片，光却更刺眼了。'],defeat:['环形灯熄灭了。','角落里那对鼓棒，磨得发亮。']},
-  outro:['镜头里讨喜的那个，到底算不算我？','……先把今晚过完。']},
- {ch:2,title:'幕布后面',subtitle:'Derrière le Rideau',scene:'后台走廊 → 搬运口 → 升降台候场厅',
-  intro:['那天我在台上摘下了假面。','欢呼声退去以后，后台安静得吓人。','休息室的门一扇扇关着，没人先开口。'],
-  events:[{who:'若麦',text:'都不理我也没关系……本来就是这样。'},{who:'工作人员',text:'搬运口那边还有器材没收。'},{who:'海铃',text:'……别在这里待太久。'},{who:'祥子',text:'（铁门后面，没有回答。）'}],
-  boss:{name:'撕裂的幕帘',sub:'Le Rideau Déchiré',enter:['是你先扯开它的。','现在，所有人都看见了。'],phase:['线缆缠紧了，快门声一刻不停。'],defeat:['幕帘落了下来。','门缝里透出冷白的灯光。']},
-  outro:['被看见了。可是，然后呢？','把所有人推远，站在最亮处又算什么。']},
- {ch:3,title:'试镜间',subtitle:"La Salle d'Audition",scene:'摄影棚通道 → 公园台阶 → 空白试镜舞台',
-  intro:['想靠自己的本事，在演剧这条路上站住。','可一站上定位胶带，脑子里全是那个人。','明明不用拼命，就能吸走所有目光。'],
-  events:[{who:'场记',text:'下一位，祐天寺若麦。'},{who:'若麦',text:'台阶一级一级往上走就好。'},{who:'睦',text:'……（只是站在那里。）'},{who:'若麦',text:'别看我这边。……也别不看。'}],
-  boss:{name:'无面评委席',sub:'Le Jury Sans Visage',enter:['下一位。','你演的是谁？'],phase:['聚光灯扫过来，没有一处能躲。'],defeat:['剧本最后一页被风掀开。','我没再看评委席，低头看向手心。']},
-  outro:['也许拼尽全力，也赢不了。','可这双手，是我自己的。']},
- {ch:4,title:'凌晨的街',subtitle:'La Rue à Minuit',scene:'地铁出口 → 下坡商店街 → 便利店 → 十字路口',
-  intro:['试镜没过，数据停在原地。','通讯录翻到底，不想再发「我超开心」。','雨停之前，先找个屋檐吧。'],
-  events:[{who:'若麦',text:'下坡的商店街，连路灯都是冷的。'},{who:'若麦',text:'……喂，妈妈？'},{who:'妈妈',text:'这么晚了，还没睡啊？'},{who:'若麦',text:'没事。就是想听听你的声音。'},{who:'妈妈',text:'累了就回来吃饭吧。'}],
-  boss:{name:'未接通的盲音',sub:'La Tonalité Froide',enter:['嘟——','SIGNAL 0'],phase:['听筒线缠上来，雨下得更大了。'],defeat:['雨停了。','听筒里只剩一句很普通的暖意。']},
-  outro:['我也只是个害怕失败的普通高一生。','擦干眼睛，往剧场跑吧。']},
- {ch:5,title:'无观众的剧场',subtitle:'Le Théâtre Vide',scene:'环形后台通道 → 中庭 → 暗场剧场',
-  intro:['不为挽回热度，也不为赢过谁。','只有敲响鼓面的那一刻，','我不需要扮演任何人。'],
-  events:[{who:'若麦',text:'中庭的天，快亮了。'},{who:'若麦',text:'五盏追光……最中间那套鼓，是我的。'}],
-  boss:{name:'爱之假面',sub:"Amoris, le Masque d'Amour",enter:['戴上我，欢呼就会回来。','摘下我，你什么都不是。'],phase:['假面裂开了一道缝。','绿色的火……是我一直不肯熄的执念。'],defeat:['假面化作碎光，落在鼓面上。']},
-  outro:['把这一拍打准。']}
+ {ch:1,title:"开播之前",subtitle:"Avant le Direct",scene:"摄影走廊 → 楼顶天台 → 环形灯直播间",
+  intro:["凌晨两点，补光箱还嗡嗡作响。", "白板上的折线又往下掉了一截。", "今晚不发新片，也没人催我营业。", "可镜子一亮，嘴角还是先自己翘起来了。"],
+  events:[{who:"Amoris",text:"哈喽各位，今晚也请多指——……算了，没开录。"},{who:"旁白",text:"红笔在数据栏画了个圈，墨水已经干透。"},{who:"杂音",text:"「怎么还不更新」「笑得好累」「下一个更好看」。"},{who:"Amoris",text:"鼓架被挤到墙角，落了一层薄灰。"},{who:"旁白",text:"推开后门，楼顶的晚风冷得让人清醒。"}],
+  boss:{name:"完美环形灯",sub:"L'Anneau Parfait",enter:["白光从高台铺下来，照得人无处可躲。", "「角度不对。再往左边转三度。」", "「只要这张脸还在笑，就没人会划走。」"],phase:["笑得再甜一点！", "别露出黑眼圈！", "镜头没喊停呢！", "点赞还在掉啊！"],defeat:["环形灯暗下去，滤镜片碎在红毯边缘。", "没有了美颜光，镜子里只剩一张困倦的脸。", "角落那对磨旧的鼓棒，还在静静躺着。"]},
+  outro:["关掉补光灯以后，我才听见自己的喘息。"]},
+ {ch:2,title:"幕布后面",subtitle:"Derrière le Rideau",scene:"后台走廊 → 搬运口 → 升降台候场厅",
+  intro:["欢呼隔着厚墙传进来，闷得像远雷。", "走廊两旁的休息室，每一扇门都反锁着。", "我确实把面具摘了，也确实抢下了热搜。", "可门缝里一点声音都没有。"],
+  events:[{who:"旁白",text:"「ON AIR」红灯闪烁，映出地上一地散线。"},{who:"Oblivionis",text:"喵梦，你掀翻的不止是今晚的台本。"},{who:"Amoris",text:"至少全网都记住我们了，这不算赢吗？"},{who:"Oblivionis",text:"既已伸手扯破遮挡，便别再指望灯火替你留门。"},{who:"Timoris",text:"喵梦，升降台五分钟后断电。"},{who:"旁白",text:"侧门外是湿冷的后巷，喧闹早散进了风里。"}],
+  boss:{name:"撕裂的幕帘",sub:'Le Rideau Déchiré',enter:["碎裂的假面拼成高墙，堵死升降台。", "快门声此起彼伏，像无数双盯紧背影的眼睛。", "「你求来的目光，现在怎么不敢看了？」"],phase:["别关掉红灯！", "大家都看着呢！", "谁也不准退场！", "门别想推开！"],defeat:["暗红天鹅绒坠地，缠乱的线缆终于松开。", "走廊尽头的铁门开了半掌宽的缝。", "冷白灯漏进来，没有掌声，也没人责备。"]},
+  outro:["站得最亮的那晚，其实冷得像空巷。"]},
+ {ch:3,title:"空试镜间",subtitle:"La Salle d'Audition",scene:"摄影棚通道 → 公园台阶 → 空白试镜舞台",
+  intro:["黄色胶带在脚下贴成方框，刚好容下一个人。", "评委长桌空荡荡的，只剩白炽灯烫着头顶。", "我把台词背了三十遍，连停顿都卡好了秒。", "可一抬头，脑子里全是那个不用费力的人。"],
+  events:[{who:"旁白",text:"折椅堆在墙边，最上面的空剧本被吹起一页。"},{who:"Amoris",text:"凭什么拼命追赶的人，总像在演拙劣模仿？"},{who:"Mortis",text:"喵梦的手，一直都在抖哦。"},{who:"Mortis",text:"你不是想演好，你是怕没人抬头看。"},{who:"旁白",text:"门廊后站着一道冷冽的成人剪影，一言不发。"},{who:"旁白",text:"卷帘门升起半截，夜风顺着公园长阶灌进来。"}],
+  boss:{name:"无面评委席",sub:'Le Jury Sans Visage',enter:["三尊石膏像坐上高台，脸孔一片空白。", "聚光灯来回横扫，把影子拉成歪斜的线。", "「不够格。再怎么学，也成不了天才。」"],phase:["站回黄线里面！", "你还是不够像！", "下一位，请退后！", "眼神再空一点！"],defeat:["石膏裂成灰白碎末，刺眼的大灯熄了。", "剧本翻到最后一页，上面其实什么也没写。", "我摊开掌心，指节磨出了厚厚的茧。"]},
+  outro:["追不上天才，也用不着拿自己去抵账。"]},
+ {ch:4,title:"凌晨的街",subtitle:"La Rue à Minuit",scene:"地铁出口 → 下坡商店街 → 便利店 → 十字路口",
+  intro:["晚雨刚歇，沥青路倒映着贩卖机的冷白光。", "通讯录翻到底，竟找不出一个想发消息的人。", "平日里随口就能说句「超开心」，今晚却卡住了。", "指尖停在那个很久没按下去的号码上。"],
+  events:[{who:"旁白",text:"天桥下驶过最后一班货车，震得栏杆轻响。"},{who:"旁白",text:"屋檐角蹲着一只湿漉漉的猫，瞥我一眼就走了。"},{who:"Amoris",text:"……妈，我今晚没拍视频。"},{who:"电话",text:"没拍就没拍呗，饭吃了没有？"},{who:"电话",text:"家里吵得要命，锅里给你留着汤呢。"},{who:"Amoris",text:"嗯……我在这边还好。就是有点累。"}],
+  boss:{name:"未接通的盲音",sub:'La Tonalité Froide',enter:["生锈的电话亭立在路口，听筒线缠成死结。", "红字在玻璃顶上急闪，重复着「无信号」。", "「要是输着回去，拿什么面对那一桌人？」"],phase:["对方无人接听！", "别把眼泪漏出来！", "再撑一会儿吧！", "信号已经归零！"],defeat:["铁网缓缓松开，嘟嘟声终于停了。", "风吹散了残云，便利店「24H」灯箱暖得晃眼。", "我抹了一把脸，把热饮攥进发烫的手心。"]},
+  outro:["原来逞强到最后，也只想听一句普通的问候。"]},
+ {ch:5,title:"无观众的剧场",subtitle:"Le Théâtre Vide",scene:"环形后台通道 → 中庭 → 暗场剧场",
+  intro:["木头走廊很静，每一步都敲在地板上。", "推开门，扇形观众席一路黑到最顶层。", "没有弹幕，没有热搜，也没有谁来打分。", "头顶五盏追光依次亮起，停在中央的鼓凳上。", "今晚只有我，和那个还不肯认输的假面。"],
+  events:[{who:"旁白",text:"原声鼓面绷得很紧，指尖轻碰就泛出低鸣。"},{who:"Amoris",text:"以前总怕台下坐不满，现在倒不怕空了。"},{who:"旁白",text:"远处的灯柱冷得发暗，像某种不肯退场的注视。"},{who:"Amoris",text:"想被看见是真，不想再假笑也是真。"},{who:"旁白",text:"侧廊门缝透出一线灰白，天快要亮了。"}],
+  boss:{name:"爱之假面",sub:"Amoris, le Masque d'Amour",enter:["冷暗的光漫过观众席，高大的身影戴着假面现身。", "无数空洞的回声自暗处涌出，齐齐朝我俯身。", "「只要戴上我，这整片剧场都必须仰望你。」"],phase:["全场的目光归我！", "别低头躲开灯！", "再大声一点呼喊！", "空席也该起身！", "摘了谁还认得你！", "把鼓声交给我！"],defeat:["假面上的笑纹寸寸裂开，暗光退进幕后。", "面具落进掌心，比想象中轻了许多。", "里面那双眼睛很累，却终于没有躲闪。", "鼓面落满细碎余光，整个剧场安静下来。"]},
+  outro:["没有掌声也没关系，这第一拍，我敲得准。"]}
 ];
-const W5END=['我没有再开直播，也没有删掉频道。','备忘录里，「今天要火」被划掉了。','我重写了一行很短的字：「把这一拍打准。」','走廊尽头，四道脚步声渐渐靠近。','「一、二、三、走——」'];
+const W5END=['舞台上的绿黑魔法散去了，剩下那盏追光也没有变暖。','手机在后台桌上亮了一瞬，一条未读通知，没人再点开。','观众席依然空着。阴影里掠过几道站着的轮廓，谁也没有鼓掌。','Amoris 坐上鼓凳，把裂了半边的假面轻轻放到一旁。','「一、二、三——」','没有回声。她还是敲下去了。'];   // 收冷版结局（decisions.md）
 const w5ln=x=>typeof x==='string'?{who:'',text:x}:{who:x.who||x.speaker||x.name||'',text:x.text||x.line||x.t||''};
 const w5T=()=>W5TXT[W5.ch-1]||W5TXT[0];
 
@@ -8169,7 +8170,7 @@ const W5LV={
   K.lamp(12,72,5,'#ffe0f0',1.5,10);K.lamp(27,72,5,'#ffe0f0',1.5,10);K.lamp(19.5,80,8.5,'#fff0d8',1.4,12);K.lamp(10,86,5,'#c08aff',1.6,8);
   K.beam(14,74,11.5,[.35,-1,.3],15,'#fff0d0',1.1,12);K.beam(25,74,11.5,[-.35,-1,.3],15,'#fff0d0',1.1,12);K.beam(19.5,87,11.5,[0,-1,-.45],17,'#ffc0e0',1,12);
   K.gate('B',18,67,21,67,'fight');K.boss('ring',20,80,[8,70,31,88]);
-  K.ev(16,1,23,3,0);K.ev(16,12,23,14,1);K.ev(16,22,23,24,2);K.ev(14,41,25,43,3);K.ev(8,68,31,70,4);
+  K.ev(16,1,23,3,0);K.ev(16,12,23,14,1);K.ev(16,22,23,24,[2,3]);K.ev(14,41,25,43,4);K.ev(8,68,31,70,[]);
   K.ck(16,0,23,2,20,4);K.ck(15,27,24,30,19.5,28.5);K.ck(14,41,25,43,19.5,41.5);K.ck(18,67,21,68,19.5,67.6);
   K.route([20,2],[20,13],[20,26],[20,30],[20,39],[20,43.5],[20,47],[20,52],[20,62],[20,66.5],[20,70],[20,74]);
   K.deco(sc=>{const sl=w5mat('facade');w5skyline(sc,20,-53,3,26,34,58,sl);
@@ -8199,7 +8200,7 @@ const W5LV={
   K.lamp(7,85,4,'#ff9a50',1.6,9);K.lamp(32,85,4,'#ff9a50',1.6,9);K.lamp(19.5,78,6,'#d0d8ff',1.2,12);
   K.beam(19.5,76,10.5,[0,-1,1.2],14,'#ffffff',1.1,16);K.beam(8,80,10.5,[.6,-1,.6],14,'#ffb070',.9,14);K.beam(31,80,10.5,[-.6,-1,.6],14,'#ffb070',.9,14);
   K.gate('B',18,67,21,67,'fight');K.boss('curtain',20,92.3,[5,78,34,92]);
-  K.ev(17,1,22,3,0);K.ev(17,20,22,22,1);K.ev(13,28,26,31,2);K.ev(17,32,22,34,3);
+  K.ev(17,1,22,3,0);K.ev(17,20,22,22,[1,2,3]);K.ev(13,28,26,31,5);K.ev(17,32,22,34,4);
   K.ck(17,0,22,2,19.5,4);K.ck(17,32,22,34,19.5,33);K.ck(18,67,21,70,19.5,68);
   K.route([19.5,2],[19.5,12],[19.5,20],[19.5,30],[19.5,34],[16,42],[19.5,52],[19.5,62],[19.5,67],[19.5,72],[19.5,78],[19.5,84]);
   K.deco(sc=>{for(const [x,z,ry] of[[17.02,-4,Math.PI/2],[22.98,-8,-Math.PI/2],[17.02,-12,Math.PI/2],[22.98,-2,-Math.PI/2]]){w5plane(sc,x,1.1,z,1,2.1,w5mat('door'),ry);w5plane(sc,x+(ry>0?.01:-.01),2.45,z,.9,.25,w5sign('ON AIR','#ff4050','#1a0a0c',64,16),ry)}
@@ -8231,7 +8232,7 @@ const W5LV={
   K.stairs(6,75,8,82,'n',3.25,.25);K.stairs(31,75,33,82,'n',3.25,.25);K.room(5,83,34,90,{h:5,fm:'plank'});K.block(11,85,28,85,.55,'table');
   K.lamp(8,84,8,'#ffffff',1.2,10);K.lamp(31,84,8,'#ffffff',1.2,10);K.lamp(19.5,74,7,'#e0e8ff',1.2,12);K.lamp(19.5,68,5,'#ffe8c8',1.1,10);
   K.gate('B',18,64,21,64,'fight');K.boss('jury',20.5,87.5,[5,70,34,90]);
-  K.ev(16,1,23,3,0);K.ev(4,23,35,25,1);K.ev(4,58,35,60,2);K.ev(5,66,34,68,3);
+  K.ev(16,1,23,3,[0,1]);K.ev(4,23,35,25,5);K.ev(4,58,35,60,[2,3]);K.ev(5,66,34,68,4);
   K.ck(16,0,23,2,20,4);K.ck(17,21,22,23,19.5,22.5);K.ck(18,64,21,66,19.5,65);
   K.route([20,2],[18,7.5],[18,14],[19.5,21],[19.5,26],[19.5,32],[19.5,38],[19.5,43],[19.5,49],[19.5,51],[19.5,57],[19.5,59],[19.5,63],[19.5,67],[19.5,72]);
   K.deco(sc=>{for(const [i,j] of trees)w5tree(sc,i+.5,K.get(i,j).h,-j-.5);for(const [x,j,y] of[[11,33,.75],[28,33,.75],[11,45,1.5],[28,45,1.5],[11,56,2.25],[28,56,2.25]])w5lampPost(sc,x,y,-j,'#ffe0a8');
@@ -8260,7 +8261,7 @@ const W5LV={
   K.room(3,78,36,102,{h:-2});K.room(3,78,12,84,{h:-1.75,fm:'paving2'});K.room(27,78,36,84,{h:-1.75,fm:'paving2'});K.room(3,96,12,102,{h:-1.75,fm:'paving2'});K.room(27,96,36,102,{h:-1.75,fm:'paving2'});
   for(const [x,j] of[[8,82],[31,82],[8,98],[31,98]]){K.lamp(x,j,1.9,'#d8e8ff',1.3,10);K.beam(x,j,1.9,[0,-1,0],30,'#d8e8ff',.9,5)}K.lamp(20,90,1.6,'#ff3040',1.6,9);
   K.gate('B',18,77,21,77,'fight');K.boss('booth',20,90,[3,80,36,102]);
-  K.ev(8,21,31,23,0);K.ev(13,69,26,71,[1,2,3,4]);
+  K.ev(8,21,31,23,[0,1]);K.ev(13,69,26,71,[2,3,4,5]);
   K.ck(17,0,22,2,19.5,4);K.ck(8,21,31,23,19.5,22);K.ck(13,68,26,70,19.5,69);K.ck(18,77,21,79,19.5,78);
   K.route([19.5,2],[19.5,9],[19.5,20],[19.5,24],[16,32],[16,42],[16,52],[16,60],[19.5,64],[19.5,67],[19.5,72],[19.5,77],[19.5,81]);
   K.deco(sc=>{for(const [x,j] of[[12,30],[24,38],[12,46],[24,60]])w5lampPost(sc,x,-Math.max(0,j-28)*2/35,-j,'#d8e8ff');for(const [x,j] of[[8,82],[31,82],[8,98],[31,98]])w5lampPost(sc,x,-1.75,-j,'#d8e8ff');
@@ -8290,7 +8291,7 @@ const W5LV={
   K.lamp(20,84,2.2,'#ffd8b0',1.5,10);K.lamp(10,76,1.5,'#8070a0',1.1,10);K.lamp(30,76,1.5,'#8070a0',1.1,10);K.lamp(19.5,60,2.5,'#a090c0',1,10);
   for(const [x,j,y] of[[8,70,12],[14,66,12.5],[20,64,12.8],[26,66,12.5],[32,70,12]])K.beam(x,j,y,[20-x,-1.25-y,84-j],7,'#fff0e0',1.1,22);
   K.gate('B',18,50,21,50,'fight');K.boss('lord',20,84,[3,62,36,97]);
-  K.ev(5,19,34,21,0);K.ev(18,52,21,54,1);
+  K.ev(5,19,34,21,[1,4]);K.ev(18,52,21,54,[2,0,3]);
   K.ck(17,0,22,2,19.5,4);K.ck(18,17,21,19,19.5,18);K.ck(18,50,21,52,19.5,51.5);
   K.route([19.5,2],[19.5,10],[19.5,17],[19.5,21],[19.5,26],[19.5,30.5],[24.5,33.5],[19.5,38],[19.5,44],[19.5,49],[19.5,52],[19.5,60],[19.5,68],[19.5,74]);
   K.deco(sc=>{w5drums(sc,20,-1.25,-86.6,0);const sl=w5mat('stonefac');w5skyline(sc,20,-34,0,16,28,46,sl);
@@ -8491,7 +8492,7 @@ function w5sil(id,i){const k=id+i;W5.silC=W5.silC||{};if(W5.silC[k])return W5.si
    · lunge (final boss's dead: crawl, crouch, leap and bite) ---- */
 const W5EN={mari:{hp:46,spd:2.3,r:.42,h:1.55,dmg:10,b:'mari',ai:'melee'},mask:{hp:32,spd:1.6,r:.4,h:1.05,dmg:8,b:'mask',fly:1.15,ai:'shoot'},crow:{hp:24,spd:3.4,r:.36,h:.85,dmg:7,b:'crow',fly:1.5,ai:'dive'},
   flash:{hp:44,spd:0,r:.45,h:1.6,dmg:12,b:'rose',ai:'flash'},knight:{hp:72,spd:2,r:.5,h:1.8,dmg:14,b:'knight',ai:'charge'},doll:{hp:40,spd:1.5,r:.4,h:1.3,dmg:12,b:'doll',ai:'mortar'},
-  bomb:{hp:16,spd:4.4,r:.3,h:.6,dmg:16,b:'crow',ai:'bomb',tint:'#ff7a3a'},blink:{hp:52,spd:2.4,r:.42,h:1.6,dmg:13,b:'queen',ai:'blink'},ghoul:{hp:30,spd:3.1,r:.38,h:1.1,dmg:11,b:'mari',ai:'lunge',tint:'#3aff7a'}};
+  bomb:{hp:16,spd:4.4,r:.3,h:.6,dmg:16,b:'crow',ai:'bomb',tint:'#ff7a3a'},blink:{hp:52,spd:2.4,r:.42,h:1.6,dmg:13,b:'queen',ai:'blink'},ghoul:{hp:30,spd:3.1,r:.38,h:1.1,dmg:12,b:'mari',ai:'lunge',tint:'#1f8a5a'}};
 function w5proto(k){if(W5.protos[k])return W5.protos[k];const d=W5EN[k],inner=new THREE.Group();
   try{M5.B[d.b](inner,0)}catch(e){inner.add(new THREE.Mesh(new THREE.ConeGeometry(.5,1,6),new THREE.MeshLambertMaterial({color:0x9b1b30})))}
   const bb=new THREE.Box3().setFromObject(inner),hh=Math.max(.01,bb.max.y-bb.min.y),s=d.h/hh;inner.scale.setScalar(s);inner.position.set(-(bb.min.x+bb.max.x)/2*s,-bb.min.y*s,-(bb.min.z+bb.max.z)/2*s);
@@ -8514,6 +8515,7 @@ function w5num(x,y,z,v,col){W5.nums.push({x,y,z,v:String(v),col:col||'#f4e6cc',t
 function w5orbMat(col){return W5.orbMat[col]||(W5.orbMat[col]=new THREE.MeshBasicMaterial({color:C3(col)}))}
 /* enemy shot: o may set lev (glide to that height), home (turn rate toward her), r (radius) */
 function w5shoot(x,y,z,vx,vy,vz,o){if(W5.eb.length>=60)return;const m=new THREE.Mesh(W5.orbGeo,w5orbMat(o.col||'#ff6a9a'));m.scale.setScalar((o.r||.13)/.13);m.position.set(x,y,z);W5.sc.add(m);
+  if(o.sh){const s=new THREE.Mesh(W5.gCirc,W5.shMat||(W5.shMat=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.45,depthWrite:false,fog:false})));s.scale.setScalar((o.r||.13)*1.3);s.renderOrder=5;W5.sc.add(s);o.shM=s}
   W5.eb.push(Object.assign({m,x,y,z,vx,vy,vz,life:3,dmg:8,r:.13},o))}
 function w5aimShot(x,y,z,v,o){const p=W5.P,ty=p.y+1,dx=p.x-x,dy=ty-y,dz=p.z-z,l=Math.hypot(dx,dy,dz)||1;w5shoot(x,y,z,dx/l*v,dy/l*v,dz/l*v,o)}
 /* short-lived glow (charging hand, summoning column): scales up over T, then fades */
@@ -8527,15 +8529,21 @@ function w5tg(o){o.T=o.t||0;if(o.y==null)o.y=w5ground(o.x,o.z)+.05;const col=C3(
   if(o.k==='c'){const a=new THREE.Mesh(W5.gCirc,M(.16)),f=new THREE.Mesh(W5.gCirc,M(.38)),b=new THREE.Mesh(W5.gRing,M(.85));a.scale.setScalar(o.r);b.scale.setScalar(o.r);f.scale.setScalar(.01);g.add(a,f,b);o.fill=f}
   else if(o.k==='l'){g.rotation.y=o.a;const a=new THREE.Mesh(W5.gStrip,M(.16)),f=new THREE.Mesh(W5.gStrip,M(.42));a.scale.set(o.w,1,o.len);f.scale.set(o.w,1,.01);g.add(a,f);o.fill=f}
   else if(o.k==='d'){o.geo=new THREE.RingGeometry(o.r0/o.r,1,48).rotateX(-Math.PI/2);const a=new THREE.Mesh(o.geo,M(.2)),b=new THREE.Mesh(o.geo,M(.3));a.scale.setScalar(o.r);b.scale.setScalar(o.r);g.add(a,b);o.fill=b}
+  else if(o.k==='f'){o.geo=new THREE.RingGeometry(o.r0/o.r,1,32,1,o.a+Math.PI/2-o.h,2*o.h).rotateX(-Math.PI/2);const a=new THREE.Mesh(o.geo,M(.18)),b=new THREE.Mesh(o.geo,M(.3));a.scale.setScalar(o.r);b.scale.setScalar(o.r);g.add(a,b);o.fill=b}
+  else if(o.gaps){const arcs=[],sg=o.gaps.slice().sort((p,q)=>p-q);for(let k=0;k<sg.length;k++){const a1=sg[k]+o.gw,a2=(k+1<sg.length?sg[k+1]:sg[0]+TAU)-o.gw;arcs.push([a1,a2])}   // ring with gaps (world angles)
+    for(const [a1,a2] of arcs)g.add(new THREE.Mesh(new THREE.RingGeometry(.88,1,40,1,-a2,a2-a1).rotateX(-Math.PI/2),M(.9)));
+    for(const a of sg)g.add(new THREE.Mesh(new THREE.RingGeometry(.9,.98,8,1,-a-o.gw,2*o.gw).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:C3('#FFD166'),transparent:true,opacity:.55,depthWrite:false,fog:false})));o.R=o.r||.5;g.scale.setScalar(o.R)}
   else{const b=new THREE.Mesh(W5.gRing,M(.9));g.add(b);o.R=o.r||.5;g.scale.setScalar(o.R)}
   g.traverse(q=>q.renderOrder=6);W5.sc.add(g);o.m=g;W5.tg.push(o);return o}
 function w5tgHit(o){const p=W5.P,dx=p.x-o.x,dz=p.z-o.z,dy=Math.abs(p.y-o.y);
   if(o.k==='c')return dx*dx+dz*dz<(o.r+.25)**2&&dy<1.6;
   if(o.k==='d'){const l=Math.hypot(dx,dz);return l>o.r0-.2&&l<o.r+.25&&dy<1.8}
   if(o.k==='l'){const fx=-Math.sin(o.a),fz=-Math.cos(o.a),al=dx*fx+dz*fz,sd=dx*-fz+dz*fx;return al>-.3&&al<o.len+.3&&Math.abs(sd)<o.w/2+.25&&dy<1.8}
+  if(o.k==='f')return false;
+  if(o.gaps){const a=Math.atan2(dz,dx);for(const g of o.gaps){let d=a-g;d-=Math.round(d/TAU)*TAU;if(Math.abs(d)<o.gw-.04)return false}}
   return Math.abs(Math.hypot(dx,dz)-o.R)<.55&&p.y-o.y<1&&p.y-o.y>-1.5}
 function w5tgStep(dt){for(let i=W5.tg.length-1;i>=0;i--){const o=W5.tg[i];let end=false;
-    if(o.k==='r'){o.R+=o.sp*dt;o.m.scale.setScalar(o.R);o.m.children[0].material.opacity=.9*(1-o.R/o.max)+.1;if(!o.hit&&w5tgHit(o)){o.hit=1;w5hurt(o.dmg,o)}end=o.R>=o.max}
+    if(o.k==='r'){o.R+=o.sp*dt;o.m.scale.setScalar(o.R);const op=.9*(1-o.R/o.max)+.1;o.m.children.forEach((c,k)=>{if(!o.gaps||k<o.m.children.length-o.gaps.length)c.material.opacity=op});if(!o.hit&&w5tgHit(o)){o.hit=1;w5hurt(o.dmg,o)}end=o.R>=o.max}
     else{o.t-=dt;const k=clamp(1-o.t/o.T,0,1);if(o.track)o.track(o);
       if(o.k==='c')o.fill.scale.setScalar(Math.max(.01,o.r*k));else if(o.k==='l'){o.m.rotation.y=o.a;o.fill.scale.set(o.w,1,Math.max(.01,o.len*k))}else o.fill.material.opacity=.15+.5*k;
       if(o.t<=0){end=true;if(o.dmg&&w5tgHit(o))w5hurt(o.dmg,o);if(o.fx)o.fx(o);else if(o.dmg){w5spark(o.x,o.y+.2,o.z,o.col||'#ff3a5a',o.k==='c'?9:5,3);w5shake(1.5)}}}
@@ -8546,7 +8554,7 @@ function w5beam(o){const m=new THREE.Mesh(W5.gBeam,new THREE.MeshBasicMaterial({
   Object.assign(o,{m,tick:0,sw:o.sw||0});W5.beams.push(o);S.p('ashot');return o}
 function w5beamStep(dt){const p=W5.P;for(let i=W5.beams.length-1;i>=0;i--){const o=W5.beams[i];o.t-=dt;o.a+=o.sw*dt;o.m.rotation.y=o.a;o.m.scale.x=o.m.scale.y=o.w*(.35+.15*Math.sin(G.time*40));o.tick-=dt;
     if(o.tick<=0){o.tick=.2;const dx=p.x-o.x,dz=p.z-o.z,fx=-Math.sin(o.a),fz=-Math.cos(o.a),al=dx*fx+dz*fz,sd=dx*-fz+dz*fx;
-      if(al>0&&al<o.len&&Math.abs(sd)<o.w/2+.2&&p.y<o.y+.6&&p.y+1.7>o.y-.6&&w5los(o.x,o.y,o.z,p.x,Math.max(o.y,p.y+.9),p.z))w5hurt(o.dmg,o)}
+      if(o.dmg&&al>(o.r0||0)&&al<o.len&&Math.abs(sd)<o.w/2+.2&&p.y<o.y+.6&&p.y+1.7>o.y-.6&&w5los(o.x,o.y,o.z,p.x,Math.max(o.y,p.y+.9),p.z))w5hurt(o.dmg,o)}
     if(o.t<=0){W5.sc.remove(o.m);o.m.material.dispose();W5.beams.splice(i,1)}}}
 
 /* ---- player ---- */
@@ -8554,19 +8562,19 @@ function w5hurt(d,src){const p=W5.P;if(p.inv>0||p.dashT>0||p.dead||W5.done)retur
   if(p.hp<=0){p.hp=0;p.dead=1;p.act={n:'death',t:0,d:.9};later5(1.1,()=>w5card('dead'))}}
 function later5(t,fn){W5.timers.push({t,fn})}
 function w5shake(v){W5.shake=Math.max(W5.shake,v)}
-function w5dmg(e,dmg,ka,fin){if(e.dead)return;if(e.inv>0){w5spark(e.x,e.y+e.d.h*.6,e.z,'#8a8a9a',3,2);S.p('deflect');return}
-  e.hp-=dmg;e.fl=.12;e.dmgAcc=(e.dmgAcc||0)+dmg;if(!e.d.heavy){e.kx+=Math.cos(ka)*(fin?6:3);e.kz+=Math.sin(ka)*(fin?6:3)}
+function w5dmg(e,dmg,ka,fin){if(e.dead)return;const B=e.boss&&W5.B&&!W5.B.dead?W5.B:null;if(e.inv>0){w5spark(e.x,e.y+e.d.h*.6,e.z,'#8a8a9a',3,2);S.p('deflect');if(B&&B.def.onBlock)B.def.onBlock(B,e);return}
+  e.hp-=dmg;e.fl=.12;e.dmgAcc=(e.dmgAcc||0)+dmg;if(B&&B.def.onHit)B.def.onHit(B,e,dmg,fin,W5.mel);if(!e.d.heavy){e.kx+=Math.cos(ka)*(fin?6:3);e.kz+=Math.sin(ka)*(fin?6:3)}
   w5num(e.x,e.y+Math.min(e.d.h,2.4)+.2,e.z,Math.round(dmg),fin?'#ffe07a':null);w5spark(e.x,e.y+Math.min(e.d.h,2.4)*.6,e.z,fin?'#ffe07a':'#ffffff',fin?9:5);S.p(fin?'crit':'hit');
-  if(e.hp<=0){e.hp=0;e.dead=1;if(e.boss){w5spark(e.x,e.y+1,e.z,'#ffe07a',16,5);return}W5.sc.remove(e.m);w5spark(e.x,e.y+e.d.h*.5,e.z,'#9b1b30',12,4);w5spark(e.x,e.y+e.d.h*.5,e.z,'#ece4d8',8,3);S.p('kill');W5.kills++}}
+  if(e.hp<=0){e.hp=0;e.dead=1;if(e.boss){w5spark(e.x,e.y+1,e.z,'#ffe07a',16,5);return}W5.sc.remove(e.m);w5spark(e.x,e.y+e.d.h*.5,e.z,'#9b1b30',12,4);w5spark(e.x,e.y+e.d.h*.5,e.z,'#ece4d8',8,3);S.p('kill');W5.kills++;if(e.k==='ghoul'){const p=W5.P;p.dashCd=Math.max(0,p.dashCd-.35);w5spark(e.x,e.y+.6,e.z,'#FFD166',4,2)}}}
 /* where the crosshair ray first meets a wall, floor, block or enemy */
 function w5aimPoint(){const c=W5.cam,d=new THREE.Vector3();c.getWorldDirection(d);const o=c.position.clone();
   for(let s=.3;s<40;s+=.2){const x=o.x+d.x*s,y=o.y+d.y*s,z=o.z+d.z*s,cl=w5at(x,z);if(!cl||w5shut(cl)||y<w5sf(cl,x,z)||y>cl.ceil)return new THREE.Vector3(x,y,z);
     for(const e of W5.en){if(e.dead)continue;if((x-e.x)**2+(z-e.z)**2<(e.d.r+.1)**2&&y>e.y&&y<e.y+e.d.h)return new THREE.Vector3(x,y,z)}}return o.add(d.multiplyScalar(40))}
 function w5melee(){const p=W5.P;p.mc=(p.mcT>0?p.mc:0)+1;p.mcT=.9;const fin=p.mc>=3;if(fin)p.mc=0;p.meleeCd=fin?.5:.3;p.act={n:'melee',t:0,d:.3};p.faceYaw=W5.yaw;S.p('swing','amoris');
-  later5(.08,()=>{const fx=-Math.sin(W5.yaw),fz=-Math.cos(W5.yaw),R=fin?2.4:1.9,A=fin?1.3:.95;let n=0;
+  later5(.08,()=>{const fx=-Math.sin(W5.yaw),fz=-Math.cos(W5.yaw),R=fin?2.4:1.9,A=fin?1.3:.95;let n=0;W5.mel=1;
     for(const e of W5.en){if(e.dead)continue;const dx=e.x-p.x,dz=e.z-p.z,dl=Math.hypot(dx,dz);if(dl>R+e.d.r||e.y>p.y+2.4||e.y+e.d.h<p.y-.6)continue;
       if(dl>e.d.r&&Math.acos(clamp((dx*fx+dz*fz)/dl,-1,1))>A)continue;w5dmg(e,fin?30:14,Math.atan2(dz,dx),fin);n++}
-    if(n){W5.hitstop=fin?.08:.04;w5shake(fin?3:1)}if(fin)w5spark(p.x+fx*1.2,p.y+.8,p.z+fz*1.2,'#c08aff',8,3)})}
+    W5.mel=0;if(n){W5.hitstop=fin?.08:.04;w5shake(fin?3:1)}if(fin)w5spark(p.x+fx*1.2,p.y+.8,p.z+fz*1.2,'#c08aff',8,3)})}
 function w5ranged(){const p=W5.P;p.rangedCd=.45;p.act={n:'ranged',t:0,d:.3};p.faceYaw=W5.yaw;S.p('shot','amoris');
   later5(.06,()=>{const o=new THREE.Vector3(p.x+Math.cos(W5.yaw)*.25,p.y+1.15,p.z-Math.sin(W5.yaw)*.25),a=w5aimPoint(),d=a.sub(o).normalize(),m=new THREE.Mesh(W5.stickGeo,W5.stickMat);m.position.copy(o);W5.sc.add(m);
     W5.pb.push({m,x:o.x,y:o.y,z:o.z,vx:d.x*20,vy:d.y*20,vz:d.z*20,life:1.3})})}
@@ -8611,10 +8619,11 @@ const W5AI={
         if(!w5los(x,p.y+1,z,p.x,p.y+1,p.z))[x,z]=w5spot(p.x+fx*2.2,p.z+fz*2.2,d.r);e.x=x;e.z=z;e.y=w5ground(x,z);e.m.visible=true;e.ph='wind';e.pt=.5;w5spark(x,e.y+1,z,'#c08aff',10,3);
         w5tg({k:'c',x,z,r:1.9,t:.5,dmg:d.dmg,col:'#d080ff'})}}
     else if(e.ph==='wind'){e.pt-=dt;e.face=Math.atan2(dx,dz);if(e.pt<=0){e.ph='walk';e.cd=3+Math.random()}}},
-  lunge(e,dt,p,dl,dx,dz){const d=e.d;e.ph=e.ph||'walk';
-    if(e.ph==='walk'){w5chase(e,dt,d.spd,1);if(e.cd<=0&&dl<3.6&&w5walkLine(e)){e.ph='crouch';e.pt=.5;e.ca=Math.atan2(-dx,-dz);e.wind=.5;w5tg({k:'l',x:e.x,z:e.z,y:e.y+.05,a:e.ca,len:4.2,w:.9,t:.5,col:'#3aff7a'})}}
-    else if(e.ph==='crouch'){e.pt-=dt;e.face=Math.PI+e.ca;if(e.pt<=0){e.ph='leap';e.pt=.36;e.hit=0;e.wind=0;S.p('aswing')}}
-    else if(e.ph==='leap'){e.pt-=dt;w5move(e,-Math.sin(e.ca)*10*dt,-Math.cos(e.ca)*10*dt,d.r,.3);if(!e.hit&&dl<.95&&Math.abs(p.y-e.y)<1.2){e.hit=1;w5hurt(d.dmg,e)}if(e.pt<=0){e.ph='rest';e.pt=.8;e.cd=1.6}}
+  lunge(e,dt,p,dl,dx,dz){const d=e.d;e.ph=e.ph||'walk';e.wk=(e.wk||0)+dt;   // 喝彩亡魂: shuffle in for .8 s, mark a 7 m lane for .55 s, then charge and bite
+    if(e.ph==='walk'){w5chase(e,dt,d.spd,1);if(e.cd<=0&&e.wk>.8&&dl<7.5&&w5walkLine(e)){e.ph='crouch';e.pt=.55;e.ca=Math.atan2(-dx,-dz);e.wind=.55;w5tg({k:'l',x:e.x,z:e.z,y:e.y+.05,a:e.ca,len:7.4,w:1,t:.55,col:'#2AF598'})}}
+    else if(e.ph==='crouch'){e.pt-=dt;e.face=Math.PI+e.ca;if(e.pt<=0){e.ph='leap';e.pt=.6;e.hit=0;e.wind=0;S.p('aswing')}}
+    else if(e.ph==='leap'){e.pt-=dt;w5move(e,-Math.sin(e.ca)*12*dt,-Math.cos(e.ca)*12*dt,d.r,.3);if(!e.hit&&dl<.95&&Math.abs(p.y-e.y)<1.2){e.hit=1;const h=p.inv<=0&&!(p.dashT>0);w5hurt(d.dmg,e);if(h)p.slowT=2}
+      if(e.pt<=0){e.ph='rest';e.pt=e.hit?.5:.9;e.cd=1.6;e.wk=0}}
     else{e.pt-=dt;if(e.pt<=0)e.ph='walk'}}
 };
 
@@ -8686,34 +8695,115 @@ const W5BS={
   /* ch5 · final boss (name and look wait for boss_design.md; attacks follow X-009): green-black magic circles, palm cannon
      (single shots, a charged beam, a sweeping beam), raising the dead (charge, crouch, leap and bite; a heavy hit while she
      channels breaks it), a ring of dark magic with a safe heart, three phases */
-  lord:{hp:1800,mk(b,x,z){const y0=w5ground(x,z),g=new THREE.Group();const robe=new THREE.Mesh(new THREE.ConeGeometry(.95,2.6,10),w5lam('#10180f','#061208'));robe.position.y=1.3;g.add(robe);
-      const cape=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.8),new THREE.MeshLambertMaterial({color:C3('#0e2a18'),side:THREE.DoubleSide}));cape.position.set(0,1.5,-.45);cape.rotation.x=.12;g.add(cape);
-      const head=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),w5lam('#141a16'));head.position.y=2.85;g.add(head);
-      const mask=new THREE.Mesh(new THREE.CircleGeometry(.3,16),new THREE.MeshLambertMaterial({color:C3('#ece4d8'),emissive:C3('#2a2420'),side:THREE.DoubleSide}));mask.position.set(0,2.87,.33);g.add(mask);
-      const rose=new THREE.Mesh(new THREE.SphereGeometry(.08,8,6),w5glow('#d01a3a'));rose.position.set(.12,2.95,.36);g.add(rose);
-      for(let k=0;k<7;k++){const s=new THREE.Mesh(W5.gBox,w5lam('#c8d0d8','#2a3a3a'));const a=(k-3)*.32;s.scale.set(.05,.38,.05);s.position.set(Math.sin(a)*.3,3.2,Math.cos(a)*.08-.05);s.rotation.z=-a;g.add(s)}
-      b.hands=[];for(const s of[-1,1]){const h=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),w5glow('#5dff9a'));h.position.set(s*.85,1.7,.3);g.add(h);b.hands.push(h)}
-      const aura=new THREE.Mesh(new THREE.TorusGeometry(1.2,.06,6,28),w5glow('#2aff6a',.6));aura.rotation.x=Math.PI/2;aura.position.y=.1;g.add(aura);b.aura=aura;
-      const e=w5bossEnt(b,g,x,z,y0+.3,.9,3.2,1800);e.hy=y0+.3;b.cap=5;
-      b.seq=[['palm','dark','palm','summon'],['beam','palm','dark','summon','palm'],['sweep','dark','beam','summon','donut','palm']]},
-    tick(b,dt,p){const e=b.ents[0];if(e.dead)return;e.y=e.hy+Math.sin(b.t*1.1)*.12;e.m.position.set(e.x,e.y,e.z);if(!b.chan)e.m.rotation.y=Math.atan2(p.x-e.x,p.z-e.z);b.aura.rotation.z+=dt;
-      b.hands.forEach((h,k)=>{h.position.y=1.7+Math.sin(b.t*3+k*2)*.12;h.scale.setScalar(1+(b.glow||0)*1.5)});if(b.glow>0)b.glow=Math.max(0,b.glow-dt*1.5);
-      if(b.chan){b.chan.t-=dt;if(e.dmgAcc>=60){W5.sc.remove(b.chan.col.m);b.chan=null;b.busy=1.3;toast('打断了召唤');S.p('deflect');w5spark(e.x,e.y+1.5,e.z,'#5dff9a',14,4)}
-        else if(b.chan.t<=0){const n=Math.min(b.ph?3:2,b.cap-W5.en.filter(q=>!q.dead&&q.k==='ghoul').length);w5summon('ghoul',e.x,e.z,Math.max(0,n),3.2);S.p('summon');b.chan=null}}
-      const f=e.hp/e.mhp;if(b.ph===0&&f<.66)w5phase(b,1,()=>w5lordWave(b,e));else if(b.ph===1&&f<.33)w5phase(b,2,()=>w5lordWave(b,e))},
-    act:{palm(b,e,p){for(let k=0;k<3;k++)later5(k*.55,()=>{if(!w5bok(b,e))return;const h=b.hands[k%2],w=h.getWorldPosition(new THREE.Vector3());b.glow=1;w5glowFx(w.x,w.y,w.z,'#5dff9a',.5,.4);S.p('warn');
-          later5(.4,()=>{if(!w5bok(b,e))return;const q=h.getWorldPosition(new THREE.Vector3());w5aimShot(q.x,q.y,q.z,13,{col:'#5dff9a',dmg:12,r:.22});S.p('eshot')})});return 2.2},
-      dark(b,e,p){S.p('warn');const n=b.ph?6:4;for(let k=0;k<n;k++){const a=Math.random()*TAU,r=k?1.6+Math.random()*2.4:0;w5tg({k:'c',x:p.x+Math.cos(a)*r,z:p.z+Math.sin(a)*r,r:1.5,t:1.25,dmg:16,col:'#2aff6a',
-          fx:o=>{w5spark(o.x,o.y+.3,o.z,'#0a140c',8,4);w5spark(o.x,o.y+.3,o.z,'#5dff9a',6,4);w5shake(1.2)}})}return 2.2},
-      summon(b,e,p){if(W5.en.filter(q=>!q.dead&&q.k==='ghoul').length>=b.cap)return .3;e.dmgAcc=0;const col=w5glowFx(e.x,e.y+1.6,e.z,'#2aff6a',1,1.5,W5.gColumn||(W5.gColumn=new THREE.CylinderGeometry(1,1,1,12)));col.m.scale.set(.01,3.2,.01);col.col=1;
-        b.chan={t:1.5,col};w5tg({k:'c',x:e.x,z:e.z,r:2.4,t:1.5,col:'#2aff6a'});S.p('summon');toast('它在召唤——打断它！');return 2},
-      beam(b,e,p){S.p('warn');b.glow=1;const len=26;w5tg({k:'l',x:e.x,z:e.z,a:Math.atan2(-(p.x-e.x),-(p.z-e.z)),len,w:1.4,t:1.3,col:'#5dff9a',track:o=>{if(o.t>.35)o.a=Math.atan2(-(W5.P.x-e.x),-(W5.P.z-e.z))},
-          fx:o=>{if(w5bok(b,e))w5beam({x:e.x,y:e.y+1.6,z:e.z,a:o.a,len,w:1.4,t:.7,dmg:7})}});return 2.6},
-      sweep(b,e,p){S.p('warn');b.glow=1;const a0=Math.atan2(-(p.x-e.x),-(p.z-e.z)),d=Math.random()<.5?-1:1;for(const s of[-1,1])w5tg({k:'l',x:e.x,z:e.z,a:a0+s*.95,len:22,w:.7,t:1.1,col:'#5dff9a'});
-        later5(1.1,()=>{if(w5bok(b,e))w5beam({x:e.x,y:e.y+1.4,z:e.z,a:a0-d*.95,len:22,w:1.2,t:1.4,dmg:9,sw:d*1.9/1.4})});return 3},
-      donut(b,e,p){S.p('warn');w5tg({k:'d',x:e.x,z:e.z,r0:3,r:12,t:1.6,dmg:20,col:'#2aff6a',fx:o=>{w5shake(4);S.p('slam');for(let k=0;k<16;k++){const a=k/16*TAU;w5spark(o.x+Math.cos(a)*7,o.y+.4,o.z+Math.sin(a)*7,'#5dff9a',2,4)}}});return 2.6}}}
+  /* Amoris · 爱之假面 (docs/2.4/nyamu/boss_design.md): three phases at 65 % and 32 %. Green-black magic (#2AF598 / #0B0D10),
+     amber (#FFD166) ring over her head = an interrupt window. Every heavy move shows a ground mark first. */
+  lord:{hp:1800,mk(b,x,z){const y0=w5ground(x,z),g=new THREE.Group(),A=W5AM,dbl=m=>{m.side=THREE.DoubleSide;return m};
+      const gown=new THREE.Mesh(new THREE.ConeGeometry(1.05,2.5,12,1,true),dbl(w5lam('#111018','#05040a')));gown.position.y=1.25;g.add(gown);
+      const inner=new THREE.Mesh(new THREE.ConeGeometry(.88,2.3,12),w5lam('#3a1530'));inner.position.y=1.15;g.add(inner);
+      const waist=new THREE.Mesh(new THREE.CylinderGeometry(.34,.44,.32,10),w5lam('#aa4477','#2a0a18'));waist.position.y=2.3;g.add(waist);
+      const chest=new THREE.Mesh(new THREE.CylinderGeometry(.44,.34,.62,10),w5lam('#111018','#081812'));chest.position.y=2.75;g.add(chest);
+      const wave=new THREE.Mesh(new THREE.TorusGeometry(.2,.025,4,16),w5glow(A.g,.7));wave.position.set(0,2.8,.42);g.add(wave);
+      for(const s of[-1,1]){const pa=new THREE.Mesh(W5.gBox,w5lam('#b9b8c9','#1a1a22'));pa.scale.set(.46,.12,.52);pa.position.set(s*.52,3.05,0);pa.rotation.z=s*-.38;g.add(pa)}
+      const collar=new THREE.Mesh(new THREE.CylinderGeometry(.34,.22,.42,10,1,true),dbl(w5lam('#111018')));collar.position.y=3.28;g.add(collar);
+      const cape=new THREE.Mesh(new THREE.PlaneGeometry(2.3,3.1),dbl(new THREE.MeshLambertMaterial({color:C3('#111018'),emissive:C3('#07040c')})));cape.position.set(0,1.62,-.52);cape.rotation.x=.1;g.add(cape);
+      const lin=new THREE.Mesh(new THREE.PlaneGeometry(2.05,2.9),dbl(new THREE.MeshLambertMaterial({color:C3('#3a1530')})));lin.position.set(0,1.62,-.49);lin.rotation.x=.1;g.add(lin);
+      const head=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),w5lam('#2a2030'));head.position.y=3.55;g.add(head);
+      b.mask=[];for(const s of[-1,1]){const m=new THREE.Mesh(new THREE.CircleGeometry(.3,16,s<0?Math.PI/2:-Math.PI/2,Math.PI),dbl(new THREE.MeshLambertMaterial({color:C3('#f1edf4'),emissive:C3('#3a3038')})));
+        m.position.set(0,3.57,.29);g.add(m);b.mask.push(m)}
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,4,20),w5lam('#c99778','#3a2418'));rim.position.set(0,3.57,.29);g.add(rim);
+      const slit=new THREE.Mesh(W5.gBox,w5glow('#0b0d10'));slit.scale.set(.16,.03,.02);slit.position.set(-.1,3.62,.31);g.add(slit);
+      const crack=new THREE.Mesh(W5.gBox,w5glow(A.g));crack.scale.set(.03,.34,.02);crack.position.set(.1,3.56,.315);crack.rotation.z=.4;crack.visible=false;g.add(crack);b.crack=crack;
+      b.halo=new THREE.Group();b.halo.position.set(0,3.1,-.78);g.add(b.halo);b.arcs=[];
+      for(let k=0;k<3;k++){const a=new THREE.Group(),arc=new THREE.Mesh(new THREE.TorusGeometry(1.5,.07,6,20,TAU/3-.28),w5lam('#b9b8c9','#202028'));a.add(arc);
+        for(let j=0;j<4;j++){const t=(j+.5)/4*(TAU/3-.28),bd=new THREE.Mesh(W5.orbGeo,w5glow(A.g));bd.scale.setScalar(.6);bd.position.set(Math.cos(t)*1.5,Math.sin(t)*1.5,.05);a.add(bd)}
+        a.rotation.z=k*TAU/3;b.halo.add(a);b.arcs.push(a)}
+      b.palm=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),w5glow(A.g));b.palm.position.set(.85,2.2,.4);g.add(b.palm);
+      const stick=new THREE.Group(),rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,1.25,6),w5lam('#1a1820','#0a0a10'));rod.position.y=.62;stick.add(rod);
+      const tip=new THREE.Mesh(new THREE.TorusGeometry(.09,.025,4,12),w5glow(A.g));tip.position.y=1.28;stick.add(tip);stick.position.set(-.8,1.75,.3);stick.rotation.z=.35;g.add(stick);b.stick=stick;
+      b.amber=new THREE.Mesh(new THREE.TorusGeometry(.62,.05,6,28),w5glow(A.a));b.amber.rotation.x=Math.PI/2;b.amber.position.y=4.15;b.amber.visible=false;g.add(b.amber);
+      b.hex=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.45,3.6,6,1,true),new THREE.MeshBasicMaterial({color:C3(A.g),transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));b.hex.position.y=1.9;b.hex.visible=false;g.add(b.hex);
+      const e=w5bossEnt(b,g,x,z,y0+.3,.95,3.8,1800);e.hy=y0+.3;b.gen=0;b.stag=0;b.combo=0;b.parryT=0;
+      // two cover speakers on each side of the stage; the outer pair breaks when the mask cracks
+      b.spk=[];for(const [i,j,outer] of[[12,80,1],[28,80,1],[15,76,0],[25,76,0]]){const c=w5C(i,j);if(!c)continue;const h=c.h+1.35;c.blk=h;c.spk=1;
+        const m=w5bx(W5.sc,i+.5,c.h,-j-.5,.96,1.35,.96,w5lam('#1a1820','#0a0a0e'));const cone=new THREE.Mesh(new THREE.CircleGeometry(.3,12),w5lam('#2a2830'));cone.position.set(i+.5,c.h+.8,-j-.5+.49);W5.sc.add(cone);b.spk.push({c,i,j,m,cone,outer})}
+      W5.flowT=0;b.seq=[['palm','dark','palm','summon','rain','palm','dark'],['beam','palm','dark','summon','sweep','fissure','palm'],['sweep','dark','cage','summon','beam','rain','fissure','palm']]},
+    tick(b,dt,p){const e=b.ents[0];if(e.dead)return;const A=W5AM;
+      if(b.stag>0){b.stag-=dt;e.m.rotation.x=Math.min(.35,b.stag*.4)}else e.m.rotation.x=0;
+      e.y=e.hy+(b.lift||0)+Math.sin(b.t*1.1)*.12;e.m.position.set(e.x,e.y,e.z);if(!b.chan&&!(b.stag>0))e.m.rotation.y=Math.atan2(p.x-e.x,p.z-e.z);
+      if(b.lift>0&&!b.hover)b.lift=Math.max(0,b.lift-dt*2);
+      b.halo.rotation.z+=dt*(b.ph===0?.5:b.ph===1?1.4:.15);b.arcs.forEach((a,k)=>{if(b.ph===1){a.position.set(Math.cos(k*2.1)*.25,Math.sin(k*2.1)*.25,0);a.rotation.x=.2*Math.sin(b.t+k)}
+        if(b.ph===2){a.position.y=Math.max(-3,a.position.y-dt*.35*(k+1));a.rotation.x+=dt*.3}});
+      b.palm.scale.setScalar(1+(b.glow||0)*1.6);if(b.glow>0)b.glow=Math.max(0,b.glow-dt*1.5);
+      b.amber.visible=!!b.win;if(b.win){b.amber.scale.setScalar(1+.12*Math.sin(G.time*14));b.amber.rotation.z+=dt*3;b.win.t-=dt;if(b.win.t<=0)b.win=null}
+      b.hex.visible=!!b.shield;if(b.shield)b.hex.rotation.y+=dt*2;
+      if(b.chan){b.chan.t-=dt;if(b.chan.t<=0){const cap=[2,3,4][b.ph],alive=W5.en.filter(q=>!q.dead&&q.k==='ghoul').length,n=Math.min([2,2,3][b.ph],cap-alive);
+          const fa=Math.atan2(p.z-e.z,p.x-e.x);for(let k=0;k<n;k++){const a=fa+(k-(n-1)/2)*.9+(Math.random()-.5)*.3,r=8.5+Math.random()*2;const q=w5spawn('ghoul',e.x+Math.cos(a)*r,e.z+Math.sin(a)*r);w5spark(q.x,q.y+.4,q.z,A.k,8,3);w5spark(q.x,q.y+.4,q.z,A.g,6,3)}
+          S.p('summon');b.chan=null}}
+      if(e.hp<e.mhp*.15&&!b.low){b.low=1;w5bark(b,e,['「……还是不行吗。」','「好安静啊……」'],1)}
+      if(b.busy<=0&&!b.chan&&G.time>(b.sayT||0)){b.sayT=G.time+11+Math.random()*5;const L=w5T().boss.phase||[];if(L.length)w5bark(b,e,[L[(Math.random()*L.length)|0]])}
+      const f=e.hp/e.mhp;if(b.ph===0&&f<.65)w5lordShift(b,e,1);else if(b.ph===1&&f<.32)w5lordShift(b,e,2)},
+    onHit(b,e,dmg,fin,mel){if(b.win){b.win.acc+=dmg;if(fin)b.win.n++;if(b.win.n>=2||b.win.acc>=60){const w=b.win;b.win=null;w.brk()}}
+      if(!mel)return;b.combo=G.time-(b.lastMel||-9)<1.1?b.combo+1:1;b.lastMel=G.time;
+      if(b.ph<2&&b.combo>=4&&!b.win&&!b.chan&&!b.shield&&G.time>b.parryT&&!(b.stag>0)){b.parryT=G.time+10;b.combo=0;w5lordParry(b,e)}},
+    onBlock(b,e){if(b.shield)b.shield.hit=1},
+    act:{palm(b,e,p){const G0=b.gen,ok=()=>w5bok(b,e)&&b.gen===G0,n=[2,3,4][b.ph],A=W5AM;w5bark(b,e,['「看镜头啊。」','「别眨眼。」']);
+        for(let k=0;k<n;k++)later5(k*.35,()=>{if(!ok())return;const w=b.palm.getWorldPosition(new THREE.Vector3()),a=Math.atan2(-(W5.P.x-w.x),-(W5.P.z-w.z)),l=Math.hypot(W5.P.x-w.x,W5.P.z-w.z);
+          b.glow=1;S.p('warn');w5tg({k:'l',x:w.x,z:w.z,y:w5ground(W5.P.x,W5.P.z)+.06,a,len:Math.min(26,l+4),w:.3,t:.55,col:A.g});
+          later5(.55,()=>{if(!ok())return;const q=b.palm.getWorldPosition(new THREE.Vector3());S.p('eshot');w5shoot(q.x,q.y,q.z,-Math.sin(a)*14,0,-Math.cos(a)*14,{lev:W5.P.y+1.1,col:A.g,dmg:14,r:.35,life:3,sh:1});w5spark(q.x,q.y,q.z,A.k,5,3)})});
+        return n*.35+1.6},
+      beam(b,e,p){const G0=b.gen,ok=()=>w5bok(b,e)&&b.gen===G0,A=W5AM,aim=()=>Math.atan2(-(W5.P.x-e.x),-(W5.P.z-e.z)),len=30;w5bark(b,e,['「聚焦，开拍。」','「别躲光啊。」']);
+        b.glow=1;S.p('warn');const o=w5tg({k:'l',x:e.x,z:e.z,y:w5ground(p.x,p.z)+.06,a:aim(),len,w:2.4,t:1.15,col:A.g,track:o=>{b.glow=1;if(o.t>.3)o.a=aim()},
+          fx:o=>{if(o.cut||!ok())return;w5beam({x:e.x,y:Math.max(e.y+.4,W5.P.y+1),z:e.z,a:o.a,len,w:2.4,t:.7,dmg:18,col:A.g});w5shake(3);S.p('slam');w5lordBreak(b,e,o.a,len,2.4)}});
+        w5brkWin(b,.45,()=>{o.cut=1;o.t=0;o.fx=null;w5lordStagger(b,e,1.2)});return 2.6},
+      sweep(b,e,p){const G0=b.gen,ok=()=>w5bok(b,e)&&b.gen===G0,A=W5AM,a0=Math.atan2(-(p.x-e.x),-(p.z-e.z)),d=Math.random()<.5?-1:1,h=1.22,R=14;w5bark(b,e,['「全都看过来。」']);
+        b.glow=1;S.p('warn');w5tg({k:'f',x:e.x,z:e.z,y:w5ground(p.x,p.z)+.06,a:a0,h,r:R,r0:3.5,t:.95,col:A.g});
+        const go=(s,dl)=>later5(dl,()=>{if(!ok())return;w5beam({x:e.x,y:Math.max(e.y+.4,W5.P.y+1),z:e.z,a:a0-s*h,len:R,r0:3.5,w:1.2,t:1.3,dmg:20,sw:s*2*h/1.3,col:A.g})});
+        go(d,.95);if(b.ph>=2){later5(2.25,()=>{if(ok())w5tg({k:'f',x:e.x,z:e.z,y:w5ground(W5.P.x,W5.P.z)+.06,a:a0,h,r:R,r0:3.5,t:.45,col:A.g})});go(-d,2.7)}
+        later5(b.ph>=2?4:2.25,()=>{if(ok())b.busy=Math.max(b.busy,1.1)});return b.ph>=2?5.2:3.5},
+      dark(b,e,p){const A=W5AM,n=[2,3,4][b.ph],pts=[[p.x,p.z,b.ph===2?3.6:b.ph?2.8:2.6]],a0=Math.random()*TAU;w5bark(b,e,['「这一帧废了。」','「掉粉了呢。」']);
+        for(let k=1;k<n;k++){const a=a0+k/(n-1)*TAU*.75,r=7.5+Math.random()*2;pts.push([p.x+Math.cos(a)*r,p.z+Math.sin(a)*r,b.ph?2.8:2.6])}
+        S.p('warn');w5spark(e.x,e.y+1.2,e.z,A.k,12,3);
+        for(const [x,z,r] of pts)w5tg({k:'c',x,z,r,t:.9,dmg:22,col:A.g,fx:o=>{w5spark(o.x,o.y+.3,o.z,A.k,10,4);w5spark(o.x,o.y+.3,o.z,A.g,7,4);w5shake(1.4);S.p('slam')}});return 1.9},
+      fissure(b,e,p){const G0=b.gen,ok=()=>w5bok(b,e)&&b.gen===G0,A=W5AM,n=b.ph>=2?5:3,a0=Math.atan2(-(p.x-e.x),-(p.z-e.z)),gy=w5ground(p.x,p.z)+.06;
+        b.lift=.9;b.hover=1;S.p('warn');const as=[];for(let k=0;k<n;k++)as.push(a0+(k-(n-1)/2)*(TAU/n>1.1?.62:TAU/n));
+        for(const a of as)w5tg({k:'l',x:e.x,z:e.z,y:gy,a,len:20,w:1.6,t:.85,col:A.g});
+        later5(.85,()=>{b.hover=0;if(!ok())return;w5shake(4);S.p('slam');for(const a of as){const fx=-Math.sin(a),fz=-Math.cos(a);
+          for(let s=1.5;s<=20;s+=1.25)later5(s/11,()=>{if(!ok())return;const x=e.x+fx*s,z=e.z+fz*s,c=w5at(x,z);if(!c||w5shut(c))return;const y=w5sf(c,x,z);w5spark(x,y+.3,z,A.k,2,3);w5spark(x,y+.3,z,A.g,2,3);
+            const P=W5.P;if(Math.hypot(P.x-x,P.z-z)<1.05&&Math.abs(P.y-y)<1.4)w5hurt(20,{})})}
+          b.busy=Math.max(b.busy,.8)});return 2.6},
+      cage(b,e,p){const G0=b.gen,ok=()=>w5bok(b,e)&&b.gen===G0,A=W5AM,pa=Math.atan2(p.z-e.z,p.x-e.x),gaps=[pa+Math.PI/2,pa-Math.PI/2],gy=w5ground(p.x,p.z)+.05;
+        w5bark(b,e,['「拍子乱了。」']);b.glow=1;S.p('warn');for(const g of gaps)w5tg({k:'l',x:e.x,z:e.z,y:gy,a:Math.atan2(-Math.cos(g),-Math.sin(g)),len:15,w:1.2,t:1.1,col:A.a});
+        later5(1.1,()=>{if(!ok())return;S.p('slam');w5shake(3);w5tg({k:'r',x:e.x,z:e.z,y:gy,r:1,sp:6,max:16,dmg:50,col:A.g,gaps,gw:.3})});return 4},
+      rain(b,e,p){const G0=b.gen,ok=()=>w5bok(b,e)&&b.gen===G0,A=W5AM,n=b.ph>=2?7:5;w5bark(b,e,['「掌声呢？给我。」']);S.p('warn');b.hover=1;b.lift=.6;
+        for(let k=0;k<n;k++){const a=Math.random()*TAU,r=k?2+Math.random()*5:0;later5(.15*k,()=>{if(ok())w5tg({k:'c',x:W5.P.x+Math.cos(a)*r,z:W5.P.z+Math.sin(a)*r,r:1.8,t:1+.3*k-.15*k,dmg:13,col:A.g,
+          fx:o=>{w5spark(o.x,o.y+2.5,o.z,A.g,4,2);w5spark(o.x,o.y+.3,o.z,A.k,8,4);S.p('slam')}})})}
+        later5(1.6,()=>{b.hover=0});return 1.2+n*.3+.8},
+      summon(b,e,p){const A=W5AM,cap=[2,3,4][b.ph];if(W5.en.filter(q=>!q.dead&&q.k==='ghoul').length>=cap)return .4;
+        w5bark(b,e,['「掌声呢？给我。」','「还不够满。」']);const sig=w5tg({k:'c',x:e.x,z:e.z,y:w5ground(e.x,e.z)+.06,r:2.4,t:1.4,col:A.g});b.chan={t:1.4,sig};S.p('summon');toast('它在召唤——两下重击打断它！');
+        w5brkWin(b,1.4,()=>{sig.t=0;b.chan=null;w5lordStagger(b,e,1.8);toast('打断了召唤');w5bark(b,e,['「……别打乱拍子！」','「啧，吵死了。」'],1)});return 2}}}
 };
-function w5lordWave(b,e){const g=w5ground(e.x,e.z);w5tg({k:'r',x:e.x,z:e.z,y:g+.05,r:1,sp:9,max:16,dmg:8,col:'#5dff9a'});w5summon('ghoul',e.x,e.z,2,3.5)}
+/* her colours, and the helpers the final boss uses */
+const W5AM={g:'#2AF598',k:'#0B0D10',v:'#6F2DA8',a:'#FFD166'};
+function w5brkWin(b,t,brk){b.win={t,acc:0,n:0,brk}}
+function w5bark(b,e,L,force){if(!L||!L.length||(!force&&G.time<(b.bkT||0)))return;b.bkT=G.time+3.5;W5.nums=W5.nums.filter(n=>!n.life);W5.nums.push({x:e.x,y:e.y+4.3,z:e.z,v:L[(Math.random()*L.length)|0],col:W5AM.g,t:0,life:2.2})}
+function w5lordStagger(b,e,t){b.stag=t;b.busy=Math.max(b.busy,t);b.gen++;S.p('deflect');w5spark(e.x,e.y+2,e.z,W5AM.a,14,4);w5shake(3)}
+function w5lordBreak(b,e,a,len,w){const fx=-Math.sin(a),fz=-Math.cos(a);for(const s of b.spk){if(s.gone)continue;const dx=s.i+.5-e.x,dz=-s.j-.5-e.z,al=dx*fx+dz*fz,sd=dx*-fz+dz*fx;if(al>0&&al<len&&Math.abs(sd)<w/2+.6)w5spkGone(s)}}
+function w5spkGone(s){s.gone=1;s.c.blk=undefined;W5.sc.remove(s.m);W5.sc.remove(s.cone);w5spark(s.i+.5,s.c.h+.8,-s.j-.5,'#0b0d10',12,4);W5.flowT=0}
+function w5lordParry(b,e){b.shield={hit:0};e.inv=.8;b.busy=Math.max(b.busy,1.7);w5bark(b,e,['「就这点力度？」','「拍子乱了。」'],1);S.p('deflect');w5spark(e.x+.6,e.y+2.6,e.z,W5AM.g,8,3);
+  w5tg({k:'c',x:e.x,z:e.z,r:3.2,t:.8,col:W5AM.g});
+  later5(.8,()=>{const hit=b.shield&&b.shield.hit;b.shield=null;if(!w5bok(b,e)||!hit)return;w5tg({k:'c',x:e.x,z:e.z,r:3.2,t:.4,dmg:12,col:W5AM.g,fx:o=>{w5shake(3);S.p('slam');const P=W5.P,dx=P.x-o.x,dz=P.z-o.z,l=Math.hypot(dx,dz)||1;
+    if(l<3.6&&!P.dead){P.dvx=dx/l*11;P.dvz=dz/l*11;P.dashT=.25}}})})}
+function w5lordShift(b,e,ph){const A=W5AM,L=W5.L;b.ph=ph;b.gen++;b.win=null;b.chan=null;b.shield=null;b.stag=0;b.hover=0;b.lift=0;const T=ph===1?3.2:4;e.inv=T;b.busy=T;b.cd=.6;b.n=0;
+  for(const o of W5.eb){W5.sc.remove(o.m);if(o.shM)W5.sc.remove(o.shM)}W5.eb.length=0;for(const o of W5.tg)W5.sc.remove(o.m);W5.tg.length=0;for(const o of W5.beams)W5.sc.remove(o.m);W5.beams.length=0;
+  for(const q of W5.en)if(!q.dead&&q.k==='ghoul'){q.dead=1;W5.sc.remove(q.m);w5spark(q.x,q.y+.5,q.z,A.k,8,3);w5spark(q.x,q.y+.5,q.z,A.g,5,3)}
+  S.p('boss');w5shake(5);w5spark(e.x,e.y+3.5,e.z,A.g,18,5);
+  if(ph===1){w5say([{who:'爱之假面',text:'画面有点卡呢——没关系，笑着撑下去就行。'}]);b.crack.visible=true;for(const s of b.spk)if(s.outer)w5spkGone(s);
+    for(const bm of L.beams){bm.col='#a060a8';bm.c3=null;bm.I*=.8}}
+  else{w5say([{who:'爱之假面',text:'就算没人看、就算只剩这盏灯……我也绝不退场。'}]);const m=b.mask[1];m.visible=false;b.crack.visible=false;
+    const f=m.clone();f.position.copy(m.getWorldPosition(new THREE.Vector3()));f.rotation.y=e.m.rotation.y;W5.sc.add(f);W5.fx3.push({m:f,t:0,T:1.4,sink:1,y0:f.position.y});
+    b.arcs.forEach(a=>a.children.forEach((c,k)=>{if(k)c.visible=false}));
+    L.beams.forEach((bm,k)=>{if(k!==2)bm.I=0;else{bm.col='#e8f0ff';bm.c3=null}});for(const l of L.lamps)l.I*=.45;
+    try{setTrack('calm')}catch(err){}}}
 function w5bossStart(){const L=W5.L,bd=L.boss,T=w5T().boss,def=W5BS[bd.k];const b={k:bd.k,def,ents:[],ph:0,t:0,cd:2.4,busy:0,n:0,dyn:null};W5.B=b;def.mk(b,bd.x,bd.z);
   W5.shut.B=true;w5gates();w5say(T.enter||[]);S.p('boss');try{setTrack(bd.k==='lord'&&TRACKS.w2final?'w2final':'boss')}catch(e){}
   $('bossBar').hidden=false;$('bossName').innerHTML=`${T.name||''}<small>${T.sub||''}</small>`;hudCache.w5b=null}
@@ -8723,7 +8813,7 @@ function w5bossStep(dt){const b=W5.B;if(!b||b.dead)return;const p=W5.P;b.t+=dt;f
   if(b.busy>0){b.busy-=dt;return}if(b.chan)return;b.cd-=dt;if(b.cd>0)return;
   const seq=b.seq[Math.min(b.ph,b.seq.length-1)],a=seq[b.n++%seq.length],e=w5live(b)[0];b.cd=b.def.act[a](b,e,p)||1.5}
 function w5bossDown(b){S.p('bossdie');w5shake(6);$('bossBar').hidden=true;for(const e of W5.en)if(!e.dead&&!e.boss){e.dead=1;W5.sc.remove(e.m);w5spark(e.x,e.y+.5,e.z,'#9b1b30',6,3)}
-  for(const o of W5.tg){W5.sc.remove(o.m)}W5.tg.length=0;for(const o of W5.beams)W5.sc.remove(o.m);W5.beams.length=0;for(const o of W5.eb)W5.sc.remove(o.m);W5.eb.length=0;
+  for(const o of W5.tg){W5.sc.remove(o.m)}W5.tg.length=0;for(const o of W5.beams)W5.sc.remove(o.m);W5.beams.length=0;for(const o of W5.eb){W5.sc.remove(o.m);if(o.shM)W5.sc.remove(o.shM)}W5.eb.length=0;
   for(const e of b.ents){W5.fx3.push({m:e.m,t:0,T:1.6,sink:1,y0:e.m.position.y});w5spark(e.x,e.y+1.5,e.z,'#ffe07a',14,5)}if(b.spots)for(const s of b.spots)W5.sc.remove(s.m);b.dyn=null;
   try{setTrack('calm')}catch(e){}const D=w5T().boss.defeat||[];w5say(D);W5.done=2;
   later5(1.5+D.reduce((s,l)=>s+Math.max(2.2,w5ln(l).text.length*.13),0),()=>w5card(W5.ch>=5?'end':'outro'))}
@@ -8761,7 +8851,7 @@ function w5step(dt){const p=W5.P;
   for(const k of['inv','dashCd','meleeCd','rangedCd','mcT','hurtF'])if(p[k]>0)p[k]-=dt;
   if(p.act){p.act.t+=dt;if(p.act.t>=p.act.d&&p.act.n!=='death')p.act=null}
   const mv=W5.mv,ml=Math.hypot(mv[0],mv[1]);p.moving=!p.dead&&!p.dashT&&ml>.12;
-  if(p.dashT>0){p.dashT=Math.max(0,p.dashT-dt);w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
+  if(p.dashT>0){p.dashT=Math.max(0,p.dashT-dt);w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){if(p.slowT>0)p.slowT-=dt;const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml)*(p.slowT>0?.6:1);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
   w5floor(p,dt);p.animT+=dt;if(!w5at(p.x,p.z)){const c=W5.ckRec;p.x=c.x;p.z=c.z;p.y=w5ground(c.x,c.z)}
   if((p.shT+=dt)>3&&p.sh<p.shMax)p.sh=Math.min(p.shMax,p.sh+12*dt);
   if(!W5.done)w5triggers();
@@ -8784,15 +8874,15 @@ function w5step(dt){const p=W5.P;
     b.m.position.set(b.x,b.y,b.z);b.m.lookAt(b.x+b.vx,b.y+b.vy,b.z+b.vz);b.m.rotateX(b.life*20)}
   for(const b of W5.eb){if(b.home){const ty=p.y+1,dx=p.x-b.x,dy=ty-b.y,dz=p.z-b.z,l=Math.hypot(dx,dy,dz)||1,v=Math.hypot(b.vx,b.vy,b.vz)||1,k=Math.min(1,b.home*dt);
       b.vx+=(dx/l*b.spd-b.vx)*k;b.vy+=(dy/l*b.spd-b.vy)*k;b.vz+=(dz/l*b.spd-b.vz)*k}
-    b.x+=b.vx*dt;b.z+=b.vz*dt;if(b.lev!=null)b.y+=(b.lev-b.y)*Math.min(1,dt*3);else b.y+=b.vy*dt;b.life-=dt;b.m.position.set(b.x,b.y,b.z);if(hitWall(b)){b.life=0;continue}
+    b.x+=b.vx*dt;b.z+=b.vz*dt;if(b.lev!=null)b.y+=(b.lev-b.y)*Math.min(1,dt*3);else b.y+=b.vy*dt;b.life-=dt;b.m.position.set(b.x,b.y,b.z);if(b.shM){const c=w5at(b.x,b.z);b.shM.position.set(b.x,(c?w5sf(c,b.x,b.z):b.y-1)+.04,b.z)}if(hitWall(b)){b.life=0;continue}
     if(!p.dead&&(b.x-p.x)**2+(b.z-p.z)**2<(.3+b.r)**2&&b.y>p.y-b.r&&b.y<p.y+1.7+b.r){b.life=0;w5hurt(b.dmg,b)}}
-  for(const L of[W5.pb,W5.eb])for(let i=L.length-1;i>=0;i--)if(L[i].life<=0){W5.sc.remove(L[i].m);L.splice(i,1)}
+  for(const L of[W5.pb,W5.eb])for(let i=L.length-1;i>=0;i--)if(L[i].life<=0){W5.sc.remove(L[i].m);if(L[i].shM)W5.sc.remove(L[i].shM);L.splice(i,1)}
   w5tgStep(dt);w5beamStep(dt);
   for(let i=W5.parts.length-1;i>=0;i--){const q=W5.parts[i];q.life-=dt;q.vy-=9*dt;q.s.position.x+=q.vx*dt;q.s.position.y+=q.vy*dt;q.s.position.z+=q.vz*dt;if(q.life<=0){W5.sc.remove(q.s);W5.parts.splice(i,1)}}
   for(let i=W5.fx3.length-1;i>=0;i--){const f=W5.fx3[i];f.t+=dt;const k=Math.min(1,f.t/f.T);
     if(f.sink){f.m.position.y=f.y0-k*2.5;f.m.rotation.z=k*.6}else if(f.col)f.m.scale.set(k*.9+.01,3.2,k*.9+.01);else f.m.scale.setScalar(f.s*k+.01);
     if(!f.sink&&f.m.material)f.m.material.opacity=.85*(1-k*k);if(k>=1){W5.sc.remove(f.m);if(!f.sink&&f.m.material)f.m.material.dispose();W5.fx3.splice(i,1)}}
-  for(const n of W5.nums)n.t+=dt;W5.nums=W5.nums.filter(n=>n.t<.8);
+  for(const n of W5.nums)n.t+=dt;W5.nums=W5.nums.filter(n=>n.t<(n.life||.8));
   if(W5.sub.length&&(W5.subT+=dt)>W5.sub[0].t){W5.sub.shift();W5.subT=0}
   G.time+=dt}
 /* over-the-shoulder camera: behind and right of her, pulled in before it would enter a wall, a block or the ceiling */
@@ -8851,7 +8941,7 @@ function w5render(dt){const p=W5.P,cam=W5.cam,q=w5q(),L=W5.L;
   const sx=cv.width,sy=cv.height,u=sx/W,v3=new THREE.Vector3(),pr=(x,y,z)=>{v3.set(x,y,z).project(cam);return v3.z<1&&v3.z>-1?[(v3.x+1)/2*sx,(1-v3.y)/2*sy]:null};
   for(const e of W5.en){if(e.dead||e.boss||e.hp>=e.mhp||e.sp>0)continue;const q2=pr(e.x,e.y+e.d.h+.15,e.z);if(!q2)continue;const w=14*u;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(q2[0]-w/2-u,q2[1]-u,w+2*u,3*u);ctx.fillStyle='#e0283c';ctx.fillRect(q2[0]-w/2,q2[1],w*e.hp/e.mhp,u)}
   ctx.textAlign='center';ctx.font=`${Math.round(6*u)}px Cinzel,"Noto Serif SC",serif`;
-  for(const nn of W5.nums){const q2=pr(nn.x,nn.y+nn.t*.8,nn.z);if(!q2)continue;ctx.globalAlpha=Math.max(0,1-nn.t/.8);ctx.fillStyle='#000';ctx.fillText(nn.v,q2[0]+u*.5,q2[1]+u*.5);ctx.fillStyle=nn.col;ctx.fillText(nn.v,q2[0],q2[1])}ctx.globalAlpha=1;
+  for(const nn of W5.nums){const q2=pr(nn.x,nn.y+(nn.life?0:nn.t*.8),nn.z);if(!q2)continue;ctx.globalAlpha=Math.max(0,Math.min(1,(nn.life||.8)/.8*(1-nn.t/(nn.life||.8))));ctx.fillStyle='#000';ctx.fillText(nn.v,q2[0]+u*.5,q2[1]+u*.5);ctx.fillStyle=nn.col;ctx.fillText(nn.v,q2[0],q2[1])}ctx.globalAlpha=1;
   if(!W5.B&&!W5.left&&L.route.length){const [x,z]=L.route[W5.rt],q2=pr(x,w5ground(x,z)+1.3,z);if(q2&&q2[0]>0&&q2[0]<sx&&q2[1]>0&&q2[1]<sy){const k=Math.max(2,Math.round(u*1.5)),bob=Math.sin(G.time*3)*u;
       ctx.globalAlpha=.75;ctx.fillStyle='#e8c070';ctx.beginPath();ctx.moveTo(q2[0],q2[1]-2*k+bob);ctx.lineTo(q2[0]+k,q2[1]+bob);ctx.lineTo(q2[0],q2[1]+2*k+bob);ctx.lineTo(q2[0]-k,q2[1]+bob);ctx.fill();ctx.globalAlpha=1}}
   const cx=Math.round(sx/2),cy=Math.round(sy/2),k=Math.max(1,Math.round(u*.6));ctx.fillStyle='rgba(244,236,224,.9)';ctx.fillRect(cx-k,cy-k,2*k,2*k);ctx.fillRect(cx-7*k,cy-k/2,3*k,k);ctx.fillRect(cx+4*k,cy-k/2,3*k,k);ctx.fillRect(cx-k/2,cy-7*k,k,3*k);ctx.fillRect(cx-k/2,cy+4*k,k,3*k);
@@ -8862,7 +8952,7 @@ function w5render(dt){const p=W5.P,cam=W5.cam,q=w5q(),L=W5.L;
 function w5hud(force){const p=W5.P;if(!p||!W5.L)return;const fr=(p.hp/p.maxHp).toFixed(3);if(force||hudCache.w5h!==fr){hudCache.w5h=fr;$('hpFill').style.transform=`scaleX(${fr})`;$('hpTxt').textContent=`${Math.ceil(p.hp)}/${p.maxHp}`}
   const sr=(p.sh/p.shMax).toFixed(3);if(force||hudCache.w5s!==sr){hudCache.w5s=sr;$('shFill').style.transform=`scaleX(${sr})`;$('shTxt').textContent=`护盾 ${Math.ceil(p.sh)}`}
   const [i,j]=w5ij(p.x,p.z),c=w5C(i,j),T=w5T(),B=W5.B,sec=W5.L.secs[c?c.sec:0]||'';
-  const st=B&&!B.dead?`第${W5.ch}章 · ${sec}`:`喵梦的线 · 第${W5.ch}章 ${T.title} · ${sec}${W5.left?` · 剩 ${W5.left} 名`:''}`;   // short while the boss bar is up, so the two do not overlapif(force||hudCache.w5t!==st){hudCache.w5t=st;$('stage').textContent=st}
+  const st=B&&!B.dead?`第${W5.ch}章 · ${sec}`:`喵梦的线 · 第${W5.ch}章 ${T.title} · ${sec}${W5.left?` · 剩 ${W5.left} 名`:''}`;/* short while the boss bar is up, so the two do not overlap */if(force||hudCache.w5t!==st){hudCache.w5t=st;$('stage').textContent=st}
   if(B&&!B.dead){let h=0,m=0;for(const e of B.ents){h+=Math.max(0,e.hp);m+=e.mhp}const bf=(h/m).toFixed(3);if(hudCache.w5b!==bf){hudCache.w5b=bf;$('bossFill').style.transform=`scaleX(${bf})`}}
   const dc=p.dashCd>0?(p.dashCd/.7).toFixed(2):'0';if(hudCache.w5d!==dc){hudCache.w5d=dc;$('bDash').style.setProperty('--cd',dc);$('gsDash').style.setProperty('--cd',dc)}}
 function w5Frame(dt){if(!W5.sc)return;const t0=performance.now();const live=modal.hidden&&W5.done!==1&&!document.hidden;
@@ -8875,7 +8965,7 @@ function w5Frame(dt){if(!W5.sc)return;const t0=performance.now();const live=moda
 function w5start(){if(!W5_ON)return;if(!r3ok()){toast('这台设备不支持 3D 画面，喵梦的线暂时打不开');return}
   closeModal();auInit();W5.prevWorld=G.world;W5.on=true;G.world=5;G.charIdx=Math.max(0,CHARS.findIndex(c=>c.id==='amoris'));G.state='play';G.paused=false;G.time=0;
   show(null);$('game').classList.add('playing','w5');$('hud').hidden=false;$('pad').hidden=$('stickZone').hidden=!isTouch||!!GP.seen;$('gpBar').hidden=!GP.seen;$('bossBar').hidden=true;
-  $('hWho').textContent=cname('amoris');try{applyIcons()}catch(e){}hudCache={};releaseInputs();setTrack('calm');
+  $('hWho').textContent='Amoris'/* the line never shows her real name (decisions.md) */;try{applyIcons()}catch(e){}hudCache={};releaseInputs();setTrack('calm');
   const R=R3.r;W5.fxOK=!!(R.capabilities.isWebGL2||R.extensions.get('WEBGL_depth_texture'));w5load(1);W5.done=1;w5card('title')}
 /* go to chapter ch (fresh, with its title card) or back to a checkpoint record */
 function w5go(ch,ck){$('bossBar').hidden=true;W5.rainK=1;w5load(ch,ck);releaseInputs();hudCache={};w5hud(1);try{setTrack('calm')}catch(e){}if(ck){W5.done=0;return}W5.done=1;w5card('chap')}
@@ -8886,7 +8976,7 @@ function w5card(k){const T=w5T(),ch=W5.ch,P=a=>a.map(l=>`<p>${w5ln(l).text}</p>`
     btn=`<button class="cta" id="w5c1">第一章 · 开始</button>${[2,3,4,5].filter(n=>n<=got).map(n=>`<button id="w5c${n}">第${W5CN[n]}章</button>`).join('')}<button id="w5back">返回分岔页</button>`}
   else if(k==='chap'){h=`<h3>第${W5CN[ch]}章 · ${T.title}</h3><p class="sub">${T.subtitle}</p>${P(T.intro||[])}<p class="sub">${T.scene||''}</p>`;btn=`<button class="cta" id="w5go">开始</button>`}
   else if(k==='outro'){h=`<h3>${T.title}</h3><p class="sub">第${W5CN[ch]}章 · 终</p>${P(T.outro||[])}`;btn=`<button class="cta" id="w5go">第${W5CN[ch+1]}章</button><button id="w5back">返回分岔页</button>`;best.w5ch=Math.max(best.w5ch||1,ch+1);store.set('amj_best',best)}
-  else if(k==='end'){h=`<h3>${W5LINE.title}</h3><p class="sub">${W5LINE.sub}</p>${P((T.outro||[]).concat(W5END))}<p class="sub">这一次，就算关掉滤镜，鼓声也会传到台下。</p><p class="sub">击倒 ${W5.kills} 个对手</p>`;btn=`<button class="cta" id="w5go">返回分岔页</button>`;
+  else if(k==='end'){h=`<h3>${W5LINE.title}</h3><p class="sub">${W5LINE.sub}</p>${P((T.outro||[]).concat(W5END))}<p class="sub">击倒 ${W5.kills} 个对手</p>`;btn=`<button class="cta" id="w5go">返回分岔页</button>`;
     best.w5=(best.w5||0)+1;best.w5ch=5;store.set('amj_best',best)}
   else{h=`<h3>演出中断</h3><p class="sub">喵梦的线 · 第${W5CN[ch]}章</p><p class="sub">再试一次？</p>`;btn=`<button class="cta" id="w5go">从检查点重来</button><button id="w5re">重新开始本章</button><button id="w5back">返回分岔页</button>`}
   W5.done=1;openModal('w5'+k,h+`<div class="row">${btn}</div>`);

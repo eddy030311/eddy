@@ -158,7 +158,7 @@ with sync_playwright() as p:
     # turns, ROUNDS rounds of MEASURE seconds each, and the median is kept, so a busy machine skews both the same way.
     # Hardware GL by default; --soft uses SwiftShader (slow and noisy on a loaded machine).
     MEASURE = """secs=>new Promise((res,rej)=>{let start=0,last=0,n=0,work=[];frame=()=>{};const gl=R3.r.getContext();
-      function run(){try{const now=performance.now();if(!last)last=now;if(start&&now-start>=secs*1000){work.sort((a,b)=>a-b);return res({ms:+((now-start)/n).toFixed(1),work:+work[work.length>>1].toFixed(2),p90:+work[Math.floor(work.length*.9)].toFixed(2),n})}
+      function run(){try{const now=performance.now();if(!last)last=now;if(start&&now-start>=secs*1000&&work.length){work.sort((a,b)=>a-b);return res({ms:+((now-start)/n).toFixed(1),work:+work[work.length>>1].toFixed(2),p90:+work[Math.floor(work.length*.9)].toFixed(2),n})}
         const dt=Math.min(.05,(now-last)/1000),t=performance.now();W5.P.hp=W5.P.maxHp;W5.yaw+=dt*.25;w5Frame(dt);gl.finish();if(start)work.push(performance.now()-t);
         if(start)n++;last=now;if(!start)start=performance.now();requestAnimationFrame(run)}catch(e){rej(String(e))}}requestAnimationFrame(run)})"""
     ft = {}
