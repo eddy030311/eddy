@@ -9,6 +9,8 @@
 **用途**：回到营地、读后台来信时播放。玩家会反复听到，所以要安静、温暖、耐听，不能有抢耳的旋律高潮。
 **规格**：约 70 BPM · D 大调（中段可短暂转关系小调 B 小调）· 4/4 · 1 分 30 秒–2 分钟 · 可无缝循环。
 
+> 2.4 实际做法：三段都改由游戏自带合成器写成（`docs/2.4/music24.js`），不需要下载音频文件。以下提示词保留，日后若要换成录制版本可直接使用。
+
 ```
 Instrumental only, no vocals, no lyrics, no spoken words. Seamless loop: the last bar leads straight back into the first, same tempo and key, no fade-out, no ending cadence.
 Warm gothic chamber music for a quiet backstage camp at night, the place a touring band rests between shows. Felt piano playing a gentle, simple melody in D major, a solo cello answering softly, a distant music box doubling a few notes, light harp arpeggios, a very soft string pad underneath, faint crackle of a campfire as texture. Calm, tender, a little bittersweet, never sad and never scary; it should feel like coming home after a hard night. A short middle section drifts to B minor and returns. 70 BPM, 4/4, sparse arrangement with room to breathe, light room reverb, no drums, no build-up, no big climax, so it can be heard many times without tiring.

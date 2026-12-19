@@ -24,8 +24,7 @@ def key(img):
     m = g - np.maximum(r, b)                     # ~255 on the background, low on the art
     al = np.clip((150 - m) / 100, 0, 1)
     rgb = a.copy()
-    spill = np.clip(g - np.maximum(r, b), 0, None) * (1 - al)
-    rgb[..., 1] -= spill                         # pull the green out of half-keyed edges
+    rgb[..., 1] = np.minimum(g, np.maximum(r, b))   # despill: green never above red/blue (removes green fringes and reflections)
     out = np.dstack([np.clip(rgb, 0, 255), al * 255]).astype(np.uint8)
     return Image.fromarray(out, 'RGBA')
 
