@@ -4,7 +4,7 @@
 #   tools/release/release.sh --same                                -> republishes the version already in version.json
 # Afterwards rebuild dist/ (android/build.sh, tools/desktop/build.sh) so fresh downloads carry the same version.
 set -euo pipefail
-GAME="$(cd "$(dirname "$0")/../.." && pwd)"; REPO="$(git -C "$GAME" rev-parse --show-toplevel)"; SUB="${GAME#$REPO/}"
+GAME="$(cd "$(dirname "$0")/../.." && pwd)"; REPO="$(git -C "$GAME" rev-parse --show-toplevel)"; SUB="$(git -C "$GAME" rev-parse --show-prefix)"; SUB="${SUB%/}"  # show-prefix: also right on Windows, where pwd and git spell the path differently
 if [ "${1:-}" != "--same" ]; then
   [ $# -ge 2 ] || { echo "usage: release.sh <version name> <note> [note...] | --same"; exit 1; }
   python3 - "$GAME/update/version.json" "$@" <<'P'
@@ -18,6 +18,7 @@ TMP="$(mktemp -d)"; trap 'git -C "$REPO" worktree remove --force "$TMP/wt" 2>/de
 python3 "$GAME/android/prepare.py" "$TMP/b" >/dev/null
 if git -C "$REPO" fetch -q origin release 2>/dev/null; then git -C "$REPO" worktree add -q "$TMP/wt" FETCH_HEAD; git -C "$TMP/wt" checkout -q -B release
 else git -C "$REPO" worktree add -q --detach "$TMP/wt"; git -C "$TMP/wt" checkout -q --orphan release; git -C "$TMP/wt" rm -rq --cached . ; find "$TMP/wt" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +; fi
+for d in "$TMP/wt"/*; do n="$(basename "$d")"; [ "$n" = README.md ] || [ "$n" = "${SUB%%/*}" ] || rm -rf "$d"; done  # the branch holds only README.md and the game folder
 U="$TMP/wt/$SUB/update"; rm -rf "$U"; mkdir -p "$U"
 cp -r "$TMP/b/assets/www" "$U/www"; mv "$U/www/manifest.json" "$U/manifest.json"
 cat > "$TMP/wt/README.md" <<'R'
