@@ -9,3 +9,6 @@ ave_mujica_roguelike/tools/anim24/*.png
 ave_mujica_roguelike/tools/anim24/ref/
 ave_mujica_roguelike/tools/art24/sprites_src/
 ave_mujica_roguelike/tools/art24/*_preview.png
+__pycache__/
+ave_mujica_roguelike/assets/cut24/
+ave_mujica_roguelike/assets/pt24/
