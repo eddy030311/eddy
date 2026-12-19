@@ -1,0 +1,92 @@
+[
+ {
+  "old": "她会更常向你呼应，与她的二重奏必定完美',ic:'✦'",
+  "new": "更常呼应，二重奏必完美',ic:'✦'",
+  "where": "BONDS.doloris:2104:companion"
+ },
+ {
+  "old": "她会更常向你呼应，与她的二重奏必定完美',ic:'⚔'",
+  "new": "更常呼应，二重奏必完美',ic:'⚔'",
+  "where": "BONDS.mortis:2104:companion"
+ },
+ {
+  "old": "她会更常向你呼应，与她的二重奏必定完美',ic:'◈'",
+  "new": "更常呼应，二重奏必完美',ic:'◈'",
+  "where": "BONDS.timoris:2105:companion"
+ },
+ {
+  "old": "她会更常向你呼应，与她的二重奏必定完美',ic:'♥'",
+  "new": "更常呼应，二重奏必完美',ic:'♥'",
+  "where": "BONDS.amoris:2105:companion"
+ },
+ {
+  "old": "她会更常向你呼应，与她的二重奏必定完美',ic:'♛'",
+  "new": "更常呼应，二重奏必完美',ic:'♛'",
+  "where": "BONDS.oblivionis:2105:companion"
+ },
+ {
+  "old": "'领唱',d:'跟唱你正在攻击的敌人'",
+  "new": "'领唱',d:'集火你的目标'",
+  "where": "ROLE.doloris:2828 companion"
+ },
+ {
+  "old": "'影',d:'绕到敌人背后夹击，收割残血'",
+  "new": "'影',d:'背后夹击，收割残血'",
+  "where": "ROLE.mortis:2828 companion"
+ },
+ {
+  "old": "'低音',d:'挡在你和威胁之间，替你拦下子弹'",
+  "new": "'低音',d:'前置掩护，拦截子弹'",
+  "where": "ROLE.timoris:2828 companion"
+ },
+ {
+  "old": "'节拍',d:'绕着你移动，出手又快又密'",
+  "new": "'节拍',d:'环绕游走，高频攻击'",
+  "where": "ROLE.amoris:2829 companion"
+ },
+ {
+  "old": "'指挥',d:'守在你身后，最常向你发出呼应'",
+  "new": "'指挥',d:'殿后支援，高频呼应'",
+  "where": "ROLE.oblivionis:2829 companion"
+ },
+ {
+  "old": "G.ow?`取回乐章「",
+  "new": "G.ow?`取回「",
+  "where": "cutRescue:4561 companion"
+ },
+ {
+  "old": "mq.frag}」（${",
+  "new": "mq.frag}」${",
+  "where": "cutRescue:4561 companion"
+ },
+ {
+  "old": "act)}/4）。${",
+  "new": "act)}/4。${",
+  "where": "cutRescue:4561 companion"
+ },
+ {
+  "old": "加入了队伍。她有自己的护甲与生命——倒下时，记得去扶她起来。`:`",
+  "new": "归队。`:`",
+  "where": "cutRescue:4561 companion"
+ },
+ {
+  "old": "加入了队伍。她有自己的护甲与生命——倒下时，记得去扶她起来。`}}",
+  "new": "归队。`}}",
+  "where": "cutRescue:4561 companion"
+ },
+ {
+  "old": "t:'修好她 · ✿40',d:'她会跟着你，帮你打怪'",
+  "new": "t:'修好她 · ✿40',d:'同行助战'",
+  "where": "OWEV.doll L9844 companion"
+ },
+ {
+  "old": " 被囚禁在最深处的舞台上",
+  "new": " 被囚于深处",
+  "where": "thBuild L10560 companion"
+ },
+ {
+  "old": "'找到舞台，击败这座剧场的主人，就能救出她'",
+  "new": "'击败剧场主人即可救出'",
+  "where": "thBuild L10560 companion"
+ }
+]
