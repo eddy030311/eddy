@@ -26,7 +26,18 @@ cat > "$TMP/wt/README.md" <<'R'
 Ave Mujica 假面回廊 的正式版文件。已安装的安卓版 / Windows 版会读取 `ave_mujica_roguelike/update/manifest.json` 检查更新，并从 `update/www/` 下载有变化的文件。不要手动修改这个分支，请用 `tools/release/release.sh` 发布。
 R
 NAME=$(python3 -c "import json;print(json.load(open('$U/manifest.json'))['name'])")
-git -C "$TMP/wt" add -A
+# store the bytes exactly as built: with core.autocrlf (Windows) git would turn CRLF into LF and every installed copy
+# would reject the download because its sha256 no longer matches the manifest
+git -C "$TMP/wt" -c core.autocrlf=false -c core.safecrlf=false add -A
+python3 - "$TMP/wt" "$SUB" <<'V'
+import json,hashlib,subprocess,sys
+wt,sub=sys.argv[1],sys.argv[2];m=json.load(open(f'{wt}/{sub}/update/manifest.json',encoding='utf-8'));bad=[]
+for k,f in m['files'].items():
+    b=subprocess.run(['git','-C',wt,'show',f':{sub}/update/www/{k}'],capture_output=True).stdout
+    if hashlib.sha256(b).hexdigest()!=f['sha256'] or len(b)!=f['size']:bad.append(k)
+if bad:sys.exit('staged files do not match the manifest, not publishing: '+', '.join(bad))
+print('verified',len(m['files']),'files against the manifest')
+V
 git -C "$TMP/wt" commit -q -m "Release v$NAME" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || echo "nothing changed"
 for i in 1 2 3 4; do git -C "$TMP/wt" push -q -u origin release && break || sleep $((i*2)); done
 echo "published v$NAME to release"
