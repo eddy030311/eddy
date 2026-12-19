@@ -1245,12 +1245,85 @@ TRACKS.fever={bpm:176,steps:128,play(s,t,sd){const bar=Math.floor(s/16)%8,st=s%1
   if(st===0){I.choir(ch.c.map(m=>m+12),t,sd*15,.024);if(bar%2===0)I.bell(62,t,.1)}
   if(st%2===0){const n=MEL[bar%4][st/2];if(n>=0)I.harp(deg(n)+12,t,sd*2,.09)}else{const n=MELB[bar%4][(st-1)/2];if(bar>=4&&n>=0)I.harp(deg(n)+19,t,sd,.035)}}};
 const MUS={name:null,buf:{},busy:{},src:null,g:null};
+/* =================================================================== 2.4 music (C-001): the camp theme and the two curtain stings.
+   Written for the game's own synth (TRACKS / I / tone / noise), so they cost no download. Source: docs/2.4/music24.js.
+   MUS24.camp / MUS24.sting = 0 turns either one off and the game plays exactly what it did in 2.3.2.
+   camp24: 70 BPM, D major with a turn to B minor in bars 5-6, 8 bars. Felt piano melody, cello answers, harp, music box,
+   a soft pad and a little campfire crackle. Quiet on purpose: it is heard every time you come back to camp.
+   It only plays while you stay at the camp of the first world's open map (not in a theatre, a house or a fight); fights,
+   skills (Fever) and the motorcycle radio all win over it. */
+const MUS24={camp:1,sting:1};
+const C24={
+  pno(m,t,v,d,dest){const f=mtof(m);dest=dest||A.musWet;tone('triangle',f,t,.003,0,d||1.4,dest,v);tone('sine',f*2,t,.003,0,(d||1.4)*.5,dest,v*.28);tone('sine',f*3,t,.003,0,(d||1.4)*.22,dest,v*.08)},
+  cello(m,t,d,v,dest){const c=A.ctx,f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=820;f.Q.value=.7;f.connect(dest||A.musWet);
+    tone('sawtooth',mtof(m),t,.22,d*.55,d*.6,f,v,3);tone('sawtooth',mtof(m),t,.25,d*.5,d*.6,f,v*.6,-5)},
+  sub(m,t,d,v){tone('sine',mtof(m),t,.05,d*.5,d*.6,A.mus,v)},
+  fire(t,v){noise(t,.012+Math.random()*.02,A.mus,v,'highpass',2600+Math.random()*2400,.8)}
+};
+/* bars: D  Bm  G  A | Bm  Em  G  A(sus4 -> A) */
+const CAMP24={
+  ch:[{r:38,c:[50,54,57]},{r:35,c:[47,50,54]},{r:31,c:[43,47,50]},{r:33,c:[45,49,52]},
+      {r:35,c:[47,50,54]},{r:40,c:[52,55,59]},{r:31,c:[43,47,50]},{r:33,c:[45,50,52],res:[45,49,52]}],
+  mel:[[78,-1,76,74,-1,76,78,-1],[81,-1,78,-1,76,-1,74,-1],[79,-1,78,76,-1,74,76,-1],[76,-1,-1,-1,73,-1,-1,-1],
+       [74,-1,78,-1,81,-1,78,-1],[79,-1,78,-1,76,-1,-1,-1],[74,-1,76,78,-1,79,78,-1],[76,-1,-1,-1,-1,-1,-1,-1]],
+  /* the cello answers in the second half of every other bar */
+  cel:{1:[[62,8,6]],3:[[57,8,3],[61,11,5]],5:[[59,8,6]],7:[[57,8,4],[54,12,4]]},
+  box:{2:[[86,12],[83,14]],6:[[83,12],[81,14]]}
+};
+/* norm .1: about 6 dB under the battle theme (rms .22) and a little above calm (.05), measured in a headless render */
+TRACKS.camp24={bpm:70,steps:128,norm:.1,play(s,t,sd){const bar=Math.floor(s/16)%8,st=s%16,K=CAMP24,ch=K.ch[bar];
+  if(st===0){C24.sub(ch.r+12,t,sd*15,.07);I.organ(ch.c.map(m=>m+12),t,sd*14,.006)}
+  if(ch.res&&st===8)I.organ(ch.res.map(m=>m+12),t,sd*7,.006);
+  if(st%4===0){const arp=ch.res&&st>=8?ch.res:ch.c;I.harp(arp[(st/4)%3]+12,t,.9,.028)}
+  if(st%2===0){const n=K.mel[bar][st/2];if(n>0)C24.pno(n,t,.075+(st===0?.015:0))}
+  if(st===0)C24.pno(ch.c[0],t,.03,2.4);
+  for(const [m,at,len] of K.cel[bar]||[])if(st===at)C24.cello(m-12,t,sd*len,.05);
+  for(const [m,at] of K.box[bar]||[])if(st===at)I.box(m,t,.035);
+  if(Math.random()<.18)C24.fire(t+Math.random()*sd,.012+Math.random()*.01)}};
+/* one-shot stings over silence; win = curtain call in D major, lose = a falling cello in D minor that leaves room to try again.
+   Returns the output gain so a quick restart can cut it short. */
+function sting24(win){if(!A.ctx||!settings.music)return null;const c=A.ctx,t=c.currentTime+.05,g=c.createGain();g.gain.value=win?.9:2.2;g.connect(A.mus);
+  const save={mus:A.mus,musWet:A.musWet,harpBus:A.harpBus};
+  const wet=c.createGain();wet.connect(g);const sw=c.createGain();sw.gain.value=.5;wet.connect(sw);sw.connect(A.rev);
+  Object.assign(A,{mus:g,musWet:wet,harpBus:wet});
+  try{if(win){I.organ([62,66,69,74],t,2.6,.03);I.choir([62,66,69],t+.1,2.2,.03);I.kick(t,.45);noise(t,1.4,wet,.08,'highpass',4800);
+      [62,64,66,67,69,71,73,74,76,78,79,81,83,85,86].forEach((m,i)=>I.harp(m,t+.05+i*.04,.7,.05));
+      I.bell(74,t+.72,.13);I.bell(86,t+.72,.05);C24.pno(74,t+.72,.08,3)}
+    else{I.organ([50,53,57],t,3.4,.022);[[62,0],[60,.55],[58,1.1],[57,1.65]].forEach(([m,at],i)=>C24.cello(m-12,t+at,i===3?1.8:.6,.06));
+      I.box(69,t+2.5,.05);I.box(62,t+3.18,.045);C24.pno(50,t+1.65,.035,3)}}
+  catch(e){}finally{Object.assign(A,save)}
+  setTimeout(()=>{try{g.disconnect()}catch(e){}},7000);return g}
+/* --- where the camp theme plays: standing at the camp of the first world's open map, settled for a moment --- */
+const MU24={at:0,done:null,g:null,iv:0};
+function mu24AtCamp(){if(!MUS24.camp||(G.world||1)!==1||G.state!=='play'||!G.ow||G.owW||G.owArena||G.owIn||G.ow.isTh||G.ow.indoor||G.ow.inFight||(G.boss&&!G.boss.dead)||G.feverT>0)return false;
+  if(typeof CUT!=='undefined'&&CUT.on)return false;if(typeof RADIO!=='undefined'&&RADIO.on)return false;
+  const cp=G.ow.P0&&G.ow.P0.camp;if(!cp||cp.x<0)return false;const d=Math.hypot(P.x-(cp.x*16+8),P.y-(cp.y*16+8));
+  return d<(MUS.name==='camp24'?16*10:16*7)}   /* walk in within 7 tiles, it keeps playing until you are 10 tiles out */
+function mu24Tick(){try{if(!G.ow||(G.world||1)!==1){MU24.at=0;return}
+  if(MUS24.camp&&!MUS.buf.camp24&&A.ctx&&MUS.buf.battle)renderTrack('camp24');   /* rendered after the battle theme, never ahead of it */
+  const here=mu24AtCamp();MU24.at=here?MU24.at+1:0;
+  if(here&&MU24.at>=5&&MUS.name==='calm')setTrack('camp24');          /* about two seconds settled at camp */
+  else if(!here&&MUS.name==='camp24'&&!(G.feverT>0)&&G.state==='play')setTrack('calm')}catch(e){}}
+/* the curtain (first world's open map only): the run's win / death music request plays the sting over silence instead, and
+   the old win / die sound is skipped so the two never overlap; the usual track follows once the sting has rung out */
+function mu24Can(){return !!(MUS24.sting&&G.ow&&(G.world||1)===1&&A.ctx&&settings.music&&MU24.done!==G.ow&&!(typeof RADIO!=='undefined'&&RADIO.on))}
+/* setTrack runs every request through here first: calm at the camp becomes camp24, the curtain becomes the sting.
+   Returns the track name to use, or 0 to stop here. */
+function mu24Track(n){
+  if(n==='calm'&&MU24.at>=5&&mu24AtCamp())return'camp24';
+  const win=n==='title'&&G.state==='win';
+  if((win||n==='death'&&G.state==='dead')&&mu24Can()){MU24.done=G.ow;
+    mfStop();stopMus();MUS.name='sting24';MU24.g=sting24(win);
+    setTimeout(()=>{if(MUS.name==='sting24')setTrack(n)},win?4200:4800);return 0}
+  if(MU24.g&&n!==MUS.name){const g=MU24.g;MU24.g=null;try{g.gain.setTargetAtTime(0,A.ctx.currentTime,.15)}catch(e){}}
+  return n}
+if(!MU24.iv)MU24.iv=setInterval(mu24Tick,400);
 /* Each track is rendered once into a looping buffer (OfflineAudioContext), so playback costs almost nothing on phones. */
 /* one render at a time; the track that is needed now jumps the queue */
 function renderTrack(n,urgent){if(!A.ctx||MUS.buf[n]||!TRACKS[n])return;MUS.q=MUS.q||[];const i=MUS.q.indexOf(n);if(MUS.busy[n])return;if(i>=0){if(urgent){MUS.q.splice(i,1);MUS.q.unshift(n)}}else urgent?MUS.q.unshift(n):MUS.q.push(n);pumpRender()}
 function pumpRender(){if(MUS.rendering||!MUS.q||!MUS.q.length)return;const n=MUS.q.shift();if(MUS.buf[n]){pumpRender();return}MUS.rendering=n;renderNow(n)}
 function preloadTracks(list){list.forEach(n=>renderTrack(n))}
-function fallbackFor(n){const m=/^mj(\d)$/.exec(n);if(m){for(let k=+m[1]-1;k>=1;k--)if(MUS.buf['mj'+k])return'mj'+k;return MUS.buf.boss?'boss':MUS.buf.battle?'battle':null}if(n==='boss'||n==='fever')return MUS.buf.battle?'battle':null;return null}
+function fallbackFor(n){if(n==='camp24')return MUS.buf.calm?'calm':null;const m=/^mj(\d)$/.exec(n);if(m){for(let k=+m[1]-1;k>=1;k--)if(MUS.buf['mj'+k])return'mj'+k;return MUS.buf.boss?'boss':MUS.buf.battle?'battle':null}if(n==='boss'||n==='fever')return MUS.buf.battle?'battle':null;return null}
 function renderNow(n){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC){MUS.rendering=null;return}MUS.busy[n]=1;
   const tr=TRACKS[n],sd=60/tr.bpm/4,L=tr.steps*sd,T=2.6,sr=24000,off=new OAC(1,Math.ceil((L+T)*sr),sr);
   const mus=off.createGain(),lp=off.createBiquadFilter();lp.type='lowpass';lp.frequency.value=8500;mus.connect(lp);lp.connect(off.destination);
@@ -1304,7 +1377,7 @@ document.addEventListener('visibilitychange',()=>{if(!MF.el)return;if(document.h
 /* 2.3.1: the masked stage (the fifth theatre of the first world) has its own recorded score: exploring, fighting, and the Mask King */
 const inMasque=()=>(G.world||1)===1&&G.route!=='b'&&!G.reflOn&&(G.ow?(G.ow.isTh===5||!!G.owArena&&G.owTh===5):G.state==='play'&&G.act===5);
 const mkTrack=n=>!n||!inMasque()?n:n==='calm'||n==='audience'?'mk_bg':n==='battle'||/^elite/.test(n)?'mk_bat':n==='boss'||/^mj\d$/.test(n)?'mk_boss':n;
-function setTrack(n,force){n=mkTrack(skTrack(n));if(G.world>=2&&(n==='battle'||n==='calm'))n+='2';if(G.feverT>0&&!force&&n!=='fever'){G.feverPrev=n;return}if(MUSF[n]){if(MUS.name===n&&MF.el)return;MUS.name=n;stopMus();MUS.src=null;mfPlay(n);return}mfStop();if(MUS.name===n)return;MUS.name=n;if(!A.ctx)return;if(!n||!TRACKS[n]){stopMus();return}if(MUS.buf[n])startMus(n);else{const fb=fallbackFor(n);if(fb)startMus(fb);else stopMus();renderTrack(n,1)}}
+function setTrack(n,force){{const r=mu24Track(n);if(r===0)return;n=r}n=mkTrack(skTrack(n));if(G.world>=2&&(n==='battle'||n==='calm'))n+='2';if(G.feverT>0&&!force&&n!=='fever'){G.feverPrev=n;return}if(MUSF[n]){if(MUS.name===n&&MF.el)return;MUS.name=n;stopMus();MUS.src=null;mfPlay(n);return}mfStop();if(MUS.name===n)return;MUS.name=n;if(!A.ctx)return;if(!n||!TRACKS[n]){stopMus();return}if(MUS.buf[n])startMus(n);else{const fb=fallbackFor(n);if(fb)startMus(fb);else stopMus();renderTrack(n,1)}}
 /* the casual dolls have their own sounds: Uika an acoustic guitar and starlight, Mutsumi a low palm-muted guitar and a mirrored double, Sakiko paper, pen and piano */
 const pno=(m,t,v,d,dest)=>{const f=mtof(m);tone('triangle',f,t,.002,0,d||.6,dest||A.sfxWet,v);tone('sine',f*2,t,.002,0,(d||.6)*.45,dest||A.sfxWet,v*.3);tone('sine',f*3,t,.002,0,(d||.6)*.2,dest||A.sfxWet,v*.12)};
 const NSFX={
@@ -1378,6 +1451,8 @@ const S={_l:{},_min:{ustar:.1,mecho:.08,sscore:.1,mstill:.2,shot:.07,swing:.08,a
   tick(t){tone('square',1000,t,.001,0,.03,A.sfx,.03)},
   acc24(t){tone('sine',mtof(96),t,.002,0,.22,A.sfx,.06);tone('triangle',mtof(103),t+.035,.002,0,.18,A.sfx,.035)}
 };
+/* 2.4 C-001: in the first world's open map the curtain sting (mu24Track) takes the place of these two */
+{const w0=S.win,d0=S.die;S.win=function(){if(G.state==='win'&&mu24Can())return;return w0.apply(S,arguments)};S.die=function(){if(G.state==='dead'&&mu24Can())return;return d0.apply(S,arguments)}}
 
 /* =================================================================== sprites */
 function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
