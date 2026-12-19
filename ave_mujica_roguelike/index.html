@@ -955,18 +955,17 @@ body.pc .ridebtn,body.gp .ridebtn{bottom:calc(env(safe-area-inset-bottom,0px) + 
 #game.sk3 #bRanged{width:calc(var(--k)*86px)!important;height:calc(var(--k)*86px)!important;right:calc(var(--k)*18px)!important;bottom:calc(var(--k)*20px)!important}
 #game.sk3 #bDash{width:calc(var(--k)*58px)!important;height:calc(var(--k)*58px)!important;right:calc(var(--k)*149px)!important;bottom:calc(var(--k)*9px)!important}
 #game.sk3 #pad::before{width:calc(var(--k)*240px)!important;height:calc(var(--k)*240px)!important;margin:0 calc(var(--k)*-120px) calc(var(--k)*-120px) 0!important;right:calc(var(--k)*61px)!important;bottom:calc(var(--k)*63px)!important}
-.sk3ring{border:0;padding:0;position:absolute;grid-template:100% / 100%;--p:1;--oc:#c9a45c;width:calc(var(--k)*54px);height:calc(var(--k)*54px);border-radius:50%;pointer-events:auto;touch-action:none;display:grid;place-items:center;
+.sk3ring{border:0;padding:0;position:absolute;grid-template:100% / 100%;--p:1;--oc:#c9a45c;width:calc(var(--k)*50px);height:calc(var(--k)*50px);border-radius:50%;pointer-events:auto;touch-action:none;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 30%,rgba(76,24,38,.86),rgba(12,6,10,.92) 72%);box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 10px rgba(0,0,0,.8),0 5px 14px rgba(0,0,0,.5)!important}
 
-#sk3b0{width:calc(var(--k)*66px);height:calc(var(--k)*66px);right:calc(var(--k)*28px);bottom:calc(var(--k)*150px);--oc:#f6dc8a}
-#sk3b1{right:calc(var(--k)*101px);bottom:calc(var(--k)*135px)}
-#sk3b2{right:calc(var(--k)*145px);bottom:calc(var(--k)*81px)}
+#sk3b0{right:calc(var(--k)*36px);bottom:calc(var(--k)*158px);--oc:#f6dc8a}
+#sk3b1{right:calc(var(--k)*103px);bottom:calc(var(--k)*137px)}
+#sk3b2{right:calc(var(--k)*147px);bottom:calc(var(--k)*83px)}
 .sk3ring .em{width:78%;height:78%;border-radius:50%;object-fit:contain;pointer-events:none;transition:filter .15s}
 /* 冷却外圈：边上一条 3.5 px 的环，从 12 点钟方向顺时针填满 */
 .sk3ring::before{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;
   background:conic-gradient(var(--oc) calc(var(--p)*360deg),rgba(0,0,0,.62) 0);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px))}
-#sk3b0::before{inset:-4px;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px))}
 .sk3ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--k)*15px)/1 "Cinzel",serif;color:#fff4e0;text-shadow:0 1px 0 #000,0 0 5px #000,0 0 2px #000;pointer-events:none}
 .sk3ring:not(.cd) b{display:none}
 .sk3ring.cd .em{filter:grayscale(.75) brightness(.45)}
@@ -993,7 +992,7 @@ body:not(.pc):not(.gp) #game.sk3 .ridebtn{right:calc(env(safe-area-inset-right,0
 /* ===== 2.4 sk3：电脑 / 手柄技能条 ===== */
 .gpSlots .gsep{width:1px;align-self:stretch;margin:6px 2px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.55),transparent)}
 .gs.sk3g{--p:1;--oc:#c9a45c;position:relative;clip-path:none!important}   /* 2.3 的 .gs 是八角形 clip-path，会把外圈切成方角 */
-.gs.sk3g.sig{width:54px!important;height:54px!important;--oc:#f6dc8a}
+.gs.sk3g,.gs.sk3g.sig{width:42px!important;height:42px!important}.gs.sk3g.sig{--oc:#f6dc8a}
 .sk3 .gpSlots{align-items:center}
 .gs.sk3g{display:grid;overflow:visible;pointer-events:none;--k:1}
 .gs.sk3g .em{width:80%;height:80%}
@@ -1981,7 +1980,7 @@ const UPS=[
   {id:'orbit',n:'银十字',d:'两枚银十字环绕身边，持续伤害敌人',r:2,ic:'✠',a:m=>m.orbit+=2,max:2},
   {id:'moon',n:'月之碎片',d:'击杀时迸发 3 枚追踪星屑',r:2,ic:'☾',a:m=>m.star+=1,max:2},
   {id:'symbol',n:'Symbol',d:'所有伤害 +25%',r:2,ic:'△',a:m=>{m.melee+=.25;m.ranged+=.25},max:2},
-  {id:'masq',n:'千面',d:'释放技能后 2 秒内无敌',r:2,ic:'☗',a:m=>m.skillInv=2,max:1},
+  {id:'masq',n:'千面',get d(){return sk3W1()?'所有技能冷却 −10%':'释放技能后 2 秒内无敌'},r:2,ic:'☗',a:m=>{if(sk3On())m.skillCd*=.9;else m.skillInv=2},max:1},
   {id:'rapid',n:'切分音',d:'技能谱面中，GOOD / GREAT 有 25% 几率升格为 PERFECT（可叠加）',r:1,ic:'≫',a:m=>m.synco=(m.synco||0)+.25,max:2},
   {id:'heavy',n:'重音',d:'近战范围 +20%',r:0,ic:'◎',a:m=>m.mrange+=.2,max:3},
   {id:'wide',n:'广域和弦',d:'近战挥击角度 +25%',r:0,ic:'◠',a:m=>m.marc+=.25,max:3},
@@ -2166,7 +2165,7 @@ const G={state:'title',paused:false,time:0,etime:0,act:1,room:0,type:'',en:[],pb
   obs:[],doors:[],deco:[],waves:[],pending:0,cleared:false,shake:0,hitstop:0,timeStop:0,flash:0,boss:null,kills:0,runT:0,petals:0,mods:null,ups:{},bg:null,cam:{x:0,y:0},charIdx:0,roomsDone:0};
 const P={x:0,y:0,r:5};
 /* 2.3.1: 狂欢 halves every petal gain on the first world; spending and restoring a save are untouched */
-{let pet=0;Object.defineProperty(G,'petals',{get:()=>pet,set:v=>{v=+v||0;if(v>pet&&!G.__petRaw&&typeof CARN==='function'&&CARN())v=pet+(v-pet)*.5;pet=v},enumerable:true,configurable:true})}
+{let pet=0;Object.defineProperty(G,'petals',{get:()=>pet,set:v=>{v=+v||0;pet=v},enumerable:true,configurable:true})}
 function baseMods(){return{melee:1,ranged:1,aspd:1,move:1,maxHp:0,proj:0,pierce:0,crit:.06,lifesteal:0,thorns:0,wave:0,skillCd:1,dashCd:1,star:0,revive:0,orbit:0,petal:1,skillInv:0,
   raspd:1,mrange:1,marc:1,pspd:1,psize:1,knock:1,critMul:2,exec:0,first:0,bounce:0,split:0,chain:0,burn:0,slow:0,cresc:0,boss:0,skillDmg:1,eliteReset:0,dashBlast:0,dashShot:0,dashCh:1,
   nova:0,turret:0,shMax:0,shRegen:1,shBreak:0,shKill:0,shFull:0,shDeflect:0,aegis:0,dr:0,evade:0,regen:0,roomHeal:0,hpPct:0,inv:1,low:0,magnet:1,shop:1,luck:0,petalHeal:0,
@@ -3193,6 +3192,14 @@ const SKX={/* 2.1: like the signature skills, each one does one thing for 9 s (a
     {id:'pulse',n:'心跳加速',ic:'♡',t:'buff',tags:['buff'],dur:9,d:'9 秒：攻击间隔 -30%，移动速度 +25%'}],
   oblivionis:[{id:'erase',n:'遗忘之刻',ic:'⌛',t:'atk',tags:['atk'],dur:9,ivl:3,d:'9 秒：每 3 秒抹去全场敌弹，对 220 范围内的敌人造成 40 点伤害外加当前生命 12%（Boss 为 4%）'},
     {id:'hush',n:'无声的回响',ic:'◌',t:'buff',tags:['buff'],dur:9,d:'9 秒：身边的敌弹会被不断抹去'}]};
+/* 2.4.4: first-world (three-skill) tuning. Getters, so the 假面之下 worlds keep the old text and timing */
+const SK3T={requiem:{cd:40,d:'你和同伴立刻回复 25% 生命，倒下的同伴站起来'},wall:{cd:40,d:'护盾立刻充满'},
+  hearts:{d:'9 秒：每 1.2 秒向四周射出 10 颗追踪爱心，每颗 12 点伤害并穿透'},tide:{ivl:.8,d:'9 秒：每 0.8 秒推出一道冲击波，24 点伤害并击晕 1 秒'},
+  meteor:{d:'9 秒：每 0.8 秒向敌人落下 3 颗流星，每颗 30 点范围伤害'},strings:{cd:25,d:'9 秒：近战伤害 +50%，每次近战命中回复 10 生命'},
+  hush:{cd:20},erase:{d:'9 秒：每 3 秒抹去全场敌弹，对 220 范围内的敌人造成 40 点伤害外加当前生命 12%（Boss 同样 12%）'},
+  waltz:{cd:25,d:'9 秒：每 0.9 秒原地旋斩一圈，50 点伤害，残血的普通敌人直接送葬'}};
+function sk3W1(){return !!F24.sk3&&((G.state==='title'||G.state==='select'||!G.state)?WORLD===1:G.world===1)}
+for(const L of Object.values(SKX))for(const s of L){const T=SK3T[s.id];if(!T)continue;for(const k of ['d','ivl']){if(T[k]===undefined)continue;const o=s[k];Object.defineProperty(s,k,{get(){return sk3W1()?T[k]:o},enumerable:true,configurable:true})}}
 /* 2.0.2: collecting all of a girl's memories gives her a fourth skill (2.1: one thing, 9 s) */
 const SK4={doloris:{id:'aria',n:'一等星的咏叹',ic:'✧',t:'buff',tags:['buff'],dur:9,d:'9 秒：所有伤害 +35%，暴击率 +15%'},
   uika:{id:'summer',n:'夏夜的星图',ic:'✩',t:'buff',tags:['heal'],dur:9,d:'立刻回复 15% 生命；9 秒内每秒再回复 3%'},
@@ -3429,7 +3436,7 @@ function chDraw(c){const cv2=$('chCv');if(!cv2)return;const W=cv2.clientWidth,H=
   x.textAlign='left'}
 /* ---- release */
 /* First-world direct skills. Selection uses WORLD before startRun sets G.world. */
-const SK3={signature:30,legacy:18,hit:.15,kill:.6,elite:2,power:1.3,memory:1.15,discount:.8};
+const SK3={signature:40,legacy:30,hit:.15,kill:.6,elite:2,power:1.3,memory:1.15,discount:.8};
 function sk3On(){return F24.sk3&&G.world===1}
 function sk3Select(){return F24.sk3&&WORLD===1}
 function sk3Reset(){
@@ -3438,7 +3445,7 @@ function sk3Reset(){
 }
 function sk3Reduce(seconds,frac=0){
   for(let i=0;i<3;i++){
-    const left=G.sk3cd[i];if(!left)continue;
+    const left=G.sk3cd[i];if(!left||sk3Active(i))continue;
     if(!(G.sk3cd[i]=Math.max(0,left*(1-frac)-seconds))){
       S.p('skRdy24',i);
       for(const id of ['sk3b','sk3g']){
@@ -3448,6 +3455,8 @@ function sk3Reduce(seconds,frac=0){
     }
   }
 }
+/* 2.4.3: the cooldown waits until the skill's own effect is over (Fever for the signature, its buff or repeating hits for a legacy skill) */
+function sk3Active(i){const s=skSet()[i];return !!(s&&s.sig&&G.feverT>0)}  /* 2.4.4: only the signature waits for Fever to end; legacy skills cool down right after the cast */
 function sk3Blocked(){return G.state!=='play'||G.paused||G.trans||CUT.on||G.ots||!modal.hidden||P.down||P.ride||P.swim}
 function sk3Use(i){
   if(!sk3On())return;
@@ -3460,7 +3469,7 @@ function sk3Use(i){
   }
   const s=skSet()[i];if(!s)return;
   const boost=s.sig&&memDone(ch().id);
-  G.sk3max[i]=G.sk3cd[i]=(s.sig?SK3.signature:SK3.legacy)*(boost?SK3.discount:1)*(G.mods.skillCd||1)/(1+(G.mods.fvGain||0));
+  G.sk3max[i]=G.sk3cd[i]=(s.sig?SK3.signature:((SK3T[s.id]||{}).cd||SK3.legacy))*(boost?SK3.discount:1)*(G.mods.skillCd||1)/(1+(G.mods.fvGain||0));
   G.sk3casts++;skCast(s,SK3.power*(boost?SK3.memory:1),null)
 }
 function sk3Tick(dt){
@@ -3525,23 +3534,23 @@ function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm
   const heal=k=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*k*cr('heal'));G.nums.push({x:P.x,y:P.y-44,v:'+'+Math.round(P.maxHp*k),t:0,heal:1});S.p('heal')},
     buff=o=>{if(sk3On())G.sk3buff[id]={id,t:dur,...o};else G.skb={id,t:dur,...o}},near=n=>live().sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,n),
     ring=(r,v,col,o={})=>{G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:8,r1:r,t:0,d:.35,col,w:3});for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>(r+e.r)**2)continue;hurtEnemy(e,v*pw*sc,{kb:o.kb||0,ang:Math.atan2(e.y-P.y,e.x-P.x),noMod:1});if(o.stun&&!e.boss)e.stun=Math.max(e.stun||0,o.stun)}};
-  if(id==='meteor'){for(let i=0;i<3;i++)later(i*.12,()=>{const L=live(),e=L.length?pick(L):null,x0=e?e.x:P.x+rnd(-70,70),y0=e?e.y:P.y+rnd(-50,40);G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.26,()=>{aoe(x0,y0,22,26*pw*sc,'#ffe9a0',{noMod:1});burst(x0,y0,9,['#ffe9a0','#fff','#f6dc8a'],80,.45);S.p('hit')})})}
-  else if(id==='requiem'){heal(.25);for(const a of G.allies){if(a.down){a.down=0;a.hp=a.mhp*.3;a.revT=0;a.inv=1.5;burst(a.x,a.y-10,20,[GOLD,'#fff'],80,.6)}else a.hp=Math.min(a.mhp,a.hp+a.mhp*.25)}buff({regen:.03});burst(P.x,P.y-10,24,['#ffe9a0','#9ad8a0','#fff'],80,.6)}
+  if(id==='meteor'){for(let i=0;i<3;i++)later(i*.12,()=>{const L=live(),e=L.length?pick(L):null,x0=e?e.x:P.x+rnd(-70,70),y0=e?e.y:P.y+rnd(-50,40);G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.26,()=>{aoe(x0,y0,22,(sk3On()?30:26)*pw*sc,'#ffe9a0',{noMod:1});burst(x0,y0,9,['#ffe9a0','#fff','#f6dc8a'],80,.45);S.p('hit')})})}
+  else if(id==='requiem'){heal(.25);for(const a of G.allies){if(a.down){a.down=0;a.hp=a.mhp*.3;a.revT=0;a.inv=1.5;burst(a.x,a.y-10,20,[GOLD,'#fff'],80,.6)}else a.hp=Math.min(a.mhp,a.hp+a.mhp*.25)}if(!sk3On())buff({regen:.03});burst(P.x,P.y-10,24,['#ffe9a0','#9ad8a0','#fff'],80,.6)}
   else if(id==='aria'){buff({dmg:.35,crit:.15});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:48,t:0,d:.45,col:'#ffe9a0',w:2});S.p('crit')}
   else if(id==='summer'){heal(.15);buff({regen:.03});burst(P.x,P.y-10,24,['#ffd8f0','#fff','#9fd4ff'],80,.6)}
   else if(id==='waltz'){const r=64;G.fx.push({k:'slash',x:P.x,y:P.y-6,a:G.time*3,range:r,arc:6.2,t:0,d:.22,col:'#ff6fae',big:1});G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:8,r1:r,t:0,d:.25,col:'#cdd3c3',w:2});S.p('swing',ch().id);shake(2);
-    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>(r+e.r)**2)continue;if(!e.boss&&!e.elite&&e.hp<e.mhp*.25){hurtEnemy(e,e.hp+1,{noMod:1});G.nums.push({x:e.x,y:e.y-(e.d.h||16)-6,v:'送葬',t:0,say:1})}else hurtEnemy(e,40*pw*sc,{kb:150,ang:Math.atan2(e.y-P.y,e.x-P.x),noMod:1})}}
-  else if(id==='strings'){buff({mel:.5,ls:1});burst(P.x,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6)}
+    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>(r+e.r)**2)continue;if(!e.boss&&!e.elite&&e.hp<e.mhp*.25){hurtEnemy(e,e.hp+1,{noMod:1});G.nums.push({x:e.x,y:e.y-(e.d.h||16)-6,v:'送葬',t:0,say:1})}else hurtEnemy(e,(sk3On()?50:40)*pw*sc,{kb:150,ang:Math.atan2(e.y-P.y,e.x-P.x),noMod:1})}}
+  else if(id==='strings'){buff({mel:.5,ls:sk3On()?10:1});burst(P.x,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6)}
   else if(id==='curtain'){buff({dr:.45});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:44,t:0,d:.45,col:'#ff6fae',w:2});S.p('shield')}
   else if(id==='hothouse'){buff({regen:.04});burst(P.x,P.y-10,20,['#9ad8a0','#e8f0d0'],60,.6);S.p('heal')}
   else if(id==='tide'){ring(84,24,'#4ccac2',{kb:180,stun:1});shake(3);S.p('slam')}
-  else if(id==='wall'){P.sh=P.shMax;buff({shr:.2});G.fx.push({k:'ring',x:P.x,y:P.y,r0:6,r1:40,t:0,d:.4,col:'#9fd4ff',w:3});S.p('shield')}
+  else if(id==='wall'){P.sh=P.shMax;if(!sk3On())buff({shr:.2});G.fx.push({k:'ring',x:P.x,y:P.y,r0:6,r1:40,t:0,d:.4,col:'#9fd4ff',w:3});S.p('shield')}
   else if(id==='sonar'){const t0=nearest(280),a0=t0?Math.atan2(t0.y-P.y,t0.x-P.x):(P.face>0?0:Math.PI);for(let i=0;i<3;i++)shoot({x:P.x,y:P.y-8,a:a0+(i-1)*.14,spd:210,dmg:20*pw*sc,k:'wave',pierce:3,col:'#4ccac2',life:1,r:5,noMod:1});S.p('slam')}
-  else if(id==='hearts'){for(let i=0;i<10;i++)shoot({x:P.x,y:P.y-8,a:i/10*TAU+G.time,spd:160,dmg:12*pw*sc,k:'heart',pierce:1,col:'#ff6a9a',life:1.1,r:3,noMod:1});S.p('shot','amoris')}
+  else if(id==='hearts'){for(let i=0;i<10;i++)shoot({x:P.x,y:P.y-8,a:i/10*TAU+G.time,spd:160,dmg:12*pw*sc,k:'heart',pierce:1,col:'#ff6a9a',life:sk3On()?1.6:1.1,r:3,noMod:1,homing:sk3On()?1:0});S.p('shot','amoris')}
   else if(id==='pulse'){buff({cd:.3,spd:.25});burst(P.x,P.y-12,16,['#ff6a9a','#ffc4d8'],60,.5)}
   else if(id==='encore'){buff({crit:.4});burst(P.x,P.y-12,16,['#ff6a9a','#ffe07a'],60,.5);S.p('crit')}
   else if(id==='erase'){G.eb.forEach(b=>{b.dead=1;G.parts.push({x:b.x,y:b.y,vx:0,vy:-20,life:.6,max:.6,col:'#babef6',sz:1.5})});G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:220,t:0,d:.6,col:'#babef6',w:2});shake(4);S.p('crit');
-    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>220*220)continue;hurtEnemy(e,40*pw*sc+e.hp*(e.boss?.04:.12)*dm,{noMod:1})}}
+    for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>220*220)continue;hurtEnemy(e,40*pw*sc+e.hp*(e.boss&&!sk3On()?.04:.12)*dm,{noMod:1})}}
   else if(id==='hush'){buff({erase:70});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:70,r1:10,t:0,d:.4,col:'#babef6',w:2})}
   else if(id==='crown'){buff({dmg:.4});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:48,t:0,d:.45,col:'#f6dc8a',w:2});S.p('crit')}
   else if(id==='finale'){G.eb.forEach(b=>{if(d2(b,P)<160*160)b.dead=1});ring(160,30,'#c8b8f0',{stun:1});shake(3);S.p('crit')}}
@@ -4041,7 +4050,7 @@ function pattern(e,p,ph2){const aim=()=>Math.atan2(P.y-e.y,P.x-e.x),bs=6+G.act*2
         if(P.x>L.x-P.r&&P.x<L.x+L.w+P.r&&P.y>L.y-P.r&&P.y<L.y+L.h+P.r)hurtPlayer(bs*1.5)})});return lanes*.35+1.1}
   return .5}
 function updProj(dt,edt){
-  for(const b of G.pb){b.t+=dt;if(b.homing){const t=nearest(160,b);if(t){const a=Math.atan2(t.y-b.y,t.x-b.x),cur=Math.atan2(b.vy,b.vx),na=cur+clamp(angDiff(a,cur),-6*dt,6*dt);b.vx=Math.cos(na)*b.spd;b.vy=Math.sin(na)*b.spd}}
+  for(const b of G.pb){b.t+=dt;if(b.homing){const t=nearest(160,b);if(t){const ty=t.y-(t.d.h||16)*.45,dd=Math.hypot(t.x-b.x,ty-b.y),tr=(dd<90?16:6)*dt,a=Math.atan2(ty-b.y,t.x-b.x),cur=Math.atan2(b.vy,b.vx),na=cur+clamp(angDiff(a,cur),-tr,tr);b.vx=Math.cos(na)*b.spd;b.vy=Math.sin(na)*b.spd}}
     b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.t>b.life){b.dead=1;continue}
     let wall=b.x<SIDE||b.x>RW-SIDE||b.y<TOP-6||b.y>RH-SIDE;const ob=(!b.ally&&G.obs.find(o=>b.x>o.x&&b.x<o.x+o.w&&b.y+8>o.y&&b.y+8<o.y+o.h))||(G.ow&&!G.owArena&&owSolidPx(b.x,b.y+6));
     if(wall||ob){if(b.bounce>0){b.bounce--;if(b.x<SIDE||b.x>RW-SIDE)b.vx*=-1;else b.vy*=-1;b.x=clamp(b.x,SIDE,RW-SIDE);b.y=clamp(b.y,TOP-6,RH-SIDE);b.hit.clear()}else{b.dead=1;burst(b.x,b.y,3,[b.col],30,.2);continue}}
@@ -4315,7 +4324,7 @@ function showWaveTag(){const el=$('secBanner');if(!el)return;el.innerHTML=`<smal
 function show(id){['title','select'].forEach(s=>$(s).hidden=s!==id)}
 function toTitle(){if($('sk3b0'))sk3Layout(false);if(typeof runTitleBtn==='function')setTimeout(runTitleBtn,0);G.owSel=0;if(typeof owReset==='function')owReset();feverReset();$('gpBar').hidden=true;G.state='title';$('game').classList.remove('playing');$('tint').style.opacity=0;tintKey='';show('title');$('hud').hidden=$('pad').hidden=$('stickZone').hidden=$('hint').hidden=true;$('bossBar').hidden=true;setTrack('title');G.amb=[];
   $('w2btn').hidden=!fkRoutes().some(w=>fkGate(w).ok);const ne=Object.keys(best.endings||{}).length;$('best').textContent=(best.wins?`通关 ${best.wins} 次 · 结局 ${ne}/4 · `:best.act?`最远抵达第${CN[Math.min(best.act,5)-1]}章 · `:'')+`回忆 ${memTotal()}/${memMax()}`;$('memBtn').classList.toggle('hasnew',memNew()>0);updBadge();if(UPD.pending)setTimeout(updMaybeAsk,600)}
-function hdiffSync(){const h=HLV();document.querySelectorAll('#hdiff button').forEach(b=>b.classList.toggle('on',+b.dataset.h===h));const t=$('hTxt');if(t)t.textContent=WORLD>=2?'「假面之下」不分难度':['','','基本起步游玩的地方：从这里开始你的演出','狂欢：敌人的生命与数量 +50%，花瓣收入 −50%；传说旋律只在面具店出售，价格 +25%'][h]}
+function hdiffSync(){const h=HLV();document.querySelectorAll('#hdiff button').forEach(b=>b.classList.toggle('on',+b.dataset.h===h));const t=$('hTxt');if(t)t.textContent=WORLD>=2?'「假面之下」不分难度':['','','基本起步游玩的地方：从这里开始你的演出','狂欢：敌人的生命与数量 +50%；传说旋律只在面具店出售，价格 +25%'][h]}
 function toSelect(){try{renderNL()}catch(e){}hdiffSync();{const dv=document.querySelector('.selR .diff');if(dv)dv.style.display='none'}$('selH').textContent=WORLD===4?'镜中的睦 · Mortis':WORLD===3?'星之约 · 丰川祥子 × 三角初华':WORLD===2?'假面之下 · 丰川祥子':'选择人偶';buildTabs();if(WORLD>=2)G.charIdx=CHARS.findIndex(c=>c.id===(WORLD===4?'mortis':'oblivionis'));feverReset();$('gpBar').hidden=true;if(!isUnl(CHARS[G.charIdx].id))G.charIdx=0;G.state='select';$('game').classList.remove('playing');$('tint').style.opacity=0;tintKey='';show('select');$('hud').hidden=$('pad').hidden=$('stickZone').hidden=$('hint').hidden=true;$('bossBar').hidden=true;setTrack('title');selChar(G.charIdx)}
 function buildTabs(){const t=$('tabs');t.innerHTML='';if(HIDDEN_CH.includes((CHARS[G.charIdx]||{}).id))G.charIdx=0;CHARS.forEach((c,i)=>{if(HIDDEN_CH.includes(c.id))return;const b=document.createElement('button');const lk=!isUnl(c.id);b.className='tab'+(lk?' lock':'');b.title=lk&&WORLD<2?'未解锁':c.name;b.innerHTML=`<canvas width="40" height="58"></canvas><span>${lk&&WORLD<2?'？？？':c.name}</span>${lk?'':`<em class="tlv">Lv${lvOf(c.id)}</em>`}${lk?`<em class="lk">${WORLD===4?'仅限睦':WORLD>=2?'仅限祥子':'未解锁'}</em>`:''}`;
   const x=b.querySelector('canvas').getContext('2d');const art=ART.fr[c.id];if(art){x.imageSmoothingQuality='high';x.drawImage(art.idle[0],27,0,54,72,-4,2,48,64)}else{x.imageSmoothingEnabled=false;x.drawImage(SPR['ch_'+c.id].f[0],0,0,20,29,0,0,40,58)}b.onclick=()=>{auInit();S.p('tick');selChar(i)};t.appendChild(b)})}
@@ -8127,7 +8136,7 @@ function w5step(dt){const p=W5.P;
   if(p.act){p.act.t+=dt;if(p.act.t>=p.act.d&&p.act.n!=='death')p.act=null}
   /* move */
   const mv=W5.mv,ml=Math.hypot(mv[0],mv[1]);p.moving=!p.dead&&!p.dashT&&ml>.12;
-  if(p.dashT>0){p.dashT-=dt;w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
+  if(p.dashT>0){p.dashT=Math.max(0,p.dashT-dt);w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
   w5floor(p,dt);p.animT+=dt;
   if((p.shT+=dt)>3&&p.sh<p.shMax)p.sh=Math.min(p.shMax,p.sh+12*dt);
   /* room, door, exit */
