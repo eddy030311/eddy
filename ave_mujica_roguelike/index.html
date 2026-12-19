@@ -1399,8 +1399,8 @@ Object.assign(NSFX.sakiko,{hurt(t){pno(49,t,.14,.3,A.sfx);pno(50,t,.12,.3,A.sfx)
   die(t){[67,63,60,55,48].forEach((m,i)=>pno(m,t+i*.25,.11,.9));noise(t+.2,.5,A.sfxWet,.05,'bandpass',4000,2,2200)}});
 const nsfxMe=k=>{try{const id=G.state==='play'||G.state==='dead'||G.state==='win'?ch().id:null;return id&&NSFX[id]&&NSFX[id][k]}catch(e){return null}};
 const RIFF={doloris:[7,9,11,14,11,9,8,9],mortis:[14,13,11,14,16,14,13,11],timoris:[0,0,4,0,3,0,4,6],amoris:[0,0,0,0],oblivionis:[7,11,14,18,16,14,11,13]};
-const S={_l:{},_min:{ustar:.1,mecho:.08,sscore:.1,mstill:.2,shot:.07,swing:.08,ashot:.09,aswing:.1,eshot:.08,hit:.035,petal:.045,kill:.05,deflect:.05,ehurt:.1},ri:0,
-  _q:[],_imp:{clap:1,boss:1,bossdie:1,die:1,win:1,skill:1,pick:1,door:1,hurt:1},
+const S={_l:{},_min:{skRdy24:.2,ustar:.1,mecho:.08,sscore:.1,mstill:.2,shot:.07,swing:.08,ashot:.09,aswing:.1,eshot:.08,hit:.035,petal:.045,kill:.05,deflect:.05,ehurt:.1},ri:0,
+  _q:[],_imp:{skRdy24:1,clap:1,boss:1,bossdie:1,die:1,win:1,skill:1,pick:1,door:1,hurt:1},
   p(name,...a){if(!A.ctx||!settings.sfx||A.ctx.state!=='running')return;const now=A.ctx.currentTime;if(now-(S._l[name]||0)<(S._min[name]||.02))return;
     if(!S._imp[name]){S._q=S._q.filter(x=>now-x<.1);if(S._q.length>=5)return;S._q.push(now)}S._l[name]=now;try{S[name](now,...a)}catch(e){}},
   swing(t,id){if(NSFX[id]){NSFX[id].swing(t);return}noise(t,.13,A.sfx,.22,'bandpass',700,1.2,3600);
@@ -1449,7 +1449,11 @@ const S={_l:{},_min:{ustar:.1,mecho:.08,sscore:.1,mstill:.2,shot:.07,swing:.08,a
   ashot(t){tone('triangle',900+Math.random()*300,t,.002,0,.06,A.sfx,.03)},
   aswing(t){noise(t,.08,A.sfx,.07,'bandpass',1200,1.2,3000)},
   tick(t){tone('square',1000,t,.001,0,.03,A.sfx,.03)},
-  acc24(t){tone('sine',mtof(96),t,.002,0,.22,A.sfx,.06);tone('triangle',mtof(103),t+.035,.002,0,.18,A.sfx,.035)}
+  acc24(t){tone('sine',mtof(96),t,.002,0,.22,A.sfx,.06);tone('triangle',mtof(103),t+.035,.002,0,.18,A.sfx,.035)},
+  /* 2.4 C-002: a skill is ready again. k=0 signature (a fuller two-note bell with a shimmer), k=1 / k=2 the two legacy skills
+     (one soft bell each, a different pair of notes so you can tell them apart without looking). Quiet: it comes every 18-30 s */
+  skRdy24(t,k){k=k|0;const n=[[81,88],[76,83],[79,86]][k]||[76,83],v=k?.035:.055;I.bell(n[0],t,v,A.sfxWet);tone('sine',mtof(n[1]),t+.07,.002,0,.45,A.sfxWet,v*.6);
+    if(!k){tone('sine',mtof(n[0]+12),t+.12,.002,0,.3,A.sfxWet,.012);noise(t,.22,A.sfxWet,.018,'highpass',6500)}}
 };
 /* 2.4 C-001: in the first world's open map the curtain sting (mu24Track) takes the place of these two */
 {const w0=S.win,d0=S.die;S.win=function(){if(G.state==='win'&&mu24Can())return;return w0.apply(S,arguments)};S.die=function(){if(G.state==='dead'&&mu24Can())return;return d0.apply(S,arguments)}}
