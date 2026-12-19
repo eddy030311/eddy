@@ -1,0 +1,3207 @@
+[
+ {
+  "old": "id=\"hLv\" title=\"个人等级\"",
+  "new": "id=\"hLv\" title=\"等级\"",
+  "where": "HUD:1048:ui"
+ },
+ {
+  "old": "title=\"机车音响\"",
+  "new": "title=\"音响\"",
+  "where": "HUD:1071:ui"
+ },
+ {
+  "old": "同人像素肉鸽 · 配乐为程序合成的哥特金属风原创旋律",
+  "new": "同人像素肉鸽 · 程序合成配乐",
+  "where": "title:1086:ui"
+ },
+ {
+  "old": "轻触屏幕开始",
+  "new": "轻触开始",
+  "where": "gate:1127:ui"
+ },
+ {
+  "old": "本游戏为横屏设计，竖屏时自动暂停",
+  "new": "横屏游玩 · 竖屏自动暂停",
+  "where": "rotate:1130:ui"
+ },
+ {
+  "old": "吉他横扫，可斩落子弹",
+  "new": "吉他横扫，斩落子弹",
+  "where": "CHARS.doloris:1761:skill"
+ },
+ {
+  "old": "穿透的音符",
+  "new": "穿透音符",
+  "where": "CHARS.doloris:1761:skill"
+ },
+ {
+  "old": "星之独唱 · 9 秒：每一拍落下一颗星",
+  "new": "星之独唱 · 9 秒：每拍落星",
+  "where": "CHARS.doloris:1761:skill"
+ },
+ {
+  "old": "每次强音治疗自己与所有同伴 2 点",
+  "new": "强音时全队回复 2 生命",
+  "where": "CHARS.doloris:1761:skill"
+ },
+ {
+  "old": "镜中人偶 · 9 秒：召唤两个镜中的 Mortis 并肩作战，直到她们的生命耗尽，可以同时存在多个；Fever 期间你受到的伤害由所有镜中 Mortis 平分承担",
+  "new": "镜中人偶 · 9 秒：召 2 个镜像分身。可共存，期间伤害平分",
+  "where": "CHARS.mortis:1765:skill"
+ },
+ {
+  "old": "强音后的近战直接送葬残血（<25%）的普通敌人",
+  "new": "强音后近战斩杀生命低于 25% 的普通敌人",
+  "where": "CHARS.mortis:1765:skill"
+ },
+ {
+  "old": "缓慢的穿透脉冲",
+  "new": "慢速穿透脉冲",
+  "where": "CHARS.timoris:1769:skill"
+ },
+ {
+  "old": "低音结界 · 9 秒：结界随身，每拍低频冲击，受到伤害 -30%",
+  "new": "低音结界 · 9 秒：每拍冲击，受伤 -30%",
+  "where": "CHARS.timoris:1769:skill"
+ },
+ {
+  "old": "每次强音回复 3 点护盾，同伴回复 2 点",
+  "new": "强音回盾：自己 +3，同伴 +2",
+  "where": "CHARS.timoris:1769:skill"
+ },
+ {
+  "old": "会反弹的飞鼓槌",
+  "new": "反弹飞鼓槌",
+  "where": "CHARS.amoris:1773:skill"
+ },
+ {
+  "old": "鼓点独奏 · 9 秒：每拍冲击波，每第 2 次攻击必定暴击",
+  "new": "鼓点独奏 · 9 秒：每拍冲击，隔击必暴",
+  "where": "CHARS.amoris:1773:skill"
+ },
+ {
+  "old": "每 2 次强音，向四周射出一圈爱心",
+  "new": "每 2 次强音射出一圈爱心",
+  "where": "CHARS.amoris:1773:skill"
+ },
+ {
+  "old": "忘却之时 · 9 秒：时间静止，抹去身边的敌弹，有几率无视伤害",
+  "new": "忘却之时 · 9 秒：时停消弹，几率免伤",
+  "where": "CHARS.oblivionis:1777:skill"
+ },
+ {
+  "old": "每次强音抹去身边最近的一颗敌弹",
+  "new": "强音消除最近 1 颗敌弹",
+  "where": "CHARS.oblivionis:1777:skill"
+ },
+ {
+  "old": "星屑和弦：宽幅扫弦，可斩落子弹；被扫到的敌人会被标上星记",
+  "new": "星屑和弦：宽幅扫弦，消弹并附加星记",
+  "where": "CHARS.uika:1781:skill"
+ },
+ {
+  "old": "一等星：一颗明亮的星，击中带星记的敌人时碎成三颗小星，飞向附近的敌人",
+  "new": "一等星：命中星记敌人时分裂 3 颗小星",
+  "where": "CHARS.uika:1781:skill"
+ },
+ {
+  "old": "一等星 · 9 秒：两颗星星环绕身边，撞开敌人和子弹，每一拍向最近的敌人射出流星",
+  "new": "一等星 · 9 秒：双星环绕弹开敌弹，每拍射流星",
+  "where": "CHARS.uika:1781:skill"
+ },
+ {
+  "old": "sumimi 的笑容：每次强音积攒一颗「星光」（最多 5 颗，每颗伤害 +5%）；笑容会被打碎——受伤时失去 2 颗",
+  "new": "强音叠星光，最多 5 颗，每颗伤害 +5%。受伤失 2 颗",
+  "where": "CHARS.uika:1781:skill"
+ },
+ {
+  "old": "沉默的和弦：吉他重劈，第三击震裂地面",
+  "new": "沉默的和弦：重劈，第三击震地",
+  "where": "CHARS.mutsumi:1785:skill"
+ },
+ {
+  "old": "温室的藤：射出一根黄瓜藤，穿过一名敌人，把它们缠住 0.7 秒（Boss 只会减速）",
+  "new": "温室的藤：穿透缠绕 0.7 秒，Boss 减速",
+  "where": "CHARS.mutsumi:1785:skill"
+ },
+ {
+  "old": "两个人的舞台 · 9 秒：Mortis 从镜子里走出来，和你一起弹奏，复述你的每一次攻击，并收割残血的敌人",
+  "new": "两个人的舞台 · 9 秒：Mortis 同步攻击并斩杀残血",
+  "where": "CHARS.mutsumi:1785:skill"
+ },
+ {
+  "old": "Mortis 在看着：受到伤害时，Mortis 接管身体 5 秒——攻击更快，每次近战都有她的影子跟着补一刀，命中会回复生命（冷却 12 秒）",
+  "new": "受伤触发 Mortis 接管 5 秒。攻速提升、影袭回血，冷却 12 秒",
+  "where": "CHARS.mutsumi:1785:skill"
+ },
+ {
+  "old": "指挥棒：又快又准的突刺；连续命中会让节奏越来越快（攻速最多 +24%）",
+  "new": "指挥棒：高速突刺，连击提速最多 +24%",
+  "where": "CHARS.sakiko:1789:skill"
+ },
+ {
+  "old": "未完成的乐谱：乐谱纸让敌人减速，并在它身上写下音符（受到伤害 +30%）",
+  "new": "未完成的乐谱：减速并附加易伤 +30%",
+  "where": "CHARS.sakiko:1789:skill"
+ },
+ {
+  "old": "作曲 · 9 秒：每一拍为最近的三个敌人写下音符并造成伤害，被写下音符的敌人受到的伤害 +30%",
+  "new": "作曲 · 9 秒：每拍标记 3 敌并造成伤害，易伤 +30%",
+  "where": "CHARS.sakiko:1789:skill"
+ },
+ {
+  "old": "把人生交给我：每次强音，祥子指挥身边所有同伴一齐攻击她的目标，并回复 3 点护盾；没有同伴时，她自己弹出一记和弦冲击波",
+  "new": "强音令同伴集火并回盾 3。无同伴时释放和弦冲击波",
+  "where": "CHARS.sakiko:1789:skill"
+ },
+ {
+  "old": "和 NPC 交涉时成功率 ×1.15（最多 95%），更容易打听到情报、接到委托，也更可能不动手就解决事件",
+  "new": "交涉成功率 ×1.15，上限 95%，更容易避战或接委托",
+  "where": "CPASS.resonance:1801:skill"
+ },
+ {
+  "old": "精英、特殊宝箱和危险区域的战利品会额外进行一次高级物资判定（+20%），可能多得到镜之结晶或一段旋律",
+  "new": "精英、宝箱等额外判定高级物资 +20%",
+  "where": "CPASS.mirrorloot:1802:skill"
+ },
+ {
+  "old": "怪物看见你的距离 -30%、听见你的距离 -25%，警戒涨得更慢，追击时也更容易甩掉；攻击和冲刺仍会被听见",
+  "new": "视觉 -30%、听觉 -25%。攻击与冲刺仍会被听见",
+  "where": "CPASS.silent:1803:skill"
+ },
+ {
+  "old": "靠近埋着的宝物和暗道时，会从远处开始出现由弱到强的提示；其他人要走到跟前才察觉得到",
+  "new": "较远即可感知隐藏宝物与暗道",
+  "where": "CPASS.hidden:1804:skill"
+ },
+ {
+  "old": "出售战利品 +20%，商店购买 -10%，探索得到的花瓣 +15%，还能和引座员做一次特别交易",
+  "new": "出售 +20%，购买 -10%，花瓣 +15%，可特别交易",
+  "where": "CPASS.value:1805:skill"
+ },
+ {
+  "old": "pro:'稳定，会治疗，擅长交涉',con:'没有特别突出的专长'",
+  "new": "pro:'均衡，治疗与交涉',con:'无突出专长'",
+  "where": "CROLE.doloris:1807:ui"
+ },
+ {
+  "old": "con:'本体脆弱，很依赖分身'",
+  "new": "con:'本体脆弱，依赖分身'",
+  "where": "CROLE.mortis:1808:ui"
+ },
+ {
+  "old": "pro:'跑得快，不容易被发现',con:'正面打起来效率普通'",
+  "new": "pro:'移速快，易潜行',con:'正面输出一般'",
+  "where": "CROLE.timoris:1809:ui"
+ },
+ {
+  "old": "pro:'血厚、近战强、找得到秘密',con:'机动和远程都普通'",
+  "new": "pro:'血厚近战强，寻秘',con:'机动与远程一般'",
+  "where": "CROLE.amoris:1810:ui"
+ },
+ {
+  "old": "pro:'远程火力极高，攒钱快',con:'生存低，近战弱'",
+  "new": "pro:'远程高伤，攒钱快',con:'低生存，近战弱'",
+  "where": "CROLE.oblivionis:1811:ui"
+ },
+ {
+  "old": "pro:'更容易拿到高级物资'",
+  "new": "pro:'易得高级物资'",
+  "where": "CROLE.mutsumi:1813:ui"
+ },
+ {
+  "old": "战斗中地面会不时喷出火柱，红圈即将爆发",
+  "new": "地面周期喷出火柱，避开红圈",
+  "where": "CHAP[0].feat:1859:ui"
+ },
+ {
+  "old": "强风会周期性吹过，把你和敌人的子弹推向同一个方向",
+  "new": "强风周期吹过，偏移弹道",
+  "where": "CHAP[1].feat:1861:ui"
+ },
+ {
+  "old": "地上的积水会让你和敌人一起减速",
+  "new": "积水减缓敌我双方移速",
+  "where": "CHAP[2].feat:1863:ui"
+ },
+ {
+  "old": "站在荆棘丛里会持续受伤，闪避可以安全穿过",
+  "new": "站立持续受伤，闪避可穿过",
+  "where": "CHAP[3].feat:1865:ui"
+ },
+ {
+  "old": "站在聚光灯下伤害 +30%；小心头顶坠落的沙袋'},\n   secs",
+  "new": "灯下伤害 +30%，注意坠落沙袋'},\n   secs",
+  "where": "CHAP[4].feat:1867:ui"
+ },
+ {
+  "old": "丝线会在拍点上绷紧，避开亮起的线",
+  "new": "拍点绷紧丝线，避开亮线",
+  "where": "FLD.strings:1881:ui"
+ },
+ {
+  "old": "舞台陷入黑暗，只有身边有光",
+  "new": "舞台变暗，仅身边有光",
+  "where": "FLD.spot:1881:ui"
+ },
+ {
+  "old": "地上的荆棘会移动，站上去会受伤",
+  "new": "荆棘移动，站立受伤",
+  "where": "FLD.thorns:1881:ui"
+ },
+ {
+  "old": "技能谱面上的音符会在中途消失",
+  "new": "音符中途消失",
+  "where": "FLD.hidden:1882:ui"
+ },
+ {
+  "old": "聚光灯会砸向你所在的位置",
+  "new": "聚光灯砸向当前位置",
+  "where": "FLD.lights:1882:ui"
+ },
+ {
+  "old": "护盾不会自动恢复，强音回复护盾",
+  "new": "护盾停回，强音回盾",
+  "where": "FLD.silence:1883:ui"
+ },
+ {
+  "old": "持续失去生命，强音回复生命",
+  "new": "持续失血，强音回血",
+  "where": "FLD.wither:1883:ui"
+ },
+ {
+  "old": "你会被慢慢拉向 Boss",
+  "new": "缓慢拉向 Boss",
+  "where": "FLD.pull:1883:ui"
+ },
+ {
+  "old": "`场地 · ${f[0]}：",
+  "new": "`${f[0]}：",
+  "where": "setField:1890:ui"
+ },
+ {
+  "old": "`场地效果 · ${f[0]}`",
+  "new": "`场地：${f[0]}`",
+  "where": "setField:1890:toast"
+ },
+ {
+  "old": "碎片里的低语越来越清晰了……",
+  "new": "低语越来越清晰了……",
+  "where": "darkStep:1906:toast"
+ },
+ {
+  "old": "你听见假面在低语……",
+  "new": "假面在低语……",
+  "where": "darkStep:1906:toast"
+ },
+ {
+  "old": "旅途中集齐三件神秘物品，在邂逅里跟随老人偶师。",
+  "new": "集齐三件遗物，跟随老人偶师。",
+  "where": "ENDS.b:1916:ui"
+ },
+ {
+  "old": "在旅途中做出至少两次「黑暗的选择」（大地图上的泪之泉、血之祭坛，或乌鸦的契约），再击败 Mujica。",
+  "new": "做出至少两次黑暗选择后击败 Mujica。",
+  "where": "ENDS.c:1917:ui"
+ },
+ {
+  "old": "第四结局 · 帷幕之外（真结局）",
+  "new": "第四结局 · 帷幕之外",
+  "where": "ENDS.d.t:1917:ui"
+ },
+ {
+  "old": "在后台商店买下偶尔出现的「失落的第五乐章」，再一次走向舞台背面。",
+  "new": "购入「第五乐章」，再赴舞台背面。",
+  "where": "ENDS.d.h:1917:ui"
+ },
+ {
+  "old": "部分门只显示「？」；问号门的房间清场后额外获得 ✿15",
+  "new": "部分门显示「？」，清场额外 ✿15",
+  "where": "NLR[2]:1926:ui"
+ },
+ {
+  "old": "后台商店的价格再上涨 25%；化妆间小憩只回复 35%",
+  "new": "商店涨价 25%，小憩回复 35%",
+  "where": "NLR[3]:1926:ui"
+ },
+ {
+  "old": "精英带一个词缀（坚韧 / 迅捷 / 分裂 / 复仇），门上可见；击败额外获得 ✿20",
+  "new": "精英带 1 个词缀，击败额外 ✿20",
+  "where": "NLR[4]:1927:ui"
+ },
+ {
+  "old": "稀有及以上的旋律附带一个代价；传说旋律只能从支线任务获得",
+  "new": "稀有以上旋律带代价，传说仅支线可得",
+  "where": "NLR[5]:1927:ui"
+ },
+ {
+  "old": "每章开始时只能选两名同伴登台",
+  "new": "每章限选 2 名同伴登台",
+  "where": "NLR[7]:1928:ui"
+ },
+ {
+  "old": "整局只能被同伴扶起 3 次；化妆间小憩只回复 25%",
+  "new": "限被扶起 3 次，小憩回复 25%",
+  "where": "NLR[8]:1928:ui"
+ },
+ {
+  "old": "四分之一的普通敌人带词缀，精英带两个词缀；最终 Boss 会在最后阶段重整一次",
+  "new": "25% 普怪带词缀，精英 2 个；终战重整 1 次",
+  "where": "NLR[9]:1929:ui"
+ },
+ {
+  "old": "n:'受到伤害 +8%'",
+  "new": "n:'受伤 +8%'",
+  "where": "COSTS:1949:ui"
+ },
+ {
+  "old": "n:'移动速度 -6%'",
+  "new": "n:'移速 -6%'",
+  "where": "COSTS:1949:ui"
+ },
+ {
+  "old": "有什么东西在发光……",
+  "new": "有东西在发光……",
+  "where": "dropRelic:1954:toast"
+ },
+ {
+  "old": "timoris:'在大世界的剧场里救出她'",
+  "new": "timoris:'在剧场中救出'",
+  "where": "UNLOCKREQ.timoris:1957:ui"
+ },
+ {
+  "old": "amoris:'在大世界的剧场里救出她'",
+  "new": "amoris:'在剧场中救出'",
+  "where": "UNLOCKREQ.amoris:1957:ui"
+ },
+ {
+  "old": "mortis:'在大世界的剧场里救出她'",
+  "new": "mortis:'在剧场中救出'",
+  "where": "UNLOCKREQ.mortis:1957:ui"
+ },
+ {
+  "old": "oblivionis:'在大世界的剧场里救出她'",
+  "new": "oblivionis:'在剧场中救出'",
+  "where": "UNLOCKREQ.oblivionis:1957:ui"
+ },
+ {
+  "old": "`解锁新角色：${c.real}（便服）`",
+  "new": "`解锁便服：${c.real}`",
+  "where": "unlock.casual:1959:toast"
+ },
+ {
+  "old": ":`解锁新角色：${",
+  "new": ":`解锁：${",
+  "where": "unlock.stage:1959:toast"
+ },
+ {
+  "old": "技能谱面的判定窗口放宽 15%",
+  "new": "谱面判定窗口 +15%",
+  "where": "UPS.presto:1965:skill"
+ },
+ {
+  "old": "最大生命 +20，并回复 20",
+  "new": "最大生命 +20，回复 20",
+  "where": "UPS.mask:1966:skill"
+ },
+ {
+  "old": "移动速度 +10%",
+  "new": "移速 +10%",
+  "where": "UPS.waltz:1967:skill"
+ },
+ {
+  "old": "立即回复 40% 生命",
+  "new": "回复 40% 生命",
+  "where": "UPS.tea:1969:skill"
+ },
+ {
+  "old": "暴击率 +10%；强音后 0.5 秒内的命中必定暴击",
+  "new": "暴击 +10%；强音后 0.5 秒必暴",
+  "where": "UPS.kiss:1973:skill"
+ },
+ {
+  "old": "受伤时对周围敌人造成伤害（随你的伤害加成成长）",
+  "new": "受伤时反伤周围敌人，随伤害加成",
+  "where": "UPS.thorn:1974:skill"
+ },
+ {
+  "old": "近战挥击时向前释放一道音波",
+  "new": "近战挥击释放音波",
+  "where": "UPS.canon:1975:skill"
+ },
+ {
+  "old": "击杀敌人回复 2 生命，Fever 期间翻倍",
+  "new": "击杀回 2 血，Fever 翻倍",
+  "where": "UPS.blood:1976:skill"
+ },
+ {
+  "old": "最大护盾 +15，清理房间后的护盾恢复量 +40%",
+  "new": "护盾 +15，清房回盾 +40%",
+  "where": "UPS.bday:1978:skill"
+ },
+ {
+  "old": "倒下时立刻复活一次，回复 50% 生命（不必等同伴救治）",
+  "new": "倒下立即复活 1 次，回血 50%",
+  "where": "UPS.ave:1979:skill"
+ },
+ {
+  "old": "两枚银十字环绕身边，持续伤害敌人",
+  "new": "双银十字环绕，持续伤敌",
+  "where": "UPS.orbit:1980:skill"
+ },
+ {
+  "old": "所有技能冷却 −10%",
+  "new": "技能冷却 -10%",
+  "where": "UPS.masq.sk3:1983:skill"
+ },
+ {
+  "old": "释放技能后 2 秒内无敌",
+  "new": "施技后 2 秒无敌",
+  "where": "UPS.masq.def:1983:skill"
+ },
+ {
+  "old": "技能谱面中，GOOD / GREAT 有 25% 几率升格为 PERFECT（可叠加）",
+  "new": "谱面 GOOD/GREAT 25% 升 PERFECT",
+  "where": "UPS.rapid:1984:skill"
+ },
+ {
+  "old": "近战挥击角度 +25%",
+  "new": "近战角度 +25%",
+  "where": "UPS.wide:1986:skill"
+ },
+ {
+  "old": "远程弹体增大 40%，更容易命中",
+  "new": "远程弹体 +40%",
+  "where": "UPS.bigshot:1988:skill"
+ },
+ {
+  "old": "击退效果 +60%",
+  "new": "击退 +60%",
+  "where": "UPS.knock:1989:skill"
+ },
+ {
+  "old": "n:'调律',d:'清理房间后的护盾恢复量 +40%'",
+  "new": "n:'调律',d:'清房回盾 +40%'",
+  "where": "UPS.shRegen:1991:skill"
+ },
+ {
+  "old": "受到伤害 -8%",
+  "new": "受伤 -8%",
+  "where": "UPS.armor:1992:skill"
+ },
+ {
+  "old": "每清理一个房间回复 8% 生命",
+  "new": "清房回复 8% 生命",
+  "where": "UPS.roomHeal:1995:skill"
+ },
+ {
+  "old": "拾取花瓣时 10% 几率回复 2 生命",
+  "new": "拾花瓣 10% 几率回 2 血",
+  "where": "UPS.petalHeal:1997:skill"
+ },
+ {
+  "old": "对生命低于 30% 的敌人伤害 +50%",
+  "new": "目标生命 <30% 时伤害 +50%",
+  "where": "UPS.exec:2001:skill"
+ },
+ {
+  "old": "远程子弹撞墙反弹 +1 次",
+  "new": "子弹撞墙反弹 +1",
+  "where": "UPS.rebound:2002:skill"
+ },
+ {
+  "old": "远程命中后分裂出 2 枚小音弹",
+  "new": "远程命中分裂 2 枚小弹",
+  "where": "UPS.split:2003:skill"
+ },
+ {
+  "old": "命中时 20% 几率向附近敌人传导电弧",
+  "new": "命中 20% 触发连锁电弧",
+  "where": "UPS.chain:2004:skill"
+ },
+ {
+  "old": "攻击使敌人燃烧 3 秒",
+  "new": "攻击使目标燃烧 3 秒",
+  "where": "UPS.burn:2005:skill"
+ },
+ {
+  "old": "攻击使敌人减速 35%，持续 2 秒",
+  "new": "攻击减速 35%，持续 2 秒",
+  "where": "UPS.frost:2006:skill"
+ },
+ {
+  "old": "本房间每击杀一个敌人，伤害 +3%（最多 +30%）",
+  "new": "本房每杀 1 敌伤害 +3%，上限 +30%",
+  "where": "UPS.cresc:2007:skill"
+ },
+ {
+  "old": "对 Boss 与精英伤害 +30%",
+  "new": "对 Boss/精英伤害 +30%",
+  "where": "UPS.bossbane:2008:skill"
+ },
+ {
+  "old": "所有技能的伤害 +40%",
+  "new": "技能伤害 +40%",
+  "where": "UPS.skillDmg:2009:skill"
+ },
+ {
+  "old": "击杀精英时乐章值 +30",
+  "new": "杀精英乐章值 +30",
+  "where": "UPS.eliteReset:2010:skill"
+ },
+ {
+  "old": "闪避结束时在落点造成范围伤害",
+  "new": "闪避落点造成范围伤害",
+  "where": "UPS.dashBlast:2011:skill"
+ },
+ {
+  "old": "闪避时向四周射出 6 枚音符",
+  "new": "闪避射出 6 枚音符",
+  "where": "UPS.dashShot:2012:skill"
+ },
+ {
+  "old": "闪避可以连续使用 2 次",
+  "new": "可连续闪避 2 次",
+  "where": "UPS.dash2:2013:skill"
+ },
+ {
+  "old": "每第 8 次强音释放一圈音波",
+  "new": "每 8 次强音释放音波",
+  "where": "UPS.nova:2014:skill"
+ },
+ {
+  "old": "护盾被击破时，对周围敌人造成伤害并击退（随你的伤害加成成长）",
+  "new": "破盾时伤敌并击退，随伤害加成",
+  "where": "UPS.shBreak:2015:skill"
+ },
+ {
+  "old": "击杀敌人回复 4 点护盾",
+  "new": "击杀回复 4 护盾",
+  "where": "UPS.shKill:2016:skill"
+ },
+ {
+  "old": "15% 几率完全闪避伤害",
+  "new": "15% 几率免伤",
+  "where": "UPS.evade:2018:skill"
+ },
+ {
+  "old": "生命低于 30% 时伤害 +35%",
+  "new": "生命 <30% 时伤害 +35%",
+  "where": "UPS.low:2019:skill"
+ },
+ {
+  "old": "受伤后的无敌时间 +40%",
+  "new": "受伤无敌时间 +40%",
+  "where": "UPS.iframe:2020:skill"
+ },
+ {
+  "old": "更容易出现稀有与传说旋律",
+  "new": "提高稀有与传说出现率",
+  "where": "UPS.luck:2021:skill"
+ },
+ {
+  "old": "每 9 秒召唤一台持续 6 秒、自动射击的留声机",
+  "new": "每 9 秒召留声机自动射击 6 秒",
+  "where": "UPS.gramo:2022:skill"
+ },
+ {
+  "old": "每次远程攻击额外向身后发射一轮",
+  "new": "远程攻击同步向身后发射",
+  "where": "UPS.twin:2023:skill"
+ },
+ {
+  "old": "远程攻击 0.15 秒后以 50% 伤害再发射一次",
+  "new": "远程 0.15 秒后追射，伤害 50%",
+  "where": "UPS.echoL:2024:skill"
+ },
+ {
+  "old": "每一章首次倒下时，以 30% 生命与满护盾复活",
+  "new": "每章首倒复活，30% 血与满盾",
+  "where": "UPS.phoenix:2025:skill"
+ },
+ {
+  "old": "释放技能时制造一个吸引并持续伤害敌人的漩涡",
+  "new": "施技时生成漩涡牵引并伤敌",
+  "where": "UPS.vortex:2026:skill"
+ },
+ {
+  "old": "最大护盾 +50，清理房间后护盾完全恢复",
+  "new": "护盾 +50，清房回满护盾",
+  "where": "UPS.aegis:2027:skill"
+ },
+ {
+  "old": "每次强音有 30% 几率对随机敌人降下落雷",
+  "new": "强音 30% 几率落雷伤敌",
+  "where": "UPS.storm:2028:skill"
+ },
+ {
+  "old": "护盾存在时，30% 几率把击中你的子弹反弹回去",
+  "new": "持盾时 30% 几率反弹敌弹",
+  "where": "UPS.mirror:2029:skill"
+ },
+ {
+  "old": "敌方子弹速度 -20%",
+  "new": "敌弹速度 -20%",
+  "where": "UPS.slowmo:2030:skill"
+ },
+ {
+  "old": "n:'稳拍',d:'技能谱面的最终倍率 +0.1'",
+  "new": "n:'稳拍',d:'谱面最终倍率 +0.1'",
+  "where": "UPS.tempo:2031:skill"
+ },
+ {
+  "old": "技能谱面中，MISS 有 25% 几率改判为 GOOD（可叠加）",
+  "new": "谱面 MISS 25% 改判 GOOD",
+  "where": "UPS.count:2032:skill"
+ },
+ {
+  "old": "连击里程碑的伤害加成翻倍",
+  "new": "连击伤害加成翻倍",
+  "where": "UPS.comboX:2033:skill"
+ },
+ {
+  "old": "技能谱面中，BAD 全部改判为 GOOD，MISS 有 30% 几率改判为 GOOD",
+  "new": "BAD 全改 GOOD，MISS 30% 改 GOOD",
+  "where": "UPS.maestro:2034:skill"
+ },
+ {
+  "old": "技能谱面中，BAD 有 50% 几率改判为 GOOD",
+  "new": "谱面 BAD 50% 改判 GOOD",
+  "where": "UPS.impro:2035:skill"
+ },
+ {
+  "old": "技能谱面中，GOOD 与 GREAT 全部升格为 PERFECT",
+  "new": "GOOD/GREAT 全升 PERFECT",
+  "where": "UPS.absolute:2036:skill"
+ },
+ {
+  "old": "Fever 持续时间 +1.5 秒",
+  "new": "Fever 时间 +1.5 秒",
+  "where": "UPS.longf:2037:skill"
+ },
+ {
+  "old": "Fever 结束时保留 30% 的乐章值",
+  "new": "Fever 结束保留 30% 乐章值",
+  "where": "UPS.fvKeep:2038:skill"
+ },
+ {
+  "old": "Fever 期间所有伤害 +35%",
+  "new": "Fever 期间伤害 +35%",
+  "where": "UPS.fvDmg:2039:skill"
+ },
+ {
+  "old": "Fever 期间每次强音延长 Fever 0.25 秒（每次最多延长 4 秒）",
+  "new": "Fever 强音延时 0.25 秒，上限 4 秒",
+  "where": "UPS.fvExt:2040:skill"
+ },
+ {
+  "old": "技能谱面中，GREAT 有 35% 几率升格为 PERFECT（可叠加）",
+  "new": "谱面 GREAT 35% 升 PERFECT",
+  "where": "UPS.grace:2042:skill"
+ },
+ {
+  "old": "每次强音回复 2 点护盾",
+  "new": "强音回复 2 护盾",
+  "where": "UPS.tremolo:2043:skill"
+ },
+ {
+  "old": "每 3 次强音，下一次命中伤害 ×1.8",
+  "new": "每 3 次强音，下次命中 ×1.8",
+  "where": "UPS.cadenza:2044:skill"
+ },
+ {
+  "old": "攻击类技能的伤害 +20%",
+  "new": "攻击技能伤害 +20%",
+  "where": "UPS.downbeat:2045:skill"
+ },
+ {
+  "old": "增益类技能的持续时间 +15%",
+  "new": "增益技能时长 +15%",
+  "where": "UPS.legato:2046:skill"
+ },
+ {
+  "old": "强音时 30% 几率向最近的敌人射出一枚音符",
+  "new": "强音 30% 向最近敌射音符",
+  "where": "UPS.harmonic:2047:skill"
+ },
+ {
+  "old": "每次强音让下一次命中额外 +40% 伤害",
+  "new": "强音令下次命中伤害 +40%",
+  "where": "UPS.resonance:2048:skill"
+ },
+ {
+  "old": "连击达到 30 后，受到伤害 -20%",
+  "new": "30 连击后受伤 -20%",
+  "where": "UPS.beatShield:2049:skill"
+ },
+ {
+  "old": "连击达到 50 后，每次强音回复 1% 最大生命",
+  "new": "50 连击后强音回 1% 血",
+  "where": "UPS.heartbeat:2050:skill"
+ },
+ {
+  "old": "每个房间有 2 次受伤不会中断连击（可叠加）",
+  "new": "每房 2 次受伤不断连击",
+  "where": "UPS.breath:2051:skill"
+ },
+ {
+  "old": "闪避后 1 秒内的下一次命中视为一次强音",
+  "new": "闪避后 1 秒内首击视作强音",
+  "where": "UPS.echoBeat:2052:skill"
+ },
+ {
+  "old": "连击每 10 段，伤害 +3%（上限 +30%）",
+  "new": "每 10 连击伤害 +3%，上限 +30%",
+  "where": "UPS.ostinato:2053:skill"
+ },
+ {
+  "old": "n:'序奏',d:'乐章值积攒速度 +15%'",
+  "new": "n:'序奏',d:'乐章积攒 +15%'",
+  "where": "UPS.prelude:2054:skill"
+ },
+ {
+  "old": "乐章值积攒速度 +30%",
+  "new": "乐章积攒 +30%",
+  "where": "UPS.accel:2055:skill"
+ },
+ {
+  "old": "释放技能时回复 20% 生命",
+  "new": "施技回复 20% 生命",
+  "where": "UPS.rapture:2056:skill"
+ },
+ {
+  "old": "Fever 期间每击倒一个敌人，Fever 延长 0.3 秒（每次最多 3 秒）",
+  "new": "Fever 击杀延时 0.3 秒，上限 3 秒",
+  "where": "UPS.harvest:2057:skill"
+ },
+ {
+  "old": "击倒敌人时乐章值 +3",
+  "new": "击杀乐章值 +3",
+  "where": "UPS.embers:2058:skill"
+ },
+ {
+  "old": "Fever 期间暴击率 +25%",
+  "new": "Fever 暴击率 +25%",
+  "where": "UPS.feverEye:2059:skill"
+ },
+ {
+  "old": "Fever 期间受到伤害 -30%",
+  "new": "Fever 受伤 -30%",
+  "where": "UPS.feverArmor:2060:skill"
+ },
+ {
+  "old": "房间清空后，乐章值补充 25%",
+  "new": "清房补充 25% 乐章值",
+  "where": "UPS.curtainFv:2061:skill"
+ },
+ {
+  "old": "释放技能时向四周放出 16 枚音符",
+  "new": "施技射出 16 枚音符",
+  "where": "UPS.bloom:2062:skill"
+ },
+ {
+  "old": "Fever 期间击倒敌人额外掉落 2 片花瓣",
+  "new": "Fever 击杀多掉 2 花瓣",
+  "where": "UPS.gilded:2063:skill"
+ },
+ {
+  "old": "Fever 结束后 4 秒内，伤害 +25%",
+  "new": "Fever 结束 4 秒内伤害 +25%",
+  "where": "UPS.afterglow:2064:skill"
+ },
+ {
+  "old": "站定不动时伤害 +25%",
+  "new": "静止时伤害 +25%",
+  "where": "UPS.still:2065:skill"
+ },
+ {
+  "old": "对普通敌人伤害 +15%",
+  "new": "对普怪伤害 +15%",
+  "where": "UPS.sweep:2066:skill"
+ },
+ {
+  "old": "对生命高于 70% 的敌人伤害 +25%",
+  "new": "目标生命 >70% 时伤害 +25%",
+  "where": "UPS.giant:2067:skill"
+ },
+ {
+  "old": "击倒敌人时 25% 几率在原地引发爆炸",
+  "new": "击杀 25% 几率原地爆炸",
+  "where": "UPS.detonate:2069:skill"
+ },
+ {
+  "old": "每个房间里你先击中的那个敌人，受到的伤害 +50%（它倒下后换下一个）",
+  "new": "每房首击目标易伤 +50%，死后顺延",
+  "where": "UPS.mark:2070:skill"
+ },
+ {
+  "old": "暴击额外造成 10 点伤害",
+  "new": "暴击伤害 +10",
+  "where": "UPS.stiletto:2071:skill"
+ },
+ {
+  "old": "击倒敌人时，多出的伤害会转给最近的敌人",
+  "new": "溢出伤害转给最近敌人",
+  "where": "UPS.overkill:2072:skill"
+ },
+ {
+  "old": "攻击速度 +10%",
+  "new": "攻速 +10%",
+  "where": "UPS.agile:2073:skill"
+ },
+ {
+  "old": "近战伤害 +8%，击退力度 +30%",
+  "new": "近战 +8%，击退 +30%",
+  "where": "UPS.hammer:2074:skill"
+ },
+ {
+  "old": "每个房间的最后一个敌人受到双倍伤害",
+  "new": "每房最后 1 敌双倍受伤",
+  "where": "UPS.finale:2075:skill"
+ },
+ {
+  "old": "每第 3 次命中，追加一次 30% 伤害",
+  "new": "每 3 次命中追加 30% 伤害",
+  "where": "UPS.vibrato:2076:skill"
+ },
+ {
+  "old": "最大生命 +12，受到伤害 -5%",
+  "new": "生命 +12，受伤 -5%",
+  "where": "UPS.corset:2077:skill"
+ },
+ {
+  "old": "击倒敌人额外掉落 1 片花瓣",
+  "new": "击杀多掉 1 花瓣",
+  "where": "UPS.ledger:2078:skill"
+ },
+ {
+  "old": "每一波敌人出现时回复 5% 生命",
+  "new": "每波出现回复 5% 生命",
+  "where": "UPS.bandage:2079:skill"
+ },
+ {
+  "old": "闪避时回复 3 点护盾",
+  "new": "闪避回复 3 护盾",
+  "where": "UPS.quickstep:2080:skill"
+ },
+ {
+  "old": "闪避后 1 秒内受到伤害 -40%",
+  "new": "闪避后 1 秒受伤 -40%",
+  "where": "UPS.danceDR:2081:skill"
+ },
+ {
+  "old": "生命高于 80% 时伤害 +20%",
+  "new": "生命 >80% 时伤害 +20%",
+  "where": "UPS.presence:2082:skill"
+ },
+ {
+  "old": "房间清空时获得 6 片花瓣",
+  "new": "清房获得 6 花瓣",
+  "where": "UPS.bows:2083:skill"
+ },
+ {
+  "old": "暴击时回复 1 生命",
+  "new": "暴击回复 1 生命",
+  "where": "UPS.vampire:2084:skill"
+ },
+ {
+  "old": "每持有 50 片花瓣，伤害 +3%（上限 +24%）",
+  "new": "每 50 花瓣伤害 +3%，上限 +24%",
+  "where": "UPS.wealth:2085:skill"
+ },
+ {
+  "old": "每章第一次生命低于 25% 时，获得 3 秒无敌并回复 25% 生命",
+  "new": "每章首入 25% 血：无敌 3 秒，回 25% 血",
+  "where": "UPS.lastStand:2086:skill"
+ },
+ {
+  "old": "每个房间第一次受到的伤害无效",
+  "new": "每房首次受伤无效",
+  "where": "UPS.understudy:2087:skill"
+ },
+ {
+  "old": "每个房间的第一次命中伤害 ×2.5",
+  "new": "每房首次命中伤害 ×2.5",
+  "where": "UPS.sforzando:2088:skill"
+ },
+ {
+  "old": "Fever 最后 2 秒内，伤害 +40%",
+  "new": "Fever 末 2 秒伤害 +40%",
+  "where": "UPS.coda:2089:skill"
+ },
+ {
+  "old": "护盾被击碎时获得 1 秒无敌",
+  "new": "破盾时无敌 1 秒",
+  "where": "UPS.cloak:2090:skill"
+ },
+ {
+  "old": "t:'徒手扯开荆棘',d:'失去 20% 最大生命'",
+  "new": "t:'徒手扯开荆棘',d:'失 20% 生命'",
+  "where": "MEET.doloris.pay:2108:ui"
+ },
+ {
+  "old": "击退涌来的荆棘与人偶",
+  "new": "击退荆棘与人偶",
+  "where": "MEET.doloris.fight:2108:ui"
+ },
+ {
+  "old": "递给她一朵玫瑰",
+  "new": "递一朵玫瑰",
+  "where": "MEET.mortis.pay:2110:ui"
+ },
+ {
+  "old": "击退围过来的假面与乌鸦",
+  "new": "击退假面与乌鸦",
+  "where": "MEET.mortis.fight:2110:ui"
+ },
+ {
+  "old": "把你的备用弦给她",
+  "new": "给她备用弦",
+  "where": "MEET.timoris.pay:2112:ui"
+ },
+ {
+  "old": "从乌鸦那里抢回来",
+  "new": "抢回琴弦",
+  "where": "MEET.timoris.fight:2112:ui"
+ },
+ {
+  "old": "t:'替她挡下一击',d:'失去 20% 最大生命'",
+  "new": "t:'替她挡下一击',d:'失 20% 生命'",
+  "where": "MEET.amoris.pay:2114:ui"
+ },
+ {
+  "old": "t:'一起把它们打散',d:'击退乌鸦与提线人偶'",
+  "new": "t:'联手击退',d:'击退乌鸦与人偶'",
+  "where": "MEET.amoris.fight:2114:ui"
+ },
+ {
+  "old": "为她弹一段旧日的旋律",
+  "new": "弹奏旧旋律",
+  "where": "MEET.oblivionis.pay:2116:ui"
+ },
+ {
+  "old": "击碎镜中的残影",
+  "new": "击碎镜影",
+  "where": "MEET.oblivionis.fight:2116:ui"
+ },
+ {
+  "old": "acc:'接受「连战试炼」',ad:'连续 4 波带精英的强化敌人。奖励：传说旋律 + ✿40'",
+  "new": "acc:'接受「连战试炼」',ad:'4 波强化敌人。奖励：传说旋律 + ✿40'",
+  "where": "STRANGERS.usher:2118:ui"
+ },
+ {
+  "old": "与巨大的无头骑士单挑。奖励：传说旋律 + 回满生命",
+  "new": "单挑无头骑士。奖励：传说旋律 + 满血",
+  "where": "STRANGERS.knight:2119:ui"
+ },
+ {
+  "old": "在黑暗中存活 30 秒，敌人不断涌出。奖励：传说旋律 + ✿40",
+  "new": "黑暗中存活 30 秒。奖励：传说旋律 + ✿40",
+  "where": "STRANGERS.collector:2120:ui"
+ },
+ {
+  "old": "契约',ad:'立即获得一段传说旋律，但本章剩余敌人生命 +40%'",
+  "new": "契约',ad:'得传说旋律，本章余敌生命 +40%'",
+  "where": "STRANGERS.crow:2121:ui"
+ },
+ {
+  "old": "在战斗房间清场后，找回散落的乐谱",
+  "new": "清场后找回散落乐谱",
+  "where": "SQ.pages:2130:ui"
+ },
+ {
+  "old": "击败精英房间里的精英",
+  "new": "击败精英",
+  "where": "SQ.elites:2132:ui"
+ },
+ {
+  "old": "「五重奏」：每章开始时所有技能就绪",
+  "new": "五重奏：每章开局技能就绪",
+  "where": "SQ.band.rew.sk3:2136:ui"
+ },
+ {
+  "old": "「五重奏」：每一章开始时，乐章值都是满的",
+  "new": "五重奏：每章开局乐章满",
+  "where": "SQ.band.rew.def:2136:ui"
+ },
+ {
+  "old": "mark:'你先击中的那个敌人受到的伤害 +50%（它倒下后换下一个）'",
+  "new": "mark:'首击目标易伤 +50%，死后顺延'",
+  "where": "OWD.mark:2155:skill"
+ },
+ {
+  "old": "bday:'最大护盾 +15，脱战后的护盾恢复量 +40%'",
+  "new": "bday:'护盾 +15，脱战回盾 +40%'",
+  "where": "OWD.bday:2155:skill"
+ },
+ {
+  "old": "phoenix:'倒下时以 30% 生命与满护盾复活：每座剧场里一次；在大世界里，每落幕一座剧场就能再用一次'",
+  "new": "phoenix:'倒下 30% 血满盾复活。剧场限 1 次，大世界落幕重置'",
+  "where": "OWD.phoenix:2155:skill"
+ },
+ {
+  "old": "['bake','烘焙阴影精度（载入时）'",
+  "new": "['bake','烘焙阴影精度'",
+  "where": "gfxRows24.bake:2269:ui"
+ },
+ {
+  "old": "['post','后期（调色、暗角、胶片颗粒）'",
+  "new": "['post','后期效果'",
+  "where": "gfxRows24.post:2272:ui"
+ },
+ {
+  "old": "纹理质量在下次进入大世界时生效。烘焙精度只影响载入时间和内存。<br>假面之下仅使用分辨率和粒子设置。",
+  "new": "纹理下次进入生效；烘焙影响载入与内存。<br>假面之下仅用分辨率与粒子。",
+  "where": "gfxPanel24:2303:ui"
+ },
+ {
+  "old": "'你倒下了——同伴正赶来救你'",
+  "new": "'倒下 · 等待同伴救治'",
+  "where": "playerDown:2808 toast"
+ },
+ {
+  "old": "' 把你扶了起来':'你重新站了起来'",
+  "new": "' 扶起了你':'重新站起'",
+  "where": "playerUp:2809 toast"
+ },
+ {
+  "old": "' 倒下了——靠近她进行救治'",
+  "new": "' 倒下，靠近救治'",
+  "where": "allyHurt:2819 toast"
+ },
+ {
+  "old": "' 重新站了起来'",
+  "new": "' 站了起来'",
+  "where": "updAllies:2951 toast"
+ },
+ {
+  "old": "'这座剧场':'本章'}技能谱面的准确率评定",
+  "new": "'本剧场':'本章'}谱面准确率评定",
+  "where": "showJRes:3132 ui"
+ },
+ {
+  "old": "'评价奖励：'+rw:'评价达到 B 以上可获得奖励'",
+  "new": "'奖励：'+rw:'B 以上可得奖励'",
+  "where": "showJRes:3133 ui"
+ },
+ {
+  "old": "'9 秒：每 0.8 秒向敌人落下 3 颗流星，每颗 26 点范围伤害'",
+  "new": "'9 秒：每 0.8 秒落 3 颗流星，各 26 伤'",
+  "where": "SKX.meteor:3185 skill"
+ },
+ {
+  "old": "'你和同伴立刻回复 25% 生命，倒下的同伴站起来；9 秒内每秒再回复 3%'",
+  "new": "'全队回 25% 生命并救起同伴；9 秒每秒回 3%'",
+  "where": "SKX.requiem:3186 skill"
+ },
+ {
+  "old": "'9 秒：每 0.9 秒原地旋斩一圈，40 点伤害，残血的普通敌人直接送葬'",
+  "new": "'9 秒：每 0.9 秒旋斩，40 伤，斩杀残血杂兵'",
+  "where": "SKX.waltz:3187 skill"
+ },
+ {
+  "old": "'9 秒：近战伤害 +50%，每次近战命中回复 1 生命'",
+  "new": "'9 秒：近战 +50%，命中回 1 生命'",
+  "where": "SKX.strings:3188 skill"
+ },
+ {
+  "old": "'9 秒：每 1.5 秒推出一道冲击波，24 点伤害并击晕 1 秒'",
+  "new": "'9 秒：每 1.5 秒冲击波，24 伤并晕 1 秒'",
+  "where": "SKX.tide:3189 skill"
+ },
+ {
+  "old": "'护盾立刻充满；9 秒内每秒恢复 20% 护盾'",
+  "new": "'护盾回满；9 秒每秒回 20% 护盾'",
+  "where": "SKX.wall:3190 skill"
+ },
+ {
+  "old": "'9 秒：每 1.2 秒向四周射出 10 颗爱心，每颗 12 点伤害并穿透'",
+  "new": "'9 秒：每 1.2 秒射 10 颗穿透爱心，各 12 伤'",
+  "where": "SKX.hearts:3191 skill"
+ },
+ {
+  "old": "'9 秒：攻击间隔 -30%，移动速度 +25%'",
+  "new": "'9 秒：攻隔 -30%，移速 +25%'",
+  "where": "SKX.pulse:3192 skill"
+ },
+ {
+  "old": "'9 秒：每 3 秒抹去全场敌弹，对 220 范围内的敌人造成 40 点伤害外加当前生命 12%（Boss 为 4%）'",
+  "new": "'9 秒：每 3 秒清弹。220 范围 40 伤+现血 12%，Boss 4%'",
+  "where": "SKX.erase:3193 skill"
+ },
+ {
+  "old": "'9 秒：身边的敌弹会被不断抹去'",
+  "new": "'9 秒：持续清除身边敌弹'",
+  "where": "SKX.hush:3194 skill"
+ },
+ {
+  "old": "'你和同伴立刻回复 25% 生命，倒下的同伴站起来'",
+  "new": "'全队回 25% 生命，救起倒下同伴'",
+  "where": "SK3T.requiem:3196 skill"
+ },
+ {
+  "old": "'护盾立刻充满'",
+  "new": "'护盾回满'",
+  "where": "SK3T.wall:3196 skill"
+ },
+ {
+  "old": "'9 秒：每 1.2 秒向四周射出 10 颗追踪爱心，每颗 12 点伤害并穿透'",
+  "new": "'9 秒：每 1.2 秒射 10 颗追踪爱心，12 伤穿透'",
+  "where": "SK3T.hearts:3197 skill"
+ },
+ {
+  "old": "'9 秒：每 0.8 秒推出一道冲击波，24 点伤害并击晕 1 秒'",
+  "new": "'9 秒：每 0.8 秒冲击波，24 伤并晕 1 秒'",
+  "where": "SK3T.tide:3197 skill"
+ },
+ {
+  "old": "'9 秒：每 0.8 秒向敌人落下 3 颗流星，每颗 30 点范围伤害'",
+  "new": "'9 秒：每 0.8 秒落 3 颗流星，各 30 伤'",
+  "where": "SK3T.meteor:3198 skill"
+ },
+ {
+  "old": "'9 秒：近战伤害 +50%，每次近战命中回复 10 生命'",
+  "new": "'9 秒：近战 +50%，命中回 10 生命'",
+  "where": "SK3T.strings:3198 skill"
+ },
+ {
+  "old": "'9 秒：每 3 秒抹去全场敌弹，对 220 范围内的敌人造成 40 点伤害外加当前生命 12%（Boss 同样 12%）'",
+  "new": "'9 秒：每 3 秒清弹。220 范围 40 伤+现血 12%，含 Boss'",
+  "where": "SK3T.erase:3199 skill"
+ },
+ {
+  "old": "'9 秒：每 0.9 秒原地旋斩一圈，50 点伤害，残血的普通敌人直接送葬'",
+  "new": "'9 秒：每 0.9 秒旋斩，50 伤，斩杀残血杂兵'",
+  "where": "SK3T.waltz:3200 skill"
+ },
+ {
+  "old": "'9 秒：所有伤害 +35%，暴击率 +15%'",
+  "new": "'9 秒：全伤 +35%，暴击 +15%'",
+  "where": "SK4.aria:3204 skill"
+ },
+ {
+  "old": "'立刻回复 15% 生命；9 秒内每秒再回复 3%'",
+  "new": "'回 15% 生命；9 秒每秒回 3%'",
+  "where": "SK4.summer:3205 skill"
+ },
+ {
+  "old": "'9 秒：受到伤害 -45%'",
+  "new": "'9 秒：受伤 -45%'",
+  "where": "SK4.curtain:3206 skill"
+ },
+ {
+  "old": "'9 秒：每秒回复 4% 生命'",
+  "new": "'9 秒：每秒回 4% 生命'",
+  "where": "SK4.hothouse:3207 skill"
+ },
+ {
+  "old": "'9 秒：每秒朝最近的敌人射出 3 道低音声波，每道 20 点伤害并穿透'",
+  "new": "'9 秒：每秒射 3 道穿透声波，各 20 伤'",
+  "where": "SK4.sonar:3208 skill"
+ },
+ {
+  "old": "'9 秒：暴击率 +40%'",
+  "new": "'9 秒：暴击 +40%'",
+  "where": "SK4.encore:3209 skill"
+ },
+ {
+  "old": "'9 秒：所有伤害 +40%'",
+  "new": "'9 秒：全伤 +40%'",
+  "where": "SK4.crown:3210 skill"
+ },
+ {
+  "old": "'9 秒：每 1.5 秒抹去身边的敌弹，对 160 范围内的敌人造成 30 点伤害并击晕 1 秒'",
+  "new": "'9 秒：每 1.5 秒清弹。160 范围 30 伤，晕 1 秒'",
+  "where": "SK4.finale:3211 skill"
+ },
+ {
+  "old": "'解锁这位人偶之后，才能继承她的技能。'",
+  "new": "'解锁该人偶后可继承。'",
+  "where": "lgOpen:3233 ui"
+ },
+ {
+  "old": " 的专属技能永远跟着她。另外从人偶们留下的技能里，选 ${n} 个带上这一场",
+  "new": " 专属常驻，再选 ${n} 个传承",
+  "where": "lgOpen:3234 ui"
+ },
+ {
+  "old": "'（专属已强化，效果 ×1.15、冷却 −20%）':'（集齐回忆强化专属）'",
+  "new": "'，已强化 ×1.15/冷却 −20%':'，集齐回忆强化'",
+  "where": "lgOpen:3234 ui"
+ },
+ {
+  "old": "'（回忆已集齐，多一个槽位）':'；集齐她的回忆可以多带一个'",
+  "new": "'，回忆已齐多一槽':'，集齐回忆多一槽'",
+  "where": "lgOpen:3234 ui"
+ },
+ {
+  "old": "已选 ${sel.length}/${n} · 点技能卡带上或取下",
+  "new": "已选 ${sel.length}/${n} · 点卡装卸",
+  "where": "lgOpen:3237 ui"
+ },
+ {
+  "old": "msg='这个传承还没有解锁'",
+  "new": "msg='尚未解锁'",
+  "where": "lgOpen:3239 ui"
+ },
+ {
+  "old": "`槽位已满（${n}/${n}），先点上面的槽位取下一个`",
+  "new": "`槽位已满 ${n}/${n}，请先卸下`",
+  "where": "lgOpen:3240 ui"
+ },
+ {
+  "old": "msg='已恢复成她自己的技能'",
+  "new": "msg='已恢复默认'",
+  "where": "lgOpen:3242 ui"
+ },
+ {
+  "old": "'谱面加成 · 持续时间':'谱面加成 · 伤害'",
+  "new": "'加成 · 时长':'加成 · 伤害'",
+  "where": "skMenu:3275 ui"
+ },
+ {
+  "old": "乐章值已满 · 打完一段短谱面后释放：",
+  "new": "乐章已满 · ",
+  "where": "skMenu:3276 ui"
+ },
+ {
+  "old": "'简化谱面，倍率最高 ×'",
+  "new": "'简化谱，最高 ×'",
+  "where": "skMenu:3276 ui"
+ },
+ {
+  "old": "'PERFECT 大幅提高倍率，GREAT 中等，GOOD 少量，BAD 和 MISS 会扣倍率；PERFECT 占得越多，倍率越接近 ×3.25，全 PERFECT（AP）×3.25；BAD 和 MISS 只扣掉一部分'",
+  "new": "'打完短谱释放，全 PERFECT ×3.25'",
+  "where": "skMenu:3276 ui"
+ },
+ {
+  "old": "<span>跳过谱面，直接以 ×1.0 释放</span>",
+  "new": "<span>跳过谱面，直接 ×1.0 释放</span>",
+  "where": "skMenu:3278 ui"
+ },
+ {
+  "old": " · 倍率加在${",
+  "new": " · 加成${",
+  "where": "skChart:3321 ui"
+ },
+ {
+  "old": "'持续时间':'伤害'",
+  "new": "'时长':'伤害'",
+  "where": "skChart:3321 ui"
+ },
+ {
+  "old": "'再按一次 Esc 跳过谱面'",
+  "new": "'再按 Esc 跳过'",
+  "where": "chKey:3340 toast"
+ },
+ {
+  "old": "'拾到一张乐谱残页'",
+  "new": "'拾到乐谱残页'",
+  "where": "killEnemy:3875 toast"
+ },
+ {
+  "old": "'终焉 · 它重新站了起来'",
+  "new": "'终焉 · 它站了起来'",
+  "where": "killEnemy:3875 toast"
+ },
+ {
+  "old": "`限时独奏 · 剩余 ${sec} 秒`",
+  "new": "`限时独奏 ${sec} 秒`",
+  "where": "update:3940 ui"
+ },
+ {
+  "old": "`暗幕 · 剩余 ${sec} 秒`",
+  "new": "`暗幕 ${sec} 秒`",
+  "where": "update:3944 ui"
+ },
+ {
+  "old": "'捡到了「'",
+  "new": "'获得「'",
+  "where": "updPick:4074 toast"
+ },
+ {
+  "old": "'物品栏和背包都满了'",
+  "new": "'背包已满'",
+  "where": "updPick:4074 toast"
+ },
+ {
+  "old": "' 加入了队伍'",
+  "new": "' 归队'",
+  "where": "roomCleared:4109 toast"
+ },
+ {
+  "old": "'附近有一页散落的乐谱'",
+  "new": "'附近有乐谱残页'",
+  "where": "roomCleared:4110 toast"
+ },
+ {
+  "old": "'门已开启 · 向上前行'",
+  "new": "'门已开启'",
+  "where": "openDoors:4122 toast"
+ },
+ {
+  "old": "'你从试炼中活着走了出来。挑选一段传说旋律。':'墨迹还未干透。力量已经流进你的丝线。'",
+  "new": "'试炼通过，选一段传说旋律。':'契约生效，选一段旋律。'",
+  "where": "showReward:4152 ui"
+ },
+ {
+  "old": " 倒下了。回复 40% 生命，挑选一份献礼。",
+  "new": " 落幕，回 40% 生命。",
+  "where": "showReward:4155 ui"
+ },
+ {
+  "old": "'精英退场。它留下了更珍贵的旋律。'",
+  "new": "'精英退场，选一段旋律。'",
+  "where": "showReward:4155 ui"
+ },
+ {
+  "old": "'旧戏服里藏着被遗忘的东西。'",
+  "new": "'旧戏服里的遗物。'",
+  "where": "showReward:4155 ui"
+ },
+ {
+  "old": "'演出暂歇。将这一段旋律缝进你的假面。'",
+  "new": "'选一段旋律。'",
+  "where": "showReward:4155 ui"
+ },
+ {
+  "old": "`和自己和解 · ${ACTS[G.act-1].name}`:'终章：镜子另一边的若叶睦'",
+  "new": "`和解 · ${ACTS[G.act-1].name}`:'终章：镜中的若叶睦'",
+  "where": "mainLine:4170 ui"
+ },
+ {
+  "old": "`和初华一起穿过 · ${ACTS[G.act-1].name}`:'终章：直面「完美的笑容」'",
+  "new": "`与初华同行 · ${ACTS[G.act-1].name}`:'终章：「完美的笑容」'",
+  "where": "mainLine:4170 ui"
+ },
+ {
+  "old": "`面对戴着假面的 ${",
+  "new": "`面对 ${",
+  "where": "mainLine:4170 ui"
+ },
+ {
+  "old": "'终章：面对镜子里的自己'",
+  "new": "'终章：镜中的自己'",
+  "where": "mainLine:4170 ui"
+ },
+ {
+  "old": "'终幕：走进「假面舞台」，击碎 Mujica 的假面'",
+  "new": "'终幕：去「假面舞台」击碎 Mujica'",
+  "where": "mainLine:4170 ui"
+ },
+ {
+  "old": "`走访剧场，救出被囚禁的同伴 · 还剩 ${left.length} 座`",
+  "new": "`走访剧场救回同伴 · 剩 ${left.length} 座`",
+  "where": "mainLine:4170 ui"
+ },
+ {
+  "old": "（共 ${SQ[k].goal} 次）。奖励：${SQ[k].rew}",
+  "new": "，${SQ[k].goal} 次。奖励：${SQ[k].rew}",
+  "where": "pickEvent:4175 ui"
+ },
+ {
+  "old": "帮助她可获得羁绊「",
+  "new": "羁绊「",
+  "where": "openTalk:4186 ui"
+ },
+ {
+  "old": "'（花瓣不足）'",
+  "new": "' · 缺花瓣'",
+  "where": "openTalk:4187 ui"
+ },
+ {
+  "old": "<b>婉拒</b><span class=\"d\">点头致意，继续前行</span>",
+  "new": "<b>婉拒</b><span class=\"d\">继续前行</span>",
+  "where": "openTalk:4198 ui"
+ },
+ {
+  "old": "t:'离开',d:'点头致意，继续前行'",
+  "new": "t:'离开',d:'继续前行'",
+  "where": "LEAVE:4210 ui"
+ },
+ {
+  "old": "t:'跟随他，前往舞台背面',d:'改变终章的走向：最终的对手将不再是 Mujica'",
+  "new": "t:'前往舞台背面',d:'改变终章对手'",
+  "where": "EVX.route:4215 ui"
+ },
+ {
+  "old": "t:'把东西还给他',d:'继续原本的演出'",
+  "new": "t:'还给他',d:'继续原路线'",
+  "where": "EVX.route:4216 ui"
+ },
+ {
+  "old": "`花费 ✿${cost}，结果全凭运气`",
+  "new": "`✿${cost}，随机结果`",
+  "where": "EVX.wheel:4217 ui"
+ },
+ {
+  "old": "'指针停在了银色的格子上。挑选一段稀有旋律。'",
+  "new": "'选一段稀有旋律。'",
+  "where": "EVX.wheel:4218 ui"
+ },
+ {
+  "old": "轮盘 · 头奖',`指针停在了金色的格子上！挑选一段",
+  "new": "轮盘 · 头奖',`选一段",
+  "where": "EVX.wheel:4219 ui"
+ },
+ {
+  "old": "'花费 ✿20：一半几率得到稀有旋律，否则回复 30% 生命'",
+  "new": "'✿20：50% 稀有旋律，否则回 30% 生命'",
+  "where": "EVX.fountain:4225 ui"
+ },
+ {
+  "old": "'花费 ✿50：得到一段稀有旋律':'花费 ✿50：六成几率得到传说旋律，否则得到稀有旋律'",
+  "new": "'✿50：稀有旋律':'✿50：60% 传说，否则稀有'",
+  "where": "EVX.fountain:4226 ui"
+ },
+ {
+  "old": "'生命与护盾全满，但最大生命永久 -8'",
+  "new": "'生命护盾全满，最大生命 -8'",
+  "where": "EVX.fountain:4227 ui"
+ },
+ {
+  "old": "'失去 25% 最大生命（不会致死），换取一段稀有以上的旋律'",
+  "new": "'失 25% 最大生命，换稀有以上旋律'",
+  "where": "EVX.altar:4229 ui"
+ },
+ {
+  "old": "'击败你自己的影子。奖励：复制你已有的一段旋律 + ✿30'",
+  "new": "'击败影子：复制一段旋律 + ✿30'",
+  "where": "EVX.shadow:4234 ui"
+ },
+ {
+  "old": "'从演奏类旋律中挑选一段'",
+  "new": "'选演奏类旋律'",
+  "where": "EVX.musicbox:4236 ui"
+ },
+ {
+  "old": "'从舞台类旋律（生命、护盾、走位）中挑选一段'",
+  "new": "'选生命/护盾/走位旋律'",
+  "where": "EVX.musicbox:4237 ui"
+ },
+ {
+  "old": "'从节拍、狂热类旋律中挑选一段'",
+  "new": "'选节拍/狂热旋律'",
+  "where": "EVX.musicbox:4238 ui"
+ },
+ {
+  "old": "'25 秒内消灭两波带精英的敌人。奖励：传说旋律 + ✿40；超时则一无所获'",
+  "new": "'25 秒清两波怪：传说旋律 + ✿40'",
+  "where": "EVX.timed:4239 ui"
+ },
+ {
+  "old": "这一章，谁和你一起登台？（选择 2 名）",
+  "new": "选 2 名同伴同行。",
+  "where": "chooseLineup:4249 ui"
+ },
+ {
+  "old": "<p class=\"sub\">镜前的烛光很暖。卸下片刻假面，然后再戴上。</p>",
+  "new": "<p class=\"sub\">镜前小憩。</p>",
+  "where": "showRest:4252 ui"
+ },
+ {
+  "old": ">回复 ${",
+  "new": ">回 ${",
+  "where": "showRest:4253 ui"
+ },
+ {
+  "old": "% 生命，同伴回复 60%<",
+  "new": "% 生命，同伴回 60%<",
+  "where": "showRest:4253 ui"
+ },
+ {
+  "old": "<b>排练</b><span class=\"d\">从稀有旋律中选择一段</span>",
+  "new": "<b>排练</b><span class=\"d\">选一段稀有旋律</span>",
+  "where": "showRest:4254 ui"
+ },
+ {
+  "old": "'一段从未被演奏过的乐章。据说只有走到舞台背面的人，才听得见它。'",
+  "new": "'唯有舞台背面才听得见。'",
+  "where": "showShop:4262 ui"
+ },
+ {
+  "old": "无面的人台低声报价。花瓣：",
+  "new": "花瓣：",
+  "where": "showShop:4263 ui"
+ },
+ {
+  "old": " · 越往深处，价格越高（当前 ×${",
+  "new": " · 价格 ×${",
+  "where": "showShop:4263 ui"
+ },
+ {
+  "old": "toFixed(2)}）<",
+  "new": "toFixed(2)}<",
+  "where": "showShop:4263 ui"
+ },
+ {
+  "old": "'碎片在等你。击败 Mujica 之后，你会面临一个选择。':'你做过一次黑暗的选择。'",
+  "new": "'击败 Mujica 后面临抉择。':'已做过一次黑暗抉择。'",
+  "where": "questLog:4269 ui"
+ },
+ {
+  "old": "<small>乐谱在行囊里微微发烫。它在等一个，走到舞台背面的人。</small>",
+  "new": "<small>前往舞台背面时有用。</small>",
+  "where": "questLog:4270 ui"
+ },
+ {
+  "old": "。据说集齐之后，会有人认得它们。",
+  "new": "，集齐后去邂逅辨认。",
+  "where": "questLog:4270 ui"
+ },
+ {
+  "old": "<li><small>还没有支线。在「邂逅」里可能遇到委托人。</small></li>",
+  "new": "<li><small>暂无支线。</small></li>",
+  "where": "questLog:4271 ui"
+ },
+ {
+  "old": " 的丝线，在掌声里断了。",
+  "new": " 的丝线断了。",
+  "where": "gameOver:4286 ui"
+ },
+ {
+  "old": "`${cap} 被困在这里，正一个人硬撑着。`",
+  "new": "`${cap} 独自困在这里。`",
+  "where": "showActCard:4307 ui"
+ },
+ {
+  "old": "`传闻 ${cap} 被囚禁在这座剧场的最深处。`",
+  "new": "`${cap} 囚于剧场深处。`",
+  "where": "showActCard:4307 ui"
+ },
+ {
+  "old": "`传闻 ${cap} 被囚禁在这一章的尽头。`",
+  "new": "`${cap} 囚于本章尽头。`",
+  "where": "showActCard:4307 ui"
+ },
+ {
+  "old": "'乐章已满 · 按技能键'",
+  "new": "'乐章已满'",
+  "where": "updHud:4314 ui"
+ },
+ {
+  "old": "'基本起步游玩的地方：从这里开始你的演出','狂欢：敌人的生命与数量 +50%；传说旋律只在面具店出售，价格 +25%'",
+  "new": "'标准演出难度。','狂欢：敌血与数量 +50%；传说仅限商店，价 +25%。'",
+  "where": "hdiffSync:4327 ui"
+ },
+ {
+  "old": "<p>这是 Mortis 和若叶睦两个人的故事。在这里，只有 Mortis 能登台。</p>",
+  "new": "<p>Mortis 与若叶睦的故事，仅限 Mortis。</p>",
+  "where": "selChar:4334 ui"
+ },
+ {
+  "old": "<p>这是祥子和初华两个人的故事。祥子登台，初华会一直陪在她身边。</p>",
+  "new": "<p>祥子与初华的故事，祥子登台、初华同行。</p>",
+  "where": "selChar:4334 ui"
+ },
+ {
+  "old": "<p>这是丰川祥子一个人的故事。在这里，只有 Oblivionis 能登台。</p>",
+  "new": "<p>丰川祥子的故事，仅限 Oblivionis。</p>",
+  "where": "selChar:4334 ui"
+ },
+ {
+  "old": "<dd class=\"w acc24n\">强音：攻击、终结击与擦弹积满 8 格时触发</dd>",
+  "new": "<dd class=\"w acc24n\">强音：攻击/终结/擦弹满 8 格触发</dd>",
+  "where": "selAbil:4343 ui"
+ },
+ {
+  "old": "<span class=\"sk-note\">登台前可带 ${",
+  "new": "<span class=\"sk-note\">可带 ${",
+  "where": "selAbil:4346 ui"
+ },
+ {
+  "old": "'旧版「回廊」的存档已经不能继续了，开始一场新的漫游'",
+  "new": "'旧存档已失效，开始新漫游'",
+  "where": "startRun:4350 toast"
+ },
+ {
+  "old": "<small>高刷新率需要设备支持；不支持时会保持 60 帧</small>",
+  "new": "<small>高刷需设备支持，否则保持 60 帧</small>",
+  "where": "showSettings:4373 ui"
+ },
+ {
+  "old": "<small>也可以按 F11 切换</small>",
+  "new": "<small>可按 F11 切换</small>",
+  "where": "showSettings:4374 ui"
+ },
+ {
+  "old": "<small>判定总是偏早就调大，偏晚就调小，或用节拍器自动校准</small>",
+  "new": "<small>偏早调大，偏晚调小</small>",
+  "where": "showSettings:4378 ui"
+ },
+ {
+  "old": "'（仅假面之下）'",
+  "new": "' · 假面之下'",
+  "where": "showSettings:4379 ui"
+ },
+ {
+  "old": "<small>谱面只有点击音符、更短；技能倍率明显降低（最高 ×1.9）</small>",
+  "new": "<small>仅点击音符，最高倍率 ×1.9</small>",
+  "where": "showSettings:4379 ui"
+ },
+ {
+  "old": ":'有新版本时会在标题画面提示'",
+  "new": ":'新版在标题页提示'",
+  "where": "showSettings:4381 ui"
+ },
+ {
+  "old": "以 N${w.max} 通关一次可解锁 N${w.max+1}",
+  "new": "N${w.max} 通关解锁 N${w.max+1}",
+  "where": "renderNL:4406 ui"
+ },
+ {
+  "old": "'已开放，可从标题页进入。'",
+  "new": "'已开放。'",
+  "where": "showMeta:4437 ui"
+ },
+ {
+  "old": "'还没有和谁说过话。'",
+  "new": "'未对话过。'",
+  "where": "showMeta:4440 ui"
+ },
+ {
+  "old": "'还没有获得过旋律。'",
+  "new": "'未获得过。'",
+  "where": "showMeta:4441 ui"
+ },
+ {
+  "old": "<p class=\"sub\">每一次落幕，都会在这里留下一行字。</p>",
+  "new": "<p class=\"sub\">每次落幕的记录。</p>",
+  "where": "showMeta:4442 ui"
+ },
+ {
+  "old": "n:'积水',d:'雨水在地上积成水洼，你和敌人都会被拖慢'},\n  poem:'雨下了一整夜",
+  "new": "n:'积水',d:'踩进水洼，双方减速'},\n  poem:'雨下了一整夜",
+  "where": "W2.oblivionis.feat:4610 ui"
+ },
+ {
+  "old": "n:'疯长的藤蔓',d:'站在藤蔓丛里会持续受伤，闪避可以安全穿过'},\n  poem:'放学后的温室里",
+  "new": "n:'疯长的藤蔓',d:'踩藤受伤，闪避穿过'},\n  poem:'放学后的温室里",
+  "where": "W2.mortis.feat:4631 ui"
+ },
+ {
+  "old": "n:'音箱声浪',d:'巨大的声浪会周期性推着你和子弹，往同一个方向'},\n  poem:'地下二层",
+  "new": "n:'音箱声浪',d:'声浪周期性推开你和子弹'},\n  poem:'地下二层",
+  "where": "W2.timoris.feat:4652 ui"
+ },
+ {
+  "old": "n:'直播特效',d:'地面会不时喷出烟火特效，红圈即将爆发'",
+  "new": "n:'直播特效',d:'地面喷烟火，躲开红圈'",
+  "where": "W2.amoris.feat:4673 ui"
+ },
+ {
+  "old": "n:'聚光灯',d:'站在聚光灯下伤害 +30%；小心头顶坠落的沙袋'},\n  poem:'一万根荧光棒挥成一片",
+  "new": "n:'聚光灯',d:'光下伤 +30%，躲沙袋'},\n  poem:'一万根荧光棒挥成一片",
+  "where": "W2.doloris.feat:4694 ui"
+ },
+ {
+  "old": "'Oblivionis 或便服祥子'",
+  "new": "'Oblivionis/便服祥子'",
+  "where": "fkGate L4946 ui"
+ },
+ {
+  "old": "'Doloris 或便服初华'",
+  "new": "'Doloris/便服初华'",
+  "where": "fkGate L4947 ui"
+ },
+ {
+  "old": "'Mortis 或便服睦'",
+  "new": "'Mortis/便服睦'",
+  "where": "fkGate L4948 ui"
+ },
+ {
+  "old": "req:label+' 喜爱度 Lv 10 开放'",
+  "new": "req:label+' 喜爱 Lv10 解锁'",
+  "where": "fkGate L4953 toast"
+ },
+ {
+  "old": "<small>陪伴四位同伴，走出各自的心结</small>",
+  "new": "<small>陪四位同伴解开心结</small>",
+  "where": "w3Branch L4957 ui"
+ },
+ {
+  "old": "<small>初华与祥子的日常，五个平凡又闪亮的地方</small>",
+  "new": "<small>初华与祥子的五处日常</small>",
+  "where": "w3Branch L4958 ui"
+ },
+ {
+  "old": "<small>Mortis 走进一颗心，和每一个自己和解</small>",
+  "new": "<small>与每个自己和解</small>",
+  "where": "w3Branch L4959 ui"
+ },
+ {
+  "old": "<small>镜头之外 · 五章 2.5D</small>",
+  "new": "<small>镜头之外 · 五章</small>",
+  "where": "w3Branch L4960 ui"
+ },
+ {
+  "old": "['饮下泉水','把金鱼放回池里']",
+  "new": "['饮下泉水','放生金鱼']",
+  "where": "W3NPC[2].rep L5199 ui"
+ },
+ {
+  "old": "['献上鲜血','献上一根头发']",
+  "new": "['献上鲜血','献一根头发']",
+  "where": "W3NPC[4].rep L5201 ui"
+ },
+ {
+  "old": "['献上全部花瓣','把花瓣全部供上']",
+  "new": "['献上全部花瓣','供上全部花瓣']",
+  "where": "W3NPC[4].rep L5201 ui"
+ },
+ {
+  "old": "['转动轮盘','转一下口红转盘']",
+  "new": "['转动轮盘','转口红盘']",
+  "where": "W4NPC[1].rep L5207 ui"
+ },
+ {
+  "old": "['献上鲜血','浇一点点水']",
+  "new": "['献上鲜血','浇点水']",
+  "where": "W4NPC[4].rep L5210 ui"
+ },
+ {
+  "old": "['献上全部花瓣','把花瓣都当肥料']",
+  "new": "['献上全部花瓣','全作肥料']",
+  "where": "W4NPC[4].rep L5210 ui"
+ },
+ {
+  "old": "['投入满怀的花瓣','把花瓣都递过去']",
+  "new": "['投入满怀的花瓣','全递过去']",
+  "where": "W4NPC[5].rep L5211 ui"
+ },
+ {
+  "old": "['饮下泉水','看着镜子里的自己']",
+  "new": "['饮下泉水','照镜子']",
+  "where": "W4NPC[5].rep L5211 ui"
+ },
+ {
+  "old": "旋转的舞步会周期性卷起风，把你和子弹推向同一个方向",
+  "new": "定期刮风，推走你和子弹",
+  "where": "NCH[georg].feat.d L7207 skill"
+ },
+ {
+  "old": "假面会不时从天而降、摔碎爆开，红圈即将爆发",
+  "new": "假面不时坠落碎裂，红圈将爆",
+  "where": "NCH[kao].feat.d L7220 skill"
+ },
+ {
+  "old": "站在星光下伤害 +30%；小心头顶坠落的星体",
+  "new": "星光下伤害 +30%；小心坠星",
+  "where": "NCH[musica].feat.d L7233 skill"
+ },
+ {
+  "old": "地面会不时喷出黑色的烛焰，红圈即将爆发",
+  "new": "黑烛焰不时喷发，红圈将爆",
+  "where": "NCH[bday].feat.d L7246 skill"
+ },
+ {
+  "old": "圣歌的声浪会周期性推着你和子弹，往同一个方向",
+  "new": "定期声浪，推走你和子弹",
+  "where": "NCH[choir].feat.d L7259 skill"
+ },
+ {
+  "old": "以太凝成的泥沼会拖慢你和敌人",
+  "new": "以太泥沼：双方减速",
+  "where": "NCH[ether].feat.d L7272 skill"
+ },
+ {
+  "old": "站在碎裂的圣坛碎片上会持续受伤，闪避可以安全穿过",
+  "new": "碎片持续伤血，可闪避穿过",
+  "where": "NCH[baka].feat.d L7285 skill"
+ },
+ {
+  "old": "doloris:'强音 治疗提高到 3 点'",
+  "new": "doloris:'强音治疗 → 3'",
+  "where": "BS5.doloris L7422 skill"
+ },
+ {
+  "old": "mortis:'送葬线提高到 30%'",
+  "new": "mortis:'送葬线 → 30%'",
+  "where": "BS5.mortis L7422 skill"
+ },
+ {
+  "old": "timoris:'强音 回复护盾提高到 5 点'",
+  "new": "timoris:'强音回盾 → 5'",
+  "where": "BS5.timoris L7422 skill"
+ },
+ {
+  "old": "amoris:'每次强音都射出爱心'",
+  "new": "amoris:'强音必射爱心'",
+  "where": "BS5.amoris L7422 skill"
+ },
+ {
+  "old": "oblivionis:'强音 抹去 2 颗敌弹'",
+  "new": "oblivionis:'强音抹弹 ×2'",
+  "where": "BS5.oblivionis L7422 skill"
+ },
+ {
+  "old": ",'乐章值积攒速度 +15%'",
+  "new": ",'乐章积攒 +15%'",
+  "where": "BSTXT L7423 skill"
+ },
+ {
+  "old": "' · 已到最深'",
+  "new": "' · 已满'",
+  "where": "lvBanner L7438 ui"
+ },
+ {
+  "old": "`个人等级 Lv ${r.l}`",
+  "new": "`Lv ${r.l}`",
+  "where": "lvHud L7441 ui"
+ },
+ {
+  "old": "` · 经验 ${Math",
+  "new": "` · ${Math",
+  "where": "lvHud L7441 ui"
+ },
+ {
+  "old": "<b>个人等级</b>",
+  "new": "<b>等级</b>",
+  "where": "lvCard L7444 ui"
+ },
+ {
+  "old": "'已达上限':`EXP ",
+  "new": "'已满':`",
+  "where": "lvCard L7444 ui"
+ },
+ {
+  "old": "喜爱度 · 和她一起走过的路，<em>不会改变她的能力</em>",
+  "new": "喜爱度 · <em>不影响能力</em>",
+  "where": "lvCard L7445 ui"
+ },
+ {
+  "old": "个人经验 +",
+  "new": "经验 +",
+  "where": "lvSum L7446 ui"
+ },
+ {
+  "old": "升了 ${G.lvUp} 级",
+  "new": "+${G.lvUp} 级",
+  "where": "lvSum L7446 ui"
+ },
+ {
+  "old": " · 现在 <b>Lv",
+  "new": " · <b>Lv",
+  "where": "lvSum L7446 ui"
+ },
+ {
+  "old": "有什么挡在了路中央。它不打算让开。",
+  "new": "有东西挡路，不打算让开。",
+  "where": "startOts L7507 ui"
+ },
+ {
+  "old": "帷幕后面，有什么一直在等你。",
+  "new": "幕后有什么在等你。",
+  "where": "startOts L7509 ui"
+ },
+ {
+  "old": "幕布落下。掌声像雨，落在看不见的地方。",
+  "new": "幕落，掌声如雨落在暗处。",
+  "where": "otsOverlay L7572 ui"
+ },
+ {
+  "old": "'走出剧场，回到地图'",
+  "new": "'回地图'",
+  "where": "drawDoors L7701 ui"
+ },
+ {
+  "old": "'剧场的终幕'",
+  "new": "'剧场终幕'",
+  "where": "drawDoors L7701 ui"
+ },
+ {
+  "old": "解锁传承技能「${q.n}」（${q.d}），所有人偶都能带上；用她出战时可以多带一个传承技能",
+  "new": "解锁「${q.n}」：${q.d}；她出战时可多带一个",
+  "where": "MEMPERK L7848 skill"
+ },
+ {
+  "old": "'集齐了她的全部回忆'",
+  "new": "'回忆已集齐'",
+  "where": "memGive L7866 toast"
+ },
+ {
+  "old": "'专属已强化':'第四个技能「'",
+  "new": "'专属强化':'解锁「'",
+  "where": "memGive L7866 toast"
+ },
+ {
+  "old": "'有什么在微微发光……'",
+  "new": "'有东西在发光'",
+  "where": "memDrop L7867 toast"
+ },
+ {
+  "old": "perf:{n:'单局在技能谱面中打出 {v} 个 PERFECT'",
+  "new": "perf:{n:'单局 {v} 个 PERFECT'",
+  "where": "COMT.perf L7876 ui"
+ },
+ {
+  "old": "combo:{n:'单局最大连击达到 {v}'",
+  "new": "combo:{n:'单局连击达 {v}'",
+  "where": "COMT.combo L7877 ui"
+ },
+ {
+  "old": "pd:{n:'单局打出 {v} 次 AP 谱面（全 PERFECT）'",
+  "new": "pd:{n:'单局 {v} 次 AP 谱面'",
+  "where": "COMT.pd L7878 ui"
+ },
+ {
+  "old": "grade:{n:'在任意章节获得 S 或以上的演出评价'",
+  "new": "grade:{n:'任意章节获 S 评价'",
+  "where": "COMT.grade L7879 ui"
+ },
+ {
+  "old": "elite:{n:'单局击败 {v} 个精英'",
+  "new": "elite:{n:'单局击倒 {v} 精英'",
+  "where": "COMT.elite L7880 ui"
+ },
+ {
+  "old": "fever:{n:'单局释放 {v} 次技能'",
+  "new": "fever:{n:'单局放 {v} 次技能'",
+  "where": "COMT.fever L7881 ui"
+ },
+ {
+  "old": "duet:{n:'单局打出 {v} 次二重奏'",
+  "new": "duet:{n:'单局 {v} 次二重奏'",
+  "where": "COMT.duet L7882 ui"
+ },
+ {
+  "old": "side:{n:'单局完成一条支线任务'",
+  "new": "side:{n:'单局完成 1 条支线'",
+  "where": "COMT.side L7883 ui"
+ },
+ {
+  "old": "win:{n:'通关一次（任意结局）'",
+  "new": "win:{n:'通关一次'",
+  "where": "COMT.win L7884 ui"
+ },
+ {
+  "old": "kills:{n:'单局击倒 {v} 个敌人'",
+  "new": "kills:{n:'单局击倒 {v} 敌'",
+  "where": "COMT.kills L7885 ui"
+ },
+ {
+  "old": "?'单局最大连击达到 {v}':'单局释放传承技能 {v} 次'",
+  "new": "?'单局连击达 {v}':'单局放传承技能 {v} 次'",
+  "where": "comName L7886 ui"
+ },
+ {
+  "old": "每次落幕时结算。完成后获得一片记忆，并换上新的委托。",
+  "new": "落幕结算，完成后得记忆并刷新。",
+  "where": "showMem L7903 ui"
+ },
+ {
+  "old": "专属效果 ×1.15、冷却 −20%",
+  "new": "专属 ×1.15、冷却 −20%",
+  "where": "showMem L7907 ui"
+ },
+ {
+  "old": "'用她出战时：击败精英、打开衣柜、章节 S 评价和委托都可能获得'",
+  "new": "'出战可得：精英、衣柜、S 评价、委托'",
+  "where": "showMem L7907 ui"
+ },
+ {
+  "old": "'解锁她之后（'+UNLOCKREQ[tab]+'），用她出战才能拾得'",
+  "new": "'先解锁：'+UNLOCKREQ[tab]+'，再出战拾得'",
+  "where": "showMem L7907 ui"
+ },
+ {
+  "old": "'救出她、击败精英、打开衣柜、章节 S 评价和委托都可能获得'",
+  "new": "'救人、精英、衣柜、S 评价、委托可得'",
+  "where": "showMem L7907 ui"
+ },
+ {
+  "old": "Souvenirs · 已收集",
+  "new": "已收集",
+  "where": "showMem L7908 ui"
+ },
+ {
+  "old": "'网页版总是最新的版本'",
+  "new": "'网页版已是最新'",
+  "where": "updCheck L7936 toast"
+ },
+ {
+  "old": "'暂时连不上更新服务器，请稍后再试'",
+  "new": "'连不上服务器，请稍后再试'",
+  "where": "updCheck L7938 toast"
+ },
+ {
+  "old": "`已经是最新版本 · v${GAME_VER.name}`",
+  "new": "`已是最新 · v${GAME_VER.name}`",
+  "where": "updCheck L7939 toast"
+ },
+ {
+  "old": "发现新版本 v${UPD.m.name}（下载服务器同步中）",
+  "new": "发现新版 v${UPD.m.name} · 同步中",
+  "where": "updCheck L7943 ui"
+ },
+ {
+  "old": "v${UPD.m.name} 必须更新",
+  "new": "v${UPD.m.name} 需更新",
+  "where": "updBadge L7950 ui"
+ },
+ {
+  "old": "发现新版本 v${m.name}，回到标题画面后会自动更新",
+  "new": "新版 v${m.name} 就绪，回标题更新",
+  "where": "updAsk L7952 toast"
+ },
+ {
+  "old": "<h3>发现新版本 · 必须更新</h3>",
+  "new": "<h3>发现新版 · 需更新</h3>",
+  "where": "updAsk L7953 ui"
+ },
+ {
+  "old": "下载服务器还在同步这个版本，可以先点「立即更新」试试，不行的话过一会儿再来。",
+  "new": "服务器同步中，可先重试或稍后再来。",
+  "where": "updAsk L7954 ui"
+ },
+ {
+  "old": "需要下载 ${z.n} 个文件，约 ${z.mb} MB。存档不会受影响。",
+  "new": "共 ${z.n} 文件，约 ${z.mb} MB，不影响存档。",
+  "where": "updAsk L7954 ui"
+ },
+ {
+  "old": "这个版本需要更新后才能继续游玩。",
+  "new": "更新后方可继续。",
+  "where": "updAsk L7955 ui"
+ },
+ {
+  "old": "'更新完成，正在重新载入……'",
+  "new": "'更新完成，正在重载……'",
+  "where": "updDone L7958 toast"
+ },
+ {
+  "old": "'它在召唤——打断它！'",
+  "new": "'打断它的召唤！'",
+  "where": "W5BS.lord.summon L8709 toast"
+ },
+ {
+  "old": " · 剩 ${W5.left} 名",
+  "new": " · 剩 ${W5.left}",
+  "where": "w5hud L8865 ui"
+ },
+ {
+  "old": "'这台设备不支持 3D 画面，喵梦的线暂时打不开'",
+  "new": "'设备不支持 3D，无法打开'",
+  "where": "w5start L8875 toast"
+ },
+ {
+  "old": "如果关掉镜头、数字归零——还要继续敲下去吗？",
+  "new": "关掉镜头、数字归零，还继续敲吗？",
+  "where": "w5card.title L8884 ui"
+ },
+ {
+  "old": "这一次，就算关掉滤镜，鼓声也会传到台下。",
+  "new": "关掉滤镜，鼓声也会传到台下。",
+  "where": "w5card.end L8889 ui"
+ },
+ {
+  "old": "<button class=\"cta\" id=\"w5go\">从检查点重来</button><button id=\"w5re\">重新开始本章</button>",
+  "new": "<button class=\"cta\" id=\"w5go\">回检查点</button><button id=\"w5re\">重开本章</button>",
+  "where": "w5card.dead L8891 ui"
+ },
+ {
+  "old": "<button id=\"w5ck\">回到检查点</button><button id=\"w5re\">重新开始本章</button>",
+  "new": "<button id=\"w5ck\">回检查点</button><button id=\"w5re\">重开本章</button>",
+  "where": "w5pause L8897 ui"
+ },
+ {
+  "old": "环境光遮蔽（喵梦的线）",
+  "new": "环境光遮蔽 · 喵梦线",
+  "where": "gfxRows24 L8908 ui"
+ },
+ {
+  "old": "体积雾与光柱（喵梦的线）",
+  "new": "体积雾与光柱 · 喵梦线",
+  "where": "gfxRows24 L8908 ui"
+ },
+ {
+  "old": "体积云（喵梦的线）",
+  "new": "体积云 · 喵梦线",
+  "where": "gfxRows24 L8908 ui"
+ },
+ {
+  "old": "景深（喵梦的线）",
+  "new": "景深 · 喵梦线",
+  "where": "gfxRows24 L8908 ui"
+ },
+ {
+  "old": "动态模糊（喵梦的线）",
+  "new": "动态模糊 · 喵梦线",
+  "where": "gfxRows24 L8908 ui"
+ },
+ {
+  "old": "d:'探索与视野半径 +35%'",
+  "new": "d:'视野与探索 +35%'",
+  "where": "OWUP.owSight L8975 skill"
+ },
+ {
+  "old": "d:'怪物发现你的距离 -25%'",
+  "new": "d:'被发现距离 -25%'",
+  "where": "OWUP.owStealth L8976 skill"
+ },
+ {
+  "old": "d:'走进没去过的地方时，偶尔会捡到花瓣'",
+  "new": "d:'探索新地偶获花瓣'",
+  "where": "OWUP.owForage L8977 skill"
+ },
+ {
+  "old": "d:'打退一群怪物后，回复 6% 生命'",
+  "new": "d:'战后回复 6% 生命'",
+  "where": "OWUP.owRest L8978 skill"
+ },
+ {
+  "old": "d:'出售战利品的价格 +10%'",
+  "new": "d:'售价 +10%'",
+  "where": "OWUP.owTrade L8979 skill"
+ },
+ {
+  "old": "d:'察觉埋藏宝物的距离 +40%'",
+  "new": "d:'寻宝感知 +40%'",
+  "where": "OWUP.owSense L8980 skill"
+ },
+ {
+  "old": "d:'分身多存在 5 秒，召唤冷却 -4 秒'",
+  "new": "d:'分身 +5 秒，冷却 -4 秒'",
+  "where": "OWUP.owCloneLife L8982 skill"
+ },
+ {
+  "old": "d:'隐藏通道和宝箱会显示在小地图上'",
+  "new": "d:'小地图显示暗道与宝箱'",
+  "where": "OWUP.owTreasure L8983 skill"
+ },
+ {
+  "old": "\"d\": \"技能谱面的最终倍率 +0.1\"",
+  "new": "\"d\": \"谱面最终倍率 +0.1\"",
+  "where": "UPREV.tempo.d L8986 skill"
+ },
+ {
+  "old": "所有技能的 Fever 持续时间 +15%",
+  "new": "Fever 时长 +15%",
+  "where": "UPREV.legato.d L8986 skill"
+ },
+ {
+  "old": "房间清空后，乐章值补充 35%",
+  "new": "清房回乐章值 35%",
+  "where": "UPREV.curtainFv.d L8986 skill"
+ },
+ {
+  "old": "'游泳中：水下看不远，移动变慢，不能攻击和冲刺。怪物不会下水。'",
+  "new": "'游泳中：减速、禁攻禁冲，怪不下水'",
+  "where": "owSwimTick L9183 toast"
+ },
+ {
+  "old": "五座剧场散落在这片土地上，地图上不会标出来——要自己去找。",
+  "new": "五座剧场需自行寻找。",
+  "where": "owBegin L9640 toast"
+ },
+ {
+  "old": "上空有光柱的就是剧场；亮着红光的那座是终幕，按什么顺序演都可以。",
+  "new": "光柱处是剧场，红光为终幕，顺序不限。",
+  "where": "owBegin L9640 toast"
+ },
+ {
+  "old": "剧场里关着同伴，救出的人越多，终幕越好打。路上遇到的人，也许知道剧场在哪。",
+  "new": "救出同伴利好终幕；可向路人打听。",
+  "where": "owBegin L9640 toast"
+ },
+ {
+  "old": "t:'向他打听剧场的事',d:'也许知道哪里有剧场'",
+  "new": "t:'打听剧场',d:'打听位置'",
+  "where": "owFolkTalk L9688 ui"
+ },
+ {
+  "old": "${ACTS[it.k-1].name}？在",
+  "new": "${ACTS[it.k-1].name}在",
+  "where": "owFolkTalk L9688 toast"
+ },
+ {
+  "old": "}。」 · 已标在地图上",
+  "new": "}。」已标注",
+  "where": "owFolkTalk L9688 toast"
+ },
+ {
+  "old": "t:'收下一把花瓣',d:'对方说是剧场后台多出来的'",
+  "new": "t:'收下花瓣',d:'来自剧场后台'",
+  "where": "owFolkTalk L9689 ui"
+ },
+ {
+  "old": "t:'收下一份点心',d:'对方说是剧场后台多出来的'",
+  "new": "t:'收下点心',d:'来自剧场后台'",
+  "where": "owFolkTalk L9690 ui"
+ },
+ {
+  "old": "背包满了，只好谢过对方",
+  "new": "背包已满",
+  "where": "owFolkTalk L9690 toast"
+ },
+ {
+  "old": "t:'问问会唱歌的石头'",
+  "new": "t:'问问歌石'",
+  "where": "owFolkTalk L9693 ui"
+ },
+ {
+  "old": "小人偶吓坏了，跑回了废墟里。",
+  "new": "小人偶吓跑了。",
+  "where": "owUpdNpcs L9706 toast"
+ },
+ {
+  "old": "d:'点点头，继续赶路'",
+  "new": "d:'继续赶路'",
+  "where": "owBye L9725 ui"
+ },
+ {
+  "old": "（价值与秩序 +20%）",
+  "new": "，价值与秩序+20%",
+  "where": "owTalk(merchant) L9732 skill"
+ },
+ {
+  "old": "讲价（成功率 ${ng.pct}%）",
+  "new": "讲价 · ${ng.pct}%",
+  "where": "owTalk(merchant) L9733 ui"
+ },
+ {
+  "old": "成功的话，下一件旋律便宜 25%",
+  "new": "下件旋律 -25%",
+  "where": "owTalk(merchant) L9733 ui"
+ },
+ {
+  "old": "t:'特别交易：重新进货'",
+  "new": "t:'重新进货'",
+  "where": "owTalk(merchant) L9734 skill"
+ },
+ {
+  "old": "d:'只有懂行的人才谈得成。每局一次，免费换一批货'",
+  "new": "d:'每局一次，免费换货'",
+  "where": "owTalk(merchant) L9734 skill"
+ },
+ {
+  "old": "引座员从后台搬出了另一箱节目单。",
+  "new": "引座员换了一箱货。",
+  "where": "owTalk(merchant) L9734 toast"
+ },
+ {
+  "old": "'委托簿 · 空白的节目单'",
+  "new": "'委托簿'",
+  "where": "owTalk(merchant) L9735 ui"
+ },
+ {
+  "old": ":'节目单已经补完了'",
+  "new": ":'节目单已补完'",
+  "where": "owTalk(merchant) L9735 ui"
+ },
+ {
+  "old": "t:'交出观众的信',d:'委托：把信交给营地的引座员'",
+  "new": "t:'交出观众的信',d:'委托交付'",
+  "where": "owTalk(merchant) L9736 ui"
+ },
+ {
+  "old": "t:'把乐谱还给他'",
+  "new": "t:'归还乐谱'",
+  "where": "owTalk(musician) L9739 ui"
+ },
+ {
+  "old": "d:'他在找的，大概就是那张被撕碎的乐谱'",
+  "new": "d:'交还那张撕碎的乐谱'",
+  "where": "owTalk(musician) L9739 ui"
+ },
+ {
+  "old": "乐手抱着那半张乐谱，半天没说话。",
+  "new": "乐手抱着乐谱，久久未语。",
+  "where": "owTalk(musician) L9739 toast"
+ },
+ {
+  "old": "「共鸣」：白天所有技能冷却加快 15%，立即减少剩余冷却 30%",
+  "new": "共鸣：白天冷却加快 15%，立减 30%",
+  "where": "owTalk(musician) L9740 skill"
+ },
+ {
+  "old": "「共鸣」：他会一直记得你的声音。技能谱面的判定窗口在整片地图都放宽，乐章值积攒 +30%",
+  "new": "共鸣：全图判定放宽，乐章值 +30%",
+  "where": "owTalk(musician) L9740 skill"
+ },
+ {
+  "old": "白天在广场附近技能冷却加快 15%",
+  "new": "白天广场冷却加快 15%",
+  "where": "owTalk(musician) L9741 skill"
+ },
+ {
+  "old": "m.tune>=1?'白天技能冷却加快 15%'",
+  "new": "m.tune>=1?'白天冷却加快 15%'",
+  "where": "owTalk(musician) L9741 skill"
+ },
+ {
+  "old": "m.tune>=1?'他认得你了。判定窗口一直放宽':'待在广场附近时，判定窗口放宽'",
+  "new": "m.tune>=1?'判定窗口常驻放宽':'广场附近判定放宽'",
+  "where": "owTalk(musician) L9741 skill"
+ },
+ {
+  "old": "伴奏响起来了。你的心跳好像也跟上了拍子。",
+  "new": "伴奏响起，心跳跟上了拍子。",
+  "where": "owTalk(musician) L9741 toast"
+ },
+ {
+  "old": "d:k<2?'地图上标出了一个地方':''",
+  "new": "d:k<2?'已标注地点':''",
+  "where": "owTalk(wanderer) L9744 ui"
+ },
+ {
+  "old": "再打听打听（成功率 ${ng.pct}%）",
+  "new": "再打听 · ${ng.pct}%",
+  "where": "owTalk(wanderer) L9745 ui"
+ },
+ {
+  "old": "d:'也许还知道别的'",
+  "new": "d:'打听更多线索'",
+  "where": "owTalk(wanderer) L9745 ui"
+ },
+ {
+  "old": "他在你的地图上又画了一个圈。",
+  "new": "地图上新增一处标记。",
+  "where": "owTalk(wanderer) L9745 toast"
+ },
+ {
+  "old": "他想托你把一封信带给营地的引座员",
+  "new": "送信给营地引座员",
+  "where": "owTalk(wanderer) L9746 ui"
+ },
+ {
+  "old": "（共鸣：第一次见面就愿意托付）",
+  "new": " · 共鸣立接",
+  "where": "owTalk(wanderer) L9746 ui"
+ },
+ {
+  "old": "t:'分他一点花瓣 · ✿10',d:'他看起来很久没吃东西了'",
+  "new": "t:'分他花瓣 · ✿10',d:'他很饿了'",
+  "where": "owTalk(wanderer) L9747 ui"
+ },
+ {
+  "old": "他把灯举高，替你把剩下的路都画在了地图上。",
+  "new": "他替你画出了其余路线。",
+  "where": "owTalk(wanderer) L9747 toast"
+ },
+ {
+  "old": "跟我来（成功率 ${ng.pct}%）",
+  "new": "跟我来 · ${ng.pct}%",
+  "where": "owTalk(refugee) L9751 ui"
+ },
+ {
+  "old": "d:'说服她跟你走。她被怪物碰到三次就会逃走'",
+  "new": "d:'遇袭三次会逃走'",
+  "where": "owTalk(refugee) L9751 ui"
+ },
+ {
+  "old": "她摇了摇头，又缩回了角落。（过一会儿再来问问）",
+  "new": "她缩回了角落。",
+  "where": "owTalk(refugee) L9751 toast"
+ },
+ {
+  "old": "t:'待在这里别动',d:'你可以之后再来'",
+  "new": "t:'留在这里',d:'稍后再来'",
+  "where": "owTalk(refugee) L9751 ui"
+ },
+ {
+  "old": "t:'交出最大生命的 20%',d:'换一段传说旋律'",
+  "new": "t:'献出 20% 生命上限',d:'换传说旋律'",
+  "where": "owTalk(mystic) L9754 ui"
+ },
+ {
+  "old": "讨价还价（成功率 ${ng.pct}%）",
+  "new": "讨价还价 · ${ng.pct}%",
+  "where": "owTalk(mystic) L9755 ui"
+ },
+ {
+  "old": "d:'成功的话只要 10%，失败了它就不跟你谈了'",
+  "new": "d:'成功 10%，失败离开'",
+  "where": "owTalk(mystic) L9755 ui"
+ },
+ {
+  "old": "「不识趣。」丝线一收，它消失在了雾里。",
+  "new": "「不识趣。」它消散在雾里。",
+  "where": "owTalk(mystic) L9755 toast"
+ },
+ {
+  "old": "'终幕剧场在'",
+  "new": "'终幕剧场：'",
+  "where": "owMark L9757 toast"
+ },
+ {
+  "old": "' · 已标在地图上'",
+  "new": "'，已标注'",
+  "where": "owMark L9757 toast"
+ },
+ {
+  "old": "'地图上标出了'",
+  "new": "'已标注'",
+  "where": "owMark L9757 toast"
+ },
+ {
+  "old": "grove:'石头圈子'",
+  "new": "grove:'石圈'",
+  "where": "owMark L9757 toast"
+ },
+ {
+  "old": "箱底压着一张乐谱残页",
+  "new": "发现乐谱残页",
+  "where": "owChestLoot L9773 toast"
+ },
+ {
+  "old": "地下埋着一个箱子！",
+  "new": "发现埋藏宝箱！",
+  "where": "owCacheTick L9784 toast"
+ },
+ {
+  "old": "石头那边……节奏有点不一样。",
+  "new": "石圈的节奏不对。",
+  "where": "owCacheTick L9785 toast"
+ },
+ {
+  "old": "t:'投入一把花瓣 · ✿20'",
+  "new": "t:'投花瓣 · ✿20'",
+  "where": "OWEV.tearfount L9803 ui"
+ },
+ {
+  "old": "水面只是轻轻荡了一下。回复 30% 生命。",
+  "new": "回复 30% 生命。",
+  "where": "OWEV.tearfount L9803 toast"
+ },
+ {
+  "old": "t:'投入满怀的花瓣 · ✿50'",
+  "new": "t:'投满花瓣 · ✿50'",
+  "where": "OWEV.tearfount L9804 ui"
+ },
+ {
+  "old": "黑暗的选择 · 生命与护盾全满，但最大生命永久 -8",
+  "new": "黑暗选择 · 生命护盾全满，上限 -8",
+  "where": "OWEV.tearfount L9805 skill"
+ },
+ {
+  "old": "泉水是咸的，像眼泪。伤口全部愈合了，心里却空了一小块。",
+  "new": "泉水像眼泪。伤愈了，心却空了一块。",
+  "where": "OWEV.tearfount L9805 toast"
+ },
+ {
+  "old": "黑暗的选择 · 失去 25% 最大生命（不会致死），换取一段稀有以上的旋律",
+  "new": "黑暗选择 · 失 25% 上限不致死，换稀有+",
+  "where": "OWEV.bloodalt L9807 skill"
+ },
+ {
+  "old": "d:pt>=40?`黑暗的选择 · 换取一段",
+  "new": "d:pt>=40?`黑暗选择 · 换",
+  "where": "OWEV.bloodalt L9808 ui"
+ },
+ {
+  "old": "所有技能冷却 −40%",
+  "new": "冷却 −40%",
+  "where": "OWEV.piano L9810 skill"
+ },
+ {
+  "old": "（她弹的话：全部就绪）",
+  "new": "，她弹则就绪",
+  "where": "OWEV.piano L9810 skill"
+ },
+ {
+  "old": "（她弹的话：乐章值直接充满）",
+  "new": "，她弹则充满",
+  "where": "OWEV.piano L9810 skill"
+ },
+ {
+  "old": "琴声一响，整片草地都安静了下来。",
+  "new": "琴声一响，草地静了下来。",
+  "where": "OWEV.piano L9810 toast"
+ },
+ {
+  "old": "t:'把乐谱带走',d:'一段旋律'",
+  "new": "t:'带走乐谱',d:'获一段旋律'",
+  "where": "OWEV.piano L9811 ui"
+ },
+ {
+  "old": "t:'对着镜子说说话',d:'回复 25% 生命，镜子里会落下一块结晶'",
+  "new": "t:'对镜说话',d:'回血 25%，掉结晶'",
+  "where": "OWEV.mirror L9813 ui"
+ },
+ {
+  "old": "d:'一段稀有旋律，但镜中的东西会爬出来'",
+  "new": "d:'稀有旋律，触发战斗'",
+  "where": "OWEV.mirror L9814 ui"
+ },
+ {
+  "old": "t:'看一会儿星星'",
+  "new": "t:'看星星'",
+  "where": "OWEV.telescope L9816 ui"
+ },
+ {
+  "old": "周围很大一片地图会被照亮",
+  "new": "照亮大片地图",
+  "where": "OWEV.telescope L9816 ui"
+ },
+ {
+  "old": "（她看的话：范围更大）",
+  "new": "，她看范围更大",
+  "where": "OWEV.telescope L9816 ui"
+ },
+ {
+  "old": "星光把周围的路都照亮了。",
+  "new": "星光照亮了周围。",
+  "where": "OWEV.telescope L9816 toast"
+ },
+ {
+  "old": "t:'把音量调大',d:'附近的怪物会睡着 12 秒（被打会醒）'",
+  "new": "t:'调大音量',d:'近敌沉睡 12 秒，受击醒'",
+  "where": "OWEV.gramophone L9818 skill"
+ },
+ {
+  "old": "${n} 个怪物在摇篮曲里睡着了。",
+  "new": "${n} 只怪物睡着了。",
+  "where": "OWEV.gramophone L9818 toast"
+ },
+ {
+  "old": "附近没有谁需要哄睡。",
+  "new": "附近无怪物。",
+  "where": "OWEV.gramophone L9818 toast"
+ },
+ {
+  "old": "t:'翻一翻',d:'花瓣、丝线，运气好还有别的'",
+  "new": "t:'翻找',d:'花瓣、丝线等'",
+  "where": "OWEV.costume L9821 ui"
+ },
+ {
+  "old": "（她吃的话：回复 60%，所有技能冷却 −30%）",
+  "new": "；她吃回 60%，冷却 −30%",
+  "where": "OWEV.cucumber L9823 skill"
+ },
+ {
+  "old": "（她吃的话：回复 60%，乐章值 +30%）",
+  "new": "；她吃回 60%，乐章 +30%",
+  "where": "OWEV.cucumber L9823 skill"
+ },
+ {
+  "old": "t:'摘几根带走',d:'掉出两个回复道具'",
+  "new": "t:'摘走几根',d:'掉 2 个回复道具'",
+  "where": "OWEV.cucumber L9824 ui"
+ },
+ {
+  "old": "你摘了几根放进口袋。",
+  "new": "已收下几根黄瓜。",
+  "where": "OWEV.cucumber L9824 toast"
+ },
+ {
+  "old": "t:'揭下一张',d:'背面夹着一点花瓣'",
+  "new": "t:'揭下海报',d:'获得花瓣'",
+  "where": "OWEV.poster L9826 ui"
+ },
+ {
+  "old": "回复 15% 生命，时间往后走一段（每把长椅歇一次要等一会儿）",
+  "new": "回血 15%，时间推进，有冷却",
+  "where": "OWEV.bench L9828 skill"
+ },
+ {
+  "old": "你靠着椅背闭了一会儿眼睛。",
+  "new": "小憩了片刻。",
+  "where": "OWEV.bench L9828 toast"
+ },
+ {
+  "old": "之后对着树木攻击，就能砍出一条路",
+  "new": "攻击树木可砍开道路",
+  "where": "OWEV.axe L9830 ui"
+ },
+ {
+  "old": "'拿到了斧子','对着树木攻击就能砍出一条路'",
+  "new": "'获得斧子','攻击树木可开路'",
+  "where": "OWEV.axe L9830 toast"
+ },
+ {
+  "old": "t:'收下它',d:'拿到一段稀有旋律……但好像惊动了什么'",
+  "new": "t:'收下乐谱',d:'稀有旋律，会惊动敌人'",
+  "where": "OWEV.score L9832 ui"
+ },
+ {
+  "old": "乐谱角上写着五个人的名字，被雨冲淡了。广场上那个一个人的乐队，也许认得。",
+  "new": "角上有五个模糊的名字，广场乐手也许认得。",
+  "where": "OWEV.score L9833 toast"
+ },
+ {
+  "old": "d:'用你自己的线，失去 15% 当前生命。他会告诉你一些事'",
+  "new": "d:'失 15% 当前生命，换取情报'",
+  "where": "OWEV.traveler L9835 ui"
+ },
+ {
+  "old": "「西北边的石圈，石头是松的。……还有，终幕的那位，别小看她。」",
+  "new": "「西北石圈有松石……别小看终幕那位。」",
+  "where": "OWEV.traveler L9835 toast"
+ },
+ {
+  "old": "t:'分他花瓣 · ✿20',d:'他会把干粮分给你'",
+  "new": "t:'分花瓣 · ✿20',d:'换取干粮'",
+  "where": "OWEV.traveler L9836 ui"
+ },
+ {
+  "old": "「……谢了。这个你拿着，是我的口粮。人偶其实用不上。」",
+  "new": "「谢了，这是我的口粮，你拿着。」",
+  "where": "OWEV.traveler L9836 toast"
+ },
+ {
+  "old": "问路（成功率 ${ng.pct}%）",
+  "new": "问路 · ${ng.pct}%",
+  "where": "OWEV.traveler L9837 ui"
+ },
+ {
+  "old": "d:'不花什么，但他不一定有力气回答'",
+  "new": "d:'免费打听'",
+  "where": "OWEV.traveler L9837 ui"
+ },
+ {
+  "old": "d:'它们会冲上来两波。打完能拿到不错的东西'",
+  "new": "d:'两波战斗，胜获奖励'",
+  "where": "OWEV.nest L9839 ui"
+ },
+ {
+  "old": "t:'撒花瓣把它们引开 · ✿30',d:'不用打，也能翻到巢里的东西'",
+  "new": "t:'撒花瓣引开 · ✿30',d:'免战取物'",
+  "where": "OWEV.nest L9840 ui"
+ },
+ {
+  "old": "花瓣像谢幕时那样落下，它们全追着花瓣离场了。",
+  "new": "它们追着花瓣离场了。",
+  "where": "OWEV.nest L9840 toast"
+ },
+ {
+  "old": "唱首歌安抚它们（成功率 ${ng.pct}%）",
+  "new": "唱歌安抚 · ${ng.pct}%",
+  "where": "OWEV.nest L9841 ui"
+ },
+ {
+  "old": "d:'共鸣：不动手也许就能解决。失败了它们会冲出来'",
+  "new": "d:'共鸣免战，失败开战'",
+  "where": "OWEV.nest L9841 ui"
+ },
+ {
+  "old": "它们安安静静地听完，一个接一个起身离场了。",
+  "new": "它们听完，起身离场了。",
+  "where": "OWEV.nest L9841 toast"
+ },
+ {
+  "old": "t:'绕过去',d:'现在还不是时候'",
+  "new": "t:'绕过',d:'暂不惊动'",
+  "where": "OWEV.nest L9842 ui"
+ },
+ {
+  "old": "t:'拆下发条',d:'得到一段普通旋律和一点花瓣'",
+  "new": "t:'拆下发条',d:'普通旋律与花瓣'",
+  "where": "OWEV.doll L9845 ui"
+ },
+ {
+  "old": "t:'翻翻看',d:'也许有好东西，也许有别的'",
+  "new": "t:'翻找',d:'随机所得'",
+  "where": "OWEV.stall L9847 ui"
+ },
+ {
+  "old": "翻到了一点花瓣和干粮。",
+  "new": "找到花瓣和干粮。",
+  "where": "OWEV.stall L9847 toast"
+ },
+ {
+  "old": "t:'留下花瓣 · ✿20',d:'替售票员付钱。说不定有人会记得'",
+  "new": "t:'留下花瓣 · ✿20',d:'替人付账'",
+  "where": "OWEV.stall L9848 ui"
+ },
+ {
+  "old": "你把花瓣压在了票根底下。",
+  "new": "花瓣压在票根下。",
+  "where": "OWEV.stall L9848 toast"
+ },
+ {
+  "old": "t:'盯着它看',d:'水里的你会爬出来。赢了能拿到传说旋律'",
+  "new": "t:'凝视倒影',d:'战胜获传说旋律'",
+  "where": "OWEV.anomaly L9850 ui"
+ },
+ {
+  "old": "t:'丢一片花瓣进去',d:'生命回满'",
+  "new": "t:'投入花瓣',d:'生命回满'",
+  "where": "OWEV.anomaly L9851 ui"
+ },
+ {
+  "old": "d:'进入守护者的舞台。进去以后就不能回头'",
+  "new": "d:'进入舞台，无法回头'",
+  "where": "OWEV.gate L9853 ui"
+ },
+ {
+  "old": "解锁新旋律：寻宝直觉（以后的漫游里可能出现）",
+  "new": "解锁旋律：寻宝直觉",
+  "where": "OWEV.grove L9856 toast"
+ },
+ {
+  "old": "已清理 ${dn}/${zs.length} 处战场。离开之后，清理过的地方、打开的箱子都会保留。",
+  "new": "已清理 ${dn}/${zs.length} 处，进度会保留。",
+  "where": "owEventTalk(exitg) L9858 ui"
+ },
+ {
+  "old": "t:'离开剧场',d:'战术撤退，整装之后再回来'",
+  "new": "t:'离开剧场',d:'保留进度撤退'",
+  "where": "owEventTalk(exitg) L9858 ui"
+ },
+ {
+  "old": "t:'留下',d:'还想再看看'",
+  "new": "t:'留下',d:'继续探索'",
+  "where": "owEventTalk(exitg) L9858 ui"
+ },
+ {
+  "old": "巢穴塌了。里面压着一个箱子。",
+  "new": "巢穴塌了，掉出宝箱。",
+  "where": "owUpdate0 L10040 toast"
+ },
+ {
+  "old": "石头裂开了，后面是一条窄缝。",
+  "new": "石缝打开了。",
+  "where": "owUpdate0 L10043 toast"
+ },
+ {
+  "old": " · 入口可撤退",
+  "new": " · 入口撤退",
+  "where": "owStage L10048 ui"
+ },
+ {
+  "old": " · 门口可出门",
+  "new": " · 门口离开",
+  "where": "owStage L10048 ui"
+ },
+ {
+  "old": "wine:{n:'葡萄酒',d:'回复 20% 生命，6 秒内攻速和移速变快'",
+  "new": "wine:{n:'葡萄酒',d:'回血 20%，6 秒加速'",
+  "where": "HFOOD L10157 skill"
+ },
+ {
+  "old": "candy:{n:'糖果罐',d:'得到一点花瓣'",
+  "new": "candy:{n:'糖果罐',d:'获得花瓣'",
+  "where": "HFOOD L10157 ui"
+ },
+ {
+  "old": "b.shop?'推开商店的门……':'推开门……'",
+  "new": "b.shop?'进入商店…':'进入屋内…'",
+  "where": "owEnterHouse L10167 ui"
+ },
+ {
+  "old": "b.shop?'面具店 · 什么都卖，只是不便宜'",
+  "new": "b.shop?'面具店'",
+  "where": "owBuildHouse L10204 toast"
+ },
+ {
+  "old": "ruin?'被烧过的屋子。还有没烧完的东西'",
+  "new": "ruin?'焦黑的屋子'",
+  "where": "owBuildHouse L10204 toast"
+ },
+ {
+  "old": "'屋里没有人，桌上还留着吃的'",
+  "new": "'空屋，桌上有吃的'",
+  "where": "owBuildHouse L10204 toast"
+ },
+ {
+  "old": "屋子安静下来了。角落里有个箱子。",
+  "new": "屋子安静了，角落有宝箱。",
+  "where": "owHouseTick L10214 toast"
+ },
+ {
+  "old": "t:'打听剧场的事',d:'住在这里的人，总知道些什么'",
+  "new": "t:'打听剧场',d:'询问下落'",
+  "where": "owHouseTalk L10217 ui"
+ },
+ {
+  "old": "obj:'在野外击倒游荡的观众'",
+  "new": "obj:'击倒游荡观众'",
+  "where": "OWQM L10230 ui"
+ },
+ {
+  "old": "obj:'找回乐谱残页（野外击倒怪物、打开宝箱时可能找到）'",
+  "new": "obj:'找回乐谱残页，击怪或开箱可得'",
+  "where": "OWQM L10233 ui"
+ },
+ {
+  "old": "obj:'走进任意一座还没落幕的剧场的领地（树和地面开始变色的地方）'",
+  "new": "obj:'踏入任意未落幕剧场的领地'",
+  "where": "OWQM L10236 ui"
+ },
+ {
+  "old": "obj:s=>`在野外击倒 ${s.goal} 只游荡的观众`",
+  "new": "obj:s=>`击倒 ${s.goal} 只游荡观众`",
+  "where": "OWQS.kill L10252 ui"
+ },
+ {
+  "old": "'在大世界击败 1 名精英'",
+  "new": "'击败 1 名野外精英'",
+  "where": "OWQS.elite L10253 ui"
+ },
+ {
+  "old": "obj:s=>`在野外打开 ${s.goal} 个宝箱`",
+  "new": "obj:s=>`打开 ${s.goal} 个宝箱`",
+  "where": "OWQS.chest L10255 ui"
+ },
+ {
+  "old": "委托完成 ·「${s.n}」 · 回任意面具店交付",
+  "new": "「${s.n}」完成 · 回面具店交付",
+  "where": "owqEv L10271 toast"
+ },
+ {
+  "old": "节目单已经补完了。终幕就在前面。",
+  "new": "节目单已补完，终幕在前方。",
+  "where": "owqBook L10287 ui"
+ },
+ {
+  "old": "${c.obj}（${c.goal}）",
+  "new": "${c.obj}·${c.goal}",
+  "where": "owqBook L10291 ui"
+ },
+ {
+  "old": "<h3>委托簿 · 空白的节目单</h3>",
+  "new": "<h3>委托簿</h3>",
+  "where": "owqBook L10292 ui"
+ },
+ {
+  "old": "引座员 · ${q.m}/${OWQM.length} 页已经找回",
+  "new": "已找回 ${q.m}/${OWQM.length} 页",
+  "where": "owqBook L10292 ui"
+ },
+ {
+  "old": "${nx.obj}（${nx.goal}）",
+  "new": "${nx.obj}·${nx.goal}",
+  "where": "owqStory L10295 ui"
+ },
+ {
+  "old": "已完成，可以在这里交付（引座员会收到）",
+  "new": "已完成，可在此交付",
+  "where": "owqBoard L10300 ui"
+ },
+ {
+  "old": "'手上已经有两个委托了'",
+  "new": "'已接满'",
+  "where": "owqBoard L10302 ui"
+ },
+ {
+  "old": "面具店 · 镇上的人留下的请求",
+  "new": "镇民委托",
+  "where": "owqBoard L10304 ui"
+ },
+ {
+  "old": "s.ty==='visit'?' · 剧场已标在地图上':s.ty==='deliver'?` · 目的地在${s.dir}`:''",
+  "new": "s.ty==='visit'?' · 已标注':s.ty==='deliver'?` · 在${s.dir}`:''",
+  "where": "owqBoard L10308 toast"
+ },
+ {
+  "old": "◇ 委托：去营地找引座员",
+  "new": "◇ 去营地找引座员",
+  "where": "owqHud L10314 ui"
+ },
+ {
+  "old": "药水与点心 · 放进物品栏",
+  "new": "药水与点心",
+  "where": "owShop L10320 ui"
+ },
+ {
+  "old": "'推开剧场的门……'",
+  "new": "'进入剧场…'",
+  "where": "thEnter L10536 ui"
+ },
+ {
+  "old": " 还被囚禁在最深处的舞台上 · 已清理 ${dn}/${nz} 处",
+  "new": " 在深处 · 已清 ${dn}/${nz}",
+  "where": "thBuild L10561 toast"
+ },
+ {
+  "old": " · 整装之后再回来",
+  "new": "",
+  "where": "thLeave L10570 toast"
+ },
+ {
+  "old": "d:k===5?'开演终幕':'与这座剧场的主人对决'",
+  "new": "d:k===5?'终幕':'挑战主人'",
+  "where": "thStageTalk L10578 ui"
+ },
+ {
+  "old": "d:'先去别处看看，或者从入口离开'",
+  "new": "d:'继续探索或撤离'",
+  "where": "thStageTalk L10578 ui"
+ },
+ {
+  "old": "'精英的随从冲了出来'",
+  "new": "'随从现身'",
+  "where": "thWave L10586 toast"
+ },
+ {
+  "old": "你离开了，那里的敌人散去了",
+  "new": "敌人散去了",
+  "where": "thTick L10591 toast"
+ },
+ {
+  "old": "h:'烛台倒了，火苗溅了一地'",
+  "new": "h:'烛台倒下，火苗四溅'",
+  "where": "THMECH.candela L10966 toast"
+ },
+ {
+  "old": "h:'落地钟敲了十二下，周围的人偶都停住了'",
+  "new": "h:'钟敲十二下，四周停滞'",
+  "where": "THMECH.clockt L10968 toast"
+ },
+ {
+  "old": "'琴键发出一声和弦，所有技能冷却 −18%'",
+  "new": "'和弦响起，技能冷却 −18%'",
+  "where": "THMECH.piano L10969 skill"
+ },
+ {
+  "old": "'琴键发出一声和弦，乐章值涨了'",
+  "new": "'和弦响起，乐章值上升'",
+  "where": "THMECH.piano L10969 toast"
+ },
+ {
+  "old": "h:'唱针落下，一段旧旋律响了起来'",
+  "new": "h:'唱针落下，乐章上升'",
+  "where": "THMECH.gramo L10970 toast"
+ },
+ {
+  "old": "h:'管风琴轰鸣，声浪推开了四周'",
+  "new": "h:'管风琴轰鸣，推开四周'",
+  "where": "THMECH.organ L10971 toast"
+ },
+ {
+  "old": "h:'一本书掉了下来，书页间夹着干花瓣'",
+  "new": "h:'书页间掉落干花瓣'",
+  "where": "THMECH.shelf L10973 toast"
+ },
+ {
+  "old": "h:'笼门开了，一只黑鸟飞了出去，掉下一根发光的羽毛'",
+  "new": "h:'黑鸟飞出，留下一根羽毛'",
+  "where": "THMECH.birdcage L10974 toast"
+ },
+ {
+  "old": "h:'铁笼的锁断了，里面的人偶朝你鞠了一躬'",
+  "new": "h:'锁断了，人偶鞠了一躬'",
+  "where": "THMECH.cage L10975 toast"
+ },
+ {
+  "old": "h:'花盆碎了，土里埋着一颗红色的东西'",
+  "new": "h:'花盆碎了，露出红果'",
+  "where": "THMECH.rosepot L10976 toast"
+ },
+ {
+  "old": "'假面后面是一个机关，墙边的暗格打开了'",
+  "new": "'暗格打开了'",
+  "where": "THMECH.bust L10979 toast"
+ },
+ {
+  "old": "'裙摆底下藏着一只小箱子'",
+  "new": "'发现一只小箱子'",
+  "where": "THMECH.manne L10980 toast"
+ },
+ {
+  "old": "h:'地球仪转了起来，宅邸的格局浮现在脑海里'",
+  "new": "h:'宅邸格局已显现'",
+  "where": "THMECH.globe L10982 toast"
+ },
+ {
+  "old": "h:'天体仪转了起来，宅邸的格局浮现在脑海里'",
+  "new": "h:'宅邸格局已显现'",
+  "where": "THMECH.orrery L10983 toast"
+ },
+ {
+  "old": "h:'镜筒里映出整座宅邸的样子'",
+  "new": "h:'宅邸格局已显现'",
+  "where": "THMECH.telescope L10984 toast"
+ },
+ {
+  "old": "'回音在房间里转了一圈，又安静了。'",
+  "new": "'回音散去，重归安静。'",
+  "where": "THEMPTY L11017 toast"
+ },
+ {
+  "old": "'好像有什么东西动了一下……是错觉。'",
+  "new": "'似乎动了一下……错觉。'",
+  "where": "THEMPTY L11017 toast"
+ },
+ {
+  "old": "'掉出了一样东西'",
+  "new": "'掉落物品'",
+  "where": "mechOutcome L11022 toast"
+ },
+ {
+  "old": "'掉出了几片花瓣'",
+  "new": "'掉落花瓣'",
+  "where": "mechOutcome L11023 toast"
+ },
+ {
+  "old": "return'炉火暖烘烘的，回复了一点生命'",
+  "new": "return'炉火回血'",
+  "where": "HMECH.fireplace L11026 toast"
+ },
+ {
+  "old": "'挂钟响了一声，所有技能冷却 −8%'",
+  "new": "'挂钟响起，冷却 −8%'",
+  "where": "HMECH.clockt L11026 skill"
+ },
+ {
+  "old": "'挂钟响了一声，乐章值涨了一点'",
+  "new": "'挂钟响起，乐章值上升'",
+  "where": "HMECH.clockt L11026 toast"
+ },
+ {
+  "old": "return'灯泡闪了一下，护盾回满了'",
+  "new": "return'护盾回满'",
+  "where": "HMECH.lamp L11026 toast"
+ },
+ {
+  "old": "return'叶子上的露水落在手背上，回复了一点生命'",
+  "new": "return'露水回血'",
+  "where": "HMECH.plant L11027 toast"
+ },
+ {
+  "old": "'一本乐谱掉了下来，所有技能冷却 −6%'",
+  "new": "'乐谱掉落，冷却 −6%'",
+  "where": "HMECH.shelf L11027 skill"
+ },
+ {
+  "old": "'一本乐谱掉了下来，乐章值涨了一点'",
+  "new": "'乐谱掉落，乐章值上升'",
+  "where": "HMECH.shelf L11027 toast"
+ },
+ {
+  "old": "return'一只音乐盒掉下来响了几声'",
+  "new": "return'音乐盒响了几声'",
+  "where": "HMECH.shopshelf L11027 toast"
+ },
+ {
+  "old": "骑上了夜行机车 · 再按一次下车",
+  "new": "已上车，再按一次下车",
+  "where": "vehToggle L11099 toast"
+ },
+ {
+  "old": "♪ 正在播放《${RADIO_L[RADIO.i][1]}》 · 放完自动接下一首",
+  "new": "♪ 《${RADIO_L[RADIO.i][1]}》 · 自动连播",
+  "where": "radioUI L11127 ui"
+ },
+ {
+  "old": "选一首歌 · 放完会自动接下一首",
+  "new": "选一首，自动连播",
+  "where": "radioUI L11127 ui"
+ },
+ {
+  "old": "d:'没拿的东西、没打完的人偶，都还在里面'",
+  "new": "d:'未完之物仍在其中'",
+  "where": "owTheatreTalk L11218 ui"
+ },
+ {
+  "old": "'回到上次离开的地方 · '",
+  "new": "'续上次进度 · '",
+  "where": "owTheatreTalk L11221 ui"
+ },
+ {
+  "old": "'里面是一座宅邸，舞台在最深处。打不过可以从入口撤出来，进度会保留'",
+  "new": "'舞台在深处，入口可撤离并保留进度'",
+  "where": "owTheatreTalk L11221 ui"
+ },
+ {
+  "old": "新 NPC：提线的人（夜里会出现在神社附近）",
+  "new": "新 NPC：提线的人，夜现神社",
+  "where": "owRunEnd L11259 ui"
+ },
+ {
+  "old": "新事件：倒映着月亮的水洼（只在夜里出现）",
+  "new": "新事件：倒映着月亮的水洼，仅夜间",
+  "where": "owRunEnd L11260 ui"
+ },
+ {
+  "old": "点击地图外关闭 · M · 滚轮 / 双指 / ＋－ 缩放，拖动平移",
+  "new": "M 或点外关闭 · 缩放/拖动平移",
+  "where": "owMapBg L11272 ui"
+ },
+ {
+  "old": "'漫游中 · 已演完 '",
+  "new": "'已演 '",
+  "where": "runDesc L11318 ui"
+ },
+ {
+  "old": "+' 座剧场'",
+  "new": "+' 座'",
+  "where": "runDesc L11318 ui"
+ },
+ {
+  "old": "还有一场没演完的：",
+  "new": "尚有未完演出：",
+  "where": "runGuard L11322 ui"
+ },
+ {
+  "old": "<br>开始新的演出会把它覆盖掉。",
+  "new": "<br>开新局将覆盖存档。",
+  "where": "runGuard L11322 ui"
+ },
+ {
+  "old": "20 秒内持续回复共 25% 生命",
+  "new": "20 秒：共回血 25%",
+  "where": "ITEMS.bread L11338 skill"
+ },
+ {
+  "old": "30 秒内每秒恢复 4% 最大护盾",
+  "new": "30 秒：每秒回盾 4%",
+  "where": "ITEMS.soup L11339 skill"
+ },
+ {
+  "old": "30 秒内每击倒一名敌人回复 2% 生命",
+  "new": "30 秒：击杀回血 2%",
+  "where": "ITEMS.apple L11340 skill"
+ },
+ {
+  "old": "30 秒内乐章值积攒 +50%",
+  "new": "30 秒：乐章值 +50%",
+  "where": "ITEMS.cake L11341 skill"
+ },
+ {
+  "old": "30 秒内技能谱面的判定窗口 +20%",
+  "new": "30 秒：判定窗口 +20%",
+  "where": "ITEMS.tea L11342 skill"
+ },
+ {
+  "old": "15 秒内攻击和移动都变快",
+  "new": "15 秒：攻移速提升",
+  "where": "ITEMS.wine L11343 skill"
+ },
+ {
+  "old": "30 秒内造成的伤害 +15%",
+  "new": "30 秒：伤害 +15%",
+  "where": "ITEMS.choco L11344 skill"
+ },
+ {
+  "old": "30 秒内暴击率 +15%",
+  "new": "30 秒：暴击率 +15%",
+  "where": "ITEMS.macaron L11345 skill"
+ },
+ {
+  "old": "本局最大生命 +2%，并回复这么多生命",
+  "new": "本局上限生命 +2% 并回复",
+  "where": "ITEMS.pHeal L11346 skill"
+ },
+ {
+  "old": "本局受到的伤害 −3%",
+  "new": "本局受伤 −3%",
+  "where": "ITEMS.pGuard L11347 skill"
+ },
+ {
+  "old": "本局乐章值积攒 +4%",
+  "new": "本局乐章值 +4%",
+  "where": "ITEMS.pFever L11348 skill"
+ },
+ {
+  "old": "<br>本局已喝 ",
+  "new": "<br>已喝 ",
+  "where": "hbRender L11417 ui"
+ },
+ {
+  "old": "点一格，再点另一格：交换位置，或者把同样的东西叠在一起。最下面一排是快捷栏。",
+  "new": "点两格可交换或堆叠；底排是快捷栏。",
+  "where": "packDraw L11431 ui"
+ },
+ {
+  "old": "　本局已喝 ",
+  "new": "　已喝 ",
+  "where": "packDraw L11433 ui"
+ },
+ {
+  "old": "'选一样东西':'背包是空的'",
+  "new": "'选择物品':'背包为空'",
+  "where": "packDraw L11433 ui"
+ }
+]
