@@ -944,6 +944,17 @@ body.pc .ridebtn,body.gp .ridebtn{bottom:calc(env(safe-area-inset-bottom,0px) + 
    button (when there is something to do) lights up in the middle of the arc ===================== */
 #bMelee{display:none!important}
 #bDash{right:130px;bottom:34px}
+/* Temporary first-world layout pending C-002. */
+#game.sk3 #bSkill,#game.sk3 .gw:has(#gsSkill){display:none!important}
+#game .sk3ring{position:relative;display:grid;grid-template:100% / 100%;place-items:center;overflow:visible}
+#game .pb.sk3ring{position:absolute;width:54px;height:54px}
+#sk3b0{bottom:126px;right:8px}#sk3b1{bottom:155px;right:75px}#sk3b2{bottom:143px;right:145px}
+#game .sk3ring .emb{width:78%;height:78%;object-fit:contain;pointer-events:none}
+#game .sk3ring.cool .emb{opacity:.42}
+#game .sk3ring::after{content:"";display:block;position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:conic-gradient(#ffdf94 calc(var(--fill)*1turn),#352a32 0);mask:radial-gradient(closest-side,transparent 88%,black 90% 98%,transparent 100%)}
+#game.sk3 .ridebtn{right:calc(env(safe-area-inset-right,0px) + 225px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important}
+#game.sk3 .sk3slot em{white-space:nowrap;font-size:9px}
+
 body:not(.pc):not(.gp) .ridebtn{width:58px!important;height:58px!important;min-width:0!important;padding:0 6px!important;border-radius:50%!important;right:calc(env(safe-area-inset-right,0px) + 114px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 117px)!important;
   font-size:11.5px!important;letter-spacing:.04em!important;line-height:1.15!important;text-align:center;white-space:normal;box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 0 1.5px #ffe3a0,inset 0 0 12px rgba(255,210,122,.35),0 0 16px rgba(255,200,110,.45)!important}
 body:not(.pc):not(.gp) .ridebtn b{display:block;max-width:44px}
@@ -1063,7 +1074,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
 <script src="vendor/three.min.js"></script>
 <script>
 'use strict';
-const F24={a1:1,a2:1,a3:1,a4:1,a5:1,a6:1,b6:1,b7:1,b9:1};
+const F24={sk3:1,a1:1,a2:1,a3:1,a4:1,a5:1,a6:1,b6:1,b7:1,b9:1};
 const D5TEXT24=F24.a5?{"hint": "若想改写最后一页，去面具店找那卷未标价的旧谱。", "shelf": "玻璃匣里躺着一卷泛黄的总谱，封皮写着「第五乐章」。", "buy": "原价交给你了。它不随市场涨落，只等肯接手的人。", "refuse": "不急。这卷谱会一直在柜底等你，直到终幕之前。"}:{hint:'老人偶师：去面具店找第五乐章吧。',shelf:'这页乐谱通往帷幕之外。',buy:'收下了第五乐章。',refuse:'先把乐谱留在柜台吧。'};
 /* =================================================================== i18n: Chinese source text is translated on output
    (DOM text, canvas text, cut-scene subtitles) from a phrase table; numbered phrases go through rules first. */
@@ -1871,7 +1882,7 @@ function nlUnlockOnWin(){return 0;const w=nlW(G.world||1);if(NL()>=w.max&&w.max<
 const AFX={tough:{n:'坚韧',c:'#c9a45c'},swift:{n:'迅捷',c:'#7ad0ff'},split:{n:'分裂',c:'#9ad870'},venge:{n:'复仇',c:'#ff5a6a'}};
 function applyAff(e,list){e.aff=list;for(const a of list){if(a==='tough'){e.hp*=1.6;e.mhp*=1.6}if(a==='swift')e.spd*=1.35}}
 /* N5: costs attached to rare+ melodies */
-const COSTS=[{n:'最大生命 -10%',a:m=>m.hpPct=(m.hpPct||0)-.1},{n:'受到伤害 +8%',a:m=>m.dr=(m.dr||0)-.08},{n:'闪避冷却 +20%',a:m=>m.dashCd*=1.2},{n:'乐章值积攒 -13%',a:m=>m.skillCd*=1.15},{n:'移动速度 -6%',a:m=>m.move*=.94},{n:'暴击率 -4%',a:m=>m.crit-=.04}];
+const COSTS=[{n:'最大生命 -10%',a:m=>m.hpPct=(m.hpPct||0)-.1},{n:'受到伤害 +8%',a:m=>m.dr=(m.dr||0)-.08},{n:'闪避冷却 +20%',a:m=>m.dashCd*=1.2},{get n(){return sk3On()?'技能冷却 +15%':'乐章值积攒 -13%'},a:m=>m.skillCd*=1.15},{n:'移动速度 -6%',a:m=>m.move*=.94},{n:'暴击率 -4%',a:m=>m.crit-=.04}];
 function award(ending){memRunEnd(!!ending);return 0}
 function nCh(){return Math.max(1,3+DF().pick)}
 function applyRoute(){const b=G.route==='b';if(!SECS5A)SECS5A=CHAP[4].secs;Object.assign(ACTS[4],b?ACT5B:ACT5A);CHAP[4].secs=b?SECS5B:SECS5A}
@@ -2058,7 +2069,7 @@ const SQ={
     giver:{name:'低语的玫瑰',spr:'rose',line:'「那些盘踞在演出厅里的精英，总在我的花园里践踏。替我摘下三个吧，人偶。」'}},
   trials:{n:'试炼之证',goal:2,d:'在邂逅中完成试炼',rew:'复活 1 次 + 回满生命',
     giver:{name:'迷路的瓷娃娃',spr:'doll',line:'「听说完成两场试炼的人偶，倒下以后还能再站起来一次……你想试试看吗？」'}},
-  band:{n:'重组乐队',goal:2,d:'救出 2 名被囚禁的人偶',rew:'「五重奏」：每一章开始时，乐章值都是满的',auto:1}};
+  band:{n:'重组乐队',goal:2,d:'救出 2 名被囚禁的人偶',get rew(){return sk3On()?'「五重奏」：每章开始时所有技能就绪':'「五重奏」：每一章开始时，乐章值都是满的'},auto:1}};
 /* 泪之泉 and 血之祭坛 moved to the open-world map in 2.1.1 (OWEV.tearfount / OWEV.bloodalt) */
 STRANGERS.push(
   {id:'wheel',name:'命运的轮盘',spr:'wheel',ev:'wheel',line:'一个骷髅荷官倚在轮盘边。「转一转吧，人偶。命运不分贵贱，只认花瓣。」'},
@@ -2099,8 +2110,8 @@ const SHBASE={doloris:30,mortis:20,timoris:28,amoris:42,oblivionis:22,uika:28,mu
 
 /* =================================================================== input */
 const IN={keys:{},sx:0,sy:0,melee:false,ranged:false,dashQ:false,skillQ:false,kMelee:false,kRanged:false};
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(CUT.on){if(k===' '||k==='enter'||k==='j'||k==='k'){cutNext();e.preventDefault()}else if(k==='escape')endCut();return}IN.keys[k]=true;if(G.state!=='play')return;
-  if(k==='f'&&G.ow)iaDo();if(G.ow&&G.state==='play'&&modal.hidden&&k.length===1&&k>='1'&&k<='5')itSel(+k-1);if(k==='r'&&G.ow)itUse();if(k==='b'&&G.ow){if(G.modalKind==='pack'){closeModal();hbRender()}else packOpen()}if(k==='g'&&G.ow)itThrow();if(k==='m'&&G.ow)owMapBig(!$('owMap').classList.contains('big'));if(k==='j')IN.kMelee=true;if(k==='k')IN.kRanged=true;if(k==='l'||k==='shift'||k===' '){dashInput24(e.repeat);e.preventDefault()}if(k==='i'||k==='e'||k==='q')IN.skillQ=true;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(CUT.on){if(k===' '||k==='enter'||k==='j'||k==='k'){cutNext();e.preventDefault()}else if(k==='escape')endCut();return}IN.keys[k]=true;if(G.state!=='play')return;if(sk3On()&&'123qer'.includes(k)&&k.length===1){e.preventDefault();if(!e.repeat)sk3Use('123qer'.indexOf(k)%3);return}
+  if(k==='f'&&G.ow)iaDo();if(G.ow&&G.state==='play'&&modal.hidden&&k.length===1&&k>='1'&&k<='5')itSel(+k-1);if(k==='r'&&G.ow)itUse();if(k==='b'&&G.ow){if(G.modalKind==='pack'){closeModal();hbRender()}else packOpen()}if(k==='g'&&G.ow)itThrow();if(k==='m'&&G.ow)owMapBig(!$('owMap').classList.contains('big'));if(k==='j')IN.kMelee=true;if(k==='k')IN.kRanged=true;if(k==='l'||k==='shift'||k===' '){dashInput24(e.repeat);e.preventDefault()}if(!sk3On()&&(k==='i'||k==='e'||k==='q'))IN.skillQ=true;
   if((k==='='||k==='+'||k==='-')&&$('owMap')&&$('owMap').classList.contains('big')){owMapZoom(k==='-'?1/1.35:1.35);return}
   if((k==='escape'||k==='p')&&$('owMap')&&$('owMap').classList.contains('big')){owMapBig(0);return}
   if(k==='escape'||k==='p'){if(!$('modal').hidden&&G.modalKind==='pause')closeModal();else if($('modal').hidden)showPause()}});
@@ -2147,7 +2158,7 @@ let PADHINT='';
 function setGly(name){const nm=name||'',ps=!/xbox|xinput|microsoft|045e/i.test(nm)&&/054c|sony|dualshock|dualsense|playstation|wireless controller|ps[345]/i.test(nm);const g=GLY[ps?'ps':'xb'];document.body.classList.toggle('ps',ps);
   document.querySelectorAll('[data-g]').forEach(e=>{e.textContent=g[e.dataset.g]||e.dataset.g;e.classList.remove('kb')});
   const h=$('gpHint');if(h)h.innerHTML=`<b class="k ka">${g.A}</b>确认　<b class="k kb">${g.B}</b>返回　十字键 / 左摇杆 选择`;
-  PADHINT=`手柄：左摇杆 移动 · 右摇杆 瞄准 · ${g.RT} / ${g.LT} 攻击（近身自动近战） · ${g.A} 闪避 · ${g.M} 暂停`;if(GP.seen)$('kbdHint').textContent=PADHINT}
+  PADHINT=`手柄：左摇杆 移动 · 右摇杆 瞄准 · ${g.RT} / ${g.LT} 攻击（近身自动近战） · ${g.A} 闪避${sk3On()?' · '+g.Y+' / '+g.X+' / '+g.B+' 技能':''} · ${g.M} 暂停`;if(GP.seen)$('kbdHint').textContent=PADHINT}
 const AKEY={96:0,97:1,99:2,100:3,102:4,103:5,104:6,105:7,109:8,108:9,19:12,20:13,21:14,22:15,23:0};
 function gpHint(){document.body.classList.add('gphint');clearTimeout(gpHint.t);gpHint.t=setTimeout(()=>document.body.classList.remove('gphint'),6000)}
 function padSeen(name){gpHint();if(name||!PADHINT)setGly(name);if(GP.seen)return;GP.seen=1;toast('已连接手柄'+(name?'：'+name:''));$('kbdHint').textContent=PADHINT;document.body.classList.add('gp');$('cutSkip').textContent='跳过 · Start';
@@ -2181,7 +2192,7 @@ function pollPad(){const gp=readPad();if(!gp)return;const b=i=>!!gp.buttons[i],p
   else{let ax=gp.axes[0],ay=gp.axes[1];if(b(14))ax=-1;if(b(15))ax=1;if(b(12))ay=-1;if(b(13))ay=1;const l=Math.hypot(ax,ay);
     if(l>.22){IN.gpx=ax;IN.gpy=ay;GP.axes=true}else if(GP.axes){IN.gpx=IN.gpy=0;GP.axes=false}
     const rx=gp.axes[2]||0,ry=gp.axes[3]||0;IN.aimA=Math.hypot(rx,ry)>.35?Math.atan2(ry,rx):null;
-    IN.gpRanged=b(7)||b(5);IN.gpMelee=b(6)||b(2);if(G.ow&&pr(0)&&IA.c)iaDo();else if(pr(0)||pr(4))dashInput24();if(pr(1)){if(G.ow&&itCur())itUse();else dashInput24()}if(G.ow&&pr(11)){let i=IT.sel;for(let k=0;k<=BAGN;k++){i=i+1>=BAGN?-1:i+1;if(i<0||bag()[i])break}IT.sel=i;itCancel();S.p('tick');hbRender()}if(G.ow&&pr(10))itThrow();if(pr(3))IN.skillQ=true;gpHl('gsRanged',IN.gpRanged);gpHl('gsMelee',IN.gpMelee);gpHl('gsDash',b(0)||b(1)||b(4));gpHl('gsSkill',b(3));if(pr(9)||pr(8))showPause()}
+    if(sk3On()){       IN.gpRanged=b(7)||b(5);IN.gpMelee=b(6)||b(4);       if(pr(0))dashInput24();if(pr(3))sk3Use(0);if(pr(2))sk3Use(1);if(pr(1))sk3Use(2);       if(G.ow&&pr(11)&&IA.c)iaDo();       gpHl('gsRanged',IN.gpRanged);gpHl('gsMelee',IN.gpMelee);gpHl('gsDash',b(0))     }else{IN.gpRanged=b(7)||b(5);IN.gpMelee=b(6)||b(2);if(G.ow&&pr(0)&&IA.c)iaDo();else if(pr(0)||pr(4))dashInput24();if(pr(1)){if(G.ow&&itCur())itUse();else dashInput24()}if(G.ow&&pr(11)){let i=IT.sel;for(let k=0;k<=BAGN;k++){i=i+1>=BAGN?-1:i+1;if(i<0||bag()[i])break}IT.sel=i;itCancel();S.p('tick');hbRender()}if(G.ow&&pr(10))itThrow();if(pr(3))IN.skillQ=true;gpHl('gsRanged',IN.gpRanged);gpHl('gsMelee',IN.gpMelee);gpHl('gsDash',b(0)||b(1)||b(4));gpHl('gsSkill',b(3))}if(pr(9)||pr(8))showPause()}
   GP.prev=gp.buttons.slice();document.body.classList.toggle('boss',!$('bossBar').hidden);document.body.classList.toggle('gpmenu',!$('modal').hidden||G.state==='title'||G.state==='select')}
 
 /* =================================================================== sizing */
@@ -3040,14 +3051,14 @@ function judgeFor24(){
   const st=thSt(k);
   return st.judge24||(st.judge24={P:0,GR:0,G:0,B:0,M:0,mx:0})}
 function jresReset(){G.jcA={...(G.jc||{P:0,GR:0,G:0,B:0,M:0})};G.rcA=G.rc||0}
-function chapRes(){const local=judgeFor24(),zero={P:0,GR:0,G:0,B:0,M:0},c=local||G.jc||zero,a=local?zero:G.jcA||zero,r={P:c.P-a.P,GR:(c.GR||0)-(a.GR||0),G:c.G-a.G,B:c.B-a.B,M:c.M-a.M};r.n=r.P+r.GR+r.G+r.B+r.M;r.acc=r.n?(r.P+.85*r.GR+.7*r.G+.3*r.B)/r.n:0;r.mx=local?local.mx:G.rcA||0;r.g=JGRADE.find(g=>r.acc>=g[1]);return r}
+function chapRes(){const local=judgeFor24();if(sk3On())return sk3Grade(local||{});const zero={P:0,GR:0,G:0,B:0,M:0},c=local||G.jc||zero,a=local?zero:G.jcA||zero,r={P:c.P-a.P,GR:(c.GR||0)-(a.GR||0),G:c.G-a.G,B:c.B-a.B,M:c.M-a.M};r.n=r.P+r.GR+r.G+r.B+r.M;r.acc=r.n?(r.P+.85*r.GR+.7*r.G+.3*r.B)/r.n:0;r.mx=local?local.mx:G.rcA||0;r.g=JGRADE.find(g=>r.acc>=g[1]);return r}
 function showJRes(done0){G.trans=1;const fin=()=>{G.trans=0;done0()};const local=judgeFor24(),r=chapRes(),act=G.act;jresReset();
   if(local&&local.settled){fin();return}
   if(local)local.settled=1;
-  if(r.n<8){fin();return}$('fade').classList.remove('on');const done=()=>{$('fade').classList.add('on');setTimeout(fin,300)};const g=r.g;G.petals+=g[3];(G.grades=G.grades||[]).push(g[0]);
+  if(!sk3On()&&r.n<8){fin();return}$('fade').classList.remove('on');const done=()=>{$('fade').classList.add('on');setTimeout(fin,300)};const g=r.g;G.petals+=g[3];(G.grades=G.grades||[]).push(g[0]);
   const mg=g[0][0]==='S'?memGive(memPickChar(),1):null;const rw=[g[3]?`✿${g[3]}`:'',g[4]===1?'一段稀有旋律':g[4]===0?'一段旋律':'',mg?T('记忆碎片')+' '+memName(mg[0],mg[1]):''].filter(Boolean).join(' + ');
-  openModal('jres',`<h3>${inTh()?ACTS[act-1].name:`第${act}章`} · 演出评价</h3><p class="sub">按${inTh()?'这座剧场':'本章'}技能谱面的准确率评定</p><div class="jgrade" style="color:${g[2]}">${g[0]}</div><div class="jres"><span style="color:#9fd4ff">PERFECT ${r.P}</span><span style="color:#ffe07a">GREAT ${r.GR}</span><span style="color:#ff9ad0">GOOD ${r.G}</span><span style="color:#9ab0d0">BAD ${r.B}</span><span style="color:#ff4a5a">MISS ${r.M}</span></div>
-    <p class="sub">准确率 ${(r.acc*100).toFixed(1)}% · 最大连击 ${r.mx}</p><p class="sub">${rw?'评价奖励：'+rw:'评价达到 B 以上可获得奖励'}</p><div class="row"><button class="cta" id="jrOk">${g[4]>=0?'挑选旋律':'继续'}</button></div>`);
+  openModal('jres',`<h3>${inTh()?ACTS[act-1].name:`第${act}章`} · 演出评价</h3><p class="sub">${sk3On()?'受击 45% · 清场时间 30% · 最大连击 25%':`按${inTh()?'这座剧场':'本章'}技能谱面的准确率评定`}</p><div class="jgrade" style="color:${g[2]}">${g[0]}</div>${sk3On()?`<p class="sub">${sk3Stats(r)} · ${(100*r.acc).toFixed(1)} 分</p>`:`<div class="jres"><span style="color:#9fd4ff">PERFECT ${r.P}</span><span style="color:#ffe07a">GREAT ${r.GR}</span><span style="color:#ff9ad0">GOOD ${r.G}</span><span style="color:#9ab0d0">BAD ${r.B}</span><span style="color:#ff4a5a">MISS ${r.M}</span></div>
+    <p class="sub">准确率 ${(r.acc*100).toFixed(1)}% · 最大连击 ${r.mx}</p>`}<p class="sub">${rw?'评价奖励：'+rw:'评价达到 B 以上可获得奖励'}</p><div class="row"><button class="cta" id="jrOk">${g[4]>=0?'挑选旋律':'继续'}</button></div>`);
   S.p('pick');if(g[0][0]==='S')S.p('clap',4);
   $('jrOk').onclick=()=>{const cs=g[4]>=0?rollUps(3,g[4]):[];if(!cs.length){closeModal();done();return}
     openModal('reward',`<h3>${g[0]} 评价奖励</h3><p class="sub">挑选一段旋律</p><div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`);
@@ -3067,14 +3078,14 @@ function perfPassive(){const id=ch().id;
   else if(id==='oblivionis'){let n=1;const bs=G.eb.filter(b=>!b.dead&&(b.x-P.x)**2+(b.y-P.y+8)**2<60*60).sort((a,b)=>((a.x-P.x)**2+(a.y-P.y)**2)-((b.x-P.x)**2+(b.y-P.y)**2));for(const b of bs){if(n--<=0)break;b.dead=1;burst(b.x,b.y,4,['#babef6','#fff'],30,.3)}}}
 function drawBeatRing(){if(a6on()){if(G.bWin){G.bWin=false;document.body.classList.remove('onbeat')}return}if(P.down||G.state!=='play')return;const b=beatNow(),f=b-Math.floor(b),win=Math.min(f,1-f)<=jWin()[0];if(win!==G.bWin){G.bWin=win;document.body.classList.toggle('onbeat',win)}}
 function perfectFx(){if(G.time-(G.pfT||0)<.35)return;G.pfT=G.time;bsGain(.3);G.beatGlow=1}
-function feverAdd(n){if(G.feverT>0||G.state!=='play'||!inCombat())return;const was=(G.fever||0)>=fCap();G.fever=Math.max(0,Math.min(fCap(),(G.fever||0)+(n>0?n*(1+(G.mods.fvGain||0))/(G.mods.skillCd||1):n)));}
-function feverStart(s,tm,dm){s=s||skSig();tm=tm||1;G.skDm=dm||1;bsGain(10);{const m=G.mods;G.fvKillU=0;if(m.fvHeal)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*m.fvHeal);if(m.fvNova)for(let i=0;i<16;i++)shoot({x:P.x,y:P.y-8,a:i/16*TAU,spd:180,dmg:10*m.ranged*m.fvNova,k:'note',pierce:1,col:'#f6dc8a',life:.8,r:3})}G.fvN=(G.fvN||0)+1;G.fever=0;G.feverT=G.feverMax=(s.sig?(FDUR[ch().id]||8)+(G.mods.fvDur||0):(s.dur||9)+(G.mods.fvDur||0))*tm;G.fvExtU=0;if(!G.fvPre)G.feverPrev=MUS.name;G.fvPre=0;setTrack('fever',1);if((G.world||1)>=2)P.sh=P.shMax;G.flash=.45;doSkill(s);shake(5);S.p('skill',ch().id);G.fbeat=Math.floor(beatPos());
+function feverAdd(n){if(sk3On())return;if(G.feverT>0||G.state!=='play'||!inCombat())return;const was=(G.fever||0)>=fCap();G.fever=Math.max(0,Math.min(fCap(),(G.fever||0)+(n>0?n*(1+(G.mods.fvGain||0))/(G.mods.skillCd||1):n)));}
+function feverStart(s,tm,dm){s=s||skSig();tm=tm||1;G.skDm=dm||1;bsGain(10);{const m=G.mods;G.fvKillU=0;if(m.fvHeal)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*m.fvHeal);if(m.fvNova)for(let i=0;i<16;i++)shoot({x:P.x,y:P.y-8,a:i/16*TAU,spd:180,dmg:10*m.ranged*m.fvNova,k:'note',pierce:1,col:'#f6dc8a',life:.8,r:3})}G.fvN=(G.fvN||0)+1;G.fever=0;G.feverT=G.feverMax=(s.sig?(FDUR[ch().id]||8)+(G.mods.fvDur||0):(s.dur||9)+(G.mods.fvDur||0))*tm;G.fvExtU=0;if(!G.fvPre&&(!sk3On()||!G.feverPrev))G.feverPrev=MUS.name;G.fvPre=0;setTrack('fever',1);if((G.world||1)>=2)P.sh=P.shMax;G.flash=.45;doSkill(s);shake(5);S.p('skill',ch().id);G.fbeat=Math.floor(beatPos());
   const el=$('fever');el.querySelector('span').textContent=s.n;el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(feverStart.t);feverStart.t=setTimeout(()=>el.hidden=true,1700);$('game').classList.add('fv')}
-function feverEnd(){if(!G.feverT&&!$('game').classList.contains('fv'))return;G.skb=null;G.skAtk=null;P.orb=null;P.twinT=0;G.barrier=null;P.bsk=null;if(G.tsOwn&&G.timeStop>0)G.timeStop=0;if(G.mods&&G.mods.after)G.afterT=G.time+4;G.feverT=0;if(G.mods&&G.mods.fvKeep&&G.state==='play'&&!G.fvPause)G.fever=fCap()*.3;$('game').classList.remove('fv');const p=G.feverPrev;G.feverPrev=null;
+function feverEnd(){if(!G.feverT&&!$('game').classList.contains('fv'))return;G.skb=null;G.skAtk=null;P.orb=null;P.twinT=0;G.barrier=null;P.bsk=null;if(G.tsOwn&&G.timeStop>0)G.timeStop=0;if(G.mods&&G.mods.after)G.afterT=G.time+4;G.feverT=0;if(!sk3On()&&G.mods&&G.mods.fvKeep&&G.state==='play'&&!G.fvPause)G.fever=fCap()*.3;$('game').classList.remove('fv');const p=G.feverPrev;G.feverPrev=null;
   if(G.state==='play')setTrack(p||(fightRoom()&&!G.cleared?(G.boss&&!G.boss.dead?(G.boss.mj?'mj'+G.boss.form:'boss'):'battle'):'calm'),1)}
 /* clearing the room ends Fever at once; the unused time goes back into the gauge (up to 80%) so the next Fever comes sooner */
 function feverCashOut(){G.skb=null;if(!(G.feverT>0))return;const frac=Math.min(1,G.feverT/(G.feverMax||8));P.twinT=0;P.orb=null;G.barrier=null;P.bsk=null;G.fvPause=1;feverEnd();G.fvPause=0;
-  const v=Math.min(fCap()*.8,fCap()*frac+(G.mods.fvKeep?fCap()*.3:0));G.fever=Math.max(G.fever||0,v)}
+  if(sk3On())return;const v=Math.min(fCap()*.8,fCap()*frac+(G.mods.fvKeep?fCap()*.3:0));G.fever=Math.max(G.fever||0,v)}
 function feverReset(){G.skb=null;G.skAtk=null;G.rc=0;G.fever=0;G.feverT=0;G.feverPrev=null;$('game').classList.remove('fv');$('fever').hidden=true}
 function feverPassive(pow){const id=ch().id,sc=pow*(1+.35*(G.act-1));
   if(id==='doloris'){for(const a of G.allies)if(!a.down&&a.hp<a.mhp){a.hp=Math.min(a.mhp,a.hp+a.mhp*.03);if(Math.random()<.5)burst(a.x,a.y-12,3,['#ffe9a0','#9ad8a0','#ff9ad0'],30,.4)}const live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e));if(live.length){const e=pick(live),x0=e.x,y0=e.y;G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.25,()=>{aoe(x0,y0,18,12*sc,'#ffe9a0');burst(x0,y0,8,['#ffe9a0','#fff'],60,.4)})}}
@@ -3124,7 +3135,7 @@ const SKEMB={aria:'sun',summer:'backstar',curtain:'crown',hothouse:'clover',sona
    After choosing a doll you pick which ones to carry: two, or three once her memories are complete. */
 let LGS=Object.assign({},store.get('amj_legacy',{}));
 const lgUnl=id=>!HIDDEN_CH.includes(id)&&(id==='doloris'||!!UNL[id]);
-const lgSlots=id=>memDone(id)?3:2;
+const lgSlots=id=>sk3Select()?2:memDone(id)?3:2;
 const lgCh=id=>CHARS.find(c=>c.id===id)||CHARS[0];
 /* a doll can always use what she left behind herself, even where she is not unlocked yet (the forced dolls of the other stories) */
 function lgPool(me){const L=[];for(const c of CHARS){if(HIDDEN_CH.includes(c.id))continue;const b=bid(c.id),ok=lgUnl(c.id),own=!!me&&bid(me)===b;if(c.id===b)for(const s of SKX[b]||[])L.push({s,from:c.id,ok:ok||own,why:'未解锁'});
@@ -3140,7 +3151,7 @@ function lgOpen(go){const c=CHARS[G.charIdx],id=c.id,n=lgSlots(id);let sel=lgGet
     const groups=CHARS.map(g=>{const es=pool.filter(e=>e.from===g.id);if(!es.length)return'';const un=lgUnl(g.id)||bid(g.id)===bid(id);
       return `<section class="lg-g" style="--oc:${g.col}"><header>${lgPort(g.id)}<div><small>Héritage</small><b>${un?g.name:'？？？'}</b><span>${un?g.real:'尚未解锁'}</span></div></header><div class="lg-cards">${es.map(e=>{const on=sel.includes(e.s.id),em=SKEMB[e.s.id]||'star8';
         return `<button class="lg-c ${e.s.t}${on?' on':''}${e.ok?'':' lock'}" data-s="${e.s.id}" style="--oc:${g.col}">${embIc(em,e.s.t==='atk'?3:4)}<span class="lg-cb"><b>${e.ok||un?e.s.n:'？？？'}</b><span class="skm-tags">${(e.s.tags||[e.s.t]).map(k=>`<em class="t-${k}">${SKT[k]}</em>`).join('')}${e.mem?'<em class="t-sig">回忆</em>':''}</span><p>${e.ok||un?e.s.d:'解锁这位人偶之后，才能继承她的技能。'}</p></span><em class="lg-from">${un?g.name:'？？？'} 的传承${e.from===id?' · 她自己的':''}</em>${on?'<i class="lg-chk">✓</i>':''}${e.ok?'':`<i class="lg-lk">🔒 ${e.mem&&un?'集齐回忆':e.why}</i>`}</button>`}).join('')}</div></section>`}).join('');
-    openModal('legacy',`<div class="lg"><div class="lg-top"><div class="lg-hd"><span class="skm-eye">Héritage</span><div class="skm-t">传承技能</div><div class="skm-sub">${cname(id)} 的专属技能永远跟着她。另外从人偶们留下的技能里，选 ${n} 个带上这一场${memDone(id)?'（回忆已集齐，多一个槽位）':'；集齐她的回忆可以多带一个'}。</div></div></div>
+    openModal('legacy',`<div class="lg"><div class="lg-top"><div class="lg-hd"><span class="skm-eye">Héritage</span><div class="skm-t">传承技能</div><div class="skm-sub">${cname(id)} 的专属技能永远跟着她。另外从人偶们留下的技能里，选 ${n} 个带上这一场${sk3Select()?(memDone(id)?'（专属已强化，效果 ×1.15、冷却 −20%）':'（集齐回忆强化专属）'):memDone(id)?'（回忆已集齐，多一个槽位）':'；集齐她的回忆可以多带一个'}。</div></div></div>
       <div class="lg-slots"><div class="lg-slot sig" style="--oc:${c.col}">${embIc(SKEMB[id]||'star8',2)}<span><small>专属 · 不可替换</small><b>${SKN[id]}</b></span></div>${Array.from({length:n},(_,i)=>slot(i)).join('')}</div>
       <div class="lg-list">${groups}</div>
       <div class="lg-ft"><span class="lg-msg${warn?' warn':''}">${msg||`已选 ${sel.length}/${n} · 点技能卡带上或取下`}</span><button class="ghost" id="lgReset">恢复推荐</button><button class="ghost" id="lgBack">返回</button><button class="cta" id="lgGo">登 台</button></div></div>`);
@@ -3153,10 +3164,10 @@ function lgOpen(go){const c=CHARS[G.charIdx],id=c.id,n=lgSlots(id);let sel=lgGet
     $('lgGo').onclick=()=>{LGS[id]=sel.slice();store.set('amj_legacy',LGS);closeModal();go()}};
   draw()}
 function skSig(){const c=ch(),f=(c.ab||[]).find(a=>a[0]==='Fever'||a[0]==='技能 Ⅰ');return{id:'sig',n:SKN[c.id],t:'buff',ic:'✦',sig:1,d:f?f[1].replace(/^[^·]*·\s*/,''):'专属技能'}}
-function skSet(){const id=ch().id,L=(Array.isArray(G.legacy)?G.legacy:lgGet(id)).map(q=>{const e=lgFind(q,id);return e?{...e.s,from:e.from}:null}).filter(Boolean);return[skSig(),...L]}
-const skb=k=>G.skb&&G.skb.t>0&&G.skb[k]||0;
+function skSet(){const id=ch().id,L=(Array.isArray(G.legacy)?G.legacy:lgGet(id)).map(q=>{const e=lgFind(q,id);return e?{...e.s,from:e.from}:null}).filter(Boolean);return[skSig(),...(sk3On()?L.slice(0,2):L)]}
+const skb=k=>sk3On()?Object.values(G.sk3buff||{}).reduce((v,b)=>v+(b[k]||0),0):G.skb&&G.skb.t>0&&G.skb[k]||0;
 /* gauge: hits (at most one gain per 0.06 s, so a wide swing counts once), kills and damage taken */
-function skHit(fin){if(G.time-(G.skHT||-9)<.06)return;G.skHT=G.time;feverAdd(1.6);comboUp();if(a6on())accGain24(fin?2:1)}
+function skHit(fin){if(sk3On())sk3Reduce(SK3.hit);if(G.time-(G.skHT||-9)<.06)return;G.skHT=G.time;feverAdd(1.6);comboUp();if(a6on())accGain24(fin?2:1)}
 /* A6 accent meter (first world): 8 pips. Hit +1, melee finisher +2, graze +2, hurt -2; after 3 s without a hit it drains 1 pip per second. Full = accent() */
 const a6on=()=>F24.a6&&G.world===1&&!!G.ow;
 let ACC24=null;
@@ -3167,9 +3178,9 @@ function accTeach24(){if(ACC24===null){const s=store.get('amj_story24',{});ACC24
 /* Mortis: the hit that fills the meter can send off its own target too (later targets fall inside the 0.35 s window) */
 function mortAcc24(e){if(ch().id!=='mortis'||e.boss||e.dead||!(e.hp>0&&e.hp<e.mhp*(G.feverT>0?.4:.25)))return;e.hp=-1;feverAdd(10);G.nums.push({x:e.x,y:e.y-(e.d.h||16)-6,v:'送葬',t:0,say:1});burst(e.x,e.y-8,12,['#ff6fae','#cdd3c3','#1a0a10'],70,.5)}
 function comboPct24(){const c=G.rc||0,m=G.mods||{};let p=(c>=100?.2:c>=50?.15:c>=30?.1:c>=10?.05:0)*(1+(m.comboX||0));if(m.comboDmg)p=(1+p)*(1+Math.min(.3,.03*Math.floor(c/10))*m.comboDmg)-1;return Math.round(p*100)}
-function skHurt(){feverAdd(5);const id=ch().id;if(id==='uika')P.ustarN=Math.max(0,(P.ustarN||0)-2);if(id==='mutsumi'&&!(G.time<(P.mortCd||0))&&!P.down){P.mortT=5;P.mortCd=G.time+12;G.nums.push({x:P.x,y:P.y-40,v:'Mortis',t:0,say:1});S.p('mecho');burst(P.x,P.y-12,14,['#ff6fae','#cdd3c3'],60,.5)}if(G.mods.breath&&(G.breathN||0)<2*G.mods.breath){G.breathN=(G.breathN||0)+1;return}G.rc=0}
+function skHurt(){if(sk3On()){G.sk3hits++;const j=judgeFor24();if(j)j.hits=(j.hits||0)+1}feverAdd(5);const id=ch().id;if(id==='uika')P.ustarN=Math.max(0,(P.ustarN||0)-2);if(id==='mutsumi'&&!(G.time<(P.mortCd||0))&&!P.down){P.mortT=5;P.mortCd=G.time+12;G.nums.push({x:P.x,y:P.y-40,v:'Mortis',t:0,say:1});S.p('mecho');burst(P.x,P.y-12,14,['#ff6fae','#cdd3c3'],60,.5)}if(G.mods.breath&&(G.breathN||0)<2*G.mods.breath){G.breathN=(G.breathN||0)+1;return}G.rc=0}
 function accent(chart){perfPassive();pfExtra();P.mPfT=G.time;G.beatGlow=1;bsGain(.3);if(!chart)G.nums.push({x:P.x,y:P.y-44,v:'强音',t:0,say:1,jc:'#9fd4ff'})}
-function skReady(){return!P.ride&&(G.fever||0)>=fCap()&&!(G.feverT>0)&&G.state==='play'&&!P.down&&!CUT.on&&modal.hidden&&!G.ots}
+function skReady(){return!sk3On()&&!P.ride&&(G.fever||0)>=fCap()&&!(G.feverT>0)&&G.state==='play'&&!P.down&&!CUT.on&&modal.hidden&&!G.ots}
 /* ---- menu */
 /* input buffer: the finger that pressed the skill key lifts over the new menu and would click a card; a key pressed twice
    closes what it opened. Every menu button waits a moment and only takes presses that began after it appeared */
@@ -3258,7 +3269,7 @@ function chUp(l){CHT.held[l]=Math.max(0,CHT.held[l]-1)}
 function chJudge(n,k,tail){k=tail?k:jConvert(k);if(tail)n.tk=k;else{n.k=k;n.ht=performance.now()}CHT.cnt[k]++;G.jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};G.jc[k]=(G.jc[k]||0)+1;CHT.pop={k,t:performance.now()};
   if(k==='P'||k==='GR'||k==='G'){CHT.combo++;CHT.fx.push({l:n.l,k,t:performance.now()})}else CHT.combo=0;
   const local=judgeFor24();if(local){local[k]++;local.mx=Math.max(local.mx,CHT.combo)}
-  if(k==='P'){accent(1);S.p('pick')}else if(k==='GR'||k==='G')S.p('hit');else{if(k==='M')G.cad=0}}
+  if(k==='P'){if(!sk3On())accent(1);S.p('pick')}else if(k==='GR'||k==='G')S.p('hit');else{if(k==='M')G.cad=0}}
 function chPress(l,ts){if(!CHT.on||CHT.end)return;const c=chClock(),w=chWin(c.bps),pb=c.b-(chAge(ts)+CHLAG())*c.bps;let best=null,bo=9;
   for(const n of CHT.notes){if(n.k||n.l!==l)continue;const o=Math.abs(pb-n.b);if(o<=w[3]&&o<bo){bo=o;best=n}}
   if(!best)return;if(best.type==='trace'){chJudge(best,'P');return}chJudge(best,bo<=w[0]?'P':bo<=w[1]?'GR':bo<=w[2]?'G':'B')}
@@ -3344,13 +3355,81 @@ function chDraw(c){const cv2=$('chCv');if(!cv2)return;const W=cv2.clientWidth,H=
     const C=CHT.cnt;x.font='8px Cinzel,"Noto Serif SC",serif';x.fillStyle='rgba(244,230,204,.75)';x.fillText(`P ${C.P}  GR ${C.GR}  G ${C.G}  B ${C.B}  M ${C.M}`,W/2,H/2+24);x.globalAlpha=1}
   x.textAlign='left'}
 /* ---- release */
+/* First-world direct skills. Selection uses WORLD before startRun sets G.world. */
+const SK3={signature:30,legacy:18,hit:.15,kill:.6,elite:2,power:1.3,memory:1.15,discount:.8};
+function sk3On(){return F24.sk3&&G.world===1}
+function sk3Select(){return F24.sk3&&WORLD===1}
+function sk3Reset(){
+  G.sk3cd=[0,0,0];G.sk3max=[0,0,0];G.sk3hits=G.sk3casts=0;
+  G.sk3fx={};G.sk3buff={};G.sk3rating=null;G.sk3last=null
+}
+function sk3Reduce(seconds,frac=0){
+  for(let i=0;i<3;i++){
+    const left=G.sk3cd[i];if(!left)continue;
+    if(!(G.sk3cd[i]=Math.max(0,left*(1-frac)-seconds))){
+      S.p('tick');
+      for(const id of ['sk3b','sk3g'])$(id+i).animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],350)
+    }
+  }
+}
+function sk3Use(i){
+  if(!sk3On()||G.state!=='play'||G.paused||G.trans||CUT.on||G.ots||!modal.hidden||P.down||P.ride||P.swim||G.sk3cd[i])return;
+  const s=skSet()[i];if(!s)return;
+  const boost=s.sig&&memDone(ch().id);
+  G.sk3max[i]=G.sk3cd[i]=(s.sig?SK3.signature:SK3.legacy)*(boost?SK3.discount:1)*(G.mods.skillCd||1)/(1+(G.mods.fvGain||0));
+  G.sk3casts++;skCast(s,SK3.power*(boost?SK3.memory:1),null)
+}
+function sk3Tick(dt){
+  sk3Reduce(dt*(G.owTune?1.15:1));
+  const j=judgeFor24();if(j&&!j.settled&&!G.cleared&&inCombat())j.seconds=(j.seconds||0)+dt;
+  for(const [id,a] of Object.entries(G.sk3fx)){
+    if(P.down||(a.t-=dt)<=0){delete G.sk3fx[id];continue}
+    if((a.next-=dt)<=0){a.next+=a.s.ivl;skFx(a.s,a.dur,a.dm,1)}
+  }
+  for(const [id,b] of Object.entries(G.sk3buff)){
+    if(P.down||(b.t-=dt)<=0)delete G.sk3buff[id];else sk3ApplyBuff(b,dt)
+  }
+}
+function sk3Grade(j){
+  const hits=j.hits||0,seconds=j.seconds||0,mx=j.mx||0;
+  const acc=.45*Math.max(0,1-hits/10)+.30*clamp((360-seconds)/240,0,1)+.25*Math.min(1,mx/50);
+  return {hits,seconds,mx,acc,g:JGRADE.find(g=>acc>=g[1])}
+}
+function sk3Stats(r){return '受击 '+r.hits+' 次 · 清场 '+r.seconds.toFixed(1)+' 秒 · 最大连击 '+r.mx}
+function sk3Layout(){
+  const on=!!sk3On();$('game').classList.toggle('sk3',on);
+  if(!on&&!$('sk3b0'))return;
+  document.querySelectorAll('.sk3slot').forEach(e=>e.remove());
+  $('fvBar').style.display='';if(!on)return;
+  const set=skSet();
+  for(let i=0;i<3;i++){
+    const s=set[i],icon=s?`<img class="emb" alt="" src="${embURL(SKEMB[i?s.id:ch().id]||'star8',i?s.t==='atk'?3:4:2)}">`:'—';
+    const b=document.createElement('button');b.id='sk3b'+i;b.className='pb sk3slot sk3ring';
+    b.innerHTML=icon;b.disabled=!s;b.ariaLabel=s?s.n:'空槽';$('pad').append(b);bindBtn(b.id,()=>sk3Use(i));
+    const slot=document.createElement('div');slot.className='gw sk3slot';
+    slot.innerHTML=`<div class="gs sk3ring" id="sk3g${i}">${icon}</div><b class="gk ${['fy','fx','fb'][i]}" data-g="${'YXB'[i]}" data-k="${i+1} / ${'QER'[i]}"></b><em>${s?s.n:'空槽'}</em>`;
+    document.querySelector('.gpSlots').append(slot)
+  }
+  if(GP.seen)setGly(document.body.classList.contains('ps')?'sony':'xbox');else kbGly();
+  sk3Hud()
+}
+function sk3Hud(){
+  if(!$('sk3b0'))sk3Layout();
+  $('fvBar').style.display=G.feverT>0?'':'none';
+  for(let i=0;i<3;i++){
+    const cd=G.sk3cd[i],f=cd?1-cd/G.sk3max[i]:1;
+    for(const id of ['sk3b','sk3g']){
+      const el=$(id+i);el.style.setProperty('--fill',f.toFixed(3));el.classList.toggle('cool',cd>0)
+    }
+  }
+}
 function skCast(s,mul,cnt){if(G.state!=='play'||P.down)return;const m=G.mods,buff=s.t==='buff',dm=buff?1:mul*(1+.2*(m.downbeat||0)),tm=(buff?mul:1)*(1+(m.gMul||0));
-  G.skDm=dm;G.skLast={id:s.id,n:s.n,mul};feverStart(s,tm,dm);
+  if(sk3On()&&!s.sig){G.sk3last={id:s.id,mul};doSkill(s,(s.dur||9)*tm,dm)}else{G.skDm=dm;G.skLast={id:s.id,n:s.n,mul};feverStart(s,tm,dm)}
   G.nums.push({x:P.x,y:P.y-52,v:s.n+' ×'+mul.toFixed(2),t:0,say:1,jc:mul>=1.5?'#9fd4ff':'#ffe07a'})}
 function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm,sc=1+.35*(G.act-1),live=()=>G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)),first=!rep,id=s.id;
-  if(s.ivl&&first)G.skAtk={s,dur,dm,next:G.time+s.ivl,ivl:s.ivl};
+  if(s.ivl&&first&&sk3On())G.sk3fx[id]={s,dur,dm,next:s.ivl,t:dur};else if(s.ivl&&first)G.skAtk={s,dur,dm,next:G.time+s.ivl,ivl:s.ivl};
   const heal=k=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*k*cr('heal'));G.nums.push({x:P.x,y:P.y-44,v:'+'+Math.round(P.maxHp*k),t:0,heal:1});S.p('heal')},
-    buff=o=>{G.skb={id,t:dur,...o}},near=n=>live().sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,n),
+    buff=o=>{if(sk3On())G.sk3buff[id]={id,t:dur,...o};else G.skb={id,t:dur,...o}},near=n=>live().sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,n),
     ring=(r,v,col,o={})=>{G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:8,r1:r,t:0,d:.35,col,w:3});for(const e of live()){if((e.x-P.x)**2+(e.y-P.y)**2>(r+e.r)**2)continue;hurtEnemy(e,v*pw*sc,{kb:o.kb||0,ang:Math.atan2(e.y-P.y,e.x-P.x),noMod:1});if(o.stun&&!e.boss)e.stun=Math.max(e.stun||0,o.stun)}};
   if(id==='meteor'){for(let i=0;i<3;i++)later(i*.12,()=>{const L=live(),e=L.length?pick(L):null,x0=e?e.x:P.x+rnd(-70,70),y0=e?e.y:P.y+rnd(-50,40);G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.26,()=>{aoe(x0,y0,22,26*pw*sc,'#ffe9a0',{noMod:1});burst(x0,y0,9,['#ffe9a0','#fff','#f6dc8a'],80,.45);S.p('hit')})})}
   else if(id==='requiem'){heal(.25);for(const a of G.allies){if(a.down){a.down=0;a.hp=a.mhp*.3;a.revT=0;a.inv=1.5;burst(a.x,a.y-10,20,[GOLD,'#fff'],80,.6)}else a.hp=Math.min(a.mhp,a.hp+a.mhp*.25)}buff({regen:.03});burst(P.x,P.y-10,24,['#ffe9a0','#9ad8a0','#fff'],80,.6)}
@@ -3372,9 +3451,9 @@ function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm
   else if(id==='hush'){buff({erase:70});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:70,r1:10,t:0,d:.4,col:'#babef6',w:2})}
   else if(id==='crown'){buff({dmg:.4});G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:6,r1:48,t:0,d:.45,col:'#f6dc8a',w:2});S.p('crit')}
   else if(id==='finale'){G.eb.forEach(b=>{if(d2(b,P)<160*160)b.dead=1});ring(160,30,'#c8b8f0',{stun:1});shake(3);S.p('crit')}}
-function skbTick(dt){const A=G.skAtk;if(A){if(!(G.feverT>0)||P.down)G.skAtk=null;else if(G.time>=A.next){A.next+=A.ivl||1.6;skFx(A.s,A.dur,A.dm,1)}}
+function skbTick(dt){if(sk3On())return sk3Tick(dt);const A=G.skAtk;if(A){if(!(G.feverT>0)||P.down)G.skAtk=null;else if(G.time>=A.next){A.next+=A.ivl||1.6;skFx(A.s,A.dur,A.dm,1)}}
   const B=G.skb;if(!B)return;if(G.feverT>0)B.t=Math.max(B.t,G.feverT);B.t-=dt;if(B.t<=0||P.down){G.skb=null;return}
-  if(B.regen){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*B.regen*dt*cr('heal'));for(const a of G.allies)if(!a.down)a.hp=Math.min(a.mhp,a.hp+a.mhp*B.regen*dt)}
+  sk3ApplyBuff(B,dt)} function sk3ApplyBuff(B,dt){if(B.regen){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*B.regen*dt*cr('heal'));for(const a of G.allies)if(!a.down)a.hp=Math.min(a.mhp,a.hp+a.mhp*B.regen*dt)}
   if(B.shr)P.sh=Math.min(P.shMax,P.sh+P.shMax*B.shr*dt);
   if(B.erase)for(const b of G.eb)if(!b.dead&&(b.x-P.x)**2+(b.y-P.y+8)**2<B.erase*B.erase){b.dead=1;burst(b.x,b.y,2,['#babef6','#fff'],20,.25)}}
 addEventListener('keydown',e=>{if(G.state!=='play')return;if(chKey(e))return;if(G.modalKind==='skill'&&e.target.id!=='skSkip'&&/^[1-4]$/.test(e.key)){if(!uiFresh(UIB.menuT,400)&&!e.repeat){const s=skSet()[+e.key-1];if(s)skChoose(s)}e.preventDefault();e.stopPropagation()}
@@ -3642,11 +3721,11 @@ function drawBarrier(t){const B=G.barrier;if(B){ctx.save();ctx.globalAlpha=.16+.
   for(const e of G.en)if(e.starT>G.time&&!e.dead){ctx.globalAlpha=Math.min(1,(e.starT-G.time)*2);ctx.fillStyle='#ffe9a0';ctx.font='7px "Noto Serif SC",serif';ctx.textAlign='center';ctx.fillText('★',e.x+6,e.y-(e.d.h||16)-2);ctx.textAlign='left';ctx.globalAlpha=1}
   if((P.twinT>0||P.mortT>0)&&!P.down&&ch().id==='mutsumi'&&ART.fr.mortis){const mf=ART.fr.mortis,an=P.act&&mf[P.act.n]?mf[P.act.n]:mf.idle;ctx.globalAlpha=.55;ctx.filter='hue-rotate(-25deg) saturate(.8) brightness(1.15)';drawSpr(an[Math.floor(G.time*7)%an.length],P.x-(P.face||1)*16,P.y,P.face||1,null,.5);ctx.filter='none';ctx.globalAlpha=1}
   else if(P.twinT>0&&!P.down){const fr=pFrame(false);ctx.globalAlpha=.42;ctx.filter='grayscale(.6) brightness(1.2)';drawSpr(fr.c,P.x-(P.face||1)*16,P.y+fr.dy-2,P.face||1,null,fr.sc);ctx.filter='none';ctx.globalAlpha=1}}
-function doSkill(s){const c=ch(),id=c.id,m=G.mods;P.skillCd=0;setAct('skill',.85);if(G.bonds.oblivionis)G.eb.forEach(b=>{b.dead=1;burst(b.x,b.y,2,['#babef6'],20,.3)});S.p('skill',id);shake(4);G.flash=.25;
+function doSkill(s,dur,dm){const c=ch(),id=c.id,m=G.mods;P.skillCd=0;setAct('skill',.85);if(G.bonds.oblivionis)G.eb.forEach(b=>{b.dead=1;burst(b.x,b.y,2,['#babef6'],20,.3)});S.p('skill',id);shake(4);G.flash=.25;
   if(m.skillInv)P.inv=Math.max(P.inv,m.skillInv);toast(s?s.n:SKN[id]);
   const pow=(m.melee+m.ranged)/2*m.skillDmg;
   if(m.vortex){const t=nearest(200);G.vortex={x:t?t.x:P.x+P.dx*50,y:t?t.y:P.y+P.dy*50,t:3,tk:0,pow}}
-  if(s&&!s.sig){skFx(s,G.feverMax,G.skDm||1);return}
+  if(s&&!s.sig){if(sk3On())skFx(s,dur,dm);else skFx(s,G.feverMax,G.skDm||1);return}
   if(id==='doloris'||id==='amoris')P.bsk={id,left:Math.max(4,Math.round((G.feverMax||FDUR[id])*((MUS.bpm||120)/60))),lb:Math.floor(beatPos()),pow};
   else if(id==='mortis'){if(G.ow&&!G.owArena&&crole().clone){const cl=crole().clone;spawnMirrors(2,{life:(G.feverMax||9)+6,dm:cl.dmg,max:cl.max});for(const q of G.mirrors)if(q.life!=null)q.life=Math.max(q.life,(G.feverMax||9)+3)}else spawnMirrors(2);burst(P.x,P.y-10,20,['#ff6fae','#cdd3c3'],60,.6)}
   else if(id==='uika'){P.orb={t:G.feverMax||FDUR.uika,a:0,lb:Math.floor(beatPos()),pow};burst(P.x,P.y-10,24,['#ffe9a0','#fff','#f2b6c8'],80,.6)}
@@ -3661,7 +3740,7 @@ function hurtEnemy(e,dmg,o={}){if(e.sleepT)e.sleepT=0;if(e.dead||(e.intro>0)||e.
   let crit=o.crit||(mod&&!o.dot&&(Math.random()<m.crit+(m.fvCrit&&G.feverT>0?.25*m.fvCrit:0)+skb('crit')||(m.pfCrit&&G.time-(G.pfT||-9)<.5)));
   if(mod){if(m.first&&e.hp>=e.mhp-.01)dmg*=1+.4*m.first;if(m.exec&&e.hp<e.mhp*.3)dmg*=1+.5*m.exec;if(m.boss&&(e.boss||e.elite))dmg*=1+.3*m.boss;if(m.low&&P.hp<P.maxHp*.3)dmg*=1+.35*m.low;
     if(m.shFull&&P.shMax>0&&P.sh>=P.shMax-.5)dmg*=1+.2*m.shFull;if(m.fvDmg&&G.feverT>0)dmg*=1+.35*m.fvDmg;if(m.cresc)dmg*=1+Math.min(.3,.03*(G.roomKills||0)*m.cresc);if(P.inLight)dmg*=1.3;
-    if(G.skb){if(o.melee){dmg*=1+skb('mel');if(skb('ls'))P.hp=Math.min(P.maxHp,P.hp+skb('ls'))}dmg*=1+skb('dmg')}if(mod&&G.lvDm)dmg*=G.lvDm;if(m.comboDmg)dmg*=1+Math.min(.3,.03*Math.floor((G.rc||0)/10))*m.comboDmg;if(ch().id==='uika'){dmg*=1+.05*(P.ustarN||0);if(o.melee)e.starT=G.time+4}if(ch().id==='sakiko'&&o.melee&&!o.dot){P.tempoN=Math.min(6,(P.tempoN||0)+1);P.tempoT=G.time}if(ch().id==='mutsumi'&&P.mortT>0&&o.melee)P.hp=Math.min(P.maxHp,P.hp+.6);if(!o.dot&&!o.inh&&G.pfBoost){dmg*=1.4;G.pfBoost=0}if(!o.dot&&!o.inh&&G.cadReady){dmg*=1.8;G.cadReady=0}
+    if(sk3On()||G.skb){if(o.melee){dmg*=1+skb('mel');if(skb('ls'))P.hp=Math.min(P.maxHp,P.hp+skb('ls'))}dmg*=1+skb('dmg')}if(mod&&G.lvDm)dmg*=G.lvDm;if(m.comboDmg)dmg*=1+Math.min(.3,.03*Math.floor((G.rc||0)/10))*m.comboDmg;if(ch().id==='uika'){dmg*=1+.05*(P.ustarN||0);if(o.melee)e.starT=G.time+4}if(ch().id==='sakiko'&&o.melee&&!o.dot){P.tempoN=Math.min(6,(P.tempoN||0)+1);P.tempoT=G.time}if(ch().id==='mutsumi'&&P.mortT>0&&o.melee)P.hp=Math.min(P.maxHp,P.hp+.6);if(!o.dot&&!o.inh&&G.pfBoost){dmg*=1.4;G.pfBoost=0}if(!o.dot&&!o.inh&&G.cadReady){dmg*=1.8;G.cadReady=0}
     {const mv=Math.hypot(IN.mvx||0,IN.mvy||0)>=.1;if(m.still&&!mv)dmg*=1+.25*m.still;if(m.moveDmg&&mv)dmg*=1+.12*m.moveDmg}if(m.normDmg&&!e.boss&&!e.elite)dmg*=1+.15*m.normDmg;if(m.hiDmg&&e.hp>e.mhp*.7)dmg*=1+.25*m.hiDmg;
     if(m.hpDmg&&P.hp>P.maxHp*.8)dmg*=1+.2*m.hpDmg;if(m.petalDmg)dmg*=1+Math.min(.24,.03*Math.floor((G.petals||0)/50));if(m.after&&G.time<(G.afterT||0))dmg*=1+.25*m.after;
     if(m.sfz&&!o.dot&&!o.inh&&!G.sfzUsed){G.sfzUsed=1;dmg*=2.5}if(m.coda&&G.feverT>0&&G.feverT<2)dmg*=1+.4*m.coda;if(m.mark){if(!G.markE||G.markE.dead)G.markE=e;if(G.markE===e)dmg*=1.5}if(m.finale&&!e.boss&&!G.pending&&!G.waves.length&&G.en.filter(q=>!q.dead).length===1)dmg*=2;
@@ -3692,7 +3771,7 @@ function onProjHit(b,e){const m=G.mods,cur=Math.atan2(b.vy,b.vx);
     if(best){G.fx.push({k:'bolt',x:e.x,y:e.y-8,x2:best.x,y2:best.y-8,t:0,d:.2});hurtEnemy(best,b.dmg*.6,{noMod:1});S.p('deflect')}}}
 function killEnemy(e,o={}){if(G.ow&&!G.owArena&&!G.owW&&!G.owIn&&!e.boss&&!e.dead&&typeof owqEv==='function'){owqEv('kill');if(e.elite)owqEv('elite');if(owqWants('page')&&Math.random()<.35){owqEv('page');toast('拾到一张乐谱残页')}}if(P.appleT>0&&!e.dead&&!P.down)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.02);if(G.ow&&G.world===1&&!e.dead&&(e.mini||e.boss&&G.act<5)&&!e.mj)dropRelic(e.x,e.y-6,e.mini?.3:.45);else if(G.ow&&!G.owArena&&e.elite&&!e.dead)dropRelic(e.x,e.y-6,.08);if(G.ow&&G.world===1&&!e.dead&&(e.elite||e.mini)&&Math.random()<.4)itDrop(e.x,e.y,1);if(G.ow&&!G.owArena&&!e.boss&&!e.dead)owLoot(e);if(e.boss&&!e.mini&&G.act===5&&NL()>=9&&!e.sw&&!(e.mj&&e.form<5)){e.sw=1;e.hp=e.mhp*.3;G.flash=.5;shake(8);S.p('boss');toast('终焉 · 它重新站了起来');burst(e.x,e.y-20,30,['#fff','#e0283c'],90,.7);return}
   if(e.aff){if(e.aff.includes('split'))for(let i=0;i<3;i++){const k=pick(Object.keys(EN));later(.05,()=>makeEnemy0(k,clamp(e.x+rnd(-14,14),SIDE+8,RW-SIDE-8),clamp(e.y+rnd(-10,10),TOP+8,RH-14)))}if(e.aff.includes('venge'))for(let i=0;i<10;i++)eshoot(e.x,e.y-8,i/10*TAU,70,{col:'#ff5a6a'})}
-  e.dead=1;G.kills++;feverAdd(e.boss?0:(e.elite||e.mini)?10:3);bsGain(e.boss?(e.mini?15:60):e.elite?4:1);if(e.boss)G.bossK=(G.bossK||0)+1;G.roomKills=(G.roomKills||0)+1;{const m=G.mods;if(m.shKill)P.sh=Math.min(P.shMax,P.sh+4*m.shKill);if((e.elite||e.mini)&&m.eliteReset)feverAdd(30);if(m.killFever)feverAdd(m.killFever);if(m.fvKill&&G.feverT>0&&(G.fvKillU||0)<3){G.feverT+=.3;G.fvKillU=(G.fvKillU||0)+.3}
+  e.dead=1;G.kills++;if(sk3On())sk3Reduce(e.elite||e.mini?SK3.elite:SK3.kill);else feverAdd(e.boss?0:(e.elite||e.mini)?10:3);bsGain(e.boss?(e.mini?15:60):e.elite?4:1);if(e.boss)G.bossK=(G.bossK||0)+1;G.roomKills=(G.roomKills||0)+1;{const m=G.mods;if(m.shKill)P.sh=Math.min(P.shMax,P.sh+4*m.shKill);if((e.elite||e.mini)&&m.eliteReset)feverAdd(30);if(m.killFever)feverAdd(m.killFever);if(m.fvKill&&G.feverT>0&&(G.fvKillU||0)<3){G.feverT+=.3;G.fvKillU=(G.fvKillU||0)+.3}
     if(m.boomK&&Math.random()<.25*m.boomK)later(.05,()=>aoe(e.x,e.y-6,24,30*m.melee,'#ffb070'));const xp=(m.killPetal||0)+(m.fvPetal&&G.feverT>0?2*m.fvPetal:0);for(let i=0;i<xp;i++)G.picks.push({k:'petal',x:e.x,y:e.y-4,vx:rnd(-50,50),vy:rnd(-60,10),t:0,v:1})}if(hitFeedback24())impact24(e,o,false,true);else S.p('kill');const cols=e.boss?['#fff','#e0283c',GOLD]:{mari:['#c79a6a','#ece4d8','#4a2236'],mask:['#ece4d8',GOLD,'#6a3a7a'],rose:['#a01a32','#2f6a34','#e05a70'],crow:['#18131c','#2a2232','#e0283c'],knight:['#4a4a5a','#9b1b30','#c8ccd8']}[e.t];
   burst(e.x,e.y-8,e.boss?80:hitFeedback24()?8:14,cols,e.boss?140:80,e.boss?1.2:.6,e.boss?2:1,60);
   const pr=e.boss?[30,40]:e.d.petals,n=Math.round(rint(pr[0],pr[1])*(e.elite?4:1));for(let i=0;i<n;i++)G.picks.push({k:'petal',x:e.x,y:e.y-4,vx:rnd(-50,50),vy:rnd(-60,10),t:0,v:1});
@@ -3904,7 +3983,7 @@ function updAmb(dt){if(G.owIn){G.amb.length=0;return}const k=G.state==='play'?AC
 function shClearFrac(){const m=G.mods||{};return m.aegis?1:Math.min(1,Math.max(.2,.6-.05*(NL()-1))*(m.shRegen||1))}
 function shRestore(){const f=shClearFrac();if(P.shMax>0&&P.sh<P.shMax){const v=P.shMax*f;P.sh=Math.min(P.shMax,P.sh+v);G.nums.push({x:P.x,y:P.y-34,v:'+'+Math.round(v),t:0,shb:1});burst(P.x,P.y-12,8,['#9fd4ff','#fff'],50,.4);S.p('shield')}
   for(const a of G.allies||[])if(a.shMax)a.sh=Math.min(a.shMax,(a.sh||0)+a.shMax*f);for(const q of G.mirrors||[])if(q.shMax)q.sh=Math.min(q.shMax,(q.sh||0)+q.shMax*f)}
-function roomCleared(){feverCashOut();G.cleared=true;if(!G.ow)lvGain(5);shRestore();if(G.mods.roomPetal)G.petals+=G.mods.roomPetal;if(G.mods.fvRoom&&!(G.feverT>0))G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.35*G.mods.fvRoom);if(P.down)playerUp(null);S.p('door');setTrack('calm');if(G.mods.roomHeal)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.08*G.mods.roomHeal);
+function roomCleared(){feverCashOut();G.cleared=true;if(!G.ow)lvGain(5);shRestore();if(G.mods.roomPetal)G.petals+=G.mods.roomPetal;if(G.mods.fvRoom&&!(G.feverT>0))sk3On()?sk3Reduce(0,.35*G.mods.fvRoom):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.35*G.mods.fvRoom);if(P.down)playerUp(null);S.p('door');setTrack('calm');if(G.mods.roomHeal)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.08*G.mods.roomHeal);
   const type=G.type;
   if(type==='event'){later(.6,()=>memberThanks());return}
   if(type==='trial'&&G.trialKind==='shadow'){qProg('trials');G.petals+=30;const own=Object.keys(G.ups).map(id=>UPS.find(u=>u.id===id)).filter(u=>u.rep||(G.ups[u.id]||0)<(u.max||9));
@@ -3912,7 +3991,7 @@ function roomCleared(){feverCashOut();G.cleared=true;if(!G.ow)lvGain(5);shRestor
   if(type==='trial'){dropRelic(RW/2,RH/2,G.ow?.25:.5);qProg('trials');G.petals+=G.trialKind==='duel'?0:40;if(G.trialKind==='duel')P.hp=P.maxHp;later(.6,()=>showReward('trial'));return}
   if(type==='elite'){dropRelic(RW/2,RH/2+20,.35);if(G.affBonus){G.petals+=G.affBonus;toast('词缀精英 · ✿'+G.affBonus);G.affBonus=0;G.eliteAff=null}const mb=MINIB[G.act-1];later(1.2,()=>playCut(cutMiniEnd(mb),()=>showReward('elite')));return}
   if(type==='boss'){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.4);
-    if(G.act>=5){
+    if(G.act>=5){if(sk3On()){const j=judgeFor24();if(j&&!j.settled){j.settled=1;G.sk3rating=sk3Grade(j);G.grades.push(G.sk3rating.g[0]);if(G.sk3rating.g[0][0]==='S')memGive(memPickChar(),1)}}
       if(G.world===2){later(1.6,()=>playCut(cutEnding2(),()=>winW2()));return}
       if(G.world===3){later(1.6,()=>playCut(cutEnding3(),()=>winW3()));return}
       if(G.world===4){later(1.6,()=>playCut(cutEnding4(),()=>winW4()));return}
@@ -3940,7 +4019,7 @@ function openDoors(){if(G.ow&&!(G.owArena&&G.owTh))return;/* in the open world o
   G.doors.forEach(d=>{d.open=0;later(.05,()=>d.open=1)});toast('门已开启 · 向上前行')}
 function takeDoor(d){if(G.trans)return;G.trans=1;G.nextHid=!!d.hid;G.eliteAff=d.aff||null;S.p('door');$('fade').classList.add('on');releaseInputs();
   setTimeout(()=>{G.trans=0;if(d.t==='next'&&G.ow&&G.owTh){showJRes(()=>{bsGain(40);bsCommit();allyRefresh(true);P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.25);best.act=Math.max(best.act,Math.min(5,owDoneL().length+2));store.set('amj_best',best);memSyncScript(1);owLeaveTheatre()})}
-    else if(d.t==='next'){showJRes(()=>{bsGain(40);bsCommit();G.act++;allyRefresh(true);if(NL()>=7&&G.allies.length+G.bench.length>2)G.needLineup=1;if(G.encore&&!(G.feverT>0))G.fever=fCap();if(G.act===5&&G.route!=='b'&&G.world<2)preloadTracks(['mj1','mj2','mj3','mj4','mj5']);G.room=0;P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.25);best.act=Math.max(best.act,G.act);store.set('amj_best',best);memSyncScript(1);
+    else if(d.t==='next'){showJRes(()=>{bsGain(40);bsCommit();G.act++;allyRefresh(true);if(NL()>=7&&G.allies.length+G.bench.length>2)G.needLineup=1;if(G.encore&&!(G.feverT>0))sk3On()?sk3Reduce(0,1):G.fever=fCap();if(G.act===5&&G.route!=='b'&&G.world<2)preloadTracks(['mj1','mj2','mj3','mj4','mj5']);G.room=0;P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.25);best.act=Math.max(best.act,G.act);store.set('amj_best',best);memSyncScript(1);
       G.zones=[];G.bg=buildBg();$('fade').classList.remove('on');playCut((G.world===4?cutChapter4:G.world===3?cutChapter3:G.world===2?cutChapter2:cutChapter)(G.act),()=>showActCard(G.act,()=>enterRoom('combat')))})}
     else if(G.room===2&&!(G.inter||{})[G.act]&&d.t!=='boss'){(G.inter=G.inter||{})[G.act]=1;$('fade').classList.remove('on');playCut((G.world===4?cutInter4:G.world===3?cutInter3:G.world===2?cutInter2:cutInter)(G.act),()=>enterRoom(d.t))}
     else{enterRoom(d.t);$('fade').classList.remove('on')}},300)}
@@ -3958,7 +4037,7 @@ let MODAL_T=0,MODAL_PD=0;
   addEventListener('keyup',e=>{if(held&&(e.key==='Enter'||e.key===' ')){held=0;e.preventDefault();e.stopImmediatePropagation()}},true)})();
 let MODAL_CT=0;function closeModal(force){if(G.modalKind==='upd'&&UPD.lock&&!force)return;MODAL_CT=performance.now();modal.hidden=true;G.paused=false;G.modalKind=null;panel.innerHTML='';last=performance.now()}
 /* rarity odds: common is the norm, legendary is rare (hard modes: legendary only from side quests) */
-function rollUps(n,minR,bias=0){bias+=.08*((G.mods&&G.mods.luck)||0);const res=[],df=G.diff?DF():DIFFS.norm,cap=noLeg()?1:2;minR=Math.min(minR,cap);const avail=UPS.filter(u=>!u.cut&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));
+function rollUps(n,minR,bias=0){bias+=.08*((G.mods&&G.mods.luck)||0);const res=[],df=G.diff?DF():DIFFS.norm,cap=noLeg()?1:2;minR=Math.min(minR,cap);const avail=UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));
   const lp=cap<2?0:(.02+bias*.15)*(df.leg==null?1:df.leg),rp=lp+(.16+bias*.55)*(df.rare||1);
   for(let k=0;k<n*10&&res.length<n;k++){const r=Math.random();let rar=r<lp?2:r<rp?1:0;rar=Math.max(rar,minR);const pool=avail.filter(u=>u.r===rar&&!res.includes(u));if(pool.length)res.push(pick(pool))}
   while(res.length<n){const pool=avail.filter(u=>!res.includes(u)&&u.r>=minR);const pl=pool.length?pool:avail.filter(u=>!res.includes(u));if(!pl.length)break;res.push(pick(pl))}
@@ -3978,7 +4057,7 @@ function qProg(k,n=1){const q=G.quests[k];if(!q||q.done)return;q.p=Math.min(SQ[k
   if(q.p>=SQ[k].goal){q.done=1;G.qQueue.push(k);toast('支线完成 · '+SQ[k].n);S.p('pick')}else toast(`${SQ[k].n} ${q.p}/${SQ[k].goal}`)}
 function qReward(k,cb){const sd=SQ[k];if(G.ow)dropRelic(RW/2,RH/2+30,.35);
   if(k==='trials'){G.mods.revive+=1;P.hp=P.maxHp}
-  if(k==='band'){G.encore=1;if(!(G.feverT>0))G.fever=fCap()}
+  if(k==='band'){G.encore=1;if(!(G.feverT>0))sk3On()?sk3Reduce(0,1):G.fever=fCap()}
   if(k==='pages')G.petals+=60;if(k==='elites')G.petals+=50;
   const leg=k==='pages'||k==='elites';G.qLeg=1;const cs=leg?rollUps(3,2):[];G.qLeg=0;
   openModal('quest',`<h3>支线完成</h3><p class="sub">「${sd.n}」</p><div class="bond got">${sd.rew}</div>`+(leg?`<div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`:`<div class="row"><button class="cta" id="qOk">收下</button></div>`));
@@ -4024,7 +4103,7 @@ function startTrial(k){G.trialKind=k;if(G.trans)return;G.trans=1;$('fade').class
 function outcome(title,text){showStory(title,text,openDoors)}
 function offerUps(title,sub,cs){if(!cs.length){outcome(title,sub);return}openModal('reward',`<h3>${title}</h3><p class="sub">${sub}</p><div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`);
   panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{applyUp(cs[+b.dataset.i]);closeModal();openDoors()})}
-function rollFrom(ids,n,minR){const pool=UPS.filter(u=>!u.cut&&ids.includes(u.id)&&u.r>=minR&&u.r<=(noLeg()?1:2)&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));return shuffle(pool.slice()).slice(0,n)}
+function rollFrom(ids,n,minR){const pool=UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&ids.includes(u.id)&&u.r>=minR&&u.r<=(noLeg()?1:2)&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));return shuffle(pool.slice()).slice(0,n)}
 const LEAVE={ic:'…',r:0,t:'离开',d:'点头致意，继续前行',fn:openDoors};
 function evChoices(s,ev,opts,text){if(s&&s.rep)opts=opts.map(o=>{let t=o.t;for(const[a,b]of s.rep)if(t===a)t=b;return{...o,t}});openModal('talk',talkHtml(ev,text||s.line,(s&&s.mood)||EVMOOD[G.act-1])+`<div class="cards">${opts.map((o,i)=>`<button class="card r${o.r||0}" data-i="${i}" ${o.can===false?'disabled':''}><span class="ic">${o.ic}</span><b>${o.t}</b><span class="d">${o.d||''}</span></button>`).join('')}</div>`);
   drawPortrait(ev);panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(o.can===false)return;closeModal();G.npc.done=1;o.fn()})}
@@ -4099,7 +4178,7 @@ function mjChoice(){openModal('choice',`<h3>碎片的低语</h3><p class="sub">M
   <button class="card r0" data-a="a"><span class="ic">✂</span><b>剪断丝线</b><span class="d">让演出就此落幕</span></button></div>`);
   panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{closeModal();b.dataset.a==='c'?playCut(cutReflIn(),()=>{G.reflOn=1;G.cleared=false;G.bossSpawned=0;renderTrack('refl',1);spawnBoss(BOSSC)}):playCut(cutEnding(),()=>winGame('a'))})}
 function summaryHtml(){return bsHtml()+summaryHtml0()+memSummaryHtml()}
-function summaryHtml0(){const m=Math.floor(G.runT/60),s=Math.floor(G.runT%60),jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};return `<div class="jres"><span style="color:#9fd4ff">PERFECT ${jc.P}</span><span style="color:#ffe07a">GREAT ${jc.GR||0}</span><span style="color:#ff9ad0">GOOD ${jc.G}</span><span style="color:#9ab0d0">BAD ${jc.B}</span><span style="color:#ff4a5a">MISS ${jc.M}</span><span>MAX COMBO ${G.rcMax||0}</span>${G.pdN?`<span style="color:#9fd4ff">${F24.a6&&(G.world||1)===1?'全 PERFECT 谱面':'PERFECT 闪避'} ${G.pdN}</span>`:''}${(G.grades||[]).length?`<span>评价 ${G.grades.join(' · ')}</span>`:''}</div>${G.nlUp?`<div class="bond got">解锁难度 N${G.nlUp} · ${NLR[G.nlUp].n}</div>`:''}${NL()>1?`<div class="bond" style="color:#ffb3c0;border-color:#9b1b30">${DF().n}模式</div>`:''}<div class="summary"><div><b>${G.act}</b>到达章节</div><div><b>${G.roomsDone}</b>经过房间</div><div><b>${G.kills}</b>击倒敌人</div><div><b>${m}:${String(s).padStart(2,'0')}</b>演出时长</div></div>`}
+function summaryHtml0(){const m=Math.floor(G.runT/60),s=Math.floor(G.runT%60),jc=G.jc||{P:0,GR:0,G:0,B:0,M:0};return `<div class="jres">${sk3On()?`<span>受击 ${G.sk3hits} 次</span><span>最大连击 ${G.rcMax||0}</span><span>技能 ${G.sk3casts} 次</span>${G.sk3rating?'<span>'+sk3Stats(G.sk3rating)+'</span>':''}`:`<span style="color:#9fd4ff">PERFECT ${jc.P}</span><span style="color:#ffe07a">GREAT ${jc.GR||0}</span><span style="color:#ff9ad0">GOOD ${jc.G}</span><span style="color:#9ab0d0">BAD ${jc.B}</span><span style="color:#ff4a5a">MISS ${jc.M}</span><span>MAX COMBO ${G.rcMax||0}</span>${G.pdN?`<span style="color:#9fd4ff">${F24.a6&&(G.world||1)===1?'全 PERFECT 谱面':'PERFECT 闪避'} ${G.pdN}</span>`:''}`}${(G.grades||[]).length?`<span>评价 ${G.grades.join(' · ')}</span>`:''}</div>${G.nlUp?`<div class="bond got">解锁难度 N${G.nlUp} · ${NLR[G.nlUp].n}</div>`:''}${NL()>1?`<div class="bond" style="color:#ffb3c0;border-color:#9b1b30">${DF().n}模式</div>`:''}<div class="summary"><div><b>${G.act}</b>到达章节</div><div><b>${G.roomsDone}</b>经过房间</div><div><b>${G.kills}</b>击倒敌人</div><div><b>${m}:${String(s).padStart(2,'0')}</b>演出时长</div></div>`}
 function gameOver(){if(typeof runClear==='function')runClear();if(G.ow)owDeath();P.down=0;G.ots=null;$('game').classList.remove('ots');feverReset();G.mjDeb=0;$('game').classList.remove('dark');G.state='dead';P.deathT=0;P.act=null;G.hurtFlash=0;G.flash=0;G.timeStop=0;tintFx(0);S.p('die');setTrack('death');$('bossBar').hidden=true;burst(P.x,P.y-10,40,['#e0283c','#fff',ch().col],90,1.2);
   const apn=award(null);setTimeout(()=>{openModal('dead',`<h3 class="big">Finis</h3><p class="sub">幕落。${ch().name} 的丝线，在掌声里断了。<br>「${motto24(ch(),G.world)}」</p>${summaryHtml()}
     <div class="row"><button class="cta" id="again">再次登台</button></div><div class="row"><button class="ghost" id="toSel">换一具人偶</button><button class="ghost" id="toT">回到标题</button></div>`);
@@ -4127,11 +4206,11 @@ function showActCard(n,cb){const a=ACTS[n-1],el=$('actCard');G.paused=true;relea
   const fin=()=>{if(done)return;done=1;el.classList.remove('show');setTimeout(()=>{el.hidden=true;G.paused=false;last=performance.now();cb()},500)};
   el.onclick=fin;setTimeout(fin,6000)}
 let hudCache={};function setH(id,v,prop='textContent'){if(hudCache[id+prop]===v)return;hudCache[id+prop]=v;$(id)[prop]=v}
-function updHud(){{const a6=a6on(),c=G.rc||0,cp=a6?comboPct24():0,k=c>=5&&G.time-(G.rcT||-9)<2.5&&(a6?fightRoom()||inCombat():fightRoom())&&!G.cleared?String(c):'';if(hudCache.rc!==k){hudCache.rc=k;const el=$('combo');el.classList.toggle('on',!!k);el.querySelector('b').textContent=k;el.classList.remove('pop');void el.offsetWidth;if(k)el.classList.add('pop');hudCache.cp=null}if(k&&a6&&hudCache.cp!==cp){hudCache.cp=cp;const b=$('combo').querySelector('b');let s=b.querySelector('s');if(!s){s=document.createElement('s');b.appendChild(s)}s.textContent=cp?`+${cp}%`:''}}
+function updHud(){if(!sk3On()&&$('game').classList.contains('sk3'))sk3Layout();{const a6=a6on(),c=G.rc||0,cp=a6?comboPct24():0,k=c>=5&&G.time-(G.rcT||-9)<2.5&&(a6?fightRoom()||inCombat():fightRoom())&&!G.cleared?String(c):'';if(hudCache.rc!==k){hudCache.rc=k;const el=$('combo');el.classList.toggle('on',!!k);el.querySelector('b').textContent=k;el.classList.remove('pop');void el.offsetWidth;if(k)el.classList.add('pop');hudCache.cp=null}if(k&&a6&&hudCache.cp!==cp){hudCache.cp=cp;const b=$('combo').querySelector('b');let s=b.querySelector('s');if(!s){s=document.createElement('s');b.appendChild(s)}s.textContent=cp?`+${cp}%`:''}}
   {const a6=a6on()&&G.state==='play',n=a6?Math.min(8,G.acc24||0):-1,fl=a6&&G.time-(G.acc24Fx??-9)<.45,ak=n+(fl?'f':'');if(hudCache.acc!==ak){hudCache.acc=ak;const el=$('acc24');el.hidden=!a6;if(a6){el.querySelectorAll('i').forEach((q,j)=>q.classList.toggle('on',j<n));if(fl&&!el.classList.contains('full')){el.classList.remove('full');void el.offsetWidth;el.classList.add('full')}else if(!fl)el.classList.remove('full')}}}setH('hpTxt',`${Math.ceil(P.hp)}/${P.maxHp}`);const f=$('hpFill'),fr=(P.hp/P.maxHp).toFixed(3);if(hudCache.hpf!==fr){hudCache.hpf=fr;f.style.transform=`scaleX(${fr})`}
-  setH('petN',String(Math.floor(G.petals)));{const ql=`<div class="q main">◆ ${mainLine()}</div>`+Object.keys(G.quests).filter(k=>!G.quests[k].done).map(k=>`<div class="q">◇ ${SQ[k].n} ${G.quests[k].p}/${SQ[k].goal}</div>`).join('')+(typeof owqHud==='function'?owqHud():'');setH('quests',ql,'innerHTML')}{const fv=G.feverT>0,full=(G.fever||0)>=fCap(),fr=fv?Math.min(1,G.feverT/(G.feverMax||8)):(G.fever||0)/fCap(),k=fr.toFixed(3);if(hudCache.fvf!==k){hudCache.fvf=k;$('fvFill').style.transform=`scaleX(${k})`}setH('fvTxt',fv?`${(G.skLast&&G.skLast.n)||'FEVER'} ${G.feverT.toFixed(1)}s`:full?'乐章已满 · 按技能键':`乐章 ${Math.floor(G.fever||0)}%`);$('fvBar').style.transform=`scale(${1+.06*(G.beatGlow||0)})`;$('fvBar').classList.toggle('on',fv||full)}
+  setH('petN',String(Math.floor(G.petals)));{const ql=`<div class="q main">◆ ${mainLine()}</div>`+Object.keys(G.quests).filter(k=>!G.quests[k].done).map(k=>`<div class="q">◇ ${SQ[k].n} ${G.quests[k].p}/${SQ[k].goal}</div>`).join('')+(typeof owqHud==='function'?owqHud():'');setH('quests',ql,'innerHTML')}if(sk3On())sk3Hud();if(!sk3On()||G.feverT>0){const fv=G.feverT>0,full=(G.fever||0)>=fCap(),fr=fv?Math.min(1,G.feverT/(G.feverMax||8)):(G.fever||0)/fCap(),k=fr.toFixed(3);if(hudCache.fvf!==k){hudCache.fvf=k;$('fvFill').style.transform=`scaleX(${k})`}setH('fvTxt',fv?`${(G.skLast&&G.skLast.n)||'FEVER'} ${G.feverT.toFixed(1)}s`:full?'乐章已满 · 按技能键':`乐章 ${Math.floor(G.fever||0)}%`);$('fvBar').style.transform=`scale(${1+.06*(G.beatGlow||0)})`;$('fvBar').classList.toggle('on',fv||full)}
   {const r=P.shMax?(P.sh/P.shMax).toFixed(3):'0';if(hudCache.shf!==r){hudCache.shf=r;$('shFill').style.transform=`scaleX(${r})`}setH('shTxt',P.shMax?`护盾 ${Math.ceil(P.sh)}`:'')}
-  const sc=G.feverT>0?'0':(1-Math.min(1,(G.fever||0)/fCap())).toFixed(2);if(hudCache.sk!==sc+(G.feverT>0)){hudCache.sk=sc+(G.feverT>0);for(const id of['bSkill','gsSkill']){$(id).style.setProperty('--cd',sc);$(id).style.setProperty('--fp',(1-sc).toFixed(2));$(id).classList.toggle('ready',+sc===0&&!(G.feverT>0));$(id).classList.toggle('fvOn',G.feverT>0)}}
+  if(!sk3On()) {const sc=G.feverT>0?'0':(1-Math.min(1,(G.fever||0)/fCap())).toFixed(2);if(hudCache.sk!==sc+(G.feverT>0)){hudCache.sk=sc+(G.feverT>0);for(const id of['bSkill','gsSkill']){$(id).style.setProperty('--cd',sc);$(id).style.setProperty('--fp',(1-sc).toFixed(2));$(id).classList.toggle('ready',+sc===0&&!(G.feverT>0));$(id).classList.toggle('fvOn',G.feverT>0)}}}
   const dc=P.dch>=1?'0':(1-P.dch).toFixed(2);if(hudCache.dc!==dc){hudCache.dc=dc;$('bDash').style.setProperty('--cd',dc);$('gsDash').style.setProperty('--cd',dc)}
   if(G.boss&&!G.boss.dead){const bf=(Math.max(0,G.boss.hp)/G.boss.mhp).toFixed(3);if(hudCache.bf!==bf){hudCache.bf=bf;$('bossFill').style.transform=`scaleX(${bf})`}}}
 function updStage(){if(G.ow&&(!G.owTh||!G.owArena)){owStage();return}const a=ACTS[G.act-1];setH('stage',`${G.ow&&G.owTh?G.ow.th.name+' · ':''}${NL()>1?'【'+DF().n+'】':''}${inTh()?'':'第'+CN[G.act-1]+'章 · '}${a.name} · ${G.type==='trial'?'试炼':'第'+CN[(G.type==='boss'?5:G.room)-1]+'节'}${G.type==='combat'&&G.waveTot>1&&G.waveN?` · 第 ${G.waveN}/${G.waveTot} 波`:''}`)}
@@ -4158,15 +4237,15 @@ function selAbil(c){const ab=Object.fromEntries(c.ab),fv=ab.Fever||'',p=fv.split
   const leg=[...(c.id===bid(c.id)?(SKX[c.id]||[]).map(s=>({s})):[]),...(SK4[c.id]?[{s:SK4[c.id],mem:1}]:[])],md=memDone(c.id);
   return `<div class="sk-sig"><small>Signature · 专属技能</small><div><b>${fn||SKN[c.id]}</b>${m?`<em>${m[1]}</em>`:''}</div><p>${m?m[2]:rest}</p></div>
     <dl class="sk-rows">${rows.map(([k,v])=>`<dt>${k}</dt><dd${k==='近战'||k==='远程'?'':` class="w${k==='探索'?' cl':''}" title="${v.replace(/"/g,'')}"`}>${v}</dd>${k==='被动'&&F24.a6&&WORLD===1?'<dt></dt><dd class="w acc24n">强音：攻击、终结击与擦弹积满 8 格时触发</dd>':''}`).join('')}</dl>
-    <div class="sk-leg"><i>传承</i>${leg.map(e=>{const on=!e.mem||md;return `<span class="sk-chip${e.mem?' mem':''}${on?' on':' lock'}" title="${e.s.n}：${e.s.d}">${embIc(SKEMB[e.s.id]||'star8',e.s.t==='atk'?3:4)}${e.s.n}${e.mem?`<small>${md?'回忆 ✓':`回忆 ${MS.got[c.id]||0}/6`}</small>`:''}</span>`}).join('')}<span class="sk-note">登台前可带 ${lgSlots(c.id)} 个传承</span></div>`}
+    <div class="sk-leg"><i>传承</i>${leg.map(e=>{const on=!e.mem||md;return `<span class="sk-chip${e.mem?' mem':''}${on?' on':' lock'}" title="${e.s.n}：${e.s.d}">${embIc(SKEMB[e.s.id]||'star8',e.s.t==='atk'?3:4)}${e.s.n}${e.mem?`<small>${md?'回忆 ✓':`回忆 ${MS.got[c.id]||0}/6`}</small>`:''}</span>`}).join('')}<span class="sk-note">登台前可带 ${lgSlots(c.id)} 个传承${sk3Select()&&md?' · 专属已强化':''}</span></div>`}
 function runThemes(){const sa=G.act,ks=[];for(let a=1;a<=5;a++){G.act=a;try{ks.push(themeK())}catch(e){}}G.act=sa;return ks}
 function prepRooms(){if(!r3ok())return;
   const scale=R3F();if(R3.scale24!==scale){R3.cache={};R3.scale24=scale}const ks=runThemes();for(const k of Object.keys(R3.cache))if(!ks.includes(+k))delete R3.cache[k];for(const K of ks){if(R3.cache[K]||!R3T[K])continue;idbGet('room:'+K+':'+RW*scale+':v2:'+scale).then(b=>b&&blobCv(b)).then(c=>{if(c&&R3.scale24===scale&&!R3.cache[K])R3.cache[K]=c})}}
-function startRun(i,opt){if(updNeed()){updAsk();return}if(WORLD===1&&!(opt&&opt.ow)){/* the corridor of the first world is gone: everything there is the open world */if(opt&&opt.resume){try{runClear()}catch(e){}later(1.2,()=>toast('旧版「回廊」的存档已经不能继续了，开始一场新的漫游'))}owStart(i);return}if(typeof owReset==='function')owReset();if(!(opt&&opt.resume)&&typeof runClear==='function')runClear();auInit();G.charIdx=i;G.world=WORLD;document.body.classList.toggle("gfxLow24",!!low24());{const w=WORLD===2?'sk_idle':null;if(MF.name!==w||!w)mfCut(w)}if(WORLD===2)mfPreload(['sk_f1','sk_fever','sk_boss']);if(FVT[CHARS[i].id])mfPreload([FVT[CHARS[i].id]]);if(document.body.classList.contains('gp'))setTimeout(gpHint,500);G.nl=WORLD>=2?1:nlW(WORLD).sel;G.diff='n'+G.nl;G.revUsed=0;G.bench=[];const c=CHARS[i];G.route=null;applyRoute();G.mods=baseMods();G.ups={};G.legacy=lgGet(c.id);G.bonds={};P.bsk=null;P.twinT=0;G.barrier=null;G.tsOwn=0;G.jNB={};G.pStreak=0;P.mQ=P.rQ=null;G.foeT=-9;G.memRun=[];G.memEnd=null;G.fvN=0;G.duetN=0;G.eliteK=0;G.slowT=0;G.pdN=0;G.grades=[];G.jc={P:0,GR:0,G:0,B:0,M:0};G.rc=0;jresReset();G.rc=0;G.rcMax=0;G.jc={P:0,GR:0,G:0,B:0,M:0};G.lastJ=null;G.encore=0;G.ensTip=0;G.says=[];ensReset();G.met={};G.curseAct=0;G.npc=null;G.quests={};G.qQueue=[];G.offered={};G.seenEv={};G.route=null;G.relics={};G.dark=0;G.audDone=0;G.reflOn=0;G.inter={};G.bossK=0;G.frags=0;G.allies=[];G.mirrors=[];G.turrets=[];G.zones=[];G.phx={};G.caps=shuffle(CH5.filter(id=>id!==bid(CHARS[i].id)));if(opt&&opt.resume&&opt.resume.G.caps)G.caps=opt.resume.G.caps.slice();G.petals=0;G.kills=0;G.runT=0;G.act=1;G.room=0;G.roomsDone=0;G.time=0;G.etime=0;G.amb=[];
+function startRun(i,opt){if(updNeed()){updAsk();return}if(WORLD===1&&!(opt&&opt.ow)){/* the corridor of the first world is gone: everything there is the open world */if(opt&&opt.resume){try{runClear()}catch(e){}later(1.2,()=>toast('旧版「回廊」的存档已经不能继续了，开始一场新的漫游'))}owStart(i);return}if(typeof owReset==='function')owReset();if(!(opt&&opt.resume)&&typeof runClear==='function')runClear();auInit();G.charIdx=i;G.world=WORLD;if(sk3On()){sk3Reset();comFill()}document.body.classList.toggle("gfxLow24",!!low24());{const w=WORLD===2?'sk_idle':null;if(MF.name!==w||!w)mfCut(w)}if(WORLD===2)mfPreload(['sk_f1','sk_fever','sk_boss']);if(FVT[CHARS[i].id])mfPreload([FVT[CHARS[i].id]]);if(document.body.classList.contains('gp'))setTimeout(gpHint,500);G.nl=WORLD>=2?1:nlW(WORLD).sel;G.diff='n'+G.nl;G.revUsed=0;G.bench=[];const c=CHARS[i];G.route=null;applyRoute();G.mods=baseMods();G.ups={};G.legacy=lgGet(c.id);G.bonds={};P.bsk=null;P.twinT=0;G.barrier=null;G.tsOwn=0;G.jNB={};G.pStreak=0;P.mQ=P.rQ=null;G.foeT=-9;G.memRun=[];G.memEnd=null;G.fvN=0;G.duetN=0;G.eliteK=0;G.slowT=0;G.pdN=0;G.grades=[];G.jc={P:0,GR:0,G:0,B:0,M:0};G.rc=0;jresReset();G.rc=0;G.rcMax=0;G.jc={P:0,GR:0,G:0,B:0,M:0};G.lastJ=null;G.encore=0;G.ensTip=0;G.says=[];ensReset();G.met={};G.curseAct=0;G.npc=null;G.quests={};G.qQueue=[];G.offered={};G.seenEv={};G.route=null;G.relics={};G.dark=0;G.audDone=0;G.reflOn=0;G.inter={};G.bossK=0;G.frags=0;G.allies=[];G.mirrors=[];G.turrets=[];G.zones=[];G.phx={};G.caps=shuffle(CH5.filter(id=>id!==bid(CHARS[i].id)));if(opt&&opt.resume&&opt.resume.G.caps)G.caps=opt.resume.G.caps.slice();G.petals=0;G.kills=0;G.runT=0;G.act=1;G.room=0;G.roomsDone=0;G.time=0;G.etime=0;G.amb=[];
   if(G.world>=3)G.caps=[];applyWorld();try{prepRooms()}catch(e){}
   G.skHT=-9;G.rcT=0;G.acc24=0;G.acc24T=0;G.acc24D=0;G.acc24Fx=-9;G.pfT=-9;G.echoT=0;G.skAtk=null;G.skb=null;Object.assign(P,{ustarN:0,mortT:0,mortCd:0,tempoN:0,down:0,downT:0,revT:0,hp:c.hp,maxHp:c.hp,sh:0,shT:9,dch:1,atkN:0,turT:3,stT:3,dx:0,dy:-1,face:1,meleeCd:0,rangedCd:0,dashCd:0,skillCd:2,skillMax:2,inv:0,frenzy:0,combo:0,beat:0,frame:0,walk:0});G.bsx=0;G.bsRun=0;bsApply();memPerkApply();stats();P.hp=P.maxHp;P.sh=P.shMax;P.dch=G.mods.dashCh;G.rareGot=null;G.score=0;
   feverReset();P.mc=0;P.lungeT=0;G.state='play';P.act=null;P.deathT=0;show(null);$('game').classList.add('playing');applyIcons();$('hud').hidden=false;$('hWho').textContent=cname(c.id);hudCache={};G.lvGot=0;G.lvUp=0;lvHud();
-  $('pad').hidden=!isTouch||!!GP.seen;$('stickZone').hidden=!isTouch||!!GP.seen;$('gpBar').hidden=!GP.seen&&isTouch;if(!GP.seen&&!isTouch)kbGly();$('hint').hidden=true;
+  sk3Layout();$('pad').hidden=!isTouch||!!GP.seen;$('stickZone').hidden=!isTouch||!!GP.seen;$('gpBar').hidden=!GP.seen&&isTouch;if(!GP.seen&&!isTouch)kbGly();$('hint').hidden=true;
   best.act=Math.max(best.act||0,1);store.set('amj_best',best);
   if(G.world===3){addAlly('uika');placeAllies()}if(G.world===4)$('hWho').textContent='Mortis';
   if(opt&&opt.ow){owBegin(opt.resume);return}
@@ -4191,9 +4270,9 @@ function showSettings(){const seg=(k,opts,cur)=>`<div class="segs">${opts.map(([
     ${F24.b9?'<div class="setg"><div class="setl">图形</div><button class="seg" id="gfxOpen">图形设置 ›</button></div>':''}
     ${F24.b6?`<div class="setg"><div class="setl">震屏</div>${seg('shake',[[1,'开'],[0,'关']],+settings.shake)}</div>`:''}
     <div class="setg"><div class="setl">判定偏移</div><div class="segs"><button class="seg" data-lat="-10">−</button><button class="seg on" disabled>${(settings.lat||0)>0?'+':''}${settings.lat||0} ms</button><button class="seg" data-lat="10">+</button><button class="seg" id="calBtn">校准</button></div><small>判定总是偏早就调大，偏晚就调小，或用节拍器自动校准</small></div>
-    <div class="setg"><div class="setl">简化谱面</div>${seg('simp',[['1','开'],['0','关']],settings.simple?'1':'0')}<small>谱面只有点击音符、更短；技能倍率明显降低（最高 ×1.9）</small></div>
+    <div class="setg"><div class="setl">简化谱面${F24.sk3?'（仅假面之下）':''}</div>${seg('simp',[['1','开'],['0','关']],settings.simple?'1':'0')}<small>谱面只有点击音符、更短；技能倍率明显降低（最高 ×1.9）</small></div>
     <div class="setg"><div class="setl">音乐</div>${seg('mus',[['1','开'],['0','关']],settings.music?'1':'0')}</div><div class="setg"><div class="setl">音效</div>${seg('sfx',[['1','开'],['0','关']],settings.sfx?'1':'0')}</div>
-    ${updOn()?`<div class="setg"><div class="setl">版本</div><div class="segs"><button class="seg on" disabled>v${GAME_VER.name}</button><button class="seg" id="updBtn">检查更新</button></div><small>${UPD.status?UPD.status+(UPD.last?' · '+new Date(UPD.last).toTimeString().slice(0,5):''):'有新版本时会在标题画面提示'}</small></div>`:''}
+    ${sk3Select()?`<div class="setg"><div class="setl">第一世界</div><small>技能 1 / 2 / 3 或 Q / E / R · 手柄 ${document.body.classList.contains('ps')?'△ / □ / ○':'Y / X / B'} · 闪避 空格 / Shift / ${document.body.classList.contains('ps')?'✕':'A'} · 互动 F / RS</small></div>`:''}${updOn()?`<div class="setg"><div class="setl">版本</div><div class="segs"><button class="seg on" disabled>v${GAME_VER.name}</button><button class="seg" id="updBtn">检查更新</button></div><small>${UPD.status?UPD.status+(UPD.last?' · '+new Date(UPD.last).toTimeString().slice(0,5):''):'有新版本时会在标题画面提示'}</small></div>`:''}
     <div class="row"><button class="cta" id="setOk">返回</button></div>`);
   if($('updBtn'))$('updBtn').onclick=()=>{S.p('tick');updCheck(true)};
   const save=()=>store.set('amj_settings',settings);
@@ -7592,7 +7671,7 @@ const cname0=id=>CHARS.find(x=>x.id===id).name;
 function memPickChar(){const me=typeof G!=='undefined'&&G.state==='play'?ch().id:null;const inc=MEMC.filter(c=>!memDone(c)&&memOpen(c,me));if(!inc.length)return null;return me&&inc.includes(me)&&Math.random()<.55?me:pick(inc)}
 function memGive(c,quiet){if(!c||memDone(c))return null;const i=MS.got[c]||0;MS.got[c]=i+1;MS.nw[c+i]=1;saveMS();(G.memRun=G.memRun||[]).push([c,i]);
   if(!quiet){S.p('pick');toast(T('记忆碎片')+' · '+memName(c,i))}
-  if(memDone(c))setTimeout(()=>toast(`${T('集齐了她的全部回忆')} · ${cname0(c)} · 第四个技能「${T(MEMPERK[c].n)}」`),quiet?0:1600);return[c,i]}
+  if(memDone(c))setTimeout(()=>toast(`${T('集齐了她的全部回忆')} · ${cname0(c)} · ${sk3On()?'专属已强化 · 传承':'第四个技能'}「${T(MEMPERK[c].n)}」`),quiet?0:1600);return[c,i]}
 function memDrop(x,y,c){c=c||memPickChar();if(!c)return;G.picks.push({k:'mem',c,x:clamp(x,30,RW-30),y:clamp(y,TOP+24,RH-30),t:0});later(.6,()=>toast('有什么在微微发光……'))}
 /* script pages follow the save's milestones (existing saves get the pages they have already earned) */
 function memSyncScript(live){const e=best.endings||{},have=[best.act>=3,e.a,e.b,e.c,e.d,best.w2,best.w3,best.w4];have.forEach((ok,i)=>{if(ok&&!MS.sc[i]){MS.sc[i]=1;MS.nw['script'+i]=1;if(live){(G.memRun=G.memRun||[]).push(['script',i]);setTimeout(()=>toast(T('记忆碎片')+' · '+memName('script',i)),900)}}});saveMS()}
@@ -7612,11 +7691,11 @@ const COMT={
   side:{n:'单局完成一条支线任务',g:()=>({}),ok:(q,R)=>R.side>=1,ap:50},
   win:{n:'通关一次（任意结局）',g:()=>({}),ok:(q,R)=>R.win,ap:90},
   kills:{n:'单局击倒 {v} 个敌人',g:()=>({v:pick([120,180,240])}),ok:(q,R)=>R.kills>=q.v,ap:40}};
-const comName=q=>T(COMT[q.t].n).replace('{v}',q.v).replace('{c}',q.c?cname0(q.c):'');
-function comFill(){MS.com=(MS.com||[]).filter(q=>COMT[q.t]);while(MS.com.length<3){const ks=Object.keys(COMT).filter(k=>!MS.com.some(q=>q.t===k)&&(k!=='win'||best.act>=4));const t=pick(ks);MS.com.push({t,...COMT[t].g()})}saveMS()}
-function memRunEnd(win){if(G.memEnd)return;memSyncScript(true);const R={ch:ch().id,act:G.ow?(win?5:Math.min(5,(G.owDone||[]).length+1)):G.act,P:(G.jc||{}).P||0,mx:G.rcMax||0,pd:G.pdN||0,grades:G.grades||[],el:G.eliteK||0,fv:G.fvN||0,du:G.duetN||0,
+const comName=q=>T(q.sk3&&sk3Select()?q.t==='perf'?'单局最大连击达到 {v}':'单局释放传承技能 {v} 次':COMT[q.t].n).replace('{v}',q.v).replace('{c}',q.c?cname0(q.c):'');
+function comFill(){const direct=sk3Select();MS.com=(MS.com||[]).filter(q=>COMT[q.t]);const old=new Set(MS.com);while(MS.com.length<3){const ks=Object.keys(COMT).filter(k=>!MS.com.some(q=>q.t===k)&&(k!=='win'||best.act>=4));const t=pick(ks);MS.com.push({t,...COMT[t].g()})}if(direct)for(const q of MS.com)if((q.t==='perf'||q.t==='pd')&&!q.sk3){     q.sk3=1;     if(old.has(q)){const c=memPickChar();if(c)memGive(c,1)}   }   saveMS()}
+function memRunEnd(win){if(G.memEnd)return;memSyncScript(true);const R={ch:ch().id,act:G.ow?(win?5:Math.min(5,(G.owDone||[]).length+1)):G.act,P:(G.jc||{}).P||0,mx:G.rcMax||0,pd:G.pdN||0,grades:G.grades||[],el:G.eliteK||0,fv:sk3On()?G.sk3casts:G.fvN||0,du:G.duetN||0,
     side:(F24.a4&&G.world===1&&G.ow&&G.owq?G.owq.sideDone||0:0)+Object.keys(G.quests||{}).filter(k=>G.quests[k].done&&SQ[k]&&!SQ[k].auto).length,win:!!win,nl:NL(),kills:G.kills||0,world:G.world||1};
-  comFill();const done=MS.com.filter(q=>COMT[q.t].ok(q,R));let ap=0;const names=done.map(q=>{ap+=COMT[q.t].ap;return comName(q)});
+  comFill();const done=MS.com.filter(q=>sk3On()&&q.sk3?(q.t==='perf'?R.mx>=q.v:G.sk3casts-G.fvN>=q.v):COMT[q.t].ok(q,R));let ap=0;const names=done.map(q=>{ap+=COMT[q.t].ap;return comName(q)});
   MS.com=MS.com.filter(q=>!done.includes(q));
   for(const q of done){const inc=MEMC.filter(c=>!memDone(c)&&memOpen(c,R.ch)).sort((a,b)=>(MS.got[a]||0)-(MS.got[b]||0));if(inc.length)memGive(inc[0],1)}
   if(G.act>=2&&!(G.memRun||[]).some(x=>x[0]!=='script'))memGive(memPickChar(),1);
@@ -7633,7 +7712,7 @@ function showMem(tab){tab=tab||MS.tab||'doloris';MS.tab=tab;saveMS();comFill();
   else if(tab==='script')body=`<p class="msub">Mujica 的剧本 · ${Object.keys(MS.sc).length}/${MEM.script.length}</p>`+MEM.script.map((m,i)=>memRow('script',i,MS.sc[i],m[2])).join('');
   else{const c=CHARS.find(x=>x.id===tab),n=MS.got[tab]||0,pk=MEMPERK[tab];
     body=`<div class="mhead"><b style="color:${c.col}">${c.name}</b><span>${c.real}</span><small>「${motto24(c,WORLD)}」</small><i class="mbar"><s style="width:${n/6*100}%;background:${c.col}"></s></i><em>${n}/6</em></div>
-      <p class="mperk${memDone(tab)?' on':''}"><span>${memDone(tab)?'已解锁':'集齐后解锁'}</span>「<span>${pk.n}</span>」<br><span>${pk.d}</span></p>`+MEM[tab].map((m,i)=>memRow(tab,i,i<n,i===n?(BASEOF[tab]?(isUnl(tab)?'用她出战时：击败精英、打开衣柜、章节 S 评价和委托都可能获得':'解锁她之后（'+UNLOCKREQ[tab]+'），用她出战才能拾得'):'救出她、击败精英、打开衣柜、章节 S 评价和委托都可能获得'):'……')).join('')}
+      <p class="mperk${memDone(tab)?' on':''}"><span>${memDone(tab)?'已解锁':'集齐后解锁'}</span>「<span>${pk.n}</span>」<br><span>${sk3Select()?pk.d.split('；')[0]+'；专属效果 ×1.15、冷却 −20%':pk.d}</span></p>`+MEM[tab].map((m,i)=>memRow(tab,i,i<n,i===n?(BASEOF[tab]?(isUnl(tab)?'用她出战时：击败精英、打开衣柜、章节 S 评价和委托都可能获得':'解锁她之后（'+UNLOCKREQ[tab]+'），用她出战才能拾得'):'救出她、击败精英、打开衣柜、章节 S 评价和委托都可能获得'):'……')).join('')}
   openModal('mem',`<h3>回忆</h3><p class="sub">Souvenirs · 已收集 ${memTotal()}/${memMax()}</p><div class="mtabs">${tabs.map(([k,l,nw])=>`<button class="mtab${k===tab?' on':''}" data-t="${k}">${l}${nw?'<i></i>':''}</button>`).join('')}</div><div class="mbody">${body}</div><div class="row"><button class="cta" id="memOk">返回</button></div>`);
   panel.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{S.p('tick');showMem(b.dataset.t)});
   panel.querySelectorAll('.mrow[data-r]').forEach(b=>b.onclick=()=>{S.p('tick');memRead(tab,+b.dataset.r)});
@@ -8530,8 +8609,8 @@ function owTalk(n){if(!n.lvT){n.lvT=1;lvGain(3)}const o=G.ow,m=o.mem,nf=owNight(
     opts.push(owBye);owTalkModal(n,line,opts);return}
   if(n.id==='musician'){if(nf>.5){owTalkModal(n,'「天黑了，手风琴也该睡了。明天到广场找我吧。……一个人的乐队，也是要休息的。」',[owBye]);return}
     const opts=[];if(m.score==='seen'&&!m.scoreBack)opts.push({ic:'♪',r:2,t:'把乐谱还给他',d:'他在找的，大概就是那张被撕碎的乐谱',fn:()=>{m.scoreBack=1;m.tune=1;toast('乐手抱着那半张乐谱，半天没说话。');later(.5,()=>offerUps('「……这是我们乐队的最后一首歌。没有人唱完它。」','他把手风琴背好，又把它放下了。「谢谢你。今天这一段，送你——就当是替她们唱完。」',rollUps(3,2)))}});
-    if(tk&&!m.duet)opts.push({ic:'♫',r:1,t:'跟着唱一段',d:'「共鸣」：他会一直记得你的声音。技能谱面的判定窗口在整片地图都放宽，乐章值积攒 +30%',fn:()=>{m.duet=1;m.tune=1;G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.3);cpHint(CPASS.resonance.hint);toast('「……好久没人跟着唱了。以前，我们有五个人的。」')}});
-    opts.push({ic:'♬',t:'站着听一会儿',d:m.tune>=1?'他认得你了。判定窗口一直放宽':'待在广场附近时，判定窗口放宽',fn:()=>{m.tune=m.tune||.5;toast('伴奏响起来了。你的心跳好像也跟上了拍子。')}});
+    if(tk&&!m.duet)opts.push({ic:'♫',r:1,t:'跟着唱一段',d:sk3On()?'「共鸣」：白天所有技能冷却加快 15%，立即减少剩余冷却 30%':'「共鸣」：他会一直记得你的声音。技能谱面的判定窗口在整片地图都放宽，乐章值积攒 +30%',fn:()=>{m.duet=1;m.tune=1;sk3On()?sk3Reduce(0,.3):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.3);cpHint(CPASS.resonance.hint);toast('「……好久没人跟着唱了。以前，我们有五个人的。」')}});
+    opts.push({ic:'♬',t:'站着听一会儿',d:sk3On()?(m.tune>=1?'白天技能冷却加快 15%':'白天在广场附近技能冷却加快 15%'):m.tune>=1?'他认得你了。判定窗口一直放宽':'待在广场附近时，判定窗口放宽',fn:()=>{m.tune=m.tune||.5;toast('伴奏响起来了。你的心跳好像也跟上了拍子。')}});
     opts.push(owBye);owTalkModal(n,m.scoreBack?'「哦，是你。今天想听哪一首？」':n.talkN?'「又来了？那我拉一首快的。」':'「这里以前有一支乐队。后来大家走散了，只剩我和这些风。……要听吗？」',opts);return}
   if(n.id==='wanderer'){const lines=['「最远的那座剧场，灯一直亮着。终幕就在那里……可我的票，好像不是这一场。」','「营地西北边的石头圈子，有一块石头是松的。散场以后，我常在那里坐着。」','「晚上别往深处走。那里的观众眼睛是亮的，而且从来不鼓掌。」'];
     const k=Math.min(n.talkN,lines.length-1);if(k===0)owMark('lair');if(k===1)owMark('grove');const opts=[{ic:'✦',t:'谢谢你',d:k<2?'地图上标出了一个地方':'',fn:()=>{}}];
@@ -8600,7 +8679,7 @@ const OWEV={
     {ic:'❤',r:1,t:'献上鲜血',d:'黑暗的选择 · 失去 25% 最大生命（不会致死），换取一段稀有以上的旋律',fn:()=>{darkStep();P.hp=Math.max(1,P.hp-P.maxHp*.25);S.p('hurt');if(hitFeedback24())HIT24.tint='';G.hurtFlash=hitFeedback24()?.28:.3;offerUps('祭品已收下','红烛的火焰变成了正着长的。挑选一段旋律。',rollUps(3,1,.3))}},
     {ic:'✿',r:2,t:pt>=40?`献上全部花瓣 · ✿${pt}`:'献上全部花瓣',d:pt>=40?`黑暗的选择 · 换取一段${LEGN()}旋律`:'至少需要 ✿40',dis:pt<40,fn:()=>{darkStep();G.petals=0;offerUps('祭品已收下',`花瓣在火里化成了金色的灰。挑选一段${LEGN()}旋律。`,rollUps(3,2))}},owBye]}},
   piano:{n:'野地里的钢琴',line:'一架三角钢琴立在草地中央，琴盖上落满了花瓣。琴凳上放着一张没写完的乐谱，署名只写了一个「祥」字。',opts:it=>[
-    {ic:'♪',r:1,t:'弹一段',d:'乐章值 +40%'+(ch().id==='sakiko'||ch().id==='oblivionis'?'（她弹的话：乐章值直接充满）':''),fn:()=>{const full=ch().id==='sakiko'||ch().id==='oblivionis';G.fever=Math.min(fCap(),(G.fever||0)+fCap()*(full?1:.4));S.p('pick');S.p('clap',2);toast(full?'琴声一响，整片草地都安静了下来。':'琴声有点走调，但很好听。')}},
+    {ic:'♪',r:1,t:'弹一段',d:sk3On()?'所有技能冷却 −40%'+(['sakiko','oblivionis'].includes(ch().id)?'（她弹的话：全部就绪）':''):'乐章值 +40%'+(ch().id==='sakiko'||ch().id==='oblivionis'?'（她弹的话：乐章值直接充满）':''),fn:()=>{const full=ch().id==='sakiko'||ch().id==='oblivionis';sk3On()?sk3Reduce(0,(full?1:.4)):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*(full?1:.4));S.p('pick');S.p('clap',2);toast(full?'琴声一响，整片草地都安静了下来。':'琴声有点走调，但很好听。')}},
     {ic:'✦',t:'把乐谱带走',d:'一段旋律',fn:()=>offerUps('没写完的乐谱','最后一小节是空的，像在等谁来接着写。',rollUps(3,0))},owBye]},
   mirror:{n:'路边的穿衣镜',line:'一面金框的穿衣镜立在路边。镜子里的你没有戴面具，正在等你开口。',opts:it=>[
     {ic:'◐',r:1,t:'对着镜子说说话',d:'回复 25% 生命，镜子里会落下一块结晶',fn:()=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.25*cr('heal'));S.p('heal');owDrop('crys',it.x,it.y+10);toast(ch().id==='mutsumi'||ch().id==='mortis'?'镜子里的她小声说：「……我一直都在。」':'镜子里的你点了点头。')}},
@@ -8613,7 +8692,7 @@ const OWEV={
   costume:{n:'戏服箱',line:'一只皮箱半开着，里面塞满了戏服：天鹅绒披风、蕾丝手套、一副断了绳的面具。',opts:it=>[
     {ic:'?',t:'翻一翻',d:'花瓣、丝线，运气好还有别的',fn:()=>{G.petals+=owCoin(15);owDrop('silk',it.x,it.y+8);owDrop('silk',it.x+6,it.y+8);if(Math.random()<.3){owDrop('mask',it.x-6,it.y+8);toast('翻到了一块假面碎片。')}else toast('翻到了一点花瓣和丝线。')}},owBye]},
   cucumber:{n:'小温室',line:'一间小小的玻璃温室，藤上结满了黄瓜。门口的牌子上写着：「请随便摘。——若叶」',opts:it=>[
-    {ic:'✚',r:1,t:'摘一根吃',d:'回复 30% 生命'+(ch().id==='mutsumi'||ch().id==='mortis'?'（她吃的话：回复 60%，乐章值 +30%）':''),fn:()=>{const mu=ch().id==='mutsumi'||ch().id==='mortis';P.hp=Math.min(P.maxHp,P.hp+P.maxHp*(mu?.6:.3)*cr('heal'));if(mu)G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.3);S.p('heal');toast(mu?'「……好吃。」':'很新鲜，还带着露水。')}},
+    {ic:'✚',r:1,t:'摘一根吃',d:'回复 30% 生命'+(ch().id==='mutsumi'||ch().id==='mortis'?(sk3On()?'（她吃的话：回复 60%，所有技能冷却 −30%）':'（她吃的话：回复 60%，乐章值 +30%）'):''),fn:()=>{const mu=ch().id==='mutsumi'||ch().id==='mortis';P.hp=Math.min(P.maxHp,P.hp+P.maxHp*(mu?.6:.3)*cr('heal'));if(mu)sk3On()?sk3Reduce(0,.3):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.3);S.p('heal');toast(mu?'「……好吃。」':'很新鲜，还带着露水。')}},
     {ic:'✿',t:'摘几根带走',d:'掉出两个回复道具',fn:()=>{for(let k=0;k<2;k++)G.picks.push({k:'hp',x:it.x+rnd(-8,8),y:it.y+12,vx:rnd(-20,20),vy:-30,t:0});toast('你摘了几根放进口袋。')}},owBye]},
   poster:{n:'海报墙',line:()=>pick(['海报上是五张假面，底下印着一行字：「Welcome to the world of Ave Mujica.」有人在角落用铅笔写了「CRYCHIC」，又涂掉了。','一张褪色的海报：「今夜，黑色生日。」日期被雨水泡开了，看不清是哪一年。','海报被撕掉了一半，剩下的半张上，一只戴着蕾丝手套的手正握着另一只手。','演出预告：「人偶们将在终幕摘下面具。」下面有人写：「骗人的吧。」']),opts:it=>[
     {ic:'✿',t:'揭下一张',d:'背面夹着一点花瓣',fn:()=>{G.petals+=owCoin(8);S.p('pick')}},owBye]},
@@ -8930,7 +9009,7 @@ function owUnderwater(cam,t){const k=G.ow.swimK=clamp((G.ow.swimK||0)+(P.swim?.0
    boost; sometimes someone lives there, now and then someone hostile is waiting. Each town has one shop: anything you
    can learn is for sale there, at a price. The room is remembered: eaten food stays eaten. */
 const HFOOD={bread:{n:'面包',d:'回复 15% 生命',f:()=>healP(.15)},soup:{n:'热汤',d:'回复 25% 生命',f:()=>healP(.25)},apple:{n:'苹果',d:'回复 8% 生命，护盾回满',f:()=>{healP(.08);P.sh=P.shMax}},
-  cake:{n:'蛋糕',d:'回复 10% 生命，乐章值 +25%',f:()=>{healP(.1);G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.25)}},tea:{n:'红茶',d:'护盾回满，乐章值 +15%',f:()=>{P.sh=P.shMax;G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.15)}},
+  cake:{n:'蛋糕',d:'回复 10% 生命，乐章值 +25%',f:()=>{healP(.1);sk3On()?sk3Reduce(0,.25):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.25)}},tea:{n:'红茶',d:'护盾回满，乐章值 +15%',f:()=>{P.sh=P.shMax;sk3On()?sk3Reduce(0,.15):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.15)}},
   wine:{n:'葡萄酒',d:'回复 20% 生命，6 秒内攻速和移速变快',f:()=>{healP(.2);P.frenzy=Math.max(P.frenzy||0,6)}},candy:{n:'糖果罐',d:'得到一点花瓣',f:()=>{G.petals+=owCoin(8)}}};
 function healP(k){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*k*cr('heal'));S.p('heal')}
 const HLINE=['「请进。……外面那么吵，你也是被剧场的光吸引来的吧？」','「坐吧，茶刚泡好。这屋子很久没来客人了。」','「嘘——孩子刚睡着。有事小声说哦。」','「你也是戴着面具的人啊。我年轻的时候，也想过站上那样的舞台。」','「门没锁，是因为我在等一个人。……不是你，不过也欢迎。」','「桌上的东西随便吃。反正今晚，大家都要去看戏。」'];
@@ -8997,7 +9076,7 @@ function owHouseTalk(d){const st=G.owIn.st,F=FOLK[d.fk]||FOLK.fan,n={name:d.name
 /* the shop: every melody you could learn right now, at a steep price */
 const ITSHOP=['pHeal','pGuard','pFever','choco','macaron'],ITPRICE={pHeal:60,pGuard:70,pFever:70,choco:45,macaron:55};
 const itPrice=id=>Math.round((ITPRICE[id]||50)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1));
-function owShopList(){const cap=noLeg()&&!CARN()?1:2;return UPS.filter(u=>!u.cut&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))&&!u.curse).sort((a,b)=>b.r-a.r||String(a.n).localeCompare(String(b.n),'zh'))}
+function owShopList(){const cap=noLeg()&&!CARN()?1:2;return UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))&&!u.curse).sort((a,b)=>b.r-a.r||String(a.n).localeCompare(String(b.n),'zh'))}
 function owShopPrice(u){return Math.round([130,260,460][u.r]*.8*(1+.35*(G.ups[u.id]||0))*(CARN()&&u.r===2?1.25:1)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1))}
 /* =================================================================== 2.3.1 commissions (委托簿)
    The main line, 「空白的节目单」: the usher at the camp lost tonight's programme, torn out page by page; seven commissions
@@ -9368,7 +9447,7 @@ function thTick(dt){const T=G.ow,k=T.isTh,st=thSt(k);thInterTick();if(T.proscQ&&
     if(d>it.r*5&&it.ids.length){for(const e of it.ids)e.dead=1;it.act=0;it.wave=0;it.ids=[];toast('你离开了，那里的敌人散去了');continue}
     if(!it.ids.length&&!it.wait){if(it.wave<2){it.wait=1;later(.9,()=>{it.wait=0;if(it.act&&!it.done)thWave(it)})}else{it.done=1;it.act=0;st.z[it.i]=1;thReward(it)}}}
   {const have=new Set(G.picks.filter(p=>p.thc!=null&&!p.open&&!p.dead).map(p=>p.thc));(T.chests||[]).forEach((c,i)=>{if(!have.has(i))st.ch[i]=1})}}
-function thReward(it){const k=G.ow.isTh,T=G.ow,dn=T.I.filter(q=>q.kind==='thzone'&&q.done).length,nz=T.P0.zones.length;S.p('win');G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.25);G.petals+=owCoin(10+k*3);
+function thReward(it){const k=G.ow.isTh,T=G.ow,dn=T.I.filter(q=>q.kind==='thzone'&&q.done).length,nz=T.P0.zones.length;S.p('win');sk3On()?sk3Reduce(0,.25):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.25);G.petals+=owCoin(10+k*3);
   if(G.quests.pages)qProg('pages');if(it.elite&&G.quests.elites)qProg('elites');dropRelic(it.x,it.y,it.elite?.35:.12);if(typeof lvGain==='function')lvGain(it.elite?60:30,it.elite?'精英清场':'清场');
   owBanner('Scène',it.elite?'精英倒下了':'这一处安静了',`已清理 ${dn}/${nz} 处`);
   later(1,()=>offerUps(it.elite?'精英倒下了':'这一幕结束了',it.elite?'它留下的东西里，有一段旋律还在发光。':'台下没有掌声。地上有一段被踩过的旋律。',rollUps(nCh(),it.elite?1:0)));
@@ -9730,13 +9809,13 @@ const THMECH={
   candela:{h:'烛台倒了，火苗溅了一地',fx:(f,c)=>{thAoe(c,60,22,'#ff9a40');S.p('hit')}},
   fireplace:{h:'炉火猛地窜了起来',fx:(f,c)=>{thAoe(c,90,30,'#ff7a30');shake(3)}},
   clockt:{h:'落地钟敲了十二下，周围的人偶都停住了',fx:(f,c)=>{for(const e of G.en)if(!e.dead&&Math.hypot(e.x-c.x,e.y-c.y)<180)e.stun=Math.max(e.stun||0,3);thRing(c,'#f6dc8a');S.p('warn')}},
-  piano:{h:'琴键发出一声和弦，乐章值涨了',fx:(f,c)=>{feverAdd(fCap()*.18);thNotes(c)}},
-  gramo:{h:'唱针落下，一段旧旋律响了起来',fx:(f,c)=>{feverAdd(fCap()*.15);thNotes(c)}},
-  organ:{h:'管风琴轰鸣，声浪推开了四周',fx:(f,c)=>{feverAdd(fCap()*.12);thAoe(c,150,34,'#f6dc8a');thRing(c,'#f6dc8a');shake(4)}},
+  piano:{get h(){return sk3On()?'琴键发出一声和弦，所有技能冷却 −18%':'琴键发出一声和弦，乐章值涨了'},fx:(f,c)=>{sk3On()?sk3Reduce(0,.18):feverAdd(fCap()*.18);thNotes(c)}},
+  gramo:{h:'唱针落下，一段旧旋律响了起来',fx:(f,c)=>{sk3On()?sk3Reduce(0,.15):feverAdd(fCap()*.15);thNotes(c)}},
+  organ:{h:'管风琴轰鸣，声浪推开了四周',fx:(f,c)=>{sk3On()?sk3Reduce(0,.12):feverAdd(fCap()*.12);thAoe(c,150,34,'#f6dc8a');thRing(c,'#f6dc8a');shake(4)}},
   mirror:{h:'镜子碎了',fx:(f,c,sec)=>{burst(c.x,c.y-20,22,['#e8ecff','#8a90c0','#ffffff'],90,.6);S.p('shbreak');if(sec)thSecret(c,'镜子后面藏着一个暗格');else thPetals(c,6)}},
-  shelf:{h:'一本书掉了下来，书页间夹着干花瓣',fx:(f,c)=>{thPetals(c,8);if(G.mods)G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.06)}},
-  birdcage:{h:'笼门开了，一只黑鸟飞了出去，掉下一根发光的羽毛',fx:(f,c)=>{for(let i=0;i<8;i++)G.parts.push({x:c.x,y:c.y-30,vx:rnd(-40,40),vy:rnd(-60,-20),life:1,max:1,col:'#16141c',sz:2});dropRelic(c.x,c.y,.18);feverAdd(fCap()*.1)}},
-  cage:{h:'铁笼的锁断了，里面的人偶朝你鞠了一躬',fx:(f,c)=>{thPetals(c,10);feverAdd(fCap()*.1)}},
+  shelf:{h:'一本书掉了下来，书页间夹着干花瓣',fx:(f,c)=>{thPetals(c,8);if(G.mods)sk3On()?sk3Reduce(0,.06):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.06)}},
+  birdcage:{h:'笼门开了，一只黑鸟飞了出去，掉下一根发光的羽毛',fx:(f,c)=>{for(let i=0;i<8;i++)G.parts.push({x:c.x,y:c.y-30,vx:rnd(-40,40),vy:rnd(-60,-20),life:1,max:1,col:'#16141c',sz:2});dropRelic(c.x,c.y,.18);sk3On()?sk3Reduce(0,.1):feverAdd(fCap()*.1)}},
+  cage:{h:'铁笼的锁断了，里面的人偶朝你鞠了一躬',fx:(f,c)=>{thPetals(c,10);sk3On()?sk3Reduce(0,.1):feverAdd(fCap()*.1)}},
   rosepot:{h:'花盆碎了，土里埋着一颗红色的东西',fx:(f,c)=>{burst(c.x,c.y-8,12,['#7a5a4a','#a8142a','#3a6a2a'],60,.5);G.picks.push({k:'hp',x:c.x,y:c.y+6,vx:rnd(-20,20),vy:-30,t:0})}},
   tank:{h:'玻璃裂了，水母轻轻碰了碰你',fx:(f,c)=>{burst(c.x,c.y-14,16,['#8af0ff','#e0fff8'],70,.6);healP(.15)}},
   altar:{h:'祭坛上的蜡烛一齐亮了',fx:(f,c)=>{healP(.2);P.sh=P.shMax;thRing(c,'#ffe0a0')}},
@@ -9787,8 +9866,8 @@ function mechOutcome(kind,c,trick){const o=kind==='trick'?null:kind;if(kind==='c
     burst(c.x,c.y-12,8,['#ffe0a0','#fff'],40,.4);lvGain(1);return}if(kind==='petal'){thPetals(c,rint(3,7));burst(c.x,c.y-12,6,['#ffd0da','#c8103a'],40,.4);toast('掉出了几片花瓣');lvGain(1);return}
   burst(c.x,c.y-12,5,['#8a7a70','#c8b8a8'],30,.35);toast(pick(THEMPTY))}
 /* houses in the world: their furniture can be hit too (a smaller set of tricks) */
-const HMECH={fireplace:()=>{healP(.1);return'炉火暖烘烘的，回复了一点生命'},clockt:()=>{feverAdd(fCap()*.08);return'挂钟响了一声，乐章值涨了一点'},lamp:()=>{P.sh=P.shMax;return'灯泡闪了一下，护盾回满了'},
-  plant:()=>{healP(.08);return'叶子上的露水落在手背上，回复了一点生命'},shelf:()=>{feverAdd(fCap()*.06);return'一本乐谱掉了下来，乐章值涨了一点'},shopshelf:()=>{feverAdd(fCap()*.06);return'一只音乐盒掉下来响了几声'}};
+const HMECH={fireplace:()=>{healP(.1);return'炉火暖烘烘的，回复了一点生命'},clockt:()=>{sk3On()?sk3Reduce(0,.08):feverAdd(fCap()*.08);return sk3On()?'挂钟响了一声，所有技能冷却 −8%':'挂钟响了一声，乐章值涨了一点'},lamp:()=>{P.sh=P.shMax;return'灯泡闪了一下，护盾回满了'},
+  plant:()=>{healP(.08);return'叶子上的露水落在手背上，回复了一点生命'},shelf:()=>{sk3On()?sk3Reduce(0,.06):feverAdd(fCap()*.06);return sk3On()?'一本乐谱掉了下来，所有技能冷却 −6%':'一本乐谱掉了下来，乐章值涨了一点'},shopshelf:()=>{sk3On()?sk3Reduce(0,.06):feverAdd(fCap()*.06);return'一只音乐盒掉下来响了几声'}};
 function thHouseMelee(a,range){const H=G.owIn;if(!H||!H.st)return;const st=H.st;st.used=st.used||{};let best=null,bd=1e9;
   G.obs.forEach((f,i)=>{if(!f.fur||st.used[i])return;const nx=clamp(P.x,f.x,f.x+f.w),ny=clamp(P.y-4,f.y,f.y+f.h),d=Math.hypot(nx-P.x,ny-(P.y-4));if(d>range+10)return;
     const ang=Math.atan2(ny-(P.y-4),nx-P.x),da=Math.abs(((ang-a+Math.PI*3)%TAU)-Math.PI);if(d>10&&da>1.3)return;if(d<bd){bd=d;best=[f,i]}});
@@ -9987,7 +10066,7 @@ function owEnterTheatre(k,res){const o=G.ow;if(!o)return;
   const go=()=>{o.save={en:G.en,picks:G.picks,bg:G.bg,px:P.x,py:P.y};G.en=[];G.picks=[];G.eb=[];G.pb=[];G.fx=[];G.zones=[];G.obs=[];G.doors=[];G.owArena=1;G.owTh=k;RW=512;RH=288;G.owTune=0;
     $('owMap').hidden=true;$('game').classList.remove('ow');o.inFight=0;feverCashOut();G.act=k;G.cleared=false;P.vx=P.vy=0;
     if(res){G.room=res.G.room;G.type=res.type;G.state='play';enterRoom(res.type==='next'?'combat':res.type,true);later(.6,()=>toast(`继续演出 · ${ACTS[k-1].name}`));return}
-    G.room=0;G.type='combat';jresReset();if(G.encore&&!(G.feverT>0))G.fever=fCap();G.bg=buildBg();$('fade').classList.remove('on');try{if(k===5){mfPreload(['mk_bat','mk_boss']);mkLoad()}}catch(e){}
+    G.room=0;G.type='combat';jresReset();if(G.encore&&!(G.feverT>0))sk3On()?sk3Reduce(0,1):G.fever=fCap();G.bg=buildBg();$('fade').classList.remove('on');try{if(k===5){mfPreload(['mk_bat','mk_boss']);mkLoad()}}catch(e){}
     playCut(cutChapter(k),()=>showActCard(k,()=>enterRoom('combat')))};
   if(res){go();return}curtain(1);S.p('door');setTimeout(()=>{S.p('clap',2)},400);setTimeout(()=>{go();setTimeout(()=>curtain(0),250)},800)}
 function curtain(on,fast){if(on)resetHit24();const c=$('curtain');if(!c)return;c.classList.toggle('fast',!!fast);c.classList.toggle('shut',!!on);c.classList.toggle('val',!!on);if(fast){void c.offsetWidth;c.classList.remove('fast')}}
@@ -10060,13 +10139,13 @@ const RUNG=['owq','potB','legacy','hardRun','owDone','owNext','world','nl','diff
 const plain=v=>JSON.parse(JSON.stringify(v===undefined?null:v));
 function runHas(){const s=store.get(RUNKEY,null);return s&&s.ver===RUNVER?s:null}
 function runClear(){try{localStorage.removeItem(RUNKEY)}catch(e){}runTitleBtn()}
-function runSnapG(){const g={};for(const k of RUNG)if(G[k]!==undefined)g[k]=plain(G[k]);return g}
+function runSnapG(){const g={};for(const k of RUNG)if(G[k]!==undefined)g[k]=plain(G[k]);if(sk3On())for(const k of ['sk3cd','sk3max','sk3hits','sk3casts'])g[k]=plain(G[k]);return g}
 function runSave(why){try{if(G.state!=='play'||!G.mods)return;
     if(G.ow&&G.owTh&&G.owArena){if(why!=='room')return;const sv={ver:RUNVER,kind:'ow',th:G.owTh,thName:ACTS[G.owTh-1].name,type:G.type,charIdx:G.charIdx,t:Date.now(),G:runSnapG(),P:{hp:P.hp,sh:P.sh,dch:P.dch},allies:allySnap(),ow:owSnap()};if(sv.ow)store.set(RUNKEY,sv);return}
     if(G.ow){if(why==='room'||G.owArena)return;const tm=G.owW&&G.ow.isTh?{k:G.ow.isTh,px:P.x,py:P.y}:null;const sv={ver:RUNVER,kind:'ow',charIdx:G.charIdx,t:Date.now(),G:runSnapG(),P:{hp:P.hp,sh:P.sh,x:P.x,y:P.y,dch:P.dch},allies:allySnap(),thMap:tm,ow:owSnap()};if(sv.ow)store.set(RUNKEY,sv);return}
     if(why!=='room')return;/* room worlds: only the room-start checkpoint is written */
     const sv={ver:RUNVER,kind:'room',charIdx:G.charIdx,t:Date.now(),type:G.type,G:runSnapG(),P:{hp:P.hp,sh:P.sh,dch:P.dch},allies:allySnap()};store.set(RUNKEY,sv)}catch(e){console.warn('save',e)}runTitleBtn()}
-function runRestoreG(sv){G.__petRaw=1;for(const k of RUNG)if(sv.G[k]!==undefined&&k!=='caps')G[k]=plain(sv.G[k]);G.__petRaw=0;stats();P.hp=Math.min(P.maxHp,sv.P.hp);P.sh=Math.min(P.shMax,sv.P.sh||0);if(sv.P.dch!=null)P.dch=sv.P.dch;window.__w1o=undefined}
+function runRestoreG(sv){G.__petRaw=1;for(const k of RUNG)if(sv.G[k]!==undefined&&k!=='caps')G[k]=plain(sv.G[k]);G.__petRaw=0;if(sk3On()){for(const k of ['sk3cd','sk3max','sk3hits','sk3casts'])if(sv.G[k]!=null)G[k]=plain(sv.G[k]);G.legacy=G.legacy.slice(0,2);sk3Layout()}stats();P.hp=Math.min(P.maxHp,sv.P.hp);P.sh=Math.min(P.shMax,sv.P.sh||0);if(sv.P.dch!=null)P.dch=sv.P.dch;window.__w1o=undefined}
 const allySnap=()=>(G.allies||[]).map(a=>({id:a.id,hp:a.hp,sh:a.sh,down:a.down}));
 function allyRestore(L){G.allies=[];for(const a of L||[]){addAlly(a.id);const q=G.allies[G.allies.length-1];q.hp=Math.min(q.mhp,a.hp);q.sh=Math.min(q.shMax,a.sh||0);q.down=a.down?1:0}}
 function runRestoreRoom(sv){runRestoreG(sv);allyRestore(sv.allies);
@@ -10117,7 +10196,7 @@ function bagAdd(id,n=1){if(NOITEMS)return false;const B=bag(),K=pack(),st=q=>q&&
   if(!s){let i=B.findIndex(q=>!q);if(i>=0){s=B[i]={id,n:0};w='bar'}else{i=K.findIndex(q=>!q);if(i<0)return false;s=K[i]={id,n:0};w='pack'}}s.n=Math.min(BAGMAX,s.n+n);hbRender();return w}
 const bagRoom=id=>bag().concat(pack()).some(q=>!q||q.id===id&&q.n<BAGMAX);
 const itIn=(o,q,pad=0)=>(o.x-q.x)**2+((o.y-4)-q.y)**2<(q.r+pad)**2;
-function itFv(k){G.fever=Math.min(fCap(),(G.fever||0)+fCap()*k)}
+function itFv(k){sk3On()?sk3Reduce(0,k):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*k)}
 /* 2.3.1: food and potions can stretch one Fever by at most 8 seconds in all */
 const ITFVMAX=8;function itFvLeft(){return G.fvItN===G.fvN?Math.max(0,ITFVMAX-(G.fvItX||0)):ITFVMAX}
 function itFvT(s){s=Math.min(s,itFvLeft());if(s<=0)return;if(G.fvItN!==G.fvN){G.fvItN=G.fvN;G.fvItX=0}G.fvItX+=s;G.feverT+=s;if(P.twinT>0)P.twinT+=s;if(G.barrier)G.barrier.t+=s;G.nums.push({x:P.x,y:P.y-36,v:'Fever +'+(Math.round(s*10)/10)+'s',t:0,say:1,jc:'#ffd27a'})}
