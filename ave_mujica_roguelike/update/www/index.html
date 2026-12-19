@@ -1132,7 +1132,7 @@ body:not(.pc):not(.gp) .ridebtn{font-size:10.5px!important}body:not(.pc):not(.gp
   <b>请将手机横过来</b><span>本游戏为横屏设计，竖屏时自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 66, "name": "2.4.1"};</script>
+<script>window.GAME_VER={"v": 67, "name": "2.4.2"};</script>
 <script>
 'use strict';
 const F24={sk3:1,a1:1,a2:1,a3:1,a4:1,a5:1,a6:1,b6:1,b7:1,b9:1};
@@ -8100,7 +8100,7 @@ function w5step(dt){const p=W5.P;
   if(p.act){p.act.t+=dt;if(p.act.t>=p.act.d&&p.act.n!=='death')p.act=null}
   /* move */
   const mv=W5.mv,ml=Math.hypot(mv[0],mv[1]);p.moving=!p.dead&&!p.dashT&&ml>.12;
-  if(p.dashT>0){p.dashT-=dt;w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
+  if(p.dashT>0){p.dashT=Math.max(0,p.dashT-dt);w5move(p,p.dvx*dt,p.dvz*dt,.3,.3)}else if(p.moving){const sp=(p.act&&p.act.n==='melee'?2.2:4.6)*Math.min(1,ml);w5move(p,mv[0]*sp*dt,mv[1]*sp*dt,.3,.3);p.faceYaw=Math.atan2(-mv[0],-mv[1]);p.walk+=dt*ml}
   w5floor(p,dt);p.animT+=dt;
   if((p.shT+=dt)>3&&p.sh<p.shMax)p.sh=Math.min(p.shMax,p.sh+12*dt);
   /* room, door, exit */
