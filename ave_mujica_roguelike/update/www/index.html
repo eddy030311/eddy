@@ -1309,7 +1309,7 @@ body.ow26on.ow26na:not(.pc):not(.gp) #game #ow26Lamp{right:calc(env(safe-area-in
   <b>请将手机横过来</b><span>横屏游玩 · 竖屏自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 77, "name": "2.6.1"};</script>
+<script>window.GAME_VER={"v": 78, "name": "2.6.2"};</script>
 <script>
 'use strict';
 // X-010: each rendering optimization can be disabled independently.
@@ -2140,7 +2140,20 @@ function award(ending){memRunEnd(!!ending);return 0}
 function nCh(){return Math.max(1,3+DF().pick)}
 function applyRoute(){const b=G.route==='b';if(!SECS5A)SECS5A=CHAP[4].secs;Object.assign(ACTS[4],b?ACT5B:ACT5A);CHAP[4].secs=b?SECS5B:SECS5A}
 function relicN(){return RELICS.filter(r=>G.relics&&G.relics[r.id]).length}
-function dropRelic(x,y,chance){if(G.world>=2||G.route||relicN()>=3||Math.random()>chance)return;const r=RELICS.find(q=>!G.relics[q.id]&&!G.picks.some(k=>k.k==='relic'&&k.id===q.id&&!k.dead));if(!r)return;G.picks.push({k:'relic',id:r.id,x:clamp(x,30,RW-30),y:clamp(y,TOP+24,RH-30),t:0});later(.8,()=>toast('有东西在发光……'))}
+/* ==== 2.6.2 P-020 noup ==== */
+const NOUP26={on:1};
+if(location.hash.split('#').includes('up'))NOUP26.on=0;
+function noUp26(){return NOUP26.on&&G.world!==2&&WORLD!==2}
+function noUp26Act(rate){return noUp26()?1:1+rate*(G.act-1)}
+function noUp26Notice(){
+  if(noUp26()&&NOUP26.seen!==G.ups){NOUP26.seen=G.ups;toast('今夜没有馈赠。')}
+}
+function noUp26Skip(){openDoors();noUp26Notice()}
+function noUp26Restore(){
+  G.ups={};G.relics={};G.mods=baseMods();G.potB={};G.encore=0
+}
+/* ==== end 2.6.2 P-020 noup ==== */
+function dropRelic(x,y,chance){if(noUp26())return;if(G.world>=2||G.route||relicN()>=3||Math.random()>chance)return;const r=RELICS.find(q=>!G.relics[q.id]&&!G.picks.some(k=>k.k==='relic'&&k.id===q.id&&!k.dead));if(!r)return;G.picks.push({k:'relic',id:r.id,x:clamp(x,30,RW-30),y:clamp(y,TOP+24,RH-30),t:0});later(.8,()=>toast('有东西在发光……'))} /* P-020 */
 let UNL=store.get('amj_unlock',{});
 const /* 2.3.1: the four stage dolls join your roster the first time you free them from a theatre's cage on the open world */
 UNLOCKREQ={timoris:'在剧场中救出',amoris:'在剧场中救出',mortis:'在剧场中救出',oblivionis:'在剧场中救出',uika:'通关「星之约」',mutsumi:'通关「镜中的睦」',sakiko:'通关「祥子之夜」'};
@@ -2998,8 +3011,8 @@ function playerDown(){if(dashAssist24())IN.dashQ=false;if(NL()>=8&&(G.revUsed||0
 function playerUp(by){if(by)G.revUsed=(G.revUsed||0)+1;if(by&&NL()>=8)later(.6,()=>toast('有限谢幕 · 剩余 '+Math.max(0,3-G.revUsed)));P.down=0;P.revT=0;P.hp=P.maxHp*.4;P.inv=1.6;P.sh=0;P.shT=0;S.p('heal');burst(P.x,P.y-10,26,[GOLD,'#fff','#9ad8a0'],80,.7);G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:36,t:0,d:.45,col:GOLD,w:2});toast(by?cname(by.id)+' 扶起了你':'重新站起')}
 function drawDownRing(x,y,pr,t,label){const pu=.5+.5*Math.sin(t*5);ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y-8,15,0,TAU);ctx.stroke();ctx.strokeStyle=GOLD;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-8,15,-Math.PI/2,-Math.PI/2+TAU*pr);ctx.stroke();
   ctx.globalAlpha=pr>0?1:.55+.45*pu;ctx.font='bold 6px "Noto Serif SC",serif';ctx.textAlign='center';const tx=pr>0?'救治中':label;const w=ctx.measureText(tx).width;ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(x-w/2-2,y-36,w+4,8);ctx.fillStyle=pr>0?'#9ad8a0':'#ffd27a';ctx.fillText(tx,x,y-30);ctx.globalAlpha=1}
-function allyMhp(id){return Math.round(CHARS.find(x=>x.id===id).hp*1.1*(1+.3*(G.act-1)))}
-function allyShMax(id){return Math.round(SHBASE[id]*(1+.2*(G.act-1)))}
+function allyMhp(id){return Math.round(CHARS.find(x=>x.id===id).hp*1.1*(noUp26Act(.3)))} /* P-020 */
+function allyShMax(id){return Math.round(SHBASE[id]*(noUp26Act(.2)))} /* P-020 */
 function addAlly(id,restoring=false){if(ROLE[id])later(1.2,()=>toast(`${cname(id)} · ${ROLE[id].n}：${ROLE[id].d}`));const m=allyMhp(id),sm=allyShMax(id);G.allies.push({id,x:P.x,y:P.y,r:5,face:1,mCd:1,rCd:.6,sCd:4,animT:0,walk:0,act:null,frz:0,moving:false,hp:m,mhp:m,sh:sm,shMax:sm,shT:9,down:0,downT:0,revT:0,inv:0,ct:0,fl:0});
   if(id==='mortis'&&!restoring)mirrorEntry24()}
 function allyRefresh(full){G.allies.forEach(a=>{const m=allyMhp(a.id),sm=allyShMax(a.id);a.hp=full?m:Math.min(m,(a.hp||0)*m/(a.mhp||m));a.mhp=m;a.shMax=sm;a.sh=full||a.sh==null?sm:Math.min(sm,a.sh);a.shT=9;
@@ -3024,13 +3037,13 @@ const DUETS={'amoris|doloris':{n:'心跳应援',f:'hearts'},'amoris|mortis':{n:'
   'doloris|mortis':{n:'歌与弦',f:'wave'},'doloris|oblivionis':{n:'双星',f:'stars'},'doloris|timoris':{n:'共鸣',f:'res'},'mortis|oblivionis':{n:'青梅之约',f:'thorns'},
   'mortis|timoris':{n:'沉默的二重奏',f:'split'},'oblivionis|timoris':{n:'契约',f:'contract'}};
 const pairKey=(a,b)=>[a,b].sort().join('|'),chCol=id=>CHARS.find(c=>c.id===id).col;
-function ensScale(){const m=G.mods;return(1+.38*(G.act-1))*((m.melee+m.ranged)/2)}
+function ensScale(){const m=G.mods;return(noUp26Act(.38))*((m.melee+m.ranged)/2)} /* P-020 */
 function ensSay(o,txt){G.says=(G.says||[]).filter(q=>q.o!==o);G.says.push({o,txt,t:0,d:2})}
 function ensReset(){G.call=null;G.callT=4.5;G.coverCd=2}
 function ensLive(){return G.en.filter(e=>!e.dead&&!(e.intro>0)&&!e.trans)}
 function updEnsemble(dt){if(G.says){for(const q of G.says)q.t+=dt;G.says=G.says.filter(q=>q.t<q.d)}G.coverCd=Math.max(0,(G.coverCd||0)-dt);const al=G.allies.filter(a=>!a.down),live=ensLive();
   if(G.call){const c=G.call;c.t-=dt;if(c.t<=0||c.e.dead||c.a.down||!live.length){G.call=null;G.callT=3.5}}
-  else if(al.length&&live.length&&!P.down&&!G.ots){G.callT=(G.callT||0)-dt;if(G.callT<=0){const pool=[];for(const a of al){const w=(a.id==='oblivionis'?2:1)*(G.bonds[a.id]?2:1);for(let i=0;i<w;i++)pool.push(a)}
+  else if(al.length&&live.length&&!P.down&&!G.ots){G.callT=(G.callT||0)-dt;if(G.callT<=0){const pool=[];for(const a of al){const w=(a.id==='oblivionis'?2:1)*(!noUp26()&&G.bonds[a.id]?2:1);for(let i=0;i<w;i++)pool.push(a)} /* P-020 */
       const a=pick(pool);let e=null,bd=1e9;for(const o of live){const dd=d2(o,a)*(o.boss||o.elite?.5:1);if(dd<bd&&dd<190*190){bd=dd;e=o}}
       if(e){G.call={a,e,t:3.4,max:3.4};ensSay(a,pick(CALLS[a.id]));S.p('tick');if(!G.ensTip){G.ensTip=1;toast('同伴头顶出现 ♪ 时，攻击她标记的敌人，就能打出二重奏')}}else G.callT=1.5}}
   /* cover: someone pushes you out of a telegraphed blow */
@@ -3039,7 +3052,7 @@ function updEnsemble(dt){if(G.says){for(const q of G.says)q.t+=dt;G.says=G.says.
     G.fx.push({k:'link',x:a.x,y:a.y-8,x2:P.x,y2:P.y-8,t:0,d:.35,col:chCol(a.id)});a.x=P.x-Math.cos(ang)*6;a.y=P.y-Math.sin(ang)*6;P.x+=Math.cos(ang)*push;P.y+=Math.sin(ang)*push;bound(P);bound(a);
     P.inv=Math.max(P.inv||0,.45);ensSay(a,'小心！');S.p('dash');burst(P.x,P.y-6,10,[chCol(a.id),'#fff'],70,.35);G.coverCd=9;break}}
 /* the player answered a call */
-function ensRespond(e){const c=G.call;if(!c||c.e!==e)return;G.call=null;G.callT=rnd(7,10);const jk=G.time-(G.pfT||-9)<.6?'P':null;duet(c.a,e,jk==='P'||!!G.bonds[c.a.id],{GR:1.4,G:1.25,B:1,M:.8}[jk]||1)}
+function ensRespond(e){const c=G.call;if(!c||c.e!==e)return;G.call=null;G.callT=rnd(7,10);const jk=G.time-(G.pfT||-9)<.6?'P':null;duet(c.a,e,jk==='P'||(!noUp26()&&!!G.bonds[c.a.id]),{GR:1.4,G:1.25,B:1,M:.8}[jk]||1)} /* P-020 */
 function duet(a,e,perfect,jm=1){const me=ch().id,k=pairKey(bid(me),a.id),d=DUETS[k];if(!d)return;G.duetN=(G.duetN||0)+1;const D=ensScale()*42*(perfect?1.6:jm);
   G.fx.push({k:'link',x:P.x,y:P.y-8,x2:a.x,y2:a.y-8,t:0,d:.5,col:GOLD});if(hitFeedback24())stop24.ask(90);else G.hitstop=Math.max(G.hitstop||0,.09);shake(4);S.p('skill');
   duetBanner(`${cname(me)} × ${cname(a.id)}`,d.n,perfect);if(perfect)perfectFx();bsGain(perfect?4:2);
@@ -3132,7 +3145,7 @@ function allyPlan(a,i,t,live){const crowd=live.filter(e=>d2(e,a)<64*64).length;
   if(t&&(a.id==='mortis'||a.id==='amoris'||a.id==='mutsumi')){const base=Math.atan2(a.y-t.y,a.x-t.x),others=G.allies.filter(q=>q!==a&&q.tgt===t).length,ang=base+(i%2?.6:-.6)*Math.min(1,others);return[t.x+Math.cos(ang)*(t.r+11),t.y+Math.sin(ang)*(t.r+9)]}
   return null}
 function placeAllies(){G.allies.forEach((a,i)=>{const o=ALLYOFF[i%4];a.x=clamp(P.x+o[0],SIDE+6,RW-SIDE-6);a.y=clamp(P.y+o[1],TOP+6,RH-SIDE-6);a.act=null})}
-function updAllies(dt){const sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)&&(!G.ow||G.owArena||!e.ow||e.ow.s==='chase'||e.ow.s==='alert')),bo=G.boss&&!G.boss.dead&&G.en.includes(G.boss)?G.boss:null,
+function updAllies(dt){const sc=noUp26Act(.35),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)&&(!G.ow||G.owArena||!e.ow||e.ow.s==='chase'||e.ow.s==='alert')),bo=G.boss&&!G.boss.dead&&G.en.includes(G.boss)?G.boss:null, /* P-020 */
     mode=(live.length>=6||!live.length)?'tight':'engage';P.revA=null;
   const fallen=[...(P.down?[P]:[]),...G.allies.filter(a=>a.down)],resc=new Map();
   for(const f of fallen){let best=null,bd=1e9;for(const a of G.allies){if(a.down||a===f||[...resc.values()].includes(a))continue;if(f!==P&&a.hp<a.mhp*.3&&live.some(e=>d2(e,f)<45*45))continue;const dd=(a.x-f.x)**2+(a.y-f.y)**2;if(dd<bd){bd=dd;best=a}}if(best)resc.set(f,best)}
@@ -3171,7 +3184,7 @@ function spawnMirrors(n,opt){opt=opt||{};G.mirrors=G.mirrors||[];const c=CHARS.f
   for(let i=0;i<n;i++){if(G.mirrors.length>=(opt.max||MIRMAX))G.mirrors.shift();const a=(G.mirrors.length+i)*2.1;
     G.mirrors.push({r:5,x:clamp(P.x+Math.cos(a)*22,SIDE+8,RW-SIDE-8),y:clamp(P.y+Math.sin(a)*14,TOP+8,RH-SIDE-8),hp:mhp,mhp,sh:shm,shMax:shm,face:1,mCd:.2+i*.15,rCd:.4,ct:0,fl:0,animT:Math.random()*3,walk:0,moving:false,act:null,slot:G.mirrors.length+i,born:G.time,life:opt.life,dm:opt.dm});
     G.fx.push({k:'ring',x:P.x,y:P.y,r0:4,r1:30,t:0,d:.4,col:'#cdd3c3',w:2})}}
-function updMirrors(dt){const L=G.mirrors;if(!L||!L.length)return;const c=CHARS.find(x=>x.id==='mortis'),sc=1+.35*(G.act-1),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e));
+function updMirrors(dt){const L=G.mirrors;if(!L||!L.length)return;const c=CHARS.find(x=>x.id==='mortis'),sc=noUp26Act(.35),live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)); /* P-020 */
   L.forEach((q,i)=>{if(d2(q,P)>260*260){q.x=P.x;q.y=P.y}q.animT+=dt;for(const k of['mCd','rCd','ct','fl'])q[k]=Math.max(0,q[k]-dt);if(q.act){q.act.t+=dt;if(q.act.t>=q.act.d)q.act=null}
     let t=null,bd=1e9;for(const e of live){const d=d2(e,q);if(d<bd){bd=d;t=e}}
     const a=i/Math.max(1,L.length)*TAU+G.time*.4,hx=P.x+Math.cos(a)*26,hy=P.y+Math.sin(a)*16;let tx=hx,ty=hy;
@@ -3322,7 +3335,7 @@ function chapRes(){const local=judgeFor24();if(sk3On())return sk3Grade(local||{}
 function showJRes(done0){G.trans=1;const fin=()=>{G.trans=0;done0()};const local=judgeFor24(),r=chapRes(),act=G.act;jresReset();
   if(local&&local.settled){fin();return}
   if(local)local.settled=1;
-  if(!sk3On()&&r.n<8){fin();return}$('fade').classList.remove('on');const done=()=>{$('fade').classList.add('on');setTimeout(fin,300)};const g=r.g;G.petals+=g[3];(G.grades=G.grades||[]).push(g[0]);
+  if(!sk3On()&&r.n<8){fin();return}$('fade').classList.remove('on');const done=()=>{$('fade').classList.add('on');setTimeout(fin,300)};if(noUp26()&&r.g[4]>=0)noUp26Notice();const g=noUp26()?[...r.g.slice(0,4),-1]:r.g;G.petals+=g[3];(G.grades=G.grades||[]).push(g[0]); /* P-020 */
   const mg=g[0][0]==='S'?memGive(memPickChar(),1):null;const rw=[g[3]?`✿${g[3]}`:'',g[4]===1?'一段稀有旋律':g[4]===0?'一段旋律':'',mg?T('记忆碎片')+' '+memName(mg[0],mg[1]):''].filter(Boolean).join(' + ');
   openModal('jres',`<h3>${inTh()?ACTS[act-1].name:`第${act}章`} · 演出评价</h3><p class="sub">${sk3On()?'受击 45% · 清场时间 30% · 最大连击 25%':`按${inTh()?'本剧场':'本章'}谱面准确率评定`}</p><div class="jgrade" style="color:${g[2]}">${g[0]}</div>${sk3On()?`<p class="sub">${sk3Stats(r)} · ${(100*r.acc).toFixed(1)} 分</p>`:`<div class="jres"><span style="color:#9fd4ff">PERFECT ${r.P}</span><span style="color:#ffe07a">GREAT ${r.GR}</span><span style="color:#ff9ad0">GOOD ${r.G}</span><span style="color:#9ab0d0">BAD ${r.B}</span><span style="color:#ff4a5a">MISS ${r.M}</span></div>
     <p class="sub">准确率 ${(r.acc*100).toFixed(1)}% · 最大连击 ${r.mx}</p>`}<p class="sub">${rw?'奖励：'+rw:'B 以上可得奖励'}</p><div class="row"><button class="cta" id="jrOk">${g[4]>=0?'挑选旋律':'继续'}</button></div>`);
@@ -3351,8 +3364,8 @@ function perfPassive(){const id=ch().id;
   accentHeal24(id);accent25(id);if(PASSIVE24[id])return;
   if(id==='uika'){if((P.ustarN||0)<5){P.ustarN=(P.ustarN||0)+1;burst(P.x,P.y-30,4,['#ffe9a0','#fff'],30,.4)}return}
   if(id==='sakiko'){const t=G.pTarget&&!G.pTarget.dead?G.pTarget:nearest(200),pw=(G.mods.melee+G.mods.ranged)/2;P.sh=Math.min(P.shMax,P.sh+3);const al=G.allies.filter(a=>!a.down&&d2(a,P)<160*160);
-    if(t&&al.length){for(const a of al){G.fx.push({k:'link',x:a.x,y:a.y-10,x2:t.x,y2:t.y-8,t:0,d:.25,col:'#c8b8f0'});later(.08,()=>{if(!t.dead)hurtEnemy(t,14*pw*(1+.35*(G.act-1)),{noMod:1})})}G.nums.push({x:P.x,y:P.y-40,v:'指挥',t:0,say:1})}
-    else{aoe(P.x,P.y-6,36,10*pw*(1+.35*(G.act-1)),'#c8b8f0')}S.p('sscore');return}
+    if(t&&al.length){for(const a of al){G.fx.push({k:'link',x:a.x,y:a.y-10,x2:t.x,y2:t.y-8,t:0,d:.25,col:'#c8b8f0'});later(.08,()=>{if(!t.dead)hurtEnemy(t,14*pw*(noUp26Act(.35)),{noMod:1})})}G.nums.push({x:P.x,y:P.y-40,v:'指挥',t:0,say:1})} /* P-020 */
+    else{aoe(P.x,P.y-6,36,10*pw*(noUp26Act(.35)),'#c8b8f0')}S.p('sscore');return} /* P-020 */
   if(id==='doloris'){const h=2*cr('heal');P.hp=Math.min(P.maxHp,P.hp+h);for(const a of G.allies)if(!a.down)a.hp=Math.min(a.mhp,a.hp+h);if(G.time-(G.phT||0)>.5){G.phT=G.time;burst(P.x,P.y-10,5,['#ffe9a0','#9ad8a0'],40,.4)}}
   else if(id==='timoris'){const v=3;P.sh=Math.min(P.shMax,P.sh+v);for(const a of G.allies)if(!a.down&&a.shMax)a.sh=Math.min(a.shMax,a.sh+2)}
   else if(id==='amoris'){G.pStreak=(G.pStreak||0)+1;if(G.pStreak>=2){G.pStreak=0;const pw=(G.mods.melee+G.mods.ranged)/2;for(let i=0;i<10;i++)shoot({x:P.x,y:P.y-8,a:i/10*TAU,spd:150,dmg:9*pw,k:'heart',pierce:1,col:'#ff6a9a',life:1,r:3,noMod:1});S.p('shot','amoris')}}
@@ -3368,11 +3381,11 @@ function feverEnd(){if(!G.feverT&&!$('game').classList.contains('fv'))return;G.s
 function feverCashOut(){G.skb=null;if(!(G.feverT>0))return;const frac=Math.min(1,G.feverT/(G.feverMax||8));P.twinT=0;P.orb=null;G.barrier=null;P.bsk=null;G.fvPause=1;feverEnd();G.fvPause=0;
   if(sk3On())return;const v=Math.min(fCap()*.8,fCap()*frac+(G.mods.fvKeep?fCap()*.3:0));G.fever=Math.max(G.fever||0,v)}
 function feverReset(){G.skb=null;G.skAtk=null;G.rc=0;G.fever=0;G.feverT=0;G.feverPrev=null;$('game').classList.remove('fv');$('fever').hidden=true}
-function feverPassive(pow){const id=ch().id,sc=pow*(1+.35*(G.act-1));
+function feverPassive(pow){const id=ch().id,sc=pow*(noUp26Act(.35)); /* P-020 */
   if(id==='doloris'){for(const a of G.allies)if(!a.down&&a.hp<a.mhp){a.hp=Math.min(a.mhp,a.hp+a.mhp*.03);if(Math.random()<.5)burst(a.x,a.y-12,3,['#ffe9a0','#9ad8a0','#ff9ad0'],30,.4)}const live=G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e));if(live.length){const e=pick(live),x0=e.x,y0=e.y;G.fx.push({k:'starfall',x:x0,y:y0,t:0,d:.3});later(.25,()=>{aoe(x0,y0,18,12*sc,'#ffe9a0');burst(x0,y0,8,['#ffe9a0','#fff'],60,.4)})}}
   else if(id==='timoris'){G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:10,r1:82,t:0,d:.4,col:'#4ccac2',w:3});for(const e of G.en){if(e.dead||(e.x-P.x)**2+(e.y-P.y)**2>82*82)continue;hurtEnemy(e,6*sc,{kb:140,ang:Math.atan2(e.y-P.y,e.x-P.x)});if(!e.boss)e.stun=Math.max(e.stun||0,.4)}}
   else if(id==='oblivionis'){let n=0;for(const b of G.eb)if(!b.dead&&(b.x-P.x)**2+(b.y-P.y+8)**2<70*70){b.dead=1;n++;if(n<12)burst(b.x,b.y,2,['#babef6','#fff'],20,.3)}G.fx.push({k:'ring',x:P.x,y:P.y-6,r0:70,r1:20,t:0,d:.3,col:'#babef6',w:2})}}
-function feverBeat(){G.beatGlow=1;const pow=(G.mods.melee+G.mods.ranged)/2,col=FVC[G.fbeat%FVC.length];if(!P.down)feverPassive(pow);aoe(P.x,P.y-6,48,8*pow*(1+.35*(G.act-1)),null);G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:6,r1:48,t:0,d:.32,col,w:2});
+function feverBeat(){G.beatGlow=1;const pow=(G.mods.melee+G.mods.ranged)/2,col=FVC[G.fbeat%FVC.length];if(!P.down)feverPassive(pow);aoe(P.x,P.y-6,48,8*pow*(noUp26Act(.35)),null);G.fx.push({k:'ring',x:P.x,y:P.y-4,r0:6,r1:48,t:0,d:.32,col,w:2}); /* P-020 */
   for(let i=0;i<6;i++){const a=rnd(TAU);G.parts.push({x:P.x,y:P.y-10,vx:Math.cos(a)*70,vy:Math.sin(a)*70-20,life:.5,max:.5,col,sz:1.5})}}
 const FVC=['#ff4fa8','#f6dc8a','#4ccac2','#c08aff','#ff6a5a'];
 function updRhythm(dt){const bi=Math.floor(beatPos());
@@ -3433,15 +3446,15 @@ const lgFind=(sid,me)=>lgPool(me).find(e=>e.s.id===sid);
 function lgDefault(id){const b=bid(id),L=[...(SKX[b]||[]).map(s=>s.id),...(SK4[id]&&memDone(id)?[SK4[id].id]:[])];return L.filter(q=>{const e=lgFind(q,id);return e&&e.ok}).slice(0,lgSlots(id))}
 function lgGet(id){const v=LGS[id];if(!Array.isArray(v))return lgDefault(id);return v.filter(q=>{const e=lgFind(q,id);return e&&e.ok}).slice(0,lgSlots(id))}
 function lgPort(id){const i=CHARS.findIndex(c=>c.id===bid(id));return `<i class="port" style="background-position:${Math.max(0,i)*25}% 0"></i>`}
-function lgOpen(go){const c=CHARS[G.charIdx],id=c.id,n=lgSlots(id),direct=sk3Select(),up=direct&&memDone(id);let sel=lgGet(id),msg='',warn=0;const pool=lgPool(id),find=q=>pool.find(e=>e.s.id===q);
+function lgOpen(go){const c=CHARS[G.charIdx],id=c.id,n=lgSlots(id),direct=sk3Select(),up=!noUp26()&&direct&&memDone(id);let sel=lgGet(id),msg='',warn=0;const pool=lgPool(id),find=q=>pool.find(e=>e.s.id===q); /* P-020 */
   const draw=()=>{const sc=panel.querySelector('.lg-list'),top=sc?sc.scrollTop:0;
     const slot=i=>{const q=sel[i],e=q&&find(q);if(!e)return `<div class="lg-slot empty">传承 ${['Ⅰ','Ⅱ','Ⅲ'][i]} · 空</div>`;const oc=lgCh(e.from).col;
       return `<button class="lg-slot" data-rm="${q}" style="--oc:${oc}">${embIc(SKEMB[q]||'star8',e.s.t==='atk'?3:4)}<span><small>传承自 ${lgCh(e.from).name}</small><b>${e.s.n}</b></span><i class="lg-x">✕</i></button>`};
     const groups=CHARS.map(g=>{const es=pool.filter(e=>e.from===g.id);if(!es.length)return'';const un=lgUnl(g.id)||bid(g.id)===bid(id);
       return `<section class="lg-g" style="--oc:${g.col}"><header>${lgPort(g.id)}<div><small>Héritage</small><b>${un?g.name:'？？？'}</b><span>${un?g.real:'尚未解锁'}</span></div></header><div class="lg-cards">${es.map(e=>{const on=sel.includes(e.s.id),em=SKEMB[e.s.id]||'star8';
         return `<button class="lg-c ${e.s.t}${on?' on':''}${e.ok?'':' lock'}" data-s="${e.s.id}" style="--oc:${g.col}">${embIc(em,e.s.t==='atk'?3:4)}<span class="lg-cb"><b>${e.ok||un?e.s.n:'？？？'}</b><span class="skm-tags">${(e.s.tags||[e.s.t]).map(k=>`<em class="t-${k}">${SKT[k]}</em>`).join('')}${e.mem?'<em class="t-sig">回忆</em>':''}</span><p>${e.ok||un?e.s.d:'解锁该人偶后可继承。'}</p></span><em class="lg-from">${un?g.name:'？？？'} 的传承${e.from===id?' · 她自己的':''}</em>${on?'<i class="lg-chk">✓</i>':''}${e.ok?'':`<i class="lg-lk">🔒 ${e.mem&&un?'集齐回忆':e.why}</i>`}</button>`}).join('')}</div></section>`}).join('');
-    openModal('legacy',`<div class="lg"><div class="lg-top"><div class="lg-hd"><span class="skm-eye">Héritage</span><div class="skm-t">传承技能</div><div class="skm-sub">${cname(id)} 专属常驻，再选 ${n} 个传承${sk3Select()?(memDone(id)?'，已强化 ×1.15/冷却 −20%':'，集齐回忆强化'):memDone(id)?'，回忆已齐多一槽':'，集齐回忆多一槽'}。</div></div></div>
-      <div class="lg-slots${direct?' direct24':''}"><div class="lg-slot sig${up?' up24':''}" style="--oc:${c.col}">${embIc(SKEMB[id]||'star8',2)}<span><small>专属 · 不可替换${!direct?'':up?'<em>效果 ×1.15 · 冷却 −20%</em>':'<em class="no">集齐回忆后强化</em>'}</small><b>${SKN[id]}</b></span>${up?'<i class="up24b">已强化</i>':''}</div>${Array.from({length:n},(_,i)=>slot(i)).join('')}</div>
+    openModal('legacy',`<div class="lg"><div class="lg-top"><div class="lg-hd"><span class="skm-eye">Héritage</span><div class="skm-t">传承技能</div><div class="skm-sub">${cname(id)} 专属常驻，再选 ${n} 个传承${sk3Select()?(noUp26()/* P-020 */?'':memDone(id)?'，已强化 ×1.15/冷却 −20%':'，集齐回忆强化'):memDone(id)?'，回忆已齐多一槽':'，集齐回忆多一槽'}。</div></div></div>
+      <div class="lg-slots${direct?' direct24':''}"><div class="lg-slot sig${up?' up24':''}" style="--oc:${c.col}">${embIc(SKEMB[id]||'star8',2)}<span><small>专属 · 不可替换${!direct||noUp26()/* P-020 */?'':up?'<em>效果 ×1.15 · 冷却 −20%</em>':'<em class="no">集齐回忆后强化</em>'}</small><b>${SKN[id]}</b></span>${up?'<i class="up24b">已强化</i>':''}</div>${Array.from({length:n},(_,i)=>slot(i)).join('')}</div>
       <div class="lg-list">${groups}</div>
       <div class="lg-ft"><span class="lg-msg${warn?' warn':''}">${msg||`已选 ${sel.length}/${n} · 点卡装卸`}</span><button class="ghost" id="lgReset">恢复推荐</button><button class="ghost" id="lgBack">返回</button><button class="cta" id="lgGo">登 台</button></div></div>`);
     const sc2=panel.querySelector('.lg-list');if(sc2)sc2.scrollTop=top;
@@ -3677,7 +3690,7 @@ function sk3Use(i){
     return
   }
   const s=skSet()[i];if(!s)return;
-  const boost=s.sig&&memDone(ch().id);
+  const boost=!noUp26()&&s.sig&&memDone(ch().id); /* P-020 */
   G.sk3max[i]=G.sk3cd[i]=(s.sig?SK3.signature:((SK3T[s.id]||{}).cd||SK3.legacy))*(boost?SK3.discount:1)*(G.mods.skillCd||1)/(1+(G.mods.fvGain||0));
   G.sk3casts++;skCast(s,SK3.power*(boost?SK3.memory:1),null)
 }
@@ -3721,7 +3734,7 @@ function sk3Layout(on=!!sk3On()){
 }
 function sk3Hud(){
   if(!$('sk3b0'))return sk3Layout();
-  const fever=G.feverT>0,blocked=!!sk3Blocked(),up=memDone(ch().id);
+  const fever=G.feverT>0,blocked=!!sk3Blocked(),up=!noUp26()&&memDone(ch().id); /* P-020 */
   if($('fvBar').style.display!==(fever?'':'none'))$('fvBar').style.display=fever?'':'none';
   for(let i=0;i<3;i++){
     const btn=$('sk3b'+i),off=blocked||btn.disabled,cd=G.sk3cd[i],sec=cd>0?String(Math.ceil(cd)):'';
@@ -3738,7 +3751,7 @@ function sk3Hud(){
 function skCast(s,mul,cnt){if(G.state!=='play'||P.down)return;const m=G.mods,buff=s.t==='buff',dm=buff?1:mul*(1+.2*(m.downbeat||0)),tm=(buff?mul:1)*(1+(m.gMul||0));
   if(sk3On()&&!s.sig){G.sk3last={id:s.id,mul};doSkill(s,(s.dur||9)*tm,dm)}else{G.skDm=dm;G.skLast={id:s.id,n:s.n,mul};feverStart(s,tm,dm)}
   G.nums.push({x:P.x,y:P.y-52,v:s.n+' ×'+mul.toFixed(2),t:0,say:1,jc:mul>=1.5?'#9fd4ff':'#ffe07a'})}
-function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm,sc=1+.35*(G.act-1),live=()=>G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)),first=!rep,id=s.id;
+function skFx(s,dur,dm,rep){const m=G.mods,pw=(m.melee+m.ranged)/2*m.skillDmg*dm,sc=noUp26Act(.35),live=()=>G.en.filter(e=>!e.dead&&!(e.intro>0)&&inSight(e)),first=!rep,id=s.id; /* P-020 */
   if(s.ivl&&first&&sk3On())G.sk3fx[id]={s,dur,dm,next:s.ivl,t:dur};else if(s.ivl&&first)G.skAtk={s,dur,dm,next:G.time+s.ivl,ivl:s.ivl};
   const heal=k=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*k*cr('heal'));G.nums.push({x:P.x,y:P.y-44,v:'+'+Math.round(P.maxHp*k),t:0,heal:1});S.p('heal')},
     buff=o=>{if(sk3On())G.sk3buff[id]={id,t:dur,...o};else G.skb={id,t:dur,...o}},near=n=>live().sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,n),
@@ -4033,7 +4046,7 @@ function drawBarrier(t){const B=G.barrier;if(B){ctx.save();ctx.globalAlpha=.16+.
   for(const e of G.en)if(e.starT>G.time&&!e.dead){ctx.globalAlpha=Math.min(1,(e.starT-G.time)*2);ctx.fillStyle='#ffe9a0';ctx.font='7px "Noto Serif SC",serif';ctx.textAlign='center';ctx.fillText('★',e.x+6,e.y-(e.d.h||16)-2);ctx.textAlign='left';ctx.globalAlpha=1}
   if((P.twinT>0||P.mortT>0)&&!P.down&&ch().id==='mutsumi'&&ART.fr.mortis){const mf=ART.fr.mortis,an=P.act&&mf[P.act.n]?mf[P.act.n]:mf.idle;ctx.globalAlpha=.55;ctx.filter='hue-rotate(-25deg) saturate(.8) brightness(1.15)';drawSpr(an[Math.floor(G.time*7)%an.length],P.x-(P.face||1)*16,P.y,P.face||1,null,.5);ctx.filter='none';ctx.globalAlpha=1}
   else if(P.twinT>0&&!P.down){const fr=pFrame(false);ctx.globalAlpha=.42;ctx.filter='grayscale(.6) brightness(1.2)';drawSpr(fr.c,P.x-(P.face||1)*16,P.y+fr.dy-2,P.face||1,null,fr.sc);ctx.filter='none';ctx.globalAlpha=1}}
-function doSkill(s,dur,dm){const c=ch(),id=c.id,m=G.mods;P.skillCd=0;setAct('skill',.85);if(G.bonds.oblivionis)G.eb.forEach(b=>{b.dead=1;burst(b.x,b.y,2,['#babef6'],20,.3)});S.p('skill',id);shake(4);G.flash=.25;
+function doSkill(s,dur,dm){const c=ch(),id=c.id,m=G.mods;P.skillCd=0;setAct('skill',.85);if(!noUp26()&&G.bonds.oblivionis)G.eb.forEach(b=>{b.dead=1;burst(b.x,b.y,2,['#babef6'],20,.3)});S.p('skill',id);shake(4);G.flash=.25; /* P-020 */
   if(m.skillInv)P.inv=Math.max(P.inv,m.skillInv);toast(s?s.n:SKN[id]);
   const pow=(m.melee+m.ranged)/2*m.skillDmg;
   if(m.vortex){const t=nearest(200);G.vortex={x:t?t.x:P.x+P.dx*50,y:t?t.y:P.y+P.dy*50,t:3,tk:0,pow}}
@@ -4068,7 +4081,7 @@ function hurtEnemy(e,dmg,o={}){if(e.sleepT)e.sleepT=0;if(e.dead||(e.intro>0)||e.
     const phase=e.hp<=0&&e.boss&&(e.mk||e.mj&&e.form<5||!e.mj&&e.phase<(e.maxPh||2));
     if(!phase)impact24(e,o,crit,false)
   }else if(!o.dot){burst(e.x,e.y-6,crit?6:3,crit?['#fff','#ffe9a0']:['#fff','#e0d0c0'],50,.3);S.p(crit?'crit':'hit')}
-  if(mod&&!o.dot){if(m.burn){e.burnT=3;e.burnD=3*m.burn*SCL[G.act-1]}if(m.slow)e.slowT=2}
+  if(mod&&!o.dot){if(m.burn){e.burnT=3;e.burnD=3*m.burn*(noUp26()?1:SCL[G.act-1])/* P-020 */}if(m.slow)e.slowT=2}
   if(P.frenzy>0&&o.melee&&mod)P.hp=Math.min(P.maxHp,P.hp+.6);
   if(mod&&!o.dot&&!o.inh&&!o.vib&&!o.ov){const a0=G.acc24Fx;skHit(o.fin);if(o.melee&&G.acc24Fx!==a0)mortAcc24(e);if(G.echoT>G.time){G.echoT=0;accent()}}
   if(e.hp<=0&&e.mk){e.hp=1;mkDown(e);return}
@@ -4351,14 +4364,14 @@ let MODAL_T=0,MODAL_PD=0;
   addEventListener('keyup',e=>{if(held&&(e.key==='Enter'||e.key===' ')){held=0;e.preventDefault();e.stopImmediatePropagation()}},true)})();
 let MODAL_CT=0;function closeModal(force){if(G.modalKind==='upd'&&UPD.lock&&!force)return;MODAL_CT=performance.now();modal.hidden=true;G.paused=false;G.modalKind=null;panel.innerHTML='';last=performance.now()}
 /* rarity odds: common is the norm, legendary is rare (hard modes: legendary only from side quests) */
-function rollUps(n,minR,bias=0){bias+=.08*((G.mods&&G.mods.luck)||0);const res=[],df=G.diff?DF():DIFFS.norm,cap=noLeg()?1:2;minR=Math.min(minR,cap);const avail=UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));
+function rollUps(n,minR,bias=0){if(noUp26())return [];bias+=.08*((G.mods&&G.mods.luck)||0);const res=[],df=G.diff?DF():DIFFS.norm,cap=noLeg()?1:2;minR=Math.min(minR,cap);const avail=UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))); /* P-020 */
   const lp=cap<2?0:(.02+bias*.15)*(df.leg==null?1:df.leg),rp=lp+(.16+bias*.55)*(df.rare||1);
   for(let k=0;k<n*10&&res.length<n;k++){const r=Math.random();let rar=r<lp?2:r<rp?1:0;rar=Math.max(rar,minR);const pool=avail.filter(u=>u.r===rar&&!res.includes(u));if(pool.length)res.push(pick(pool))}
   while(res.length<n){const pool=avail.filter(u=>!res.includes(u)&&u.r>=minR);const pl=pool.length?pool:avail.filter(u=>!res.includes(u));if(!pl.length)break;res.push(pick(pl))}
   if(NL()>=5&&!G.qLeg)return res.map(u=>u.r>=1?{...u,cost:rint(0,COSTS.length-1)}:u);return res}
 function upCard(u,i,extra=''){return `<button class="card r${u.r}" data-i="${i}">${upIc(u)}<b>${u.n}<span class="rt">${u.s?(u.s==='beat'&&F24.a6&&(G.world||1)===1?'强音':SCHN[u.s])+' · ':''}${RAR[u.r]}</span></b><span class="d">${u.d}${extra}${u.cost!=null?`<em class="cost">代价：${COSTS[u.cost].n}</em>`:''}${u.fl&&LANG==='zh'?`<i class="fl">${u.fl}</i>`:''}</span></button>`}
-function applyUp(u){G.ups[u.id]=(G.ups[u.id]||0)+1;cdxNote('u',u.id,{w:G.world||1});u.a(G.mods,P);if(u.cost!=null)COSTS[u.cost].a(G.mods);stats();P.hp=Math.min(P.hp,P.maxHp);S.p('pick')}
-function showReward(kind){const minR=kind==='trial'||kind==='curse'?2:kind==='boss'?1:kind==='elite'?1:0,bias=kind==='boss'?.4:kind==='treasure'?.15:0;const cs=rollUps(nCh(),minR,bias);
+function applyUp(u){if(noUp26())return;G.ups[u.id]=(G.ups[u.id]||0)+1;cdxNote('u',u.id,{w:G.world||1});u.a(G.mods,P);if(u.cost!=null)COSTS[u.cost].a(G.mods);stats();P.hp=Math.min(P.hp,P.maxHp);S.p('pick')} /* P-020 */
+function showReward(kind){if(noUp26())return noUp26Skip();const minR=kind==='trial'||kind==='curse'?2:kind==='boss'?1:kind==='elite'?1:0,bias=kind==='boss'?.4:kind==='treasure'?.15:0;const cs=rollUps(nCh(),minR,bias); /* P-020 */
   const title=kind==='trial'?'试炼 · 献礼':kind==='curse'?'契约':kind==='boss'?'幕间 · 喝彩':kind==='treasure'?'衣柜深处':'选择一段旋律';
   if(kind==='trial'||kind==='curse'){const sub=kind==='trial'?'试炼通过，选一段传说旋律。':'契约生效，选一段旋律。';
     openModal('reward',`<h3>${title}</h3><p class="sub">${sub}</p><div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`);
@@ -4370,17 +4383,17 @@ function qStart(k){if(G.quests[k])return;G.quests[k]={p:0,done:0};toast('支线�
 function qProg(k,n=1){const q=G.quests[k];if(!q||q.done)return;q.p=Math.min(SQ[k].goal,q.p+n);
   if(q.p>=SQ[k].goal){q.done=1;G.qQueue.push(k);toast('支线完成 · '+SQ[k].n);S.p('pick')}else toast(`${SQ[k].n} ${q.p}/${SQ[k].goal}`)}
 function qReward(k,cb){const sd=SQ[k];if(G.ow)dropRelic(RW/2,RH/2+30,.35);
-  if(k==='trials'){G.mods.revive+=1;P.hp=P.maxHp}
-  if(k==='band'){G.encore=1;if(!(G.feverT>0))sk3On()?sk3Reduce(0,1):G.fever=fCap()}
+  if(!noUp26()&&k==='trials'){G.mods.revive+=1;P.hp=P.maxHp} /* P-020 */
+  if(!noUp26()&&k==='band'){G.encore=1;if(!(G.feverT>0))sk3On()?sk3Reduce(0,1):G.fever=fCap()} /* P-020 */
   if(k==='pages')G.petals+=60;if(k==='elites')G.petals+=50;
-  const leg=k==='pages'||k==='elites';G.qLeg=1;const cs=leg?rollUps(3,2):[];G.qLeg=0;
+  if(noUp26()){if(k==='pages'||k==='elites')noUp26Notice();return showStory('支线完成',sd.n+(k==='pages'?' · ✿60':k==='elites'?' · ✿50':''),cb)}const leg=k==='pages'||k==='elites';G.qLeg=1;const cs=leg?rollUps(3,2):[];G.qLeg=0; /* P-020 */
   openModal('quest',`<h3>支线完成</h3><p class="sub">「${sd.n}」</p><div class="bond got">${sd.rew}</div>`+(leg?`<div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`:`<div class="row"><button class="cta" id="qOk">收下</button></div>`));
   if(leg)panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{applyUp(cs[+b.dataset.i]);closeModal();cb()});else $('qOk').onclick=()=>{S.p('pick');closeModal();cb()}}
 function showStory(title,text,cb,extra=''){openModal('story',`<h3>${title}</h3><p class="story">${text}</p>${extra}<div class="row"><button class="cta" id="stOk">继续</button></div>`);$('stOk').onclick=()=>{closeModal();cb&&cb()}}
 function fragsHtml(){return `<div class="frags">${MAINQ.map((m,i)=>`<span class="${i<G.frags?'on':''}"><b>${CN[i]}</b>${m.frag}</span>`).join('')}</div>`}
 function mainLine(){if(G.world===4)return G.act<5?`和解 · ${ACTS[G.act-1].name}`:'终章：镜中的若叶睦';if(G.world===3)return G.act<5?`与初华同行 · ${ACTS[G.act-1].name}`:'终章：「完美的笑容」';if(G.world===2)return G.act<5?`面对 ${cname(G.caps[G.act-1])}`:'终章：镜中的自己';if(G.act===5&&G.route==='b')return'终章：揭开空白假面';if(G.ow&&G.world===1){const k=G.ow.isTh,left=[1,2,3,4].filter(q=>!owIsDone(q));if(k&&k<5&&!owIsDone(k)&&G.caps&&G.caps[k-1])return`击败「${BOSSES[k-1].name}」，救出 ${cname(G.caps[k-1])}`;if(k===5||!left.length)return'终幕：去「假面舞台」击碎 Mujica';return`走访剧场救回同伴 · 剩 ${left.length} 座`}
   return G.act<5?`击败「${BOSSES[G.act-1].name}」，救出 ${cname(G.caps[G.act-1])}`:'终幕：击碎 Mujica 的假面'}
-function getRelic(id){G.relics[id]=1;const r=RELICS.find(q=>q.id===id),n=relicN();S.p('pick');burst(P.x,P.y-12,24,['#e8e4f0','#fff',GOLD],70,.7);
+function getRelic(id){if(noUp26())return;G.relics[id]=1;const r=RELICS.find(q=>q.id===id),n=relicN();S.p('pick');burst(P.x,P.y-12,24,['#e8e4f0','#fff',GOLD],70,.7); /* P-020 */
   showStory(`拾得 · ${r.n}`,r.d+`\n\n（神秘的收集品 ${n} / 3${n>=3?'。也许有人认得它们，去邂逅里找找吧。':''}）`,()=>{})}
 const PUPPETEER={id:'puppeteer',name:'后台的老人偶师',spr:'puppeteer',ev:'route',line:'提着灯笼的老人眯起眼睛：「钥匙、邀请函，还有……那张脸的碎片。你终于把它们带来了。」'};
 function pickEvent(){if(relicN()>=3&&!G.route&&G.world<2)return{stranger:PUPPETEER};const GV=G.world===3?W3GIV:G.world===4?W4GIV:null,LIST=G.world===3?W3NPC:G.world===4?W4NPC:STRANGERS;const givers=Object.keys(SQ).filter(k=>!SQ[k].auto&&!G.quests[k]&&!G.offered[k]).map(k=>({id:'q_'+k,...SQ[k].giver,...(GV&&GV[k]||{}),acc:'接下委托',ad:`${SQ[k].d}，${SQ[k].goal} 次。奖励：${SQ[k].rew}`,quest:k}));
@@ -4411,13 +4424,13 @@ function openTalk(){const ev=G.npc.ev;if(!G.npc.lvT){G.npc.lvT=1;lvGain(4)}S.p('
     panel.querySelectorAll('.card').forEach(btn=>btn.onclick=()=>{closeModal();G.npc.done=1;
       if(btn.dataset.a==='no'){openDoors();return}
       if(s.quest){qStart(s.quest);openDoors();return}
-      if(s.curse){G.curseAct=G.act;darkStep();S.p('boss');toast('契约成立');later(.3,()=>showReward('curse'));return}
+      if(s.curse){if(noUp26())return noUp26Skip();G.curseAct=G.act;darkStep();S.p('boss');toast('契约成立');later(.3,()=>showReward('curse'));return} /* P-020 */
       startTrial(s.trial)})}}
 function startTrial(k){G.trialKind=k;if(G.trans)return;G.trans=1;$('fade').classList.add('on');releaseInputs();setTimeout(()=>{G.trans=0;enterRoom('trial',true);$('fade').classList.remove('on')},350)}
 function outcome(title,text){showStory(title,text,openDoors)}
-function offerUps(title,sub,cs){if(!cs.length){outcome(title,sub);return}openModal('reward',`<h3>${title}</h3><p class="sub">${sub}</p><div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`);
+function offerUps(title,sub,cs){if(noUp26())return noUp26Skip();if(!cs.length){outcome(title,sub);return}openModal('reward',`<h3>${title}</h3><p class="sub">${sub}</p><div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`); /* P-020 */
   panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{applyUp(cs[+b.dataset.i]);closeModal();openDoors()})}
-function rollFrom(ids,n,minR){const pool=UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&ids.includes(u.id)&&u.r>=minR&&u.r<=(noLeg()?1:2)&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));return shuffle(pool.slice()).slice(0,n)}
+function rollFrom(ids,n,minR){if(noUp26())return [];const pool=UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&ids.includes(u.id)&&u.r>=minR&&u.r<=(noLeg()?1:2)&&(u.rep||(G.ups[u.id]||0)<(u.max||9)));return shuffle(pool.slice()).slice(0,n)} /* P-020 */
 const LEAVE={ic:'…',r:0,t:'离开',d:'继续前行',fn:openDoors};
 function evChoices(s,ev,opts,text){if(s&&s.rep)opts=opts.map(o=>{let t=o.t;for(const[a,b]of s.rep)if(t===a)t=b;return{...o,t}});openModal('talk',talkHtml(ev,text||s.line,(s&&s.mood)||EVMOOD[G.act-1])+`<div class="cards">${opts.map((o,i)=>`<button class="card r${o.r||0}" data-i="${i}" ${o.can===false?'disabled':''}><span class="ic">${o.ic}</span><b>${o.t}</b><span class="d">${o.d||''}</span></button>`).join('')}</div>`);
   drawPortrait(ev);panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(o.can===false)return;closeModal();G.npc.done=1;o.fn()})}
@@ -4425,32 +4438,32 @@ const EVX={
   route(s,ev){evChoices(s,ev,[
       {ic:'◇',r:2,t:'前往舞台背面',d:'改变终章对手',fn:()=>playCut(cutRoute(),()=>{G.route='b';applyRoute();toast(F24.a3&&G.world===1&&G.ow&&!G.score?D5TEXT24.hint:'终章的走向改变了');openDoors()})},
       {ic:'…',r:0,t:'还给他',d:'继续原路线',fn:()=>{G.route='a';showStory('老人偶师','「也好。」他把三样东西收进怀里，「有些剧本，演完了才知道是谁写的。」',openDoors)}}])},
-  wheel(s,ev){const cost=15+G.act*5;evChoices(s,ev,[{ic:'✿',r:1,t:'转动轮盘',d:`✿${cost}，随机结果`,can:G.petals>=cost,fn:()=>{G.petals-=cost;S.p('tick');const r=Math.random();
+  wheel(s,ev){const cost=15+G.act*5;evChoices(s,ev,[{ic:'✿',r:1,t:'转动轮盘',d:`✿${cost}，随机结果`,can:G.petals>=cost,fn:()=>{G.petals-=cost;S.p('tick');const r=noUp26()?.38+.62*Math.random():Math.random(); /* P-020 */
       if(r<.28)offerUps('轮盘 · 银格','选一段稀有旋律。',rollUps(3,1));
       else if(r<.38)offerUps('轮盘 · 头奖',`选一段${LEGN()}旋律。`,rollUps(3,2));
       else if(r<.58){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.5);P.sh=P.shMax;S.p('heal');outcome('轮盘 · 白格','温暖的光包住了你。\n回复 50% 生命，护盾回满。')}
       else if(r<.78){G.petals+=cost*2;outcome('轮盘 · 花雨',`花瓣像雨一样落下。\n获得 ✿${cost*2}。`)}
       else if(r<.9)outcome('轮盘 · 空格','指针转了很久，最后停在一个没有图案的格子上。\n什么也没有发生。');
       else{P.hp=Math.max(1,P.hp-P.maxHp*.15);S.p('hurt');outcome('轮盘 · 黑格','一根丝线勒进了你的手腕。骷髅荷官笑出了声。\n失去 15% 生命。')}}},LEAVE])},
-  fountain(s,ev){evChoices(s,ev,[
+  fountain(s,ev){if(noUp26())return evChoices(s,ev,[LEAVE]);evChoices(s,ev,[ /* P-020 */
       {ic:'✿',r:0,t:'投入一把花瓣',d:'✿20：50% 稀有旋律，否则回 30% 生命',can:G.petals>=20,fn:()=>{G.petals-=20;if(Math.random()<.5)offerUps('泉水回应了','水面泛起银光。挑选一段稀有旋律。',rollUps(3,1));else{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.3);S.p('heal');outcome('泉水沉默了','水面只是轻轻荡了一下。\n回复 30% 生命。')}}},
       {ic:'✿',r:2,t:'投入满怀的花瓣',d:hard()?'✿50：稀有旋律':'✿50：60% 传说，否则稀有',can:G.petals>=50,fn:()=>{G.petals-=50;if(Math.random()<.6)offerUps('泉水沸腾了',`金色的光从水底升起。挑选一段${LEGN()}旋律。`,rollUps(3,2));else offerUps('泉水回应了','水面泛起银光。挑选一段稀有旋律。',rollUps(3,1))}},
       {ic:'☕',r:1,t:'饮下泉水',d:'生命护盾全满，最大生命 -8',fn:()=>{darkStep();G.mods.maxHp-=8;stats();P.hp=P.maxHp;P.sh=P.shMax;S.p('heal');outcome('咸涩的味道','泉水是咸的，像眼泪。你的伤口全部愈合了，心里却空了一小块。\n生命与护盾全满，最大生命 -8。')}},LEAVE])},
-  altar(s,ev){const pt=Math.floor(G.petals);evChoices(s,ev,[
+  altar(s,ev){if(noUp26())return evChoices(s,ev,[LEAVE]);const pt=Math.floor(G.petals);evChoices(s,ev,[ /* P-020 */
       {ic:'❤',r:1,t:'献上鲜血',d:'失 25% 最大生命，换稀有以上旋律',fn:()=>{darkStep();P.hp=Math.max(1,P.hp-P.maxHp*.25);S.p('hurt');if(hitFeedback24())HIT24.tint='';G.hurtFlash=hitFeedback24()?.28:.3;offerUps('祭品已收下','红烛的火焰变成了正着长的。挑选一段旋律。',rollUps(3,1,.3))}},
       {ic:'✿',r:2,t:'献上全部花瓣',d:pt>=40?`献上 ✿${pt}，换取一段${LEGN()}旋律`:'至少需要 ✿40',can:pt>=40,fn:()=>{darkStep();G.petals=0;offerUps('祭品已收下',`花瓣在火里化成了金色的灰。挑选一段${LEGN()}旋律。`,rollUps(3,2))}},LEAVE])},
   quiz(s,ev){const q=pick(QUIZ),ans=shuffle([q.a,...q.w]);evChoices(s,ev,ans.map(a=>({ic:'?',r:0,t:a,fn:()=>{
       if(a===q.a){G.petals+=20;S.p('pick');offerUps('答对了','幽灵拉了一段欢快的旋律：「正确。拿去吧。」\n获得 ✿20，并挑选一段稀有旋律。'.replace('\n','<br>'),rollUps(3,1))}
       else{let pen;if(G.petals>=15){G.petals-=15;pen='失去 ✿15。'}else{P.hp=Math.max(1,P.hp-P.maxHp*.1);pen='失去 10% 生命。'}S.p('hurt');outcome('答错了',`幽灵的琴弦发出刺耳的尖叫：「错了哦。」\n正确答案是「${q.a}」。${pen}`)}}})).concat([{ic:'…',r:0,t:'不回答',d:'它耸耸肩，飘走了',fn:openDoors}]),s.line+'<br><br><b>「'+q.q+'」</b>')},
   shadow(s,ev){evChoices(s,ev,[{ic:'☠',r:2,t:'接受「镜中对决」',d:'击败影子：复制一段旋律 + ✿30',fn:()=>startTrial('shadow')},LEAVE])},
-  musicbox(s,ev){evChoices(s,ev,[
+  musicbox(s,ev){/* P-020 */if(noUp26()){G.npc.done=1;return noUp26Skip()}evChoices(s,ev,[
       {ic:'⚔',r:1,t:'演奏之曲',d:'选演奏类旋律',fn:()=>offerUps('演奏之曲','急促的旋律在盒子里回响。',rollFrom(UCAT.off,3,1))},
       {ic:'◈',r:1,t:'舞台之曲',d:'选生命/护盾/走位旋律',fn:()=>offerUps('舞台之曲','温柔的旋律像一层薄纱盖在你身上。',rollFrom(UCAT.def,3,1))},
       {ic:'✦',r:1,t:'节奏之曲',d:'选节拍/狂热旋律',fn:()=>offerUps('节奏之曲','旋律忽快忽慢，像是在捉弄你。',rollFrom(UPS.map(u=>u.id).filter(id=>!UCAT.off.includes(id)&&!UCAT.def.includes(id)),3,0))},LEAVE])},
   timed(s,ev){evChoices(s,ev,[{ic:'⌛',r:2,t:'接受「限时独奏」',d:'25 秒清两波怪：传说旋律 + ✿40',fn:()=>startTrial('timed')},LEAVE])}};
 function grantBond(id){if(G.bonds[id])return;G.bonds[id]=1;if(!G.quests.band)qStart('band');qProg('band')}
 function memberThanks(){const ev=G.npc.ev,id=ev.member,b=BONDS[id];G.npc.done=1;G.npc.freed=1;G.bonds[id]=1;if(!G.quests.band)qStart('band');qProg('band');
-  if(id==='amoris')G.mods.crit+=.15;if(id==='oblivionis')G.mods.skillCd*=.7;if(id==='timoris'){stats();P.sh=P.shMax}
+  if(noUp26()){G.petals+=15;return showStory(npcName(ev),MEET[id].thanks+' · ✿15',openDoors)}if(id==='amoris')G.mods.crit+=.15;if(id==='oblivionis')G.mods.skillCd*=.7;if(id==='timoris'){stats();P.sh=P.shMax} /* P-020 */
   G.petals+=15;S.p('pick');burst(G.npc.x,G.npc.y-14,24,[GOLD,'#fff',CHARS.find(c=>c.id===id).col],80,.8);
   openModal('talk',talkHtml(ev,MEET[id].thanks)+`<div class="bond got">获得羁绊「${b.ic} ${b.n}」<br><span>${b.d}</span><br><span>以及 ✿15</span></div><div class="row"><button class="cta" id="tkOk">收下</button></div>`);
   drawPortrait(ev);$('tkOk').onclick=()=>{closeModal();openDoors()}}
@@ -4462,7 +4475,7 @@ function chooseLineup(){const pool=[...G.allies,...G.bench];if(pool.length<=2||G
     $('luOk').onclick=()=>{if(sel.size!==2)return;G.allies=pool.filter(a=>sel.has(a.id));G.bench=pool.filter(a=>!sel.has(a.id));placeAllies();closeModal()}};openModal('lineup','');draw()}
 function showRest(){openModal('rest',`<h3>化妆间</h3><p class="sub">镜前小憩。</p><div class="cards">
   <button class="card r0" data-a="heal"><span class="ic">✚</span><b>小憩</b><span class="d">回 ${Math.round(restHeal()*100)}% 生命，同伴回 60%</span></button>
-  <button class="card r1" data-a="up"><span class="ic">♪</span><b>排练</b><span class="d">选一段稀有旋律</span></button></div>`);
+${noUp26()?'':`  <button class="card r1" data-a="up"><span class="ic">♪</span><b>排练</b><span class="d">选一段稀有旋律</span></button>`}</div>`); /* P-020 */
   panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{if(b.dataset.a==='heal'){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*restHeal());G.allies.forEach(a=>a.hp=Math.min(a.mhp,a.hp+a.mhp*.6));S.p('heal');closeModal();G.cleared=true;openDoors()}
     else{closeModal();const cs=rollUps(nCh(),1);openModal('reward',`<h3>排练</h3><p class="sub">重复，直到身体记住。</p><div class="cards">${cs.map((u,i)=>upCard(u,i)).join('')}</div>`);
       panel.querySelectorAll('.card').forEach(c=>c.onclick=()=>{applyUp(cs[+c.dataset.i]);closeModal();G.cleared=true;openDoors()})}})}
@@ -4470,7 +4483,7 @@ function showRest(){openModal('rest',`<h3>化妆间</h3><p class="sub">镜前小
 const shopInfl=()=>(1+.075*Math.max(0,(G.roomsDone||1)-1))*(NL()>=3?1.25:1);
 function showShop(){let bought=0;const ups=rollUps(4,0,.2);const hm2=DF().shop*shopInfl(),price=u=>Math.round([28,48,80][u.r]*G.mods.shop*hm2);
   const items=[{k:'heal',n:'温热的红茶',d:'回复 35% 生命',ic:'☕',p:Math.round(22*G.mods.shop*hm2),r:0},{k:'shield',n:'备用假面',d:'立即回满护盾，最大护盾永久 +10',ic:'◈',p:Math.round(30*hm2),r:0},...ups.map(u=>({k:'up',u,n:u.n,d:u.d,ic:u.ic,p:price(u),r:u.r}))];
-  if(!G.score&&G.world<2&&G.act>=2&&Math.random()<.35)items.push({k:'score',n:'失落的第五乐章',d:'唯有舞台背面才听得见。',ic:'𝄞',p:0,r:2});
+  if(noUp26())items.splice(1,1);if(!G.score&&G.world<2&&G.act>=2&&Math.random()<.35)items.push({k:'score',n:'失落的第五乐章',d:'唯有舞台背面才听得见。',ic:'𝄞',p:0,r:2}); /* P-020 */
   const render=()=>{panel.innerHTML=`<h3>后台商店</h3><p class="sub">花瓣：<b style="color:#f6b2c0">✿ ${Math.floor(G.petals)}</b> · 价格 ×${shopInfl().toFixed(2)}</p><div class="cards">${items.map((it,i)=>`<button class="card r${it.r}" data-i="${i}" ${it.sold||G.petals<it.p?'disabled':''}>${it.u?upIc(it.u):embIc({heal:'tea',shield:'mask',score:'clef'}[it.k]||'note',it.r)}<b>${it.n} <span class="price">${it.sold?'已售':it.p?'✿'+it.p:'免费'}</span></b><span class="d">${it.d}</span></button>`).join('')}</div><div class="row"><button class="ghost" id="leave">离开后台</button></div>`;
     panel.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const it=items[+b.dataset.i];if(it.sold||G.petals<it.p)return;G.petals-=it.p;it.sold=1;bought++;
       if(it.k==='heal'){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.35);S.p('heal')}else if(it.k==='shield'){G.mods.shMax+=10;stats();P.sh=P.shMax;S.p('shield')}else if(it.k==='score'){G.score=1;S.p('pick');toast('𝄞 获得「失落的第五乐章」')}else applyUp(it.u);render()});
@@ -4549,7 +4562,7 @@ function selChar(i){G.charIdx=i;const c=CHARS[i],lk=!isUnl(c.id);$('select').sty
 function selAbil(c){const ab=Object.fromEntries(c.ab),fv=c.id==='mortis'?mortisFever24:ab.Fever||'',p=fv.split(' · '),fn=p.shift(),rest=p.join(' · '),m=rest.match(/^(\d+\s*秒)[：:]\s*([\s\S]*)$/),ro=CROLE[c.id];
   const passive=PASSIVE24[c.id];
   const rows=[['近战',ab['近战']],['远程',ab['远程']],['被动',passive?passive.d:ab['被动']],passive?['同伴',passive.ally]:WORLD!==1&&ro?['探索',`「${ro.pass.n}」${ro.pass.d}`]:null].filter(r=>r&&r[1]);
-  const md=memDone(c.id),direct=sk3Select(),equipped=direct?lgGet(c.id):[];
+  const direct=sk3Select(),md=(!direct||!noUp26())&&memDone(c.id),equipped=direct?lgGet(c.id):[]; /* P-020 */
   const leg=direct?Array.from({length:2},(_,i)=>lgFind(equipped[i],c.id)):[...(c.id===bid(c.id)?(SKX[c.id]||[]).map(s=>({s})):[]),...(SK4[c.id]?[{s:SK4[c.id],mem:1}]:[])];
   return `<div class="sk-sig"><small>Signature · 专属技能</small><div><b>${fn||SKN[c.id]}</b>${m?`<em>${m[1]}</em>`:''}</div><p>${m?m[2]:rest}</p></div>
     <dl class="sk-rows">${rows.map(([k,v])=>`<dt>${k}</dt><dd${k==='近战'||k==='远程'?'':` class="w${k==='探索'?' cl':''}" title="${v.replace(/"/g,'')}"`}>${v}</dd>${k==='被动'&&F24.a6&&WORLD===1?'<dt></dt><dd class="w acc24n">强音：攻击/终结/擦弹满 8 格触发</dd>':''}`).join('')}</dl>
@@ -4663,7 +4676,7 @@ function lgGoNow(){goLandscape();if(WORLD===1){G.owSel=0;musThen(1,()=>owStart(G
 
 /* =================================================================== cutscenes */
 const CUT={on:false,shots:[],i:0,t:0,parts:[],onEnd:null,typed:-1,lb:0,petals:0};
-function playCut(shots,onEnd){$('cut').classList.toggle('cine',cineOn());for(const id of['rideBtn','radioBtn'])if($(id))$(id).hidden=true;CUT.on=true;CUT.shots=shots;CUT.i=0;CUT.parts=[];CUT.onEnd=onEnd;CUT.lb=0;CUT.petals=0;releaseInputs();G.paused=true;$('game').classList.add('cut');$('cut').hidden=false;cutShot()}
+function playCut(shots,onEnd){$('cut').classList.toggle('cine',cineOn());for(const id of['rideBtn','radioBtn'])if($(id))$(id).hidden=true;CUT.on=true;try{ow26Sync()}catch(e){}CUT.shots=shots;CUT.i=0;CUT.parts=[];CUT.onEnd=onEnd;CUT.lb=0;CUT.petals=0;releaseInputs();G.paused=true;$('game').classList.add('cut');$('cut').hidden=false;cutShot()}
 function cutShot(){const sh=CUT.shots[CUT.i];CUT.t=0;CUT.typed=-1;const sb=sh.sub||{};$('cutWho').textContent=T(sb.who||'');$('cutTxt').textContent='';if(sh.sfx)S.p(sh.sfx);if(sh.music)setTrack(sh.music);if(sh.init)sh.init()}
 function cutText(){const sh=CUT.shots[CUT.i];return T((sh&&sh.sub&&sh.sub.text)||'')}
 function cutLen(){const sh=CUT.shots[CUT.i];return Math.max(sh.d,cutText().length/18+1.8)}
@@ -5762,7 +5775,7 @@ const EPIC={on:0};
 const EPD={A:4.5,B:8.5,C:13.5,D:16,END:20.6};
 function epicPlay(done){
   const el=$('epic'),cvs=$('epicCv'),sk=$('epicSkip');if(!el||!cvs){done&&done();return}
-  EPIC.on=1;el.hidden=false;el.classList.remove('out');sk.classList.remove('on');
+  EPIC.on=1;el.hidden=false;try{ow26Sync()}catch(e){}el.classList.remove('out');sk.classList.remove('on');
   const x=cvs.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v,sm=k=>{k=cl(k,0,1);return k*k*(3-2*k)},win=(t,a,b,f=.5)=>sm((t-a)/f)*sm((b-t)/f);
   let W=0,H=0,dp=1;const fit=()=>{dp=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cvs.width=Math.round(W*dp);cvs.height=Math.round(H*dp)};fit();addEventListener('resize',fit);
   const dust=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),z:R(.3,1),s:R(.4,1.6),p:R(0,6.3)}));
@@ -7646,7 +7659,7 @@ let lvSaveT=0;
 /* 2.3.1: the level is only how fond you are of her: no stats; 狂欢 gives 1.5x experience */
 function lvGain(n,why){if(G.state!=='play'&&G.state!=='win'||!CHARS[G.charIdx])return;if(typeof CARN==='function'&&CARN())n*=1.5;const id=bid(ch().id),r=LVS[id]||(LVS[id]={l:1,x:0});if(!(n>0)||r.l>=LVMAX)return;
   G.lvGot=(G.lvGot||0)+n;r.x+=n;let up=0;while(r.l<LVMAX&&r.x>=lvNeed(r.l)){r.x-=lvNeed(r.l);r.l++;up++}if(r.l>=LVMAX)r.x=0;
-  if(up){const h0=P.maxHp;stats();P.hp=Math.min(P.maxHp,P.hp+Math.max(0,P.maxHp-h0)+P.maxHp*.15);lvBanner(r.l);G.lvUp=(G.lvUp||0)+up}
+  if(up){const h0=P.maxHp;stats();if(!noUp26())P.hp=Math.min(P.maxHp,P.hp+Math.max(0,P.maxHp-h0)+P.maxHp*.15);lvBanner(r.l);G.lvUp=(G.lvUp||0)+up} /* P-020 */
   lvHud();clearTimeout(lvSaveT);lvSaveT=setTimeout(()=>store.set('amj_lv',LVS),up?0:1200)}
 function lvBanner(l){const el=$('lvUp');if(!el)return;const c=ch();el.querySelector('b').innerHTML=`<i>Lv</i>${l}`;el.querySelector('em').textContent=`${cname(c.id)} · 喜爱度提升${l>=LVMAX?' · 已满':''}`;
   el.hidden=false;const inn=el.querySelector('.lu-in');inn.style.animation='none';void inn.offsetWidth;inn.style.animation='';clearTimeout(lvBanner.t);lvBanner.t=setTimeout(()=>el.hidden=true,3200);
@@ -8076,7 +8089,7 @@ const cname0=id=>CHARS.find(x=>x.id===id).name;
 function memPickChar(){const me=typeof G!=='undefined'&&G.state==='play'?ch().id:null;const inc=MEMC.filter(c=>!memDone(c)&&memOpen(c,me));if(!inc.length)return null;return me&&inc.includes(me)&&Math.random()<.55?me:pick(inc)}
 function memGive(c,quiet){if(!c||memDone(c))return null;const i=MS.got[c]||0;MS.got[c]=i+1;MS.nw[c+i]=1;saveMS();(G.memRun=G.memRun||[]).push([c,i]);
   if(!quiet){S.p('pick');toast(T('记忆碎片')+' · '+memName(c,i))}
-  if(memDone(c))setTimeout(()=>toast(`${T('回忆已集齐')} · ${cname0(c)} · ${sk3On()?'专属强化':'解锁「'+T(MEMPERK[c].n)+'」'}`),quiet?0:1600);return[c,i]}
+  if(!noUp26()&&memDone(c))setTimeout(()=>toast(`${T('回忆已集齐')} · ${cname0(c)} · ${sk3On()?'专属强化':'解锁「'+T(MEMPERK[c].n)+'」'}`),quiet?0:1600);return[c,i]} /* P-020 */
 function memDrop(x,y,c){c=c||memPickChar();if(!c)return;G.picks.push({k:'mem',c,x:clamp(x,30,RW-30),y:clamp(y,TOP+24,RH-30),t:0});later(.6,()=>toast('有东西在发光'))}
 /* script pages follow the save's milestones (existing saves get the pages they have already earned) */
 function memSyncScript(live){const e=best.endings||{},have=[best.act>=3,e.a,e.b,e.c,e.d,best.w2,best.w3,best.w4];have.forEach((ok,i)=>{if(ok&&!MS.sc[i]){MS.sc[i]=1;MS.nw['script'+i]=1;if(live){(G.memRun=G.memRun||[]).push(['script',i]);setTimeout(()=>toast(T('记忆碎片')+' · '+memName('script',i)),900)}}});saveMS()}
@@ -8117,7 +8130,7 @@ function showMem(tab){tab=tab||MS.tab||'doloris';MS.tab=tab;saveMS();comFill();
   else if(tab==='script')body=`<p class="msub">Mujica 的剧本 · ${Object.keys(MS.sc).length}/${MEM.script.length}</p>`+MEM.script.map((m,i)=>memRow('script',i,MS.sc[i],m[2])).join('');
   else{const c=CHARS.find(x=>x.id===tab),n=MS.got[tab]||0,pk=MEMPERK[tab];
     body=`<div class="mhead"><b style="color:${c.col}">${c.name}</b><span>${c.real}</span><small>「${motto24(c,WORLD)}」</small><i class="mbar"><s style="width:${n/6*100}%;background:${c.col}"></s></i><em>${n}/6</em></div>
-      <p class="mperk${memDone(tab)?' on':''}"><span>${memDone(tab)?'已解锁':'集齐后解锁'}</span>「<span>${pk.n}</span>」<br><span>${sk3Select()?pk.d.split('；')[0]+'；专属 ×1.15、冷却 −20%':pk.d}</span></p>`+MEM[tab].map((m,i)=>memRow(tab,i,i<n,i===n?(BASEOF[tab]?(isUnl(tab)?'出战可得：精英、衣柜、S 评价、委托':'先解锁：'+UNLOCKREQ[tab]+'，再出战拾得'):'救人、精英、衣柜、S 评价、委托可得'):'……')).join('')}
+      <p class="mperk${memDone(tab)?' on':''}"><span>${memDone(tab)?'已解锁':'集齐后解锁'}</span>「<span>${pk.n}</span>」<br><span>${noUp26()/* P-020 */?'回忆收集保留，本局无数值加成':sk3Select()?pk.d.split('；')[0]+'；专属 ×1.15、冷却 −20%':pk.d}</span></p>`+MEM[tab].map((m,i)=>memRow(tab,i,i<n,i===n?(BASEOF[tab]?(isUnl(tab)?'出战可得：精英、衣柜、S 评价、委托':'先解锁：'+UNLOCKREQ[tab]+'，再出战拾得'):'救人、精英、衣柜、S 评价、委托可得'):'……')).join('')}
   openModal('mem',`<h3>回忆</h3><p class="sub">已收集 ${memTotal()}/${memMax()}</p><div class="mtabs">${tabs.map(([k,l,nw])=>`<button class="mtab${k===tab?' on':''}" data-t="${k}">${l}${nw?'<i></i>':''}</button>`).join('')}</div><div class="mbody">${body}</div><div class="row"><button class="cta" id="memOk">返回</button></div>`);
   panel.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{S.p('tick');showMem(b.dataset.t)});
   panel.querySelectorAll('.mrow[data-r]').forEach(b=>b.onclick=()=>{S.p('tick');memRead(tab,+b.dataset.r)});
@@ -9321,9 +9334,9 @@ function owTile(tx,ty){const o=G.ow;if(!o||tx<0||ty<0||tx>=OWW||ty>=OWH)return T
 function owSolidPx(x,y){const t=owTile(Math.floor(x/OWT),Math.floor(y/OWT));return OWSOLID[t]===1&&t!==TL.WA}
 const owInWater=o=>G.ow&&!G.owArena&&owTile(Math.floor(o.x/OWT),Math.floor(o.y/OWT))===TL.WA;
 function owBound(o){const r=o.r||4;o.x=clamp(o.x,r+2,RW-r-2);o.y=clamp(o.y,r+2,RH-r-2);const tx=Math.floor(o.x/OWT),ty=Math.floor(o.y/OWT),sw=o===P||!!o.swimmer||G.allies.includes(o);
-  for(let yy=ty-1;yy<=ty+1;yy++)for(let xx=tx-1;xx<=tx+1;xx++){const tt=owTile(xx,yy);if(!OWSOLID[tt]||sw&&tt===TL.WA)continue;const rx=xx*OWT,ry=yy*OWT,cx=clamp(o.x,rx,rx+OWT),cy=clamp(o.y,ry,ry+OWT),dx=o.x-cx,dy=o.y-cy,dd=dx*dx+dy*dy;
+  for(let yy=ty-1;yy<=ty+1;yy++)for(let xx=tx-1;xx<=tx+1;xx++){const tt=owTile(xx,yy);if(!OWSOLID[tt]&&!owBlkAt(xx,yy)||sw&&tt===TL.WA)continue;const rx=xx*OWT,ry=yy*OWT,cx=clamp(o.x,rx,rx+OWT),cy=clamp(o.y,ry,ry+OWT),dx=o.x-cx,dy=o.y-cy,dd=dx*dx+dy*dy;
     if(dd<r*r){if(dd<1e-4){const ox=o.x-(rx+8),oy=o.y-(ry+8);if(Math.abs(ox)>Math.abs(oy))o.x=ox>0?rx+OWT+r:rx-r;else o.y=oy>0?ry+OWT+r:ry-r;continue}const d=Math.sqrt(dd);o.x=cx+dx/d*r;o.y=cy+dy/d*r}}}
-function owFree(tx,ty){const t=owTile(tx,ty);return !OWSOLID[t]}
+function owFree(tx,ty){const t=owTile(tx,ty);return !OWSOLID[t]&&!owBlkAt(tx,ty)}
 function owRandFree(cx,cy,rad,minD=0){for(let k=0;k<80;k++){const a=rnd(TAU),d=rnd(minD,rad),tx=Math.round(cx+Math.cos(a)*d),ty=Math.round(cy+Math.sin(a)*d);if(owFree(tx,ty)&&owFree(tx+1,ty)&&owFree(tx,ty+1))return{x:tx*OWT+8,y:ty*OWT+8}}return null}
 const owTP=p=>({x:Math.floor(p.x/OWT),y:Math.floor(p.y/OWT)});
 function owNoiseG(gw,gh){const v=[];for(let i=0;i<gw*gh;i++)v.push(Math.random());const s=t=>t*t*(3-2*t);
@@ -9716,7 +9729,7 @@ const HSTYLE={timber:{wall:['#5a463a','#3e2e26'],beam:'#2a1c16',roof:['#5e2026',
   farm:{wall:['#d8c8a4','#b8a684'],beam:'#5a3a24',roof:['#b0562e','#843e22','#c87040'],found:'#7a7068',win:'#2a3440'},
   town:{wall:['#c8b89c','#a89878'],beam:'#4a3a2c',roof:['#3e3e4a','#2a2a34','#525266'],found:'#6a6460',win:'#263038'},
   barn:{wall:['#8a3a2a','#6a2a1e'],beam:'#e8dcc8',roof:['#5a4a3a','#3e3228','#6e5c48'],found:'#5a5450',win:'#2a2020'}};
-function owHouseSpr(b,th){const st=HSTYLE[b.kind==='barn'?'barn':b.style]||HSTYLE.timber,R=srand(b.id*7717+b.x*13+b.y),W=b.w*16,Hh=b.h*16,two=b.floors===2,wallH=two?26:16,up=two?12:8,roofTop=-up-6,eave=Hh-wallH;
+function owHouseSpr(b,th){/* P-020 */if(b.dist)return owDistHouse(b);const st=HSTYLE[b.kind==='barn'?'barn':b.style]||HSTYLE.timber,R=srand(b.id*7717+b.x*13+b.y),W=b.w*16,Hh=b.h*16,two=b.floors===2,wallH=two?26:16,up=two?12:8,roofTop=-up-6,eave=Hh-wallH;
   const alt=b.style==='town'&&R()<.4?{wall:['#b8a48a','#988468'],roof:['#7a3a2e','#5a281e','#94503e']}:b.style==='farm'&&R()<.35?{roof:['#a88a4a','#7a6234','#c4a460']}:{};const S={...st,...alt};
   const wins=[];const spr=owSprC('house:'+(G.ow.nonce||0)+':'+b.id,W+4,Hh-roofTop+4,2,Hh-roofTop+2,x=>{x.translate(0,roofTop-Hh);const H2=Hh-roofTop;
     /* front wall */const wy=eave-roofTop;x.fillStyle=S.wall[0];x.fillRect(0,wy,W,wallH);
@@ -9774,7 +9787,7 @@ function owTheatreSpr(k){const A=ACTS[k-1]||ACTS[0],pal=A.pal||{},big=k===5,W=bi
     /* lanterns */for(const lx of[W/2-dw/2-6,W/2+dw/2+6]){x.fillStyle='#1a1214';x.fillRect(lx-.4,dy-20,.8,6);x.fillStyle='#2a2024';x.fillRect(lx-2,dy-15,4,5);x.fillStyle='#ffcf80';x.fillRect(lx-1.2,dy-14.2,2.4,3.4)}
     /* sign */x.fillStyle='#1a0e12';x.fillRect(W/2-22,fy+5,44,7);x.strokeStyle=GOLD;x.lineWidth=.5;x.strokeRect(W/2-22,fy+5,44,7);x.font='5px "Noto Serif SC",serif';x.fillStyle='#f0dca8';x.fillText(A.name,W/2,fy+8.8);x.textAlign='left';x.textBaseline='alphabetic'})}
 /* props */
-function owPropSpr(k,th,v){const R=srand(v*53+k.length*7);
+function owPropSpr(k,th,v){/* P-020 */if(k.startsWith('d26'))return owDistProp(k,v);const R=srand(v*53+k.length*7);
   const D={
     gothlamp:[12,34,6,32,x=>{x.fillStyle='#0e0a10';x.fillRect(-.8,-26,1.6,26);x.fillRect(-2.6,-1.2,5.2,1.6);x.beginPath();x.moveTo(0,-26);x.quadraticCurveTo(4,-29,5,-24);x.lineWidth=.8;x.strokeStyle='#0e0a10';x.stroke();x.fillStyle='#1a1220';x.fillRect(3,-24,4,5);x.fillStyle='#c080ff';x.fillRect(3.8,-23.2,2.4,3.4);x.fillStyle='#0e0a10';x.beginPath();x.moveTo(2.4,-24);x.lineTo(5,-27);x.lineTo(7.6,-24);x.fill()}],
     column:[14,26,7,24,x=>{x.fillStyle='#8a8288';x.fillRect(-4,-18,8,18);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(1.5,-18,2.5,18);x.fillStyle='rgba(0,0,0,.15)';x.fillRect(-2,-18,.6,18);x.fillRect(0,-18,.6,18);x.fillStyle='#a8a0a6';x.fillRect(-5.5,-1.5,11,2);x.beginPath();x.moveTo(-4,-18);x.lineTo(-2,-22);x.lineTo(1,-19);x.lineTo(3,-23);x.lineTo(4,-18);x.fill();x.fillStyle='#3e5a2c';x.fillRect(-4,-9,2,4);x.fillStyle='#8a2440';x.fillRect(-3.5,-8,1,1)}],
@@ -9812,8 +9825,10 @@ function owPaint(){const o=G.ow;if(!o.nonce){o.nonce=Date.now()%1e9;for(const k 
   /* road ruts and soft edges */
   for(const r of o.roads||[]){if(!r.main)continue;const p=r.pts;for(const side of[-1,1]){x.strokeStyle=hexA(P.rut,.55);x.lineWidth=1.1;x.beginPath();let on=0;for(let i=1;i<p.length-1;i++){const a=p[i-1],b=p[i+1],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*side*r.w*.22,ny=dx/l*side*r.w*.22,qx=p[i].x+nx,qy=p[i].y+ny;
         if(clsAt(qx,qy)!==2){on=0;continue}if(!on){x.moveTo(qx,qy);on=1}else x.lineTo(qx,qy)}x.stroke()}}
+  /* P-022 */ const inDistrict=(x,y)=>o.dist?.some(d=>x>=d.x-1&&x<=d.x+d.w&&y>=d.y-1&&y<=d.y+d.h);
   /* ground decor per tile */
   for(let ty=0;ty<OWH;ty++)for(let tx=0;tx<OWW;tx++){const i=I(tx,ty),t=g[i],b=bio[i],R=srand(tx*7349+ty*12011+3),px=tx*16,py=ty*16;
+    if(inDistrict(tx,ty))continue; /* P-022 */
     const gk=owGF(o,tx,ty);if(gk>.3&&t===TL.GR&&R()<gk*.5){for(let k=0;k<3;k++){const qx=px+R()*16,qy=py+R()*16;if(clsAt(qx,qy)!==0)continue;x.strokeStyle='#c01e3a';x.lineWidth=.35;x.beginPath();x.moveTo(qx,qy);x.lineTo(qx,qy-1.8);x.stroke();for(let q=0;q<6;q++){const a=-Math.PI/2+(q-2.5)*.45;x.beginPath();x.moveTo(qx,qy-1.8);x.lineTo(qx+Math.cos(a)*1.9,qy-1.8+Math.sin(a)*1.5);x.stroke()}}}
     if(t===TL.GR||t===TL.TR||t===TL.RD||t===TL.FD){const nT=t===TL.TR?2:b===BIO.MEADOW?7:b===BIO.DRY?6:b===BIO.FOREST?3:b===BIO.GARDEN?3:5;
       for(let k=0;k<nT;k++){const qx=px+R()*16,qy=py+R()*16;if(clsAt(qx,qy)!==0)continue;const tc=gk>.45?['#1a1420','#3a2a3e','#5a4458']:P.tuft,dry=b===BIO.DRY&&gk<.45;x.lineWidth=.55;for(let bl=0;bl<4;bl++){const a=-Math.PI/2+(R()-.5)*1.1,L=(dry?2.6:2)+R()*2.2;x.strokeStyle=dry?'#a8954e':tc[0];x.beginPath();x.moveTo(qx+bl*.6-1,qy);x.lineTo(qx+bl*.6-1+Math.cos(a)*L*.55,qy+Math.sin(a)*L*.55);x.stroke();x.strokeStyle=dry?'#d8c070':tc[bl%2?1:2];x.beginPath();x.moveTo(qx+bl*.6-1+Math.cos(a)*L*.55,qy+Math.sin(a)*L*.55);x.lineTo(qx+bl*.6-1+Math.cos(a)*L,qy+Math.sin(a)*L);x.stroke()}}
@@ -9866,8 +9881,10 @@ function owPaint(){const o=G.ow;if(!o.nonce){o.nonce=Date.now()%1e9;for(const k 
   for(const p of o.props||[]){if(p.k==='boat'){const s=owPropSpr('boat',th,0);x.drawImage(s.c,p.x*16+8-s.ox,p.y*16+8-s.oy,s.w,s.h)}else if(p.k==='fire'){const fx=p.x*16+8,fy=p.y*16+8;x.fillStyle='#1e1612';x.beginPath();x.arc(fx,fy,8,0,TAU);x.fill();for(let k=0;k<10;k++){const a=k/10*TAU;x.fillStyle=k%2?'#5a5458':'#46424a';x.beginPath();x.arc(fx+Math.cos(a)*8,fy+Math.sin(a)*6,1.6,0,TAU);x.fill()}x.fillStyle='#3a2416';x.save();x.translate(fx,fy);x.rotate(.5);x.fillRect(-6,-1,12,2);x.rotate(-1);x.fillRect(-6,-1,12,2);x.restore()}}
   if(!o.v2){const cp=o.P0.camp,fx=cp.x*OWT+8,fy=cp.y*OWT+8;x.fillStyle='#1e1612';x.beginPath();x.arc(fx,fy,8,0,TAU);x.fill()}
   /* bushes along forest edges (baked; low) */
-  for(let ty=1;ty<OWH-1;ty++)for(let tx=1;tx<OWW-1;tx++){const t=g[I(tx,ty)];if(t!==TL.GR)continue;const nT=(at(tx+1,ty)===TL.TR)+(at(tx-1,ty)===TL.TR)+(at(tx,ty+1)===TL.TR)+(at(tx,ty-1)===TL.TR);const h=owHash(tx*3,ty*5);if(nT&&h<.32){const qx=tx*16+4+owHash(tx,ty*2)*8,qy=ty*16+8+owHash(tx*2,ty)*6;if(clsAt(qx,qy)!==0)continue;const s=owBushSpr(th,(h*100|0)%5,owGF(o,tx,ty)>.45);x.fillStyle='rgba(14,10,24,.25)';x.beginPath();x.ellipse(qx+2,qy,7,2.4,0,0,TAU);x.fill();x.drawImage(s.c,qx-s.ox,qy-s.oy,s.w,s.h)}}
+  for(let ty=1;ty<OWH-1;ty++)for(let tx=1;tx<OWW-1;tx++){const t=g[I(tx,ty)];if(t!==TL.GR||inDistrict(tx,ty))continue; /* P-022 */ const nT=(at(tx+1,ty)===TL.TR)+(at(tx-1,ty)===TL.TR)+(at(tx,ty+1)===TL.TR)+(at(tx,ty-1)===TL.TR);const h=owHash(tx*3,ty*5);if(nT&&h<.32){const qx=tx*16+4+owHash(tx,ty*2)*8,qy=ty*16+8+owHash(tx*2,ty)*6;if(clsAt(qx,qy)!==0)continue;const s=owBushSpr(th,(h*100|0)%5,owGF(o,tx,ty)>.45);x.fillStyle='rgba(14,10,24,.25)';x.beginPath();x.ellipse(qx+2,qy,7,2.4,0,0,TAU);x.fill();x.drawImage(s.c,qx-s.ox,qy-s.oy,s.w,s.h)}}
   try{if(!o.indoor)owThemeAround(x)}catch(e){console.warn('around',e)}
+  if(!o.indoor&&o.dist?.length)owDistPave(o,x); /* P-022 */
+  try{if(!o.indoor)ow262PaintHeight(x,o)}catch(e){console.warn('height',e)}
   owSprInit(x);
   o.paintMs=Math.round(performance.now()-t0);
   if(bs>1&&!owBgOk(c)){c.width=c.height=1;OWBGLOW=1;store.set('amj_bglow',1);return owPaint()}return c}
@@ -9880,6 +9897,7 @@ const thGround=(k)=>k===5?23:17;
 function owThNear(o,tx,ty){const L=o.P0&&o.P0.th;if(!L||o.indoor)return null;for(const s of L){const R=thGround(s.k),d=Math.hypot(tx-s.x,(ty-s.y-1)*1.12);if(d<R*(.78+.3*owHash(tx*3+s.k,ty*5)))return s}return null}
 function owTreeKind(o,i){{const s=owThNear(o,i%OWW,(i/OWW)|0);if(s)return'th_'+thStyleOf(s.k)}const sp=o.th.trees||[['oak',1]],k=((o.trs&&o.trs[i])||1)-1;if(k===9)return'dead';if(k===10)return'gothic';if(k===3)return'fruit';return(sp[Math.min(k,sp.length-1)]||sp[0])[0]}
 function owSprInit(bake){const o=G.ow,th=o.th,g=o.g,I=owI,B=o.spr=Array.from({length:OWH},()=>[]);o.baked=new Set();o.lamps=[];o.glamps=[];
+  owDistInit(o); /* P-020 */
   const add=s=>{const r=clamp(Math.floor(s.y/16),0,OWH-1);B[r].push(s)};
   for(let ty=0;ty<OWH;ty++)for(let tx=0;tx<OWW;tx++){const i=I(tx,ty),t=g[i];
     if(t===TL.TR){const sp=owTreeKind(o,i),v=(owHash(tx*13,ty*7)*6)|0,s=owTreeSpr(sp,v,th),x0=tx*16+8+(owHash(tx,ty*3)-.5)*4,y0=ty*16+13+(owHash(tx*5,ty)-.5)*3;
@@ -9891,6 +9909,7 @@ function owSprInit(bake){const o=G.ow,th=o.th,g=o.g,I=owI,B=o.spr=Array.from({le
 function owDrawSpr(q,t){const s=q.s;if(q.house&&q.house.razed){owDrawCollapsing(q);return}let jx=0;if(q.tx!=null&&!q.sc&&!q.house&&!q.prop&&G.ow.rkHit){const ht=G.ow.rkHit[owI(q.tx,q.ty)];if(ht!=null&&G.time-ht<.25)jx=Math.sin((G.time-ht)*70)*1.2*(1-(G.time-ht)/.25)}ctx.drawImage(s.c,q.x-s.ox+jx,q.y-s.oy,s.w,s.h);if(q.tx!=null&&!q.sc&&!q.house&&!q.prop&&owTile(q.tx,q.ty)===TL.RK&&G.ow.thp)owRockCracks(q,t);
   if(q.sc){ctx.strokeStyle='#1c1a22';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(q.x-1,q.y-9);ctx.lineTo(q.x+.6,q.y-6);ctx.lineTo(q.x-.4,q.y-3.5);ctx.lineTo(q.x+1.6,q.y-1.5);ctx.stroke();if(G.mods.owTreasure){ctx.fillStyle='rgba(255,210,122,.5)';ctx.fillRect(q.x-1,q.y-8,2,2)}}
   const nf=owNight();
+  if(nf>.25&&(q.house?.dist==='mart'||q.prop?.d26Light))owDistGlow(q,nf); /* P-020 */
   if(q.house&&nf>.3&&q.house.wins){ctx.save();ctx.globalAlpha=Math.min(1,(nf-.3)*2.5)*.9;for(const w of q.house.wins){if((owHash(q.house.id,w.x|0)>.7))continue;ctx.fillStyle='#ffc870';ctx.fillRect(q.x+w.x,q.y+w.y,w.w,w.h);ctx.fillStyle='#ffe8b0';ctx.fillRect(q.x+w.x+.5,q.y+w.y+.5,w.w*.4,w.h*.4)}ctx.restore()}
   if(q.prop&&q.prop.k==='mill'){const cx=q.x+12,cy=q.y-32,a=t*.9;ctx.save();ctx.translate(cx,cy);ctx.rotate(a);for(let k=0;k<4;k++){ctx.rotate(Math.PI/2);ctx.fillStyle='#4a3424';ctx.fillRect(-.8,0,1.6,19);ctx.fillStyle='#e8dcc4';ctx.fillRect(1,4,5,14);ctx.strokeStyle='#6a5034';ctx.lineWidth=.4;for(let r=6;r<18;r+=3){ctx.beginPath();ctx.moveTo(1,r);ctx.lineTo(6,r);ctx.stroke()}}ctx.fillStyle='#3a2818';ctx.beginPath();ctx.arc(0,0,2,0,TAU);ctx.fill();ctx.restore()}
   if(q.prop&&q.prop.k==='fountain'){ctx.save();ctx.globalAlpha=.7;ctx.fillStyle='#c8e8f8';for(let k=0;k<6;k++){const ph=(t*1.6+k/6)%1;ctx.fillRect(q.x+16+Math.cos(k)*ph*7,q.y-24+ph*ph*14-ph*6,.8,.8)}ctx.globalAlpha=.3+.2*Math.sin(t*3);ctx.fillRect(q.x+10,q.y-10,12,.6);ctx.restore()}}
@@ -9962,6 +9981,7 @@ function owBegin(res){const th=OWTH[res?res.ow.th:G.owTheme]||OWTH.forest;if(res
     if(F24.a2){P.mode24=null;P.mc=P.mcT=0;P.aQ=null;P.aPrev=false}
     if(F24.a4)G.owq=null}
   if(res){runRestoreG(res);if(!res.G.owDone)G.owDone=null;owDoneL();if(G.owq)owqCredit24(G.owq);G.owNext=G.owDone.length+1;G.act=Math.min(5,G.owNext);G.room=0;owRestore(res.ow);allyRestore(res.allies)}else{const W=owGen(th);Object.assign(G.ow,W);G.ow.walk=0;for(const t of G.ow.g)if(!OWSOLID[t])G.ow.walk++;G.ow.walk++}
+  if(OWEX26.on)try{ow262Post(G.ow,!res)}catch(e){console.warn('2.6.2 world',e)}
   if(!res){const q=owSpawnPoint(G.ow);P.x=q.x;P.y=q.y;stats();P.sh=P.shMax;owVehInit(G.ow)}P.ride=0;P.vx=P.vy=0;P.inv=1;
   if(ch().id==='mortis'||G.allies.some(a=>a.id==='mortis'))mirrorEntry24(res?.G?.mirrorHp);
   if(!res){owPopulate();owCaches()}owTheatres();if(!res)for(let k=1;k<=5;k++)owGuards(k);G.bg=owPaint();owFogInit();if(OWEX26.on||OW26QS)ow26Begin(!!res);const m=$('owMap');if(m)m.hidden=false;$('game').classList.add('ow');
@@ -10055,20 +10075,20 @@ function owTalkModal(n,line,opts){n.talkN++;openModal('owtalk',`<h3>${n.name}</h
 const owBye={ic:'…',t:'告辞',d:'继续赶路'};
 function owPrice(r){return Math.round([45,90,160][r]*cr('buy')*(G.ow.mem.discount?.8:1)*(G.ow.mem.bargain?.75:1))}
 function owTalk(n){if(!n.lvT){n.lvT=1;lvGain(3)}const o=G.ow,m=o.mem,nf=owNight(),tk=cr('talk')>1;if(n.id==='folk'){owFolkTalk(n);return}
-  if(n.id==='merchant'){const goods=n.goods||(n.goods=rollUps(3,0));const line=m.prepaid?'「有位客人在售票亭替你留了花瓣。这一场，剧场请客。」':m.traveler==='helped'?'「断了线的那位骑士说，你替他接上了线。给你便宜点。」':n.talkN?'「还想看看？节目单上就这几首，但都是好曲子。」':nf>.5?'「散场之后还在走动的人偶……买点什么吧，夜里的舞台上用得着。」':'「欢迎来到 Ave Mujica 的世界。要买旋律吗？在这里，它们比刀管用。」';
+  if(n.id==='merchant'){const goods=noUp26()?[]:n.goods||(n.goods=rollUps(3,0));const line=noUp26()?'「包扎、委托，还是出售战利品？」':m.prepaid?'「有位客人在售票亭替你留了花瓣。这一场，剧场请客。」':m.traveler==='helped'?'「断了线的那位骑士说，你替他接上了线。给你便宜点。」':n.talkN?'「还想看看？节目单上就这几首，但都是好曲子。」':nf>.5?'「散场之后还在走动的人偶……买点什么吧，夜里的舞台上用得着。」':'「欢迎来到 Ave Mujica 的世界。要买旋律吗？在这里，它们比刀管用。」'; /* P-020 */
     if(m.traveler==='helped')m.discount=1;const inv=owInvValue(),opts=[];
     for(const u of goods.filter(u=>!u.sold)){const p=m.prepaid?0:owPrice(u.r);opts.push({ic:u.ic,r:u.r,t:`${u.n} · ✿${p}`,d:u.d,dis:G.petals<p,fn:()=>{G.petals-=p;m.prepaid=0;m.bargain=0;u.sold=1;applyUp(u);toast('买下了「'+u.n+'」')}})}
     const hp=Math.round(30*cr('buy'));opts.push({ic:'✚',t:`包扎 · ✿${hp}`,d:`回复 ${Math.round(30*cr('heal'))}% 生命`,dis:G.petals<hp||P.hp>=P.maxHp,fn:()=>{G.petals-=hp;P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.3*cr('heal'));S.p('heal')}});
     if(inv.n)opts.push({ic:'⚖',r:1,t:`出售战利品 · ✿${inv.v}`,d:owInvText()+(cr('sell')>1?'，价值与秩序+20%':''),fn:()=>{G.petals+=inv.v;o.inv={};toast(`卖掉了战利品，得到 ✿${inv.v}`);if(cr('sell')>1)cpHint(CPASS.value.hint)}});
-    if(!m.bargain&&!n.barTried){const ng=owNeg(.4);opts.push({ic:'☏',t:`讲价 · ${ng.pct}%`,d:'下件旋律 -25%',fn:()=>{n.barTried=1;if(ng.roll()){m.bargain=1;toast('「……行吧，算你便宜点。」')}else toast('「这已经是最低价了。」')}})}
-    if(cpas()==='value'&&!m.restock)opts.push({ic:'♺',r:2,t:'重新进货',d:'每局一次，免费换货',fn:()=>{m.restock=1;n.goods=rollUps(3,1);cpHint(CPASS.value.hint);toast('引座员换了一箱货。');later(.3,()=>owTalk(n))}});
+    if(!noUp26()&&!m.bargain&&!n.barTried){const ng=owNeg(.4);opts.push({ic:'☏',t:`讲价 · ${ng.pct}%`,d:'下件旋律 -25%',fn:()=>{n.barTried=1;if(ng.roll()){m.bargain=1;toast('「……行吧，算你便宜点。」')}else toast('「这已经是最低价了。」')}})} /* P-020 */
+    if(!noUp26()&&cpas()==='value'&&!m.restock)opts.push({ic:'♺',r:2,t:'重新进货',d:'每局一次，免费换货',fn:()=>{m.restock=1;n.goods=rollUps(3,1);cpHint(CPASS.value.hint);toast('引座员换了一箱货。');later(.3,()=>owTalk(n))}}); /* P-020 */
     {const q=owq(),c=OWQM[q.m];opts.unshift({ic:'✎',r:q.mst==='ready'?2:1,t:'委托簿'+(q.mst==='ready'?' · 可交付':''),d:c?`第${CN[q.m]||q.m+1}页 ·「${c.t}」`:'节目单已补完',fn:()=>owqBook(n)})}
     if(m.letter===1)opts.push({ic:'✉',r:1,t:'交出观众的信',d:'委托交付',fn:()=>{m.letter=2;G.petals+=owCoin(20);dropRelic(P.x+24,P.y,.4);later(.4,()=>offerUps('「……是她写的。她终于找到出口了吗。」','引座员把信折好，放进了制服的口袋，然后从箱底拿出了一样东西。',rollUps(3,1)))}});
     opts.push(owBye);owTalkModal(n,line,opts);return}
   if(n.id==='musician'){if(nf>.5){owTalkModal(n,'「天黑了，手风琴也该睡了。明天到广场找我吧。……一个人的乐队，也是要休息的。」',[owBye]);return}
-    const opts=[];if(m.score==='seen'&&!m.scoreBack)opts.push({ic:'♪',r:2,t:'归还乐谱',d:'交还那张撕碎的乐谱',fn:()=>{m.scoreBack=1;m.tune=1;toast('乐手抱着乐谱，久久未语。');later(.5,()=>offerUps('「……这是我们乐队的最后一首歌。没有人唱完它。」','他把手风琴背好，又把它放下了。「谢谢你。今天这一段，送你——就当是替她们唱完。」',rollUps(3,2)))}});
-    if(tk&&!m.duet)opts.push({ic:'♫',r:1,t:'跟着唱一段',d:sk3On()?'共鸣：白天冷却加快 15%，立减 30%':'共鸣：全图判定放宽，乐章值 +30%',fn:()=>{m.duet=1;m.tune=1;sk3On()?sk3Reduce(0,.3):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.3);cpHint(CPASS.resonance.hint);toast('「……好久没人跟着唱了。以前，我们有五个人的。」')}});
-    opts.push({ic:'♬',t:'站着听一会儿',d:sk3On()?(m.tune>=1?'白天冷却加快 15%':'白天广场冷却加快 15%'):m.tune>=1?'判定窗口常驻放宽':'广场附近判定放宽',fn:()=>{m.tune=m.tune||.5;toast('伴奏响起，心跳跟上了拍子。')}});
+    const opts=[];if(m.score==='seen'&&!m.scoreBack)opts.push({ic:'♪',r:2,t:'归还乐谱',d:'交还那张撕碎的乐谱',fn:()=>{m.scoreBack=1;if(!noUp26())m.tune=1;toast('乐手抱着乐谱，久久未语。');later(.5,()=>offerUps('「……这是我们乐队的最后一首歌。没有人唱完它。」','他把手风琴背好，又把它放下了。「谢谢你。今天这一段，送你——就当是替她们唱完。」',rollUps(3,2)))}}); /* P-020 */
+    if(!noUp26()&&tk&&!m.duet)opts.push({ic:'♫',r:1,t:'跟着唱一段',d:sk3On()?'共鸣：白天冷却加快 15%，立减 30%':'共鸣：全图判定放宽，乐章值 +30%',fn:()=>{m.duet=1;m.tune=1;sk3On()?sk3Reduce(0,.3):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.3);cpHint(CPASS.resonance.hint);toast('「……好久没人跟着唱了。以前，我们有五个人的。」')}}); /* P-020 */
+    if(!noUp26())opts.push({ic:'♬',t:'站着听一会儿',d:sk3On()?(m.tune>=1?'白天冷却加快 15%':'白天广场冷却加快 15%'):m.tune>=1?'判定窗口常驻放宽':'广场附近判定放宽',fn:()=>{m.tune=m.tune||.5;toast('伴奏响起，心跳跟上了拍子。')}}); /* P-020 */
     opts.push(owBye);owTalkModal(n,m.scoreBack?'「哦，是你。今天想听哪一首？」':n.talkN?'「又来了？那我拉一首快的。」':'「这里以前有一支乐队。后来大家走散了，只剩我和这些风。……要听吗？」',opts);return}
   if(n.id==='wanderer'){const lines=['「最远的那座剧场，灯一直亮着。终幕就在那里……可我的票，好像不是这一场。」','「营地西北边的石头圈子，有一块石头是松的。散场以后，我常在那里坐着。」','「晚上别往深处走。那里的观众眼睛是亮的，而且从来不鼓掌。」'];
     const k=Math.min(n.talkN,lines.length-1);if(k===0)owMark('lair');if(k===1)owMark('grove');const opts=[{ic:'✦',t:'谢谢你',d:k<2?'已标注地点':'',fn:()=>{}}];
@@ -10079,7 +10099,7 @@ function owTalk(n){if(!n.lvT){n.lvT=1;lvGain(3)}const o=G.ow,m=o.mem,nf=owNight(
   if(n.id==='refugee'){if(n.done){owTalkModal(n,'「营地有灯，很暖和。……谢谢你。」',[owBye]);return}if(n.fail){owTalkModal(n,'「不要……我不出去了……」',[owBye]);return}
     if(n.follow){owTalkModal(n,'「还、还要走多远？」',[{ic:'➜',t:'就快到了',d:'营地在西南边',fn:()=>{}}]);return}
     const ng=owNeg(.7);owTalkModal(n,'「外面……外面全是没有脸的观众。你能带我回营地吗？我、我会跟紧的。」',[{ic:'➜',r:1,t:`跟我来 · ${ng.pct}%`,d:'遇袭三次会逃走',fn:()=>{if(ng.roll()){n.follow=1;n.hits=0;toast('小人偶紧紧跟在你后面。')}else toast('她缩回了角落。')}},{ic:'…',t:'留在这里',d:'稍后再来',fn:()=>{}}]);return}
-  if(n.id==='mystic'){if(m.mystic){owTalkModal(n,'「交易已经结束了。天亮之前，线就会收回去。」',[owBye]);return}
+  if(n.id==='mystic'){if(noUp26())return owTalkModal(n,'今夜不做交易。',[owBye]);if(m.mystic){owTalkModal(n,'「交易已经结束了。天亮之前，线就会收回去。」',[owBye]);return} /* P-020 */
     const ng=owNeg(.3),buy=(f)=>{m.mystic=1;G.mods.hpPct-=f;stats();P.hp=Math.min(P.hp,P.maxHp);offerUps('交易成立','提线的人剪下了你身上的一截线。你突然觉得身体轻了一点。',rollUps(3,2))};
     owTalkModal(n,'「夜里还在走动的人偶……真稀奇。Mujica 不在的时候，线由我来牵。我这里有一段不该存在的旋律。代价嘛，是你线上的一截。」',[{ic:'♥',r:2,t:'献出 20% 生命上限',d:'换传说旋律',fn:()=>buy(.2)},
       ...(!n.haggled?[{ic:'☏',t:`讨价还价 · ${ng.pct}%`,d:'成功 10%，失败离开',fn:()=>{n.haggled=1;if(ng.roll()){toast('「……有意思。那就一成。」');buy(.1)}else{m.mystic=1;toast('「不识趣。」它消散在雾里。')}}}]:[]),owBye])}}
@@ -10129,11 +10149,11 @@ function owEvents(){const o=G.ow,cp=o.P0.camp,used=[cp,o.P0.lair,o.P0.grove,o.P0
       o.I.push({kind,x:tx*OWT+8,y:ty*OWT+8,arm:1,done:0});break}}
   o.I.push({kind:'grove',x:o.P0.grove.x*OWT+8,y:o.P0.grove.y*OWT+12,arm:1,done:0,hidden:1})}
 const OWEV={
-  tearfount:{n:'泪之泉',line:'泉水是无数人偶流下的眼泪。「投下花瓣吧，」水面低语，「或者，喝下我。」',opts:it=>[
+  tearfount:{n:'泪之泉',line:'泉水是无数人偶流下的眼泪。「投下花瓣吧，」水面低语，「或者，喝下我。」',opts:it=>noUp26()?[owBye]:[ /* P-020 */
     {ic:'✿',t:'投花瓣 · ✿20',d:'一半几率得到稀有旋律，否则回复 30% 生命',dis:G.petals<20,fn:()=>{G.petals-=20;if(Math.random()<.5)offerUps('泉水回应了','水面泛起银光。挑选一段稀有旋律。',rollUps(3,1));else{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.3);S.p('heal');toast('回复 30% 生命。')}}},
     {ic:'✿',r:2,t:'投满花瓣 · ✿50',d:hard()?'得到一段稀有旋律':'六成几率得到传说旋律，否则得到稀有旋律',dis:G.petals<50,fn:()=>{G.petals-=50;if(!hard()&&Math.random()<.6)offerUps('泉水沸腾了',`金色的光从水底升起。挑选一段${LEGN()}旋律。`,rollUps(3,2));else offerUps('泉水回应了','水面泛起银光。挑选一段稀有旋律。',rollUps(3,1))}},
     {ic:'☕',r:1,t:'饮下泉水',d:'黑暗选择 · 生命护盾全满，上限 -8',fn:()=>{darkStep();G.mods.maxHp-=8;stats();P.hp=P.maxHp;P.sh=P.shMax;S.p('heal');toast('泉水像眼泪。伤愈了，心却空了一块。')}},owBye]},
-  bloodalt:{n:'血之祭坛',line:'三根红烛在祭坛上燃烧，火焰是倒着长的。一个声音说：「祭品。血，或者花瓣。」',opts:it=>{const pt=Math.floor(G.petals);return[
+  bloodalt:{n:'血之祭坛',line:'三根红烛在祭坛上燃烧，火焰是倒着长的。一个声音说：「祭品。血，或者花瓣。」',opts:it=>{if(noUp26())return [owBye];const pt=Math.floor(G.petals);return[ /* P-020 */
     {ic:'❤',r:1,t:'献上鲜血',d:'黑暗选择 · 失 25% 上限不致死，换稀有+',fn:()=>{darkStep();P.hp=Math.max(1,P.hp-P.maxHp*.25);S.p('hurt');if(hitFeedback24())HIT24.tint='';G.hurtFlash=hitFeedback24()?.28:.3;offerUps('祭品已收下','红烛的火焰变成了正着长的。挑选一段旋律。',rollUps(3,1,.3))}},
     {ic:'✿',r:2,t:pt>=40?`献上全部花瓣 · ✿${pt}`:'献上全部花瓣',d:pt>=40?`黑暗选择 · 换${LEGN()}旋律`:'至少需要 ✿40',dis:pt<40,fn:()=>{darkStep();G.petals=0;offerUps('祭品已收下',`花瓣在火里化成了金色的灰。挑选一段${LEGN()}旋律。`,rollUps(3,2))}},owBye]}},
   piano:{n:'野地里的钢琴',line:'一架三角钢琴立在草地中央，琴盖上落满了花瓣。琴凳上放着一张没写完的乐谱，署名只写了一个「祥」字。',opts:it=>[
@@ -10340,6 +10360,495 @@ function owMapTheatres(x,big,TX=t=>t*MAPS,TY=t=>t*MAPS){const o=G.ow,tags=[],FW=
   if(big)for(const b of o.bld||[]){if(!b.shop||b.razed)continue;const tx=b.x+b.w/2,ty=b.y+b.h/2;if(!o.exp[owI(clamp(Math.floor(tx),0,OWW-1),clamp(Math.floor(ty),0,OWH-1))])continue;tag(TX(tx),TY(ty)-6,'shop','#f2c75c','面具店')}
   let el=$('owMapTags');if(!el&&big){el=document.createElement('div');el.id='owMapTags';$('game').appendChild(el)}if(el){el.hidden=!big;if(big){const v=o.veh;if(v&&!P.ride&&!o.isTh)tag(TX(v.x/OWT),TY(v.y/OWT-2),'bike','#6ad8ff','机车');el.innerHTML=tags.join('')}}}
 function owExplorePct(){const o=G.ow;return Math.min(100,Math.round((o.expN||0)/o.walk*100))}
+
+/* ==== 2.6.2 world: districts, terrain height, theatre-locked regions ==== */
+/* runs after owGen (fresh) or owRestore (resumed), before painting. Everything is derived from the map itself and a seed taken
+   from it, so a resumed run gets the same heights and regions. o.hgt: 0-2 per tile; o.blk: 1 = locked-region barrier, 2 = cliff rim */
+function ow262Seed(o){const c=o.P0.camp,t=(o.P0.th||[])[0]||{x:0,y:0};return(c.x*7919+c.y*104729+t.x*131+t.y*17)%2147483647||7}
+function ow262Post(o,fresh){o.fresh262=!!fresh;if(G.world!==1||!o||!o.g||o.indoor||!o.P0||!(o.P0.th||[]).length)return;const R=srand(ow262Seed(o));
+  if(fresh)try{ow262Districts(o,R)}catch(e){console.warn('districts',e)}
+  ow262Height(o,R);ow262Regions(o);ow262Blk(o)}
+/* ---- districts (stamps from P-020): park, school (on a hill), modern streets, shopping street */
+function ow262Rect(o,w,h,R,taken){const c=o.P0.camp,th=o.P0.th;let best=null,bs=-1;
+  for(let k=0;k<500;k++){const x0=3+Math.floor(R()*(OWW-w-6)),y0=3+Math.floor(R()*(OWH-h-6)),cx=x0+w/2,cy=y0+h/2;
+    if(Math.hypot(cx-c.x,cy-c.y)<w*.6+12)continue;if(th.some(q=>q.x>x0-6&&q.x<x0+w+6&&q.y>y0-6&&q.y<y0+h+8))continue;if(taken.some(r=>x0<r.x+r.w+6&&x0+w+6>r.x&&y0<r.y+r.h+6&&y0+h+6>r.y))continue;
+    let wa=0,rd=0;for(let y=y0;y<y0+h;y+=2)for(let x=x0;x<x0+w;x+=2){const t=o.g[y*OWW+x];if(t===TL.WA)wa++;if(t===TL.RD||t===TL.PL)rd++}if(wa>w*h/16)continue;
+    const sc=rd+R()*8-Math.abs(Math.hypot(cx-c.x,cy-c.y)-OWW*.32)*.15;if(sc>bs){bs=sc;best={x:x0,y:y0,w,h}}}return best}
+function ow262Clear(o,r){const inR=(x,y)=>x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h;
+  o.bld=(o.bld||[]).filter(b=>b.kind==='theatre'||!(b.x<r.x+r.w&&b.x+b.w>r.x&&b.y<r.y+r.h&&b.y+b.h>r.y));o.props=(o.props||[]).filter(p=>!(p.x<r.x+r.w&&p.x+(p.w||1)>r.x&&p.y<r.y+r.h&&p.y+(p.h||1)>r.y));
+  o.houses=(o.houses||[]).filter(q=>!inR(q.x,q.y));for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){const i=y*OWW+x;o.g[i]=TL.GR;if(o.trs)o.trs[i]=0}}
+function ow262Link(o,x,y,dx,dy){for(let k=0;k<30;k++){x+=dx;y+=dy;if(x<1||y<1||x>=OWW-1||y>=OWH-1)return;const i=y*OWW+x,t=o.g[i];if(t===TL.RD||t===TL.PL)return;if(t===TL.HS||t===TL.PR)return;o.g[i]=TL.RD;if(o.trs)o.trs[i]=0}}
+function ow262Districts(o,R){const D=[['school',30,22,'owDistSchool'],['park',28,20,'owDistPark'],['town',34,24,'owDistTown'],['shops',30,18,'owDistShops']],taken=[];o.dist=[];
+  for(const[k,w,h,fn]of D){if(typeof window[fn]!=='function')continue;const r=ow262Rect(o,w,h,R,taken);if(!r)continue;taken.push(r);ow262Clear(o,r);let res=null;try{res=window[fn](o,r.x,r.y,r.w,r.h,R)}catch(e){console.warn(fn,e)}
+    const mx=r.x+(r.w>>1),my=r.y+(r.h>>1);ow262Link(o,mx,r.y,0,-1);ow262Link(o,mx,r.y+r.h-1,0,1);ow262Link(o,r.x,my,-1,0);ow262Link(o,r.x+r.w-1,my,1,0);
+    o.dist.push({k,...r,spots:res&&res.spots||[]});if(res&&res.doors)for(const d of res.doors)if(!o.houses.some(q=>q.x===d.x&&q.y===d.y))o.houses.push({x:d.x,y:d.y})}}
+/* ---- height: value noise, two levels of hills; flat ground kept round the camp, theatres and towns; the school sits on a hill */
+function ow262Height(o,R){const W=OWW,H=OWH,N=7,M=6,v=[];for(let i=0;i<(N+1)*(M+1);i++)v.push(R());const sm=t=>t*t*(3-2*t),nz=(x,y)=>{const fx=x/W*N,fy=y/H*M,ix=Math.floor(fx),iy=Math.floor(fy),ax=sm(fx-ix),ay=sm(fy-iy),g=(a,b)=>v[Math.min(M,b)*(N+1)+Math.min(N,a)];return(g(ix,iy)*(1-ax)+g(ix+1,iy)*ax)*(1-ay)+(g(ix,iy+1)*(1-ax)+g(ix+1,iy+1)*ax)*ay};
+  const h=new Uint8Array(W*H),flat=[{...o.P0.camp,r:9},...(o.P0.th||[]).map(q=>({x:q.x,y:q.y,r:7})),...(o.P0.towns||[]).map(q=>({x:q.x,y:q.y,r:8}))];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(o.g[i]===TL.WA||o.g[i]===TL.DK||o.g[i]===TL.SA)continue;const n=nz(x,y)+.06*(owHash(x,y)-.5);let lv=n>.8?2:n>.62?1:0;
+    if(lv&&flat.some(f=>Math.hypot(x-f.x,y-f.y)<f.r))lv=0;h[i]=lv}
+  for(const d of o.dist||[]){const lv=d.k==='school'?1:0;for(let y=d.y-2;y<d.y+d.h+2;y++)for(let x=d.x-2;x<d.x+d.w+2;x++)if(x>0&&y>0&&x<W&&y<H&&o.g[y*W+x]!==TL.WA)h[y*W+x]=lv}
+  /* rim tiles: higher than a neighbour. Roads, paths, doors and the ground round a theatre become stairs */
+  const rim=new Uint8Array(W*H),st=new Uint8Array(W*H),near=(x,y,r)=>flat.some(f=>Math.hypot(x-f.x,y-f.y)<f.r+2);const doors=new Set((o.houses||[]).map(q=>q.y*W+q.x));
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!h[i])continue;const lo=h[i-1]<h[i]||h[i+1]<h[i]||h[i-W]<h[i]||h[i+W]<h[i];if(!lo)continue;rim[i]=1;const t=o.g[i];
+    if(t===TL.RD||t===TL.PL||t===TL.BR||t===TL.FL||doors.has(i)||doors.has(i+W)||doors.has(i-W)||near(x,y))st[i]=1}
+  /* every hill gets at least two stairs on its south face */
+  const comp=new Int32Array(W*H).fill(-1);let nc=0;for(let i=0;i<W*H;i++){if(!h[i]||comp[i]>=0)continue;const q=[i],cells=[];comp[i]=nc;while(q.length){const j=q.pop();cells.push(j);for(const d of[1,-1,W,-W]){const k=j+d;if(k>=0&&k<W*H&&h[k]>=1&&comp[k]<0&&Math.abs((k%W)-(j%W))<=1){comp[k]=nc;q.push(k)}}}
+    const rims=cells.filter(j=>rim[j]),ns=rims.filter(j=>st[j]).length;if(ns<2){const south=rims.filter(j=>h[j+W]<h[j]&&!OWSOLID[o.g[j]]);for(let k=0;k<Math.min(3,south.length);k++)st[south[Math.floor((k+.5)*south.length/3)]]=1}nc++}
+  /* fresh maps: clear trees off south faces so the walls read */
+  if(o.fresh262)for(let i=W;i<W*(H-1);i++)if(rim[i]&&h[i+W]<h[i]&&o.g[i]===TL.TR){o.g[i]=TL.GR;if(o.trs)o.trs[i]=0}
+  o.hgt=h;o.rim=rim;o.stair=st}
+/* ---- regions: the nearest theatre owns a tile. The camp's nearest theatre is open from the start; each theatre brought down opens the
+   next nearest; the finale's region opens with the fourth. Barriers stand on the locked side of a border */
+function ow262Regions(o){const th=(o.P0.th||[]).slice(),c=o.P0.camp,W=OWW,H=OWH,reg=new Uint8Array(W*H);
+  const ord=th.filter(q=>q.k!==5).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y)).map(q=>q.k);o.regOrd=ord;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let bk=0,bd=1e9;for(const q of th){const d=Math.hypot(x-q.x,y-q.y)*(q.k===5?1.25:1);if(d<bd){bd=d;bk=q.k}}reg[y*W+x]=bk}
+  for(let y=c.y-9;y<=c.y+9;y++)for(let x=c.x-9;x<=c.x+9;x++)if(x>=0&&y>=0&&x<W&&y<H&&Math.hypot(x-c.x,y-c.y)<9)reg[y*W+x]=ord[0]||1;
+  /* a district belongs to one region as a whole (the one at its centre), so no barrier cuts through it */
+  for(const d of o.dist||[]){const k=reg[Math.floor(d.y+d.h/2)*W+Math.floor(d.x+d.w/2)];for(let y=d.y-3;y<d.y+d.h+3;y++)for(let x=d.x-3;x<d.x+d.w+3;x++)if(x>=0&&y>=0&&x<W&&y<H)reg[y*W+x]=k}
+  o.reg=reg}
+function ow262Open(o){const ord=o.regOrd||[],n=owDoneL().filter(k=>k!==5).length,op=new Set(ord.slice(0,Math.min(4,1+n)));if(n>=4||owIsDone(5))op.add(5);for(const k of owDoneL())op.add(k);return op}
+function ow262Blk(o){const W=OWW,H=OWH,b=o.blk&&o.blk.length===W*H?o.blk:new Uint8Array(W*H);b.fill(0);const op=ow262Open(o),reg=o.reg;o.regOpen=op;o.blkKey=owDoneL().join(',');
+  if(o.rim)for(let i=0;i<W*H;i++)if(o.rim[i]&&!o.stair[i])b[i]=2;
+  if(reg)for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(op.has(reg[i])||OWSOLID[o.g[i]])continue;if(op.has(reg[i-1])||op.has(reg[i+1])||op.has(reg[i-W])||op.has(reg[i+W]))b[i]=1}
+  o.blk=b}
+function owBlkAt(tx,ty){const o=G.ow;if(!o||!o.blk||G.owIn||G.owW||G.owArena||tx<0||ty<0||tx>=OWW||ty>=OWH)return 0;return o.blk[ty*OWW+tx]}
+function owCliffAt(tx,ty,py){const o=G.ow;if(!o||!o.hgt||tx<0||ty<0||tx>=OWW||ty>=OWH)return false;const i=ty*OWW+tx;if(o.blk[i]!==2)return false;const pt=Math.floor(py/OWT)*OWW+Math.floor(P.x/OWT);return o.hgt[i]>(o.hgt[pt]||0)}
+/* per frame outdoors: rebuild barriers when a theatre falls; a word when you walk into one */
+function ow262Tick(dt){const o=G.ow;if(!o||!o.reg||G.owIn||G.owW||G.owArena)return;const key=owDoneL().join(',');if(key!==o.blkKey){const before=o.regOpen?o.regOpen.size:0;ow262Blk(o);if(o.regOpen.size>before&&before)later(1.2,()=>toast('远处传来幕布落下的声音。……新的街区开放了。'))}
+  const tx=Math.floor(P.x/OWT),ty=Math.floor(P.y/OWT);let hit=0;for(let y=ty-1;y<=ty+1;y++)for(let x=tx-1;x<=tx+1;x++)if(owBlkAt(x,y)===1)hit=1;
+  if(hit&&G.time-(o.lockT||-99)>7){o.lockT=G.time;toast('红色的幕布封住了这一带。……先让附近的剧场落幕吧。')}}
+/* barriers are drawn every frame (they open during the run): velvet curtains on roads, black iron railings elsewhere */
+function ow262DrawLocks(cam){const o=G.ow;if(!o||!o.blk||!o.reg)return;const x0=Math.max(1,Math.floor(cam.x/OWT)-1),y0=Math.max(1,Math.floor(cam.y/OWT)-1),x1=Math.min(OWW-1,Math.ceil((cam.x+VW)/OWT)+1),y1=Math.min(OWH-1,Math.ceil((cam.y+VH)/OWT)+2);const c=ctx;
+  for(let ty=y0;ty<y1;ty++)for(let tx=x0;tx<x1;tx++){const i=ty*OWW+tx;if(o.blk[i]!==1)continue;const t=o.g[i],X=tx*OWT,Y=ty*OWT;
+    if(t===TL.RD||t===TL.PL||t===TL.BR){c.fillStyle='#3a0a14';c.fillRect(X,Y-14,16,30);for(let k=0;k<16;k+=4){c.fillStyle=k%8?'#5c1222':'#2a060e';c.fillRect(X+k,Y-14,2,30)}c.fillStyle='#c9a44c';c.fillRect(X,Y-16,16,2)}
+    else{c.fillStyle='rgba(0,0,0,.3)';c.fillRect(X,Y+12,16,3);c.fillStyle='#141019';c.fillRect(X,Y-6,16,2);c.fillRect(X,Y+8,16,2);for(let k=1;k<16;k+=5){c.fillRect(X+k,Y-10,2,22);c.fillRect(X+k-1,Y-12,4,3)}c.fillStyle='#6a1020';c.fillRect(X+6,Y-2,4,3)}}}
+/* baked into the ground once: hilltops a little lighter, stone retaining walls on south faces with a shadow below, edges on the sides, steps where there are stairs */
+function ow262PaintHeight(x,o){if(!o.hgt)return;const W=OWW,H=OWH,h=o.hgt;
+  for(let ty=1;ty<H-1;ty++)for(let tx=1;tx<W-1;tx++){const i=ty*W+tx,v=h[i];if(!v)continue;const X=tx*16,Y=ty*16;x.fillStyle=`rgba(255,240,215,${(.075*v).toFixed(3)})`;x.fillRect(X,Y,16,16);
+    if(!o.rim[i])continue;const st=o.stair[i];
+    if(h[i+W]<v){if(st){for(let k=0;k<4;k++){x.fillStyle=k%2?'#7c7568':'#9a9384';x.fillRect(X,Y+4+k*3,16,3)}x.fillStyle='rgba(0,0,0,.25)';x.fillRect(X,Y+15,16,1)}
+      else{const g=x.createLinearGradient(0,Y+2,0,Y+18);g.addColorStop(0,'#6b6573');g.addColorStop(1,'#25212c');x.fillStyle=g;x.fillRect(X,Y+2,16,16);x.fillStyle='rgba(0,0,0,.4)';for(let r=0;r<5;r++){x.fillRect(X,Y+5+r*3,16,1);const off=(r+tx)%2?3:11;x.fillRect(X+off,Y+2+r*3,1,3)}x.fillStyle='#a39d84';x.fillRect(X,Y,16,2);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(X,Y+2,16,1);const sg=x.createLinearGradient(0,Y+18,0,Y+28);sg.addColorStop(0,'rgba(8,6,14,.45)');sg.addColorStop(1,'rgba(8,6,14,0)');x.fillStyle=sg;x.fillRect(X,Y+18,16,10)}}
+    if(h[i-W]<v){x.fillStyle='#3a3542';x.fillRect(X,Y,16,3);x.fillStyle='#a39d84';x.fillRect(X,Y+3,16,1)}
+    if(h[i-1]<v){x.fillStyle='#4a4552';x.fillRect(X,Y,3,16);x.fillStyle='#a39d84';x.fillRect(X+3,Y,1,16);x.fillStyle='rgba(8,6,14,.3)';x.fillRect(X-4,Y,4,16)}
+    if(h[i+1]<v){x.fillStyle='#4a4552';x.fillRect(X+13,Y,3,16);x.fillStyle='#a39d84';x.fillRect(X+12,Y,1,16);x.fillStyle='rgba(8,6,14,.3)';x.fillRect(X+16,Y,4,16)}}}
+/* ==== end 2.6.2 world ==== */
+/* ==== 2.6.2 P-020 districts ==== */
+// Local tile coordinates until registration. Reserve the entire stamp against later scatter.
+function owDistKit(W,x0,y0,w,h,R){
+  const cx=w>>1,cy=h>>1,I=typeof W.I==='function'?W.I:owI,at=(x,y)=>I(x+x0,y+y0),pt=(x,y)=>({x:x+x0,y:y+y0});
+  const doors=[],spots=[],fill=(x,y,a,b,t)=>{for(let j=y;j<y+b;j++)for(let i=x;i<x+a;i++)W.g[at(i,j)]=t};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=at(x,y);if(W.res)W.res[i]=2;if(W.trs)W.trs[i]=0}
+  const road=(x,y,a,b)=>fill(x,y,a,b,TL.RD),spot=(x,y)=>spots.push(pt(x,y));
+  const prop=(k,x,y,a=1,b=1,solid=1)=>{
+    if(solid)fill(x,y,a,b,TL.PR);
+    const p={k,...pt(x,y),w:a,h:b,solid};
+    if(k==='d26Lamp'||k==='d26Vend')p.d26Light=1;
+    W.props.push(p);return p
+  };
+  let next=W.bld.reduce((m,b)=>Math.max(m,(b.id||0)+1),W.bld.length);
+  const house=(dist,x,y,a,b)=>{
+    const dx=x+(a>>1),door=pt(dx,y+b);
+    fill(x,y,a,b,TL.HS);road(dx,y+b,1,1);
+    W.bld.push({kind:'house',dist,id:next++,...pt(x,y),w:a,h:b,door,style:'timber',roof:R()<.5?0:1,chim:-1,floors:dist==='school'?3:dist==='home'?2:1});
+    W.houses.push({...door});doors.push({...door})
+  };
+  road(cx,0,1,h);road(0,cy,w,1);
+  spot(cx,cy);spot(cx,2);spot(cx,h-3);spot(2,cy);spot(w-3,cy);
+  return {cx,cy,fill,road,prop,house,spot,result:{doors,spots}}
+}
+function owDistPark(W,x0,y0,w,h,R){
+  const {cx,cy,fill,road,prop,house,spot,result}=owDistKit(W,x0,y0,w,h,R);
+  for(const y of [3,h-4])road(3,y,w-6,1);
+  for(const x of [3,w-4])road(x,3,1,h-6);
+  for(const x of [1,2,w-3,w-2])for(let y=2;y<h-1;y+=2)if(Math.abs(y-cy)>1&&R()<.78)fill(x,y,1,1,TL.TR);
+  for(const x of [5,w-6])for(const y of [1,h-2])fill(x,y,2,1,TL.TR);
+  fill(5,cy-4,5,4,TL.PL);prop('d26Pool',6,cy-3,2,2);spot(8,cy-2);
+  prop('d26Bench',5,cy+1,2);prop('d26Bench',w-8,cy-2,2);
+  prop('d26Swing',5,cy+3,3);prop('d26Slide',cx+2,cy+3,2);prop('d26Sand',w-8,h-5,3,2);
+  prop('d26Path',3,3,w-6,h-6,0);prop('d26Bed',10,5,2,1,0);prop('d26Bed',18,cy+1,2,1,0);
+  house('wc',cx+2,2,3,3);road(cx+1,5,4,1);
+  for(const x of [4,w-5])for(const y of [4,h-5])prop('d26Lamp',x,y);
+  return result
+}
+function owDistSchool(W,x0,y0,w,h,R){
+  const {cx,cy,fill,road,prop,house,spot,result}=owDistKit(W,x0,y0,w,h,R);
+  for(const y of [0,h-1])for(let x=0;x<w;x++)if(Math.abs(x-cx)>1)prop(y&&Math.abs(x-cx)===2?(x<cx?'d26Gate':'d26GateR'):'d26Wall',x,y);
+  for(const x of [0,w-1])for(let y=1;y<h-1;y++)if(Math.abs(y-cy)>1)prop('d26Side',x,y);
+  house('school',2,2,cx-3,5);road(2,7,cx-2,2);
+  fill(cx+2,2,w-cx-4,cy-3,TL.PL);
+  prop('d26Track',cx+2,2,w-cx-4,cy-3,0);spot(cx+5,5);
+  fill(3,cy+2,cx-5,h-cy-4,TL.PL);
+  for(const x of [3,cx-3])prop('d26Hoop',x,cy+2+((h-cy-4)>>1));
+  prop('d26Flag',cx-2,8,1,1,0);
+  prop('d26Bars',cx+3,cy+4,3);prop('d26Lamp',cx-2,h-3);prop('d26Lamp',cx+2,h-3);
+  return result
+}
+function owDistTown(W,x0,y0,w,h,R){
+  const {cx,cy,road,prop,house,result}=owDistKit(W,x0,y0,w,h,R);
+  road(0,cy-1,w,3);road(cx-1,0,3,h);
+  for(const y of [cy-3,h-2])road(1,y,w-2,1);
+  for(const x of [1,w-2])road(x,1,1,h-2);
+  for(const x of [3,w-9])for(const y of [cy-7,h-6])house('home',x,y,6,4);
+  for(const x of [cx-4,cx+3])prop('d26Zebra',x,cy-1,2,3,0);
+  for(const x of [3,w-9])for(const y of [cy-4,h-3])prop('d26Pot',x+6,y,1,1,0);
+  prop('d26Pole',2,cy-2).span=w-5;prop('d26Pole',w-3,cy-2);
+  prop('d26Vend',cx-2,cy-2);prop('d26Bins',w-6,cy+2,2);
+  return result
+}
+function owDistShops(W,x0,y0,w,h,R){
+  const {cx,cy,fill,road,prop,house,result}=owDistKit(W,x0,y0,w,h,R);
+  fill(1,1,w-2,h-2,TL.PL);road(0,cy,w,1);road(cx,0,1,h);
+  house('mart',cx-10,cy-6,8,4);house('books',cx+2,cy-6,8,4);
+  house('bread',cx-10,cy+2,8,4);prop('d26Shutter',cx+2,cy+2,8,4);
+  for(const y of [cy-2,cy+6])road(cx-10,y,20,1);
+  prop('d26Bike',cx-4,cy-1,2);prop('d26Bike',cx+3,cy+1,2);
+  prop('d26Sign',cx+10,cy-2,1,1,0);prop('d26Sign',cx-11,cy+6,1,1,0);
+  prop('d26Post',cx+8,cy-1);prop('d26Lamp',cx-10,cy+1);prop('d26Lamp',cx+9,cy+1);
+  return result
+}
+function owDistInit(o){
+  for(const b of o.bld||[])if(b.dist==='mart'&&!b.razed)
+    for(const dx of [2,4,6])o.lamps.push({x:(b.x+dx)*16,y:(b.y+b.h)*16-33});
+  for(const p of o.props||[]){
+    if(p.k==='d26Pole'&&p.span)owDistWire(o,p);
+    if(p.k==='d26Vend')o.lamps.push({x:p.x*16+8,y:p.y*16-4});
+    if(p.k==='d26Lamp')o.lamps.push({x:p.x*16+8,y:p.y*16-14});
+  }
+}
+// P-022 先写入修补地面用的底图，再覆盖森林层。地形、树和建筑随后绘制。
+function owDistPave(o,x){
+  const c=o.gc.getContext('2d');
+  for(const d of o.dist){
+    c.save();c.translate(d.x*16,d.y*16);
+    owDistSurface(c,o,d);
+    c.restore()
+  }
+  for(const p of o.props||[]){
+    if(p.k!=='d26Track'&&p.k!=='d26Zebra')continue;
+    const bake=c,a=p.w*16,b=p.h*16,v=owHash(p.x,p.y)>.25;
+    bake.save();bake.translate(p.x*16,p.y*16);
+    if(p.k==='d26Zebra'){
+      bake.fillStyle=v?'#fff1d8':'#dedbd1';
+      for(let i=2;i<a;i+=6){bake.fillRect(i,3,3,b-6);bake.fillStyle='#58495744';bake.fillRect(i,5+(i*7%32),2,1);bake.fillStyle=v?'#fff1d8':'#dedbd1'}
+      for(const y of [0,b-2])bake.fillRect(0,y,a,1)
+    }
+    else{
+      const r=Math.min(a,b)/2;
+      for(let i=0;i<=16;i+=4){
+        bake.beginPath();bake.roundRect(i+1,i+1,a-i*2-2,b-i*2-2,r-i-1);
+        if(i===0||i===16){bake.fillStyle=i?(v?'#668460':'#598172'):(v?'#ae6049':'#a6544c');bake.fill()}
+        bake.strokeStyle='#fff1d6';bake.lineWidth=1;bake.stroke()
+      }
+      bake.fillStyle='#fff1d6';bake.fillRect(a>>1,b-17,2,16);bake.fillRect(a>>1,17,1,b-34);for(let j=0;j<4;j++)bake.fillRect((a>>1)+5+j*3,2+j*4,1,3)
+    }
+    bake.restore()
+  }
+  for(const d of o.dist){
+    const a=d.x*16,b=d.y*16,w=d.w*16,h=d.h*16;
+    x.drawImage(o.gc,a,b,w,h,a,b,w,h)
+  }
+}
+function owDistSurface(c,o,d){
+  const {w,h,k}=d,cx=w>>1,cy=h>>1,town=k==='town',park=k==='park',school=k==='school';
+  const R=srand(d.x*7919+d.y*113),rect=(x,y,a,b,f)=>{c.fillStyle=f;c.fillRect(x,y,a,b)};
+  const circle=(x,y,r,f)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=f;c.fill()};
+  // 住宅区三格宽的十字主路通车，其余单格通道铺步道砖。
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const x=i*16,y=j*16,t=o.g[owI(d.x+i,d.y+j)],dx=Math.abs(i-cx),dy=Math.abs(j-cy);
+    if(town&&(dx<=1||dy<=1)){
+      rect(x,y,16,16,'#424653');
+      for(let n=0;n<32;n++)rect(x+(R()*16|0),y+(R()*16|0),1,1,R()<.5?'#17182738':'#d6dfef20');
+      if(dx>1&&dy===1)rect(x,y+(j<cy?2:13),16,1,'#eee9d9');
+      if(dy>1&&dx===1)rect(x+(i<cx?2:13),y,1,16,'#eee9d9');
+      if(dx>4&&!dy)rect(x+2,y+7,11,2,'#edbf62');
+      if(dy>2&&!dx)rect(x+7,y+2,2,11,'#edbf62');
+      if((dx===7&&j===cy+1)||(dy===6&&i===cx-1)){
+        circle(x+8,y+8,5,'#242733');circle(x+8,y+8,4,'#737782');circle(x+8,y+8,3,'#353946');
+        for(let z=6;z<=10;z+=2)rect(x+6,y+z,4,1,'#616773')
+      }
+    }else if(k==='shops'||t===TL.RD||t===TL.PL||t===TL.HS||(town&&(dx===2||dy===2))){
+      const brick=park&&t===TL.RD,step=brick?4:8;
+      rect(x,y,16,16,brick?'#84685b':'#82838a');
+      for(let b=0;b<16;b+=step)for(let a=brick&&b%8?-4:0;a<16;a+=8){
+        const left=Math.max(a,0),width=Math.min(16,a+7)-left;
+        rect(x+left,y+b,width,step-1,brick?(R()<.5?'#c79e7c':'#b88c71'):(R()<.5?'#b7b5ae':'#b0afb0'));
+        rect(x+left,y+b,width,1,'#fff6df45')
+      }
+      if(!brick&&R()<.07){
+        rect(x+7,y+3,3,1,'#72747a');rect(x+9,y+4,2,1,'#72747a');rect(x+10,y+5,1,3,'#72747a')
+      }
+    }else{
+      rect(x,y,16,16,i%2?'#63845b':'#69895f');
+      for(let n=0;n<18;n++)rect(x+(R()*15|0),y+(R()*16|0),2,1,R()<.5?'#32533e30':'#cedd842b')
+    }
+  }
+  if(park)for(const p of o.props)if(p.k==='d26Bed'&&p.x>=d.x&&p.x<d.x+w&&p.y>=d.y&&p.y<d.y+h){
+    const x=(p.x-d.x)*16,y=(p.y-d.y)*16;
+    rect(x-2,y-1,36,17,'#40573e');rect(x-1,y,34,15,'#d5bb94');rect(x,y+1,32,13,'#704539')
+  }
+  if(school){
+    // 两端篮架之间的红色球场，和北侧环形跑道分开。
+    const a=(cx-5)*16,b=(h-cy-4)*16,white='#fff2d8';
+    c.save();c.translate(48,(cy+2)*16);rect(0,0,a,b,'#ad594d');
+    c.strokeStyle=white;c.lineWidth=1;
+    c.strokeRect(5.5,5.5,a-11,b-11);rect(a/2,6,1,b-12,white);
+    c.beginPath();c.arc(a/2,b/2,14,0,Math.PI*2);c.stroke();
+    for(let side=0;side<2;side++){
+      rect(6,b/2-15,30,30,'#8c4643');c.strokeRect(5.5,b/2-15.5,31,31);
+      c.beginPath();c.arc(36,b/2,10,0,Math.PI*2);c.stroke();
+      c.beginPath();c.arc(6,b/2,43,-Math.PI/2,Math.PI/2);c.stroke();
+      c.translate(a,0);c.scale(-1,1)
+    }
+    c.restore()
+  }
+}
+// P-021 坐标以占地左下角为原点。高光、投影和细纹只在精灵首次生成时绘制。
+function owDistArt(x,w,v){
+  const ink='#252436',hi='#fff0cb',gold='#eab66d',steel='#8b9eaa',dark='#485163',red=v?'#c45450':'#d67a42',blue=v?'#448b90':'#5376a0';
+  const r=(a,b,c,d,f)=>{x.fillStyle=f;x.fillRect(a,b,c,d)};
+  const box=(a,b,c,d,f)=>{r(a,b,c,d,ink);r(a+1,b+1,c-2,d-2,f)};
+  const line=(a,b,c,d,f,l=1)=>{x.strokeStyle=f;x.lineWidth=l;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+  const oval=(a,b,c,d,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,c,d,0,0,2*Math.PI);x.fill()};
+  const label=(s,a,b,n,f)=>{x.font='bold '+n+'px monospace';x.textAlign='center';x.fillStyle=f;x.fillText(s,a,b)};
+  const rod=(a,b,c,d,f)=>{line(a,b,c,d,ink,3);line(a-.5,b,c-.5,d,f,1.5)};
+  const shadow=(a,b,u)=>{for(let i=3;i>=0;i--)oval(a+1,b,u+i,1.5+i,'#16132622')};
+  shadow(w/2,-1,w/2);
+  return {ink,hi,gold,steel,dark,red,blue,r,box,line,oval,label,rod,shadow}
+}
+function owDistHouse(b){
+  const k=b.dist,w=b.w*16,h=b.h*16,d=(b.door.x-b.x)*16+8,v=b.roof&1;
+  const school=k==='school',home=k==='home',wc=k==='wc',mart=k==='mart',bread=k==='bread';
+  const face=school?-62:home?-43:wc?-30:-41;
+  const trim=({mart:['#197d78','#336497'],books:['#404b79','#47695d'],bread:['#a14544','#b46635'],school:['#476474','#645365'],home:['#425978','#854554'],wc:['#357978','#516794']})[k][v];
+  // 夜间只点亮玻璃内部，避免原有亮窗覆盖窗框。缓存命中时也恢复每栋的灯位。
+  const wins=[];
+  const s=owSprC(['house:d26',k,w,h,d,v].join(':'),w+12,h+20,6,h+14,x=>{
+    const {ink,hi,gold,steel,dark,red,blue,r,box,line,oval,label,shadow}=owDistArt(x,w,v);
+    const wall=v?'#dbb79a':'#c8c7bc',shade=v?'#a77b70':'#8d9297',top=-h;
+    for(let i=0;i<5;i++)r(-i,-6,w+i*2,7+i,'#19142719');
+    box(0,top,w,h,wall);r(1,-6,w-2,5,dark);r(1,-6,w-2,1,steel);
+    r(w-6,face,5,-face-6,shade);r(2,face,2,-face-6,hi);
+    // 屋面、泛水压条、接缝、檐下阴影
+    box(-1,top-2,w+2,face-top+6,trim);
+    r(0,top-1,w,2,hi);r(1,top+1,w-2,3,'#19162c66');
+    for(let y=top+5;y<face;y+=4){
+      r(1,y,w-2,1,'#19162c55');r(1,y-1,w-2,1,'#fff4d326');
+      for(let a=4+(y%8?4:0);a<w-2;a+=home?8:16)r(a,y-3,1,3,'#14193340')
+    }
+    for(const a of [1,w-3])r(a,top,2,face-top,'#ffeccc80');
+    r(0,face,w,3,shade);r(0,face,w,1,hi);r(1,face+4,w-2,3,'#30233755');
+    // 屋脊通风口与检修盖
+    if(school){
+      box(-2,top-5,w+4,6,shade);r(-1,top-4,w+2,2,hi);
+      for(const a of [0,w-4]){box(a,top-4,4,21,shade);r(a+1,top-3,1,18,hi)}
+    }
+    if(!wc){
+      const a=v?w-29:9;
+      r(a+3,top+9,21,8,'#20193266');box(a,top+4,19,10,steel);
+      r(a+1,top+5,17,1,hi);
+      for(let i=0;i<5;i++)r(a+3+i*3,top+7,2,5,dark)
+    }
+    const glass=(a,y,u,t,on)=>{
+      box(a,y,u,t,on?'#efaa60':'#43617b');r(a+1,y+1,u-2,t-5,on?'#ffe39a':'#729eb2');
+      r(a+1,y+1,u-2,1,on?hi:'#b5d8da');line(a+2,y+5,a+5,y+2,'#ffffff80');
+      r(a+(u>>1),y+1,1,t-2,ink);r(a+1,y+4,u-2,1,dark);
+      r(a-1,y+t,u+2,2,shade);r(a-1,y+t,u+2,1,hi);
+      if(on)wins.push({x:a+1,y:y+5,w:(u>>1)-1,h:t-6})
+    };
+    const door=()=>{
+      box(d-9,-20,18,19,dark);
+      for(const a of [d-7,d+1]){r(a,-18,6,14,'#527587');r(a,-17,6,8,'#91bfca');line(a+1,-12,a+4,-16,hi);r(a,-9,6,1,ink)}
+      for(const a of [d-2,d+1])r(a,-9,1,4,gold);
+      box(d-12,-3,24,4,steel);r(d-11,-2,22,1,hi)
+    };
+    if(school||home){
+      const step=school?18:19;
+      for(let j=0;j<(school?3:2);j++){
+        const y=-17-j*step;
+        if(j){r(1,y+14,w-2,4,shade);r(1,y+14,w-2,1,hi);r(1,y+16,w-2,1,dark)}
+        for(let a=8,i=0;a+13<=w-3;a+=school?17:18,i++){
+          if(Math.abs(a+6-d)<(school?20:16))continue;
+          glass(a,y,13,11,(i+2*j+v)%(school?4:3)===0);
+          if(home){for(const z of [a+1,a+10]){r(z,y+1,2,8,v?'#f7b299':'#d6dad5');r(z,y+1,2,3,hi)}}
+        }
+      }
+      if(school){
+        for(const a of [4,38,w-35,w-6,d-16,d+13]){r(a,face+4,4,53,shade);r(a,face+4,2,53,hi)}
+        box(d-13,-76,26,56,trim);r(d-11,-73,22,51,wall);box(d-15,-79,30,5,trim);r(d-14,-78,28,1,hi);
+        oval(d,-62,10,10,ink);oval(d,-62,9,9,gold);oval(d,-62,8,8,hi);
+        for(let i=0;i<12;i++)r(Math.round(d+7*Math.sin(i*Math.PI/6)),-62+Math.round(7*Math.cos(i*Math.PI/6)),1,1,dark);
+        line(d,-62,d-4,-65,ink,1.5);line(d,-62,d+2,-68,ink);r(d-1,-63,2,2,red);
+        glass(d-7,-49,14,12,false);box(d-21,-36,42,12,ink);r(d-20,-35,40,1,gold);label(v?'ROSE HS':'LUNA HS',d,-27,8,gold)
+      }else{
+        box(d-8,-35,16,12,trim);r(d-6,-33,12,8,wall);label(v?'12':'07',d,-26,7,ink);
+        box(w-22,-22,17,11,'#d6d7cc');oval(w-16,-17,4,4,dark);
+        for(let a=w-19;a<w-6;a+=2)r(a,-20,1,7,steel);
+        r(4,-21,38,4,ink);r(4,-21,38,2,trim);
+        for(let a=5;a<43;a+=4)r(a,-28,1,7,ink);
+        r(4,-29,39,2,dark);r(4,-29,39,1,hi);
+        for(const a of [1,d+12]){const u=a===1?d-13:w-a-1;box(a,-10,u,11,shade);r(a,-10,u,2,hi);
+          for(let i=a+3;i<a+u-2;i+=5)r(i,-7,2,2,dark)}
+        for(const a of [d-15,d+10]){box(a,-13,5,14,wall);r(a,-13,5,2,hi);r(a+1,-9,3,3,gold)}
+      }
+      door();
+      if(home){
+        for(const a of [d-10,d+6]){
+          box(a,-11,5,12,v?'#87493f':'#526678');r(a+1,-10,1,9,hi);r(a+2,-6,2,2,gold)
+        }
+      }
+      if(school){
+        for(const a of [d-16,d+12]){box(a,-18,5,20,shade);r(a+1,-17,2,17,hi)}
+        box(d-20,-24,40,8,trim);r(d-19,-23,38,2,hi);r(d-19,-18,38,1,gold);
+        for(let a=d-16;a<d+20;a+=5)r(a,-21,1,3,steel)
+      }else{box(d-14,-23,28,6,trim);r(d-13,-22,26,1,hi)}
+      r(d-12,-17,24,2,'#19182977')
+    }else if(wc){
+      door();box(d-10,-29,20,10,trim);label('WC',d,-21,8,hi);
+      for(const a of [5,37]){box(a,-21,7,12,a===5?blue:red);r(a+2,-19,3,3,hi);r(a+2,-15,3,4,hi)}
+    }else{
+      box(2,-39,w-4,14,mart?'#fffad9':trim);
+      for(const y of [-38,-29])r(3,y,w-6,2,mart?trim:gold);
+      label(mart?'24  MART':bread?'B A K E R Y':'B O O K S',w/2,-29,9,mart?trim:hi);
+      for(const a of [10,w-16]){r(a,-35,6,5,mart?red:gold);r(a+2,-36,2,7,hi)}
+      for(const a of [6,27,48,84,105]){
+        if(Math.abs(a+9-d)<19)continue;
+        glass(a,-19,18,15,mart||a===27);
+        for(let j=0;j<5;j++){
+          const z=a+2+j*3,c=[red,hi,blue,gold,'#987498'][(j+v)%5];
+          if(bread){oval(z+1,-8,1.5,2,gold);r(z,-9,1,1,hi)}
+          else{r(z,-6-(j%3+3),2,j%3+3,c);r(z,-8,2,1,hi)}
+        }
+      }
+      box(48,-17,11,13,trim);r(50,-15,7,4,hi);
+      for(let i=0;i<3;i++)r(50,-10+i*2,7-i,1,gold);
+      door();
+      for(let a=0;a<w;a+=8){const f=(a/8+v)%2?hi:trim;
+        r(a,-25,8,8,ink);r(a,-25,8,5,f);r(a+1,-20,6,2,f);r(a,-21,8,1,'#38203150')}
+      if(mart)for(const a of [4,14]){shadow(a+4,0,4);box(a,-11,9,12,steel);r(a,-11,9,3,a===4?blue:red);r(a+2,-7,5,2,ink);r(a+2,-4,2,3,hi)}
+    }
+  });
+  if(!s.lit)s.lit=wins;b.wins=s.lit;return s
+}
+function owDistProp(k,seed=0){
+  if(k==='d26Track'||k==='d26Zebra'||k==='d26Path')return null;
+  // owHash 的最高位恒为 0，使用区间中点分配两种配色。
+  const v=owHash(seed,37)>.25?1:0;
+  const w=({d26Bench:32,d26Swing:48,d26Slide:32,d26Sand:48,d26Bars:48,d26Bins:32,d26Bike:32,d26Shutter:128,d26Pool:32,d26Bed:32})[k]||16;
+  const h=k==='d26Shutter'?68:k==='d26Pole'||k==='d26Flag'?54:38;
+  return owSprC('district:'+k+':'+v,w+12,h+6,14,h,x=>{
+    x.translate(-8,0);
+    const {ink,hi,gold,steel,dark,red,blue,r,box,line,oval,label,rod,shadow}=owDistArt(x,w,v);
+    const pole=(a,y)=>{box(a-2,-3,5,4,dark);rod(a,y,a,-2,steel);r(a-1,y,1,3,hi)};
+    const wood=v?'#985337':'#bb7850';
+    switch(k){
+      case 'd26Lamp':
+        pole(8,-25);box(5,-6,6,6,dark);box(3,-33,11,10,gold);r(5,-31,6,6,hi);r(8,-32,1,8,wood);
+        r(2,-34,13,2,ink);r(4,-36,9,2,v?blue:wood);r(7,-37,3,2,gold);r(5,-22,7,2,gold);break;
+      case 'd26Bench':
+        for(const a of [4,26]){rod(a,-15,a,-2,dark);r(a-2,-2,6,2,ink);rod(a-2,-9,a+2,-5,steel)}
+        for(const y of [-17,-13,-8,-5]){box(1,y,30,4,wood);r(2,y+1,27,1,gold);for(const a of [4,26])r(a,y+1,1,1,ink)}break;
+      case 'd26Swing':
+        for(const a of [5,42]){for(const z of [-4,4])rod(a,-28,a+z,-2,z<0?red:blue);r(a-4,-10,9,2,dark)}
+        box(1,-31,46,5,red);r(2,-30,44,1,gold);
+        for(const a of [11,27]){
+          for(const i of [a,a+10]){line(i,-27,i,-7,ink,2);for(let y=-27;y<-7;y+=3)r(i-1,y,1,2,hi)}
+          box(a-1,-8,13,5,blue);r(a,-7,11,1,hi)
+        }break;
+      case 'd26Bars':
+        for(const a of [3,23,44]){pole(a,a===44?-20:-28);r(a-1,-9,2,5,blue)}
+        for(const [a,y] of [[2,-27],[22,-19]]){box(a,y,24,4,red);r(a+1,y+1,22,1,hi);r(a+2,y+1,2,2,gold)}break;
+      case 'd26Slide':
+        for(const a of [2,10])rod(a,-2,a+4,-26,blue);
+        for(let i=0;i<5;i++){r(3+i,-5-i*4,8,2,ink);r(3+i,-6-i*4,8,1,hi)}
+        box(5,-25,12,5,red);rod(7,-25,7,-30,red);rod(7,-30,14,-30,red);rod(14,-30,16,-23,red);
+        line(15,-21,27,-5,ink,9);line(15,-21,27,-5,red,7);line(15,-21,27,-5,steel,4);line(14,-20,25,-6,hi,1.5);
+        box(24,-6,9,5,red);r(25,-5,7,1,hi);break;
+      case 'd26Sand':
+        box(0,-30,48,30,wood);r(1,-29,46,2,gold);box(3,-27,42,22,'#e4bb7e');r(4,-26,40,2,'#ae764e');
+        for(let i=0;i<43;i++)r(5+(i*13+v*7)%37,-23+i*7%17,1+i%3,1,i%2?hi:'#c59460');
+        for(const a of [1,44])for(const y of [-29,-4])r(a,y,3,3,steel);
+        box(29,-18,8,8,red);r(28,-19,10,2,hi);rod(16,-21,12,-13,wood);box(9,-14,6,5,blue);break;
+      case 'd26Pool':
+        for(const [y,u,t,f] of [[-12,16,12,ink],[-13,15,11,steel],[-16,16,11,hi],[-16,14,9,dark],[-15,13,8,blue]])oval(16,y,u,t,f);
+        for(let i=0;i<9;i++)r(6+i*7%18,-20+i*5%11,3,1,'#ace3e5');
+        for(const a of [5,11,21,27])line(a,-7,a,-4,dark);
+        box(13,-24,6,11,steel);oval(16,-23,9,4,ink);oval(16,-24,8,3,hi);oval(16,-24,7,2,blue);
+        for(const a of [10,16,22]){line(16,-31,a,-25,'#bfeeff',1.5);r(a,-23,1,7,'#ccefff')}
+        oval(16,-31,2,2,hi);break;
+      case 'd26Bed':case 'd26Pot':
+        box(1,-8,w-2,8,wood);r(0,-9,w,3,red);r(2,-8,w-4,1,gold);
+        for(let a=4;a<w-2;a+=4){const y=-12-(a/4%3)*2;line(a,-9,a,y,'#395849',2);
+          oval(a-1,-11,3,2,'#527454');r(a,-13,3,2,'#9aad60');oval(a,y,2,2,(a/4+v)%2?'#e38493':hi);r(a,y,1,1,gold)}break;
+      case 'd26Hoop':
+        pole(8,-29);box(-1,-34,18,13,hi);r(0,-33,16,2,blue);box(4,-30,8,8,red);r(6,-28,4,5,hi);
+        for(let a=3;a<=13;a+=2){line(a,-21,6+(13-a)*.4,-14,hi,.8);line(a,-21,6+(a-3)*.4,-14,hi,.7)}
+        oval(8,-22,7,2,red);oval(8,-22,5,1,ink);r(5,-14,6,1,hi);break;
+      case 'd26Flag':
+        pole(3,-48);oval(3,-49,2,2,gold);r(5,-46,9,11,red);r(14,-44,6,10,wood);r(5,-46,9,1,hi);r(8,-43,4,4,hi);r(9,-44,2,6,gold);break;
+      case 'd26Wall':case 'd26Side':case 'd26Gate':case 'd26GateR':{
+        const gate=k.startsWith('d26Gate'),side=k==='d26Side',stone=v?'#a9a2a0':'#96939a';
+        if(k==='d26GateR'){x.translate(16,0);x.scale(-1,1)}
+        if(side){
+          box(5,-21,7,22,stone);r(6,-21,2,21,hi);
+          for(let y=-30;y<-14;y+=4)r(8,y,2,12,ink);r(8,-31,1,17,steel)
+        }else{
+          box(-1,-7,18,7,stone);r(0,-7,16,1,hi);
+          for(let a=1;a<16;a+=3){r(a,-18,1,12,ink);r(a,-18,1,2,steel)}
+          for(const y of [-16,-10])r(0,y,16,1,ink)
+        }
+        const a=gate?6:side?4:0,u=gate?10:side?8:5,y=gate?-28:-20;
+        box(a,y,u,-y,stone);r(a+1,y+2,1,-y-4,hi);r(a+u-3,y+2,2,-y-3,dark);r(a-1,y,u+2,2,hi);
+        if(gate){box(8,-23,6,16,dark);for(let j=-21;j<-8;j+=3)r(10,j,2,2,gold);
+          for(let i=-4;i<6;i+=3){line(i,-16,i+3,-4,steel);line(i,-4,i+3,-16,ink)}
+          for(const j of [-17,-5])r(-5,j,12,2,dark);r(-5,-18,2,16,ink);r(-5,-3,2,2,steel)}
+        break}
+      case 'd26Pole':
+        pole(8,-49);for(const y of [-44,-38]){box(-1,y,18,4,wood);for(const a of [1,12]){box(a-1,y-4,5,5,steel);r(a,y-3,3,1,hi)}}
+        box(9,-33,6,10,steel);r(10,-31,4,1,hi);for(let i=-14;i<-3;i+=4)r(6,i,4,2,gold);break;
+      case 'd26Vend':
+        box(0,-30,16,30,v?blue:red);r(1,-29,14,2,hi);r(13,-12,2,10,'#241b3a55');box(1,-27,14,16,'#cefaff');
+        for(let j=-25;j<=-19;j+=6){for(let i=2;i<14;i+=3){r(i,j,2,4,[red,blue,gold,'#78aa73'][(i+v)%4]);r(i,j+1,2,1,hi)}r(2,j+4,12,1,dark)}
+        box(9,-11,6,5,dark);r(10,-10,3,1,hi);r(12,-8,2,1,'#7cfbac');box(3,-6,10,4,dark);r(2,-10,5,2,hi);break;
+      case 'd26Bins':
+        for(const a of [1,16]){box(a,-16,14,16,blue);r(a+10,-13,3,12,dark);box(a-1,-18,16,6,a===1?gold:steel);
+          r(a,-17,13,1,hi);r(a+4,-15,6,1,ink);r(a+4,-10,5,5,hi);r(a+5,-9,3,2,blue);r(a+2,-3,10,2,dark)}break;
+      case 'd26Bike':
+        for(const a of [7,25]){for(const j of [-4,0,4])line(a+j,-11,a-j,-3,steel,.6);
+          for(const [u,f] of [[6,ink],[5,steel]]){x.beginPath();x.arc(a,-7,u,0,Math.PI*2);x.lineWidth=1.5;x.strokeStyle=f;x.stroke()}}
+        for(const [a,b,c,d] of [[7,-7,12,-15],[12,-15,16,-7],[7,-7,16,-7],[16,-7,22,-15],[12,-15,22,-15],[25,-7,21,-19]])line(a,b,c,d,v?red:blue,1.6);
+        oval(16,-7,2,2,ink);line(16,-7,18,-4,hi);r(8,-17,6,2,ink);r(20,-20,6,2,hi);box(23,-18,8,5,wood);r(24,-17,6,1,gold);break;
+      case 'd26Post':
+        pole(8,-15);box(1,-25,14,18,v?'#b83741':'#d54e36');r(2,-24,12,2,'#ffae7d');r(12,-22,2,14,wood);r(4,-20,8,2,ink);r(4,-16,7,1,hi);r(4,-14,7,1,hi);r(7,-14,1,4,hi);break;
+      case 'd26Sign':
+        for(const a of [2,13])rod(8,-20,a,0,wood);
+        box(1,-21,14,18,wood);r(3,-19,10,14,v?dark:'#305653');r(5,-17,6,2,gold);
+        for(let j=0;j<3;j++)r(5,-13+j*3,6-j,1,hi);break;
+      case 'd26Shutter':
+        box(0,-64,w,64,wood);box(1,-63,w-2,25,dark);
+        for(let i=-61;i<-39;i+=5){r(2,i,w-4,1,steel);r(2,i+1,w-4,1,ink)}
+        box(4,-38,w-8,36,dark);
+        for(let i=-30;i<-3;i+=3){r(7,i,w-14,2,steel);r(7,i+1,w-14,1,'#31334788')}
+        for(let a=0;a<w;a+=8){r(a,-40,8,10,a%16?wood:blue);r(a,-40,8,1,hi);r(a,-32,8,2,'#20193166')}
+        for(const a of [7,62,118])r(a,-30,3,27,dark);
+        box(42,-54,44,12,ink);label(v?'VINYL':'MUSIC',64,-45,9,gold);
+        box(48,-21,32,11,wood);label('CLOSED',64,-13,7,hi);r(58,-7,12,2,ink);break
+    }
+  })
+}
+function owDistWire(o,p){
+  const n=p.span*16,v=owHash(p.x,p.y)>.25?1:0,s=owSprC('district:wire:'+n+':'+v,n+12,24,6,50,x=>{
+    x.strokeStyle='#262232';x.lineWidth=1;
+    for(const dx of [-5,5]){const y=dx<0?-46:-40;x.beginPath();x.moveTo(dx,y);x.quadraticCurveTo(n/2+dx,y+16+v*6,n+dx,y);x.stroke()}
+  });
+  o.spr[p.y].push({x:p.x*16+8,y:p.y*16+14,s})
+}
+function owDistGlow(q,nf){
+  const sign=!!q.house,vend=q.prop?.k==='d26Vend',x=sign?q.x+q.house.w*8:q.x,y=q.y-(sign?32:vend?18:28);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.48*nf;
+  const w=sign?152:42;ctx.drawImage(glow(vend?'#a2ecff':'#ffdc92'),x-w/2,y-20,w,40);ctx.restore()
+}
+/* ==== end 2.6.2 P-020 districts ==== */
 
 /* ==== 2.6 OWEX26 logic ==== */
 /* 2.6 「深夜回廊」(docs/2.6/PLAN_2.6.md): the first world's open world outside the theatres becomes a night without combat.
@@ -10614,7 +11123,9 @@ function ow26Dark(on){if(!ow26Out())return;const x=ow26Ex();x.dark=on==null?!x.d
 addEventListener('keydown',e=>{if(e.key&&e.key.toLowerCase()==='l'&&OWEX26.on&&G.state==='play'&&modal.hidden&&!CUT.on&&ow26Out())ow26Dark()});
 /* the lamp toggle on phones: the C-003 action key look, one size smaller, left of the action key. Gamepad: L3 (left stick press) */
 const OW26LAMPSVG='<path d="M9 5h6M10 5V3.5h4V5"/><path d="M7.5 8h9l-1 9.5h-7z"/><path d="M12 11v3.2"/><path d="M8 20.5h8"/>';
-let OW26LB=null;function ow26LampBtn(force){const on=OWEX26.on&&ow26Out()&&G.state==='play';document.body.classList.toggle('ow26on',!!on);if(!OW26LB){if(!on)return;
+let OW26LB=null;/* 2.6.2: nothing of the explore keys shows while a cutscene, the opening film, a dialog or a stage intro is up */
+function uiBusy26(){return !!(CUT.on||typeof EPIC!=='undefined'&&EPIC.on||!modal.hidden||G.state!=='play')}
+function ow26LampBtn(force){const on=OWEX26.on&&ow26Out()&&!uiBusy26();document.body.classList.toggle('ow26on',!!on);if(!OW26LB){if(!on)return;
     if(!document.getElementById('ow26LampCss')){const st=document.createElement('style');st.id='ow26LampCss';st.textContent='#ow26Lamp{position:absolute;z-index:9;right:calc(env(safe-area-inset-right,0px) + 160px);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;color:#f4e6cc;font-family:var(--f-body);touch-action:none;cursor:pointer}#ow26Lamp[hidden]{display:none}#ow26Lamp .ak{position:relative;width:60px;height:60px;display:flex;align-items:center;justify-content:center}#ow26Lamp .ak::before{content:"";position:absolute;inset:9px;transform:rotate(45deg);border:1.5px solid rgba(216,180,106,.9);background:radial-gradient(circle at 50% 30%,rgba(120,28,48,.95),rgba(24,8,14,.95) 75%);box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 12px rgba(201,164,92,.3)}#ow26Lamp.dark .ak::before{background:radial-gradient(circle at 50% 30%,rgba(40,36,60,.95),rgba(8,6,14,.95) 75%);border-color:rgba(150,140,170,.8)}#ow26Lamp .ak svg{position:relative;width:24px;height:24px;fill:none;stroke:#ffe3a6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #000)}#ow26Lamp.dark .ak svg{stroke:#a8a0c0}body.ow26on:not(.pc):not(.gp) #game #rideBtn{right:calc(env(safe-area-inset-right,0px) + 69px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 196px)!important;transform:none!important}#ow26Lamp b{font-size:11px;font-weight:900;letter-spacing:.24em;text-shadow:0 0 8px #000,0 2px 0 #000}';document.head.appendChild(st)}
     OW26LB=document.createElement('button');OW26LB.id='ow26Lamp';OW26LB.hidden=true;OW26LB.innerHTML=`<span class="ak"><svg viewBox="0 0 24 24">${OW26LAMPSVG}</svg></span><b></b>`;
     OW26LB.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();ow26Dark()});$('game').appendChild(OW26LB)}
@@ -10627,7 +11138,7 @@ let OW26XK=null;function ow26ExKeys(h){if(!OW26XK){if(h)return;const st=document
     OW26XK=[mk('ow26kRun',OW26RUNSVG,ow26M('ui.run','疾走'),()=>{if(typeof dashInput24==='function')dashInput24()}),mk('ow26kCut',OW26CUTSVG,ow26M('ui.cut','劈砍'),()=>{if(G.state==='play'&&modal.hidden&&!CUT.on&&!P.ride&&P.meleeCd<=0)doMelee()}),mk('ow26kBook',OW26BOOKSVG,ow26M('notes.short','手札'),()=>{if(OWEX26.notes&&modal.hidden&&!CUT.on&&typeof ow26NotesOpen==='function')ow26NotesOpen()})]}
   OW26XK[0].hidden=h;OW26XK[1].hidden=h;OW26XK[2].hidden=h||!OWEX26.notes}
 /* hotfix 2.6.1: when the player leaves the open world (theatre, house, menu, other world) the 2.6 lamp key and the looping region bed must stop; they come back on return */
-let OW26SY=-1;function ow26Sync(){const out=OWEX26.on&&ow26Out()?1:0;ow26LampBtn();if(out===OW26SY)return;OW26SY=out;if(!out){if(typeof OW26A!=='undefined'&&(OW26A.cur||OW26A.want)){OW26A.want=null;ow26AmbLayer(null)}const o=G.ow;if(o&&o.ex){o.ex.rgL=null;o.ex.mus=null}}}
+let OW26SY=-1;function ow26Sync(){try{ow26ActSync()}catch(e){}const out=OWEX26.on&&ow26Out()?1:0;ow26LampBtn();if(out===OW26SY)return;OW26SY=out;if(!out){if(typeof OW26A!=='undefined'&&(OW26A.cur||OW26A.want)){OW26A.want=null;ow26AmbLayer(null)}const o=G.ow;if(o&&o.ex){o.ex.rgL=null;o.ex.mus=null}}}
 /* time of night: follows the theatres closed; switching plays a line, regrades, changes the music and the number of shades */
 function ow26PhaseTick(dt,x){if((x.phT=(x.phT||0)-dt)>0)return;x.phT=1;ow26LampBtn();const p=ow26PhaseNow();
   if(p!==x.ph){const up=p>x.ph;x.ph=p;ow26ShFill(G.ow,x);x.ambT=8;if(up){owBanner(OW26PHK[p].toUpperCase(),ow26PhName(p),'');const L=ow26M('phase.'+OW26PHK[p],null);if(Array.isArray(L))L.forEach((s,i)=>later(1.5+i*4.5,()=>ow26Amb(s)));else if(typeof L==='string')later(1.5,()=>ow26Amb(L))}x.mus=null}
@@ -10638,8 +11149,8 @@ function ow26PhaseTick(dt,x){if((x.phT=(x.phT||0)-dt)>0)return;x.phT=1;ow26LampB
 function ow26Marks(x,cam){const M=[],D=ow26Data(),inV=(a)=>a.x>cam.x-20&&a.x<cam.x+VW+20&&a.y>cam.y-20&&a.y<cam.y+VH+30;
   for(const a of x.ev||[]){if(M.length>=14)break;const e=D.byId[a.id];if(e&&!ow26Auto(e)&&inV(a)&&ow26Live(e,x))M.push({x:a.x,y:a.y-6,r:14})}for(const a of x.nt||[])if(M.length<14&&!x.notes.includes(a.id)&&inV(a))M.push({x:a.x,y:a.y-4,r:10});return M}
 /* the action button (C lane ow26ActShow / ow26ActHide) mirrors whatever is offered nearest */
-let OW26ACT='';function ow26ActSync(){const sh=ow26F('ow26ActShow'),hd=ow26F('ow26ActHide');if(!sh)return;const c=OWEX26.on&&ow26NoAtk()?IA.c:null,k=c?c.label:'';if(k===OW26ACT)return;OW26ACT=k;if(c)sh(c.label,'',()=>iaDo(),'F');else if(hd)hd()}
-function ow26Over(cam,t){if(!ow26Out())return;{const h=P.hide26,dp=ow26F('ow26DrawProp');if(h&&h.pk&&dp)dp(ctx,h.pk,h.x,h.y,3,t)}const x=ow26Ex(),
+let OW26ACT='';function ow26ActSync(){const sh=ow26F('ow26ActShow'),hd=ow26F('ow26ActHide');if(!sh)return;const c=OWEX26.on&&ow26NoAtk()&&!uiBusy26()&&G.ow&&ow26Out()?IA.c:null,k=c?c.label:'';if(k===OW26ACT)return;OW26ACT=k;if(c)sh(c.label,'',()=>iaDo(),'F');else if(hd)hd()}
+function ow26Over(cam,t){if(!ow26Out())return;try{ow262DrawLocks(cam)}catch(e){}{const h=P.hide26,dp=ow26F('ow26DrawProp');if(h&&h.pk&&dp)dp(ctx,h.pk,h.x,h.y,3,t)}const x=ow26Ex(),
 g=ow26GradeOf(x.ph),dir=Math.atan2(P.dy||0,P.dx||1),f=ow26F('ow26LightOver'),go=ow26F('ow26GradeOver'),thId=G.ow.th.id,r=(f?120:x.dark?55:120)*(x.tide>0?.55:1)*(P.hide26?.5:1);
   if(go)go(ctx,x.ph,cam.x,cam.y,VW,VH,t,thId);else if(g&&g.tint){ctx.fillStyle=g.tint;ctx.fillRect(cam.x-10,cam.y-10,VW+20,VH+20)}
   if(f){const lamps=[];for(const p of x.safePts||[])if(Math.abs(p.x-P.x)<VW&&Math.abs(p.y-P.y)<VH&&(p.id==='camp'||x.safe&&x.safe.id===p.id))lamps.push({x:p.x,y:p.y-14,r:p.id==='camp'?90:60,k:x.tide>0?.2:1});
@@ -10754,7 +11265,7 @@ function owUpdate0(dt){const o=G.ow;if(!o)return;if(!G.owArena)owSwimTick(dt);el
   {const mm=$('owMap');if(mm)mm.classList.toggle('fight',modal.hidden===false&&G.modalKind==='chart')}
   const eng=owEngaged();if(eng){o.engT=G.time;if(!o.inFight){o.inFight=1;setTrack('battle')}}else if(o.inFight&&G.time-o.engT>2.5){o.inFight=0;shRestore();if(G.mods.owRest){P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.06*G.mods.owRest);S.p('heal')}setTrack(o.isTh===5?'audience':'calm')}
   owUpdNpcs(dt);owCacheTick(dt);
-  G.owTune=0;const mus=o.npcs.find(n=>n.id==='musician');if(mus&&o.mem.tune&&owNight()<.5&&d2(mus,P)<(o.mem.tune>=1?999999:110*110))G.owTune=1;
+  G.owTune=0;const mus=o.npcs.find(n=>n.id==='musician');if(!noUp26()&&mus&&o.mem.tune&&owNight()<.5&&d2(mus,P)<(o.mem.tune>=1?999999:110*110))G.owTune=1; /* P-020 */
   for(const it of o.I){if(it.done&&!it.fight&&it.kind!=='theatre')continue;const dd=d2(it,P);if(dd>48*48&&!it.skip)it.arm=1;if(it.skip&&dd>60*60){it.skip=0;it.arm=1}
     if(it.kind==='anomaly'&&owNight()<.55)continue;if(it.kind==='grove'&&!o.groveOpen)continue;
     if((!it.done||it.kind==='theatre')&&it.kind!=='thzone'&&dd<(it.kind==='theatre'?26:21)**2)iaOffer(dd,iaLabel(it),()=>owEventTalk(it),it.x,it.y-(it.kind==='theatre'?30:24))
@@ -10765,7 +11276,7 @@ function owUpdate0(dt){const o=G.ow;if(!o)return;if(!G.owArena)owSwimTick(dt);el
   if(!o.groveOpen&&(OWEX26.on&&ow26Out()?ow26GroveIA(o):(P.atkT>0||P.dashT>0))){const s=o.sec,sx=s.x*OWT+8,sy=s.y*OWT+8;if((P.x-sx)**2+(P.y-sy)**2<26*26){o.groveOpen=1;o.g[owI(s.x,s.y)]=TL.GR;owRepaint(s.x,s.y);burst(sx,sy,24,['#55545c','#3a3940','#ffd27a'],80,.6);S.p('shbreak');shake(4);toast('石缝打开了。');if(!OWS.grove){OWS.grove=1;owSave()}}}
   if(o.helper){const h=o.helper,dx=P.x-(P.face||1)*16-h.x,dy=P.y+4-h.y,d=Math.hypot(dx,dy);if(d>3){h.x+=dx/d*Math.min(d,90*dt);h.y+=dy/d*Math.min(d,90*dt)}h.cd-=dt;
     if(h.cd<=0){let t=null,bd=150*150;for(const e of G.en)if(!e.dead&&e.ow&&e.ow.s==='chase'){const q=d2(e,h);if(q<bd){bd=q;t=e}}if(t){h.cd=1.1;shoot({x:h.x,y:h.y-8,a:Math.atan2(t.y-8-h.y+8,t.x-h.x),spd:180,dmg:6*G.mods.ranged,k:'note',pierce:0,col:'#d8c0ff',life:1,r:2.5,noMod:1,ally:1})}else h.cd=.3}}
-  if(o.isTh)thTick(dt);owDoorTick(dt);if(OWEX26.on)ow26Tick(dt);vehBtn();updStageOW()}
+  if(o.isTh)thTick(dt);owDoorTick(dt);if(OWEX26.on){ow26Tick(dt);try{ow262Tick(dt)}catch(e){}}vehBtn();updStageOW()}
 
 let owStageT=0;function updStageOW(){if((owStageT-=1/60)>0)return;owStageT=.5;owStage()}
 function owStage(){const o=G.ow;if(!o)return;if(o.isTh&&!G.owIn&&!G.owArena){const zs=o.I.filter(q=>q.kind==='thzone');setH('stage',`剧场 · ${ACTS[o.isTh-1].name} · 战场 ${zs.filter(q=>q.done).length}/${zs.length}${zs.some(q=>q.act)?' · 交战中':''} · 入口撤退`);return}if(G.owIn){setH('stage',`漫游 · ${o.th.name} · ${G.owIn.b.shop?'面具店':G.owIn.ruin?'烧毁的屋子':'屋内'} · 门口离开`);return}if(G.owArena){setH('stage',`漫游 · ${o.th.name} · 守护者`);return}setH('stage',`漫游 · ${o.th.name} · 探索 ${owExplorePct()}% · ${owTimeName()}${o.eng?' · 交战中':''}`)}
@@ -10972,16 +11483,26 @@ function ow26LightBake(){if(OW26L.cone)return;const N=256,c=mk(N,N),x=c.getConte
   for(let a=-.78;a<=.78;a+=.03){const k=Math.pow(Math.cos(a/.78*Math.PI/2),1.6),g=x.createRadialGradient(0,N/2,0,0,N/2,N);g.addColorStop(0,`rgba(0,0,0,${(.95*k).toFixed(3)})`);g.addColorStop(.5,`rgba(0,0,0,${(.7*k).toFixed(3)})`);g.addColorStop(1,'rgba(0,0,0,0)');
     x.fillStyle=g;x.beginPath();x.moveTo(0,N/2);x.arc(0,N/2,N,a-.016,a+.016);x.closePath();x.fill()}OW26L.cone=c;
   const d=mk(128,128),y=d.getContext('2d'),h=y.createRadialGradient(64,64,0,64,64,64);h.addColorStop(0,'rgba(0,0,0,1)');h.addColorStop(.45,'rgba(0,0,0,.9)');h.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=h;y.fillRect(0,0,128,128);OW26L.disc=d}
+/* 2.6.2 torch beam (from the 2.7 test): rays stop a little inside the first house, tree or wall, so its face is lit and what is behind stays dark */
+const OW26BI=.36,OW26BO=.62;
+function ow26Opq(tx,ty){const t=owTile(tx,ty);return t===TL.HS||t===TL.TR||t===TL.WA||t===TL.WL||t===TL.SC||(typeof owCliffAt==='function'&&owCliffAt(tx,ty,P.y))}
+function ow26Ray(x0,y0,a,R){const c=Math.cos(a),s=Math.sin(a),yb=y0+8;let d=0;for(;d<R;d+=4){if(ow26Opq(Math.floor((x0+c*d)/OWT),Math.floor((yb+s*d)/OWT))){d=Math.min(R,d+OWT*.55);break}}return[x0+c*d,y0+s*d]}
+function ow26Beam(cx,cy,dir,R){if(OW26L.aim==null)OW26L.aim=dir;let d=dir-OW26L.aim;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;const a=OW26L.aim=Math.atan2(Math.sin(OW26L.aim+d*.22),Math.cos(OW26L.aim+d*.22));
+  const fl=Math.random()<.004?.55:1;R*=fl;const ray=(h,n)=>{const o=[];for(let i=0;i<=n;i++)o.push(ow26Ray(cx,cy,a-h+2*h*i/n,R));return o};return{inn:ray(OW26BI,40),out:ray(OW26BO,56),R,a}}
 function ow26LightOver(x,cx,cy,dir,r,on,o){o=o||{};ow26LightBake();const cam=typeof G==='object'&&G.cam||{x:0,y:0},x0=o.x0!=null?o.x0:cam.x,y0=o.y0!=null?o.y0:cam.y,w=o.w||(typeof VW==='number'?VW:x.canvas.width),h=o.h||(typeof VH==='number'?VH:x.canvas.height);
   const dark=o.dark!=null?o.dark:ow26Grade(o.phase||0).dark;if(dark<=.01)return;const S=.5,mw=Math.max(8,Math.ceil(w*S)),mh=Math.max(8,Math.ceil(h*S));
   let M=OW26L.mask;if(!M||M.width!==mw||M.height!==mh){M=OW26L.mask=mk(mw,mh);OW26L.mx=M.getContext('2d')}const m=OW26L.mx;m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='source-over';m.clearRect(0,0,mw,mh);m.fillStyle='rgb(6,3,12)';m.fillRect(0,0,mw,mh);
   m.setTransform(S,0,0,S,-x0*S,-y0*S);m.globalCompositeOperation='destination-out';const t=o.t!=null?o.t:performance.now()/1000,fl=1+.03*Math.sin(t*11)+.02*Math.sin(t*23);
-  if(on){const R=r*fl,D=Math.max(R*.75,100)*fl;m.globalAlpha=1;m.drawImage(OW26L.disc,cx-D,cy-D,D*2,D*2);m.save();m.translate(cx,cy);m.rotate(dir||0);m.drawImage(OW26L.cone,-R*.12,-R*1.15,R*2.3,R*2.3);m.drawImage(OW26L.cone,-R*.12,-R*.8,R*1.6,R*1.6);m.restore()}
+  let BM=null;
+  if(on){/* 2.6.2 torch: a soft glow round the girl, and a long beam that stops at houses, trees and walls (shadows) and sweeps after the facing */
+    const D=38*fl;m.globalAlpha=.8;m.drawImage(OW26L.disc,cx-D,cy-D,D*2,D*2);m.globalAlpha=1;
+    BM=ow26Beam(cx,cy,dir,r*1.4*fl);const fill=(pts,a0,a1)=>{const g=m.createRadialGradient(cx,cy,6,cx,cy,BM.R);g.addColorStop(0,`rgba(0,0,0,${a0})`);g.addColorStop(.55,`rgba(0,0,0,${a1})`);g.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=g;m.beginPath();m.moveTo(cx,cy);for(const q of pts)m.lineTo(q[0],q[1]);m.closePath();m.fill()};
+    fill(BM.out,.5,.32);fill(BM.inn,1,.85)}
   else{const R=Math.max(r*.38,44)*fl;m.globalAlpha=.8;m.drawImage(OW26L.disc,cx-R,cy-R,R*2,R*2);m.globalAlpha=1}
   for(const q of o.marks||[]){const R=(q.r||18)*1.4;m.globalAlpha=.85;m.drawImage(OW26L.disc,q.x-R,q.y-R,R*2,R*2)}
   for(const L of o.lamps||[]){const k=L.k==null?1:L.k;if(k<=0)continue;const f=k<1?(Math.sin(t*31+L.x)>.2?k:k*.35):1,R=(L.r||48)*f;m.globalAlpha=Math.min(1,f*1.1);m.drawImage(OW26L.disc,L.x-R,L.y-R,R*2,R*2)}
   m.globalAlpha=1;x.save();x.globalAlpha=dark;x.imageSmoothingEnabled=true;x.drawImage(M,x0,y0,mw/S,mh/S);
-  if(on){x.globalCompositeOperation='lighter';x.globalAlpha=.05+.05*dark;x.save();x.translate(cx,cy);x.rotate(dir||0);x.drawImage(ow26Tinted(OW26L.cone,'#ffc070','warm'),-r*.12,-r*.8,r*1.6,r*1.6);x.restore();x.globalAlpha=.16;x.drawImage(glow('#ffc070'),cx-r*.3,cy-r*.3,r*.6,r*.6)}
+  if(on&&BM){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,.5+.6*dark);const g=x.createRadialGradient(cx,cy,4,cx,cy,BM.R);g.addColorStop(0,'rgba(255,214,150,.16)');g.addColorStop(.5,'rgba(255,200,130,.07)');g.addColorStop(1,'rgba(255,190,120,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx,cy);for(const q of BM.inn)x.lineTo(q[0],q[1]);x.closePath();x.fill();x.globalAlpha=.16;x.drawImage(glow('#ffc070'),cx-r*.3,cy-r*.3,r*.6,r*.6)}
   if(o.marks&&o.marks.length){x.globalCompositeOperation='lighter';for(const q of o.marks){const R=q.r||18;x.globalAlpha=.4+.2*Math.sin(t*3+q.x);x.drawImage(glow('#ffe0a0'),q.x-R,q.y-R,R*2,R*2)}}
   x.restore()}
 /* ---- C-006 music and sound (WebAudio synthesis only, rendered with the game's own TRACKS / I / S engine)
@@ -11349,7 +11870,7 @@ function owHouseTalk(d){const st=G.owIn.st,F=FOLK[d.fk]||FOLK.fan,n={name:d.name
 /* the shop: every melody you could learn right now, at a steep price */
 const ITSHOP=['pHeal','pGuard','pFever','choco','macaron'],ITPRICE={pHeal:60,pGuard:70,pFever:70,choco:45,macaron:55};
 const itPrice=id=>Math.round((ITPRICE[id]||50)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1));
-function owShopList(){const cap=noLeg()&&!CARN()?1:2;return UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))&&!u.curse).sort((a,b)=>b.r-a.r||String(a.n).localeCompare(String(b.n),'zh'))}
+function owShopList(){if(noUp26())return [];const cap=noLeg()&&!CARN()?1:2;return UPS.filter(u=>!u.cut&&(!sk3On()||u.id!=='presto')&&u.r<=cap&&(!u.ow||(G.ow&&owUpOk(u)))&&(!u.char||u.char.includes(ch().id))&&(u.rep||(G.ups[u.id]||0)<(u.max||9))&&!u.curse).sort((a,b)=>b.r-a.r||String(a.n).localeCompare(String(b.n),'zh'))} /* P-020 */
 function owShopPrice(u){return Math.round([130,260,460][u.r]*.8*(1+.35*(G.ups[u.id]||0))*(CARN()&&u.r===2?1.25:1)*cr('buy')*(G.ow&&G.ow.th.sky==='blood'?1.25:1))}
 /* =================================================================== 2.3.1 commissions (委托簿)
    The main line, 「空白的节目单」: the usher at the camp lost tonight's programme, torn out page by page; seven commissions
@@ -11445,9 +11966,9 @@ function owqHud(){if(!G.ow||(G.world||1)!==1)return'';const q=owq(),c=OWQM[q.m],
 function owShop(d){
   const price=0,offer=()=>F24.a3&&G.world===1&&G.ow&&G.route==='b'&&!G.score;
   const inv=owInvValue(),L=owShopList(),ic=u=>{const i=UPIDX(u.id);return UI.ups&&i>=0&&i<UI.upsN?`<i class="ci" style="${upPos(i)}"></i>`:`<span class="sic">${u.ic||'♪'}</span>`};
-  openModal('shop',`<h3>${d.name}</h3><p class="sub">「想要什么就拿吧——只要你付得起。这里的旋律，都是从剧场后台流出来的。」<br><span class="spet">✿ ${Math.floor(G.petals)}</span></p>
+  openModal('shop',`<h3>${d.name}</h3><p class="sub">${noUp26()/* P-020 */?'「委托板就在柜台旁边。」':'「想要什么就拿吧——只要你付得起。这里的旋律，都是从剧场后台流出来的。」'}<br><span class="spet">✿ ${Math.floor(G.petals)}</span></p>
     ${NOITEMS?'':`<div class="shopk"><small>药水与点心</small><div class="shopq">${ITSHOP.map(id=>{const I=ITEMS[id],p=itPrice(id);return`<button class="shopit" data-id="${id}" ${G.petals<p||!bagRoom(id)?'disabled':''}><img src="${itIconURL(id)}" alt=""><b>${I.n}</b><span>${I.d}</span><u>✿ ${p}</u></button>`}).join('')}</div><small>旋律</small></div>`}
-    <div class="shopg">${offer()?`<button class="shopi r2" id="scoreOffer24"><span class="sic">𝄞</span><b>第五乐章</b><span>${D5TEXT24.shelf}</span><u>${price?'✿ '+price:'免费'}</u></button>`:''}${L.map((u,i)=>{const p=owShopPrice(u),own=G.ups[u.id]||0;return`<button class="shopi r${u.r}" data-i="${i}" ${G.petals<p?'disabled':''}>${ic(u)}<b>${u.n}${own?` <em>×${own}</em>`:''}</b><span>${u.d}</span>${u.fl&&LANG==='zh'?`<i class="fl">${u.fl}</i>`:''}<u>✿ ${p}</u></button>`}).join('')}</div>
+    <div class="shopg"${noUp26()&&!offer()/* P-020 */?' style="display:none"':''}>${offer()?`<button class="shopi r2" id="scoreOffer24"><span class="sic">𝄞</span><b>第五乐章</b><span>${D5TEXT24.shelf}</span><u>${price?'✿ '+price:'免费'}</u></button>`:''}${L.map((u,i)=>{const p=owShopPrice(u),own=G.ups[u.id]||0;return`<button class="shopi r${u.r}" data-i="${i}" ${G.petals<p?'disabled':''}>${ic(u)}<b>${u.n}${own?` <em>×${own}</em>`:''}</b><span>${u.d}</span>${u.fl&&LANG==='zh'?`<i class="fl">${u.fl}</i>`:''}<u>✿ ${p}</u></button>`}).join('')}</div>
     <div class="row"><button class="ghost" id="shQ">委托板${owq().side.some(x=>x.st==='ready')||owq().mst==='ready'?' · 可交付':''}</button>${inv.n?`<button class="ghost" id="shSell">出售战利品 · ✿${inv.v}</button>`:''}<button class="cta" id="shBye">离开柜台</button></div>`);
   if($('scoreOffer24'))$('scoreOffer24').onclick=()=>owTalkModal({name:'第五乐章',talkN:0},D5TEXT24.shelf,[
     {ic:'𝄞',r:2,t:'确认购买',d:price?'✿ '+price:'免费',fn:()=>{
@@ -12433,12 +12954,12 @@ function runSave(why){try{if(G.state!=='play'||!G.mods)return;
     if(G.ow){if(why==='room'||G.owArena)return;const tm=G.owW&&G.ow.isTh?{k:G.ow.isTh,px:P.x,py:P.y}:null;const sv={ver:RUNVER,kind:'ow',charIdx:G.charIdx,t:Date.now(),G:runSnapG(),P:{hp:P.hp,sh:P.sh,x:P.x,y:P.y,dch:P.dch},allies:allySnap(),thMap:tm,ow:owSnap()};if(sv.ow)store.set(RUNKEY,sv);return}
     if(why!=='room')return;/* room worlds: only the room-start checkpoint is written */
     const sv={ver:RUNVER,kind:'room',charIdx:G.charIdx,t:Date.now(),type:G.type,G:runSnapG(),P:{hp:P.hp,sh:P.sh,dch:P.dch},allies:allySnap()};store.set(RUNKEY,sv)}catch(e){console.warn('save',e)}runTitleBtn()}
-function runRestoreG(sv){G.__petRaw=1;for(const k of RUNG)if(sv.G[k]!==undefined&&k!=='caps')G[k]=plain(sv.G[k]);G.__petRaw=0;if(sk3On()){for(const k of ['sk3cd','sk3max','sk3hits','sk3casts'])if(sv.G[k]!=null)G[k]=plain(sv.G[k]);G.legacy=G.legacy.slice(0,2);
+function runRestoreG(sv){G.__petRaw=1;for(const k of RUNG)if(sv.G[k]!==undefined&&k!=='caps')G[k]=plain(sv.G[k]);G.__petRaw=0;if(noUp26())noUp26Restore();if(sk3On()){for(const k of ['sk3cd','sk3max','sk3hits','sk3casts'])if(sv.G[k]!=null)G[k]=plain(sv.G[k]);G.legacy=G.legacy.slice(0,2); /* P-020 */
     for(let i=G.legacy.length-1;i>=0;i--)if(!lgFind(G.legacy[i],ch().id)){
       G.legacy.splice(i,1);
       for(const list of [G.sk3cd,G.sk3max]){list.splice(i+1,1);list.push(0)}
     }
-    sk3Layout()}stats();P.hp=Math.min(P.maxHp,sv.P.hp);P.sh=Math.min(P.shMax,sv.P.sh||0);if(sv.P.dch!=null)P.dch=sv.P.dch;window.__w1o=undefined}
+    sk3Layout()}stats();P.hp=Math.min(P.maxHp,sv.P.hp);P.sh=Math.min(P.shMax,sv.P.sh||0);if(sv.P.dch!=null)P.dch=noUp26()?Math.min(sv.P.dch,G.mods.dashCh):sv.P.dch;window.__w1o=undefined} /* P-020 */
 const allySnap=()=>(G.allies||[]).map(a=>({id:a.id,hp:a.hp,sh:a.sh,down:a.down}));
 function allyRestore(L){G.allies=[];for(const a of L||[]){addAlly(a.id,true);const q=G.allies[G.allies.length-1];q.hp=Math.min(q.mhp,a.hp);q.sh=Math.min(q.shMax,a.sh||0);q.down=a.down?1:0}}
 function runRestoreRoom(sv){runRestoreG(sv);allyRestore(sv.allies);
@@ -12464,7 +12985,7 @@ const BAGN=5,BAGMAX=9,PACKN=15;
 /* 2.3.1: food works for a while, potions for the rest of the run (each kind up to a cap); nothing overlaps, nothing is thrown */
 
 const potN=k=>(G.potB&&G.potB[k])||0;
-function potAdd(k){G.potB=G.potB||{};G.potB[k]=(G.potB[k]||0)+1}
+function potAdd(k){if(noUp26())return;G.potB=G.potB||{};G.potB[k]=(G.potB[k]||0)+1} /* P-020 */
 const ITEMS={
   bread:{n:'面包',k:'food',d:'20 秒：共回血 25%',f:()=>{P.regT=20;P.regR=.25/20}},
   soup:{n:'热汤',k:'food',d:'30 秒：每秒回盾 4%',f:()=>{P.shRegT=30;P.shRegR=.04}},
@@ -12581,7 +13102,7 @@ function owSnap(){const IW=G.owW,o=IW?IW.o:G.ow;if(!o||!o.g)return null;if(IW&&G
 function owRestore(S0){const o=G.ow;o.g=Uint8Array.from(S0.g);if(S0.bio)o.bio=Uint8Array.from(S0.bio);if(S0.trs)o.trs=Uint8Array.from(S0.trs);o.bld=S0.bld||[];o.plots=S0.plots||[];o.props=S0.props||[];o.roads=(S0.roads||[]).map(r=>({w:r.w,main:r.main,pts:r.pts.map(p=>({x:p[0],y:p[1]}))}));o.docks=S0.docks||[];o.v2=S0.v2||0;o.P0=S0.P0;o.houses=S0.houses;o.sec=S0.sec;o.groveOpen=S0.groveOpen;o.clock=S0.clock;o.mem=S0.mem||{};o.marks=S0.marks;o.inv=S0.inv;o.caches=S0.caches;o.hs=S0.hs||{};o.stumps=S0.stumps||[];o.rubble=S0.rubble||[];o.thp=S0.thp||{};o.rkfx=[];G.bag=S0.bag||null;G.pack=S0.pack||null;o.queues=S0.queues||null;o.thm=S0.thm||{};o.expN=S0.expN;o.walk=S0.walk;
   for(let i=0;i<S0.exp.length;i++)o.exp[i]=S0.exp.charCodeAt(i)===49?1:0;o.helper=S0.helper?{...S0.helper,cd:1}:null;o.t0=G.time-(S0.t0||0);o.kills0=(G.kills||0)-(S0.kills0||0);
   o.npcs=S0.npcs.map(n=>({...n,goods:n.goods?n.goods.map(g=>{const u=UPS.find(q=>q.id===g.id);return u?{...u,sold:g.sold}:null}).filter(Boolean):null,arm:1}));o.I=S0.I;
-  G.picks=S0.picks.map(p=>({...p,t:1}));for(const e of OWEX26.on&&ow26NoMon()?[]:S0.en){const q=owMake(e.t,e.x,e.y,e.elite,e.ow.g);q.mhp=e.mhp;q.hp=Math.min(e.hp,e.mhp);q.ow.home=e.ow.home;q.ow.wp=e.ow.wp}
+  G.picks=(noUp26()?S0.picks.filter(p=>p.k!=='relic'):S0.picks).map(p=>({...p,t:1}))/* P-020 */;for(const e of OWEX26.on&&ow26NoMon()?[]:S0.en){const q=owMake(e.t,e.x,e.y,e.elite,e.ow.g);q.mhp=e.mhp;q.hp=Math.min(e.hp,e.mhp);q.ow.home=e.ow.home;q.ow.wp=e.ow.wp}
   P.x=S0.px;P.y=S0.py;o.veh=S0.veh||null;if(!o.veh)owVehInit(o);if(S0.ex)o.ex=S0.ex}
 /* save when the game goes away (tab hidden, app paused, window closed) and every 20 seconds in the open world */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)runSave('exit')});addEventListener('pagehide',()=>runSave('exit'));addEventListener('beforeunload',()=>runSave('exit'));
