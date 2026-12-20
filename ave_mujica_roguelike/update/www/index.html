@@ -1309,7 +1309,7 @@ body.ow26on.ow26na:not(.pc):not(.gp) #game #ow26Lamp{right:calc(env(safe-area-in
   <b>请将手机横过来</b><span>横屏游玩 · 竖屏自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 79, "name": "2.6.3"};</script>
+<script>window.GAME_VER={"v": 80, "name": "2.6.4"};</script>
 <script>
 'use strict';
 // X-010: each rendering optimization can be disabled independently.
@@ -2377,7 +2377,7 @@ const SHBASE={doloris:30,mortis:20,timoris:28,amoris:42,oblivionis:22,uika:28,mu
 /* =================================================================== input */
 const IN={keys:{},sx:0,sy:0,melee:false,ranged:false,dashQ:false,skillQ:false,kMelee:false,kRanged:false};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(CUT.on){if(k===' '||k==='enter'||k==='j'||k==='k'){cutNext();e.preventDefault()}else if(k==='escape')endCut();return}IN.keys[k]=true;if(G.state!=='play')return;if(sk3On()&&'123qer'.includes(k)&&k.length===1){e.preventDefault();if(!e.repeat)sk3Use('123qer'.indexOf(k)%3);return}
-  if(k==='f'&&G.ow)iaDo();if(G.ow&&G.state==='play'&&modal.hidden&&k.length===1&&k>='1'&&k<='5')itSel(+k-1);if(k==='r'&&G.ow)itUse();if(k==='b'&&G.ow){if(G.modalKind==='pack'){closeModal();hbRender()}else packOpen()}if(k==='g'&&G.ow)itThrow();if(k==='m'&&G.ow)owMapBig(!$('owMap').classList.contains('big'));if(k==='j')IN.kMelee=true;if(k==='k')IN.kRanged=true;if(k==='l'||k==='shift'||k===' '){dashInput24(e.repeat);e.preventDefault()}if(!sk3On()&&(k==='i'||k==='e'||k==='q'))IN.skillQ=true;
+  if(k==='f'&&G.ow)iaDo();if(k==='c'&&G.ow&&!e.repeat)comp26Open();if(G.ow&&G.state==='play'&&modal.hidden&&k.length===1&&k>='1'&&k<='5')itSel(+k-1);if(k==='r'&&G.ow)itUse();if(k==='b'&&G.ow){if(G.modalKind==='pack'){closeModal();hbRender()}else packOpen()}if(k==='g'&&G.ow)itThrow();if(k==='m'&&G.ow)owMapBig(!$('owMap').classList.contains('big'));if(k==='j')IN.kMelee=true;if(k==='k')IN.kRanged=true;if(k==='l'||k==='shift'||k===' '){dashInput24(e.repeat);e.preventDefault()}if(!sk3On()&&(k==='i'||k==='e'||k==='q'))IN.skillQ=true;
   if((k==='='||k==='+'||k==='-')&&$('owMap')&&$('owMap').classList.contains('big')){owMapZoom(k==='-'?1/1.35:1.35);return}
   if((k==='escape'||k==='p')&&$('owMap')&&$('owMap').classList.contains('big')){owMapBig(0);return}
   if(k==='escape'||k==='p'){if(!$('modal').hidden&&G.modalKind==='pause')closeModal();else if($('modal').hidden)showPause()}});
@@ -3161,7 +3161,7 @@ function updAllies(dt){const sc=noUp26Act(.35),live=G.en.filter(e=>!e.dead&&!(e.
   else if(!live.length&&!(G.call&&G.call.a===a)){a.tgt=null;const q=allyIdle(a,i);tx=q[0];ty=q[1]}
   else{a.tgt=allyFocus(a,live)||roleTarget(a,live);const q=allyPlan(a,i,a.tgt,live)||rolePos(a,i,a.tgt);tx=q[0];ty=q[1]}
   {let sx=0,sy=0;for(const b of G.allies){if(b===a||b.down)continue;const dx2=a.x-b.x,dy2=a.y-b.y,dd=dx2*dx2+dy2*dy2;if(dd<18*18&&dd>.01){const k=(18-Math.sqrt(dd))/18;sx+=dx2/Math.sqrt(dd)*k*14;sy+=dy2/Math.sqrt(dd)*k*14}}{const dx2=a.x-P.x,dy2=a.y-P.y,dd=dx2*dx2+dy2*dy2;if(dd<12*12&&dd>.01){sx+=dx2/Math.sqrt(dd)*8;sy+=dy2/Math.sqrt(dd)*8}}tx+=sx;ty+=sy}
-  {const br=allyBrain(a,i,live,rt,tx,ty);if(br){tx=br[0];ty=br[1];a.spdK=br[2]}else a.spdK=1}
+  {const br=allyBrain(a,i,live,rt,tx,ty);if(br){tx=br[0];ty=br[1];a.spdK=br[2]}else a.spdK=1}if(!rt&&G.ow){const q=comp26Pos(a,i,live,dt);if(q){tx=q[0];ty=q[1];a.spdK=q[2]||1}}
   const dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy);
   if(d>160&&!rt&&a.mode==='role'){a.x=tx;a.y=ty}else if(d>4){const v=Math.min((rt?165:140)*(a.spdK||1),d*4);a.x+=dx/d*v*dt;a.y+=dy/d*v*dt;a.walk+=dt;a.moving=true;a.face=dx<0?-1:1}else a.moving=false;bound(a);
   if(a.ct<=0)for(const e of live){if(d2(e,a)<(e.r+a.r+1)**2){allyHurt(a,e.dmg*.7);a.ct=.9;break}}
@@ -4108,7 +4108,7 @@ function killEnemy(e,o={}){if(G.ow&&!G.owArena&&!G.owW&&!G.owIn&&!e.boss&&!e.dea
   if(e.boss&&!e.mini&&!e.mj&&G.field)setField(null);if(e.boss&&e.mj){setDeb(0);for(const h of e.hands)G.fx.push({k:'crumble',x:h.x,y:h.y,s:h.s,t:0,d:1.3})}
   if(e.boss&&G.cage){G.cage.broken=1;burst(G.cage.x,G.cage.y-14,30,[GOLD,'#fff'],110,.8)}
   if(e.boss){if(hitFeedback24())stop24.boss=true;else G.hitstop=.35;shake(10);S.p('bossdie');G.flash=.5;$('bossBar').hidden=true;G.eb.forEach(b=>b.dead=1);G.etimers=[];G.pending=0;G.fx=G.fx.filter(f=>!f.en);G.en.forEach(o=>{if(!o.dead&&o!==e){o.dead=1;burst(o.x,o.y,8,['#fff'],50,.4)}})}}
-function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')return;const m=G.mods;if(P.guardT>0)dmg*=.6;if(G.potB&&G.potB.pGuard)dmg*=Math.pow(.97,G.potB.pGuard);if(G.barrier&&(P.x-G.barrier.x)**2+(P.y-G.barrier.y)**2<G.barrier.r**2)dmg*=.7;
+function hurtPlayer(dmg,src){if(P.down||P.inv>0||P.dashT>0||G.state!=='play')return;const m=G.mods;if(P.guardT>0)dmg*=.6;if(buf26On('guard'))dmg*=.8;if(G.potB&&G.potB.pGuard)dmg*=Math.pow(.97,G.potB.pGuard);if(G.barrier&&(P.x-G.barrier.x)**2+(P.y-G.barrier.y)**2<G.barrier.r**2)dmg*=.7;
   if(m.under&&!G.underUsed){G.underUsed=1;P.inv=.5;G.nums.push({x:P.x,y:P.y-30,v:'替身',t:0,say:1});return}if(m.comboDR&&G.rc>=30)dmg*=.8;if(m.fvDR&&G.feverT>0)dmg*=.7;if(m.dashDR&&G.time<(G.dashDRT||0))dmg*=.6;
   if(ch().id==='oblivionis'&&G.feverT>0&&Math.random()<.3){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'忘却',t:0,say:1});return}
   if(m.evade&&Math.random()<.15*m.evade){P.inv=.3;G.nums.push({x:P.x,y:P.y-30,v:'MISS',t:0,heal:1});return}
@@ -4173,7 +4173,7 @@ function update(dt){G.time+=dt;G.runT+=dt;{const bp=beatPos(),b1=Math.floor(bp),
     if(G.waves.length){if(!G.waveWait){G.waveWait=1;later(G.waveN>=1?1.1:.6,()=>{G.waveWait=0;nextWave()})}}else if(!G.waveWait)roomCleared()}
   if(G.type==='boss'&&G.boss)G.bossSpawned=1;
   if((G.hudT=(G.hudT||0)+dt)>.1){G.hudT=0;updHud()}}
-function updPlayer(dt){const c=ch(),m=G.mods;if(P.hide26){IN.dashQ=false;P.vx=P.vy=0}if(P.down){P.downT=(P.downT||0)+dt;P.vx=P.vy=0;P.moving=false;IN.dashQ=IN.skillQ=false;return}
+function updPlayer(dt){const c=ch(),m=G.mods;if(P.hide26||P.sit26||P.eat26||P.door26){IN.dashQ=false;P.vx=P.vy=0}if(P.down){P.downT=(P.downT||0)+dt;P.vx=P.vy=0;P.moving=false;IN.dashQ=IN.skillQ=false;return}
   let mx=IN.sx+(IN.gpx||0),my=IN.sy+(IN.gpy||0);const k=IN.keys;if(k.a||k.arrowleft)mx-=1;if(k.d||k.arrowright)mx+=1;if(k.w||k.arrowup)my-=1;if(k.s||k.arrowdown)my+=1;P.inMy=my;
   let l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l;l=1}IN.mvx=mx;IN.mvy=my;
   const wasDash=P.dashT>0;
@@ -4188,7 +4188,7 @@ function updPlayer(dt){const c=ch(),m=G.mods;if(P.hide26){IN.dashQ=false;P.vx=P.
   else if(P.ride&&G.ow&&!G.owArena){IN.dashQ=false;vehMove(dt,mx,my)}
   else{const sp=95*c.spd*m.move*cr('spd')*(1+skb('spd'))*(P.swim?.55:1)*(P.frenzy>0?1.3:1)*(inWater(P)?.65:1)*(fx('charm')?.85:1)*(G.feverT>0?1.25:1)*(IT.use?.45:1)*(OWEX26.on?ow26SpdK():1);P.x+=mx*sp*dt;P.y+=my*sp*dt}
   if(l>.15){P.dx=mx/l;P.dy=my/l;if(Math.abs(mx)>.15&&P.atkT<=0)P.face=mx<0?-1:1;P.walk=(P.walk||0)+dt*l;P.frame=[1,0,2,0][Math.floor(P.walk*9)%4]}else P.frame=0;
-  P.moving=l>.15&&!P.hide26;P.animT=(P.animT||0)+dt;if(P.act){P.act.t+=dt;if(P.act.t>=P.act.d)P.act=null}
+  P.mvl=l;P.moving=(l>.15&&!P.hide26&&!P.sit26&&!P.eat26&&!P.door26)||!!(P.sit26&&P.sit26.ph==='go')||!!(P.door26&&P.door26.ph===0);P.animT=(P.animT||0)+dt;if(P.act){P.act.t+=dt;if(P.act.t>=P.act.d)P.act=null}
   bound(P);
   /* 2.3: one attack key. Whatever is locked on (aimed at, or the nearest) decides: inside your melee reach you strike,
      beyond it you shoot; with nothing around you strike (trees, furniture and cracked stone answer to melee) */
@@ -7847,7 +7847,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050305';ctx.fill
   for(const d of G.deco)if(d.k==='piano'||d.k==='mannequin'||d.hs)list.push({y:d.sy!=null?d.sy:d.y,d});if(G.npc)list.push({y:G.npc.y,n:1});for(const a of G.allies)list.push({y:a.y,al:a});for(const q of (G.mirrors||[]))list.push({y:q.y,mi:q});if(G.cage)list.push({y:G.cage.y,cg:1});for(const tu of G.turrets)list.push({y:tu.y,tu});
   list.sort((a,b)=>a.y-b.y);
   for(const g of G.ghosts){ctx.globalAlpha=.35*(1-g.t/.25);drawSpr(g.c,g.x,g.y+g.dy,g.face,null,g.sc);ctx.globalAlpha=1}
-  for(const it of list){if(it.p){rimLight();if(P.ride&&G.ow&&rideImg(ch().id))rideDraw(t);else if(P.ride&&G.ow){const fc=P.face||1,v=G.ow.veh,sp=v?Math.hypot(v.vx||0,v.vy||0):0,seat=P.y-13;vehDraw(P.x,P.y,fc,1,t);ctx.save();ctx.beginPath();ctx.rect(P.x-40,P.y-90,80,90-12.6);ctx.clip();ctx.translate(P.x-fc*10,seat);ctx.rotate(fc*.07*Math.min(1,sp/VEH.max));ctx.translate(-P.x,-seat-1+Math.sin(t*26)*.25*Math.min(1,sp/120));drawPlayer(t);ctx.restore();vehFront(P.x,P.y,fc);vehLegs(P.x,P.y,fc,sp,t)}else drawPlayer(t);if(P.swim)owSwimOver(P,t)}else if(it.e){if(hitFeedback24())pose24(it.e,t);else drawEnemy(it.e,t)}else if(it.o)drawObs(it.o,t);else if(it.n)drawNpc(t);else if(it.al){drawAlly(it.al,t);if(it.al.swim)owSwimOver(it.al,t)}else if(it.mi)drawMirror(it.mi,t);else if(it.cg)drawCage(G.cage,t);else if(it.tu)drawTurret(it.tu,t);else if(it.ow)owDrawItem(it.ow,t);else drawDeco(it.d,t)}
+  for(const it of list){if(it.p){rimLight();if(P.ride&&G.ow&&rideImg(ch().id))rideDraw(t);else if(P.ride&&G.ow){const fc=P.face||1,v=G.ow.veh,sp=v?Math.hypot(v.vx||0,v.vy||0):0,seat=P.y-13;vehDraw(P.x,P.y,fc,1,t);ctx.save();ctx.beginPath();ctx.rect(P.x-40,P.y-90,80,90-12.6);ctx.clip();ctx.translate(P.x-fc*10,seat);ctx.rotate(fc*.07*Math.min(1,sp/VEH.max));ctx.translate(-P.x,-seat-1+Math.sin(t*26)*.25*Math.min(1,sp/120));drawPlayer(t);ctx.restore();vehFront(P.x,P.y,fc);vehLegs(P.x,P.y,fc,sp,t)}else drawPlayer(t);if(P.swim)owSwimOver(P,t)}else if(it.e){if(hitFeedback24())pose24(it.e,t);else drawEnemy(it.e,t)}else if(it.o)drawObs(it.o,t);else if(it.n)drawNpc(t);else if(it.al){if(it.al.hid26)ctx.globalAlpha=.22;drawAlly(it.al,t);ctx.globalAlpha=1;if(it.al.swim)owSwimOver(it.al,t)}else if(it.mi)drawMirror(it.mi,t);else if(it.cg)drawCage(G.cage,t);else if(it.tu)drawTurret(it.tu,t);else if(it.ow)owDrawItem(it.ow,t);else drawDeco(it.d,t)}
   for(const b of G.pb)drawPB(b,t);
   for(const b of G.eb)drawEB(b,t);
   drawEnsemble(t);
@@ -7878,7 +7878,7 @@ function drawPlayer(t){const art=!!ART.fr[ch().id];if(G.state==='dead'&&!art)ret
     if(P.frenzy>0){ctx.globalAlpha=.3+.15*Math.sin(t*20);ctx.fillStyle='#ff4fa8';ctx.beginPath();ctx.arc(P.x,cy,art?18:14,0,TAU);ctx.fill();ctx.globalAlpha=1}
     if(P.blink>0&&Math.floor(t*16)%2)return}
   if(IN.aimA!=null&&G.state!=='dead'&&!P.down){const a=IN.aimA;ctx.strokeStyle='rgba(246,220,138,.55)';ctx.lineWidth=.8;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(P.x+Math.cos(a)*10,P.y-8+Math.sin(a)*10);ctx.lineTo(P.x+Math.cos(a)*46,P.y-8+Math.sin(a)*46);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f6dc8a';ctx.fillRect(Math.round(P.x+Math.cos(a)*48)-1,Math.round(P.y-8+Math.sin(a)*48)-1,2,2)}
-  drawSpr(pf.c,P.x,P.y+pf.dy,P.face,null,pf.sc);if(P.down)drawDownRing(P.x,P.y,(P.revT||0)/ALLY_REV,t,'等待救治');
+  door26Draw(t);if(!pose26Draw(pf,t))drawSpr(pf.c,P.x,P.y+pf.dy,P.face,null,pf.sc);eat26Draw(t);if(P.down)drawDownRing(P.x,P.y,(P.revT||0)/ALLY_REV,t,'等待救治');
   if(art&&P.hurtT>.15&&G.state!=='dead'){ctx.globalAlpha=.5;drawSpr(pFrame(true).c,P.x,P.y+pf.dy,P.face,null,pf.sc);ctx.globalAlpha=1}
   if(G.mods&&G.mods.orbit&&G.state!=='dead')for(let i=0;i<G.mods.orbit;i++){const a=P.orA+i/G.mods.orbit*TAU;ctx.drawImage(SPR.cross,Math.round(P.x+Math.cos(a)*24-2),Math.round(P.y-6+Math.sin(a)*24-3))}}
 function drawEnemy(e,t){if(e.mk){drawMK(e,t);return}if(e.mj){drawMj(e,t);return}
@@ -9990,7 +9990,7 @@ function owBegin(res){const th=OWTH[res?res.ow.th:G.owTheme]||OWTH.forest;if(res
   if(!res){owPopulate();owCaches()}owTheatres();if(!res)for(let k=1;k<=5;k++)owGuards(k);G.bg=owPaint();owFogInit();if(OWEX26.on||OW26QS)ow26Begin(!!res);const m=$('owMap');if(m)m.hidden=false;$('game').classList.add('ow');
   setTrack('calm');updStage();$('hud').hidden=false;
   if(res){if(res.th){owEnterTheatre(res.th,res);return}if(res.thMap){try{thBuild(res.thMap.k,thSt(res.thMap.k),{tpx:res.thMap.px,tpy:res.thMap.py})}catch(e){console.warn('theatre resume',e);if(G.owW)thRestoreWorld(true)}later(.6,()=>toast('继续 · '+ACTS[res.thMap.k-1].name));return}owPlaceAllies();later(.6,()=>toast('继续漫游 · '+th.name));return}
-  playCut(cutPrologue(),()=>{later(.4,()=>toast(th.name+' · '+th.fr));later(2.8,()=>toast('五座剧场需自行寻找。'));later(6.2,()=>toast('光柱处是剧场，红光为终幕，顺序不限。'));later(9.6,()=>toast('救出同伴利好终幕；可向路人打听。'));if(G.rareGot)later(13,()=>toast('试音 · 获得「'+G.rareGot+'」'))});
+  playCut(cutPrologue(),()=>{later(.4,()=>toast(th.name+' · '+th.fr));later(2.8,()=>toast('屏幕上方的「下一站」会指向最近的剧场。'));later(6.2,()=>toast('光柱处是剧场，红光为终幕。'));later(9.6,()=>toast('救出的同伴会跟着你：按 C 或点「同伴」和她们说话、下指令。'));if(G.rareGot)later(13,()=>toast('试音 · 获得「'+G.rareGot+'」'))});
   if(OWS.runs===0&&!(OWEX26.on&&owex26()))later(10,()=>toast('提示：攻击会发出声音，附近的怪物会过来查看。'));later(16,()=>toast('身边停着一辆夜行机车：按 F（或右下的「上车」）骑上它。地图很大，骑车快得多。'))}
 
 /* ------------------------------------------------------------------ population */
@@ -10160,7 +10160,7 @@ const OWEV={
     {ic:'❤',r:1,t:'献上鲜血',d:'黑暗选择 · 失 25% 上限不致死，换稀有+',fn:()=>{darkStep();P.hp=Math.max(1,P.hp-P.maxHp*.25);S.p('hurt');if(hitFeedback24())HIT24.tint='';G.hurtFlash=hitFeedback24()?.28:.3;offerUps('祭品已收下','红烛的火焰变成了正着长的。挑选一段旋律。',rollUps(3,1,.3))}},
     {ic:'✿',r:2,t:pt>=40?`献上全部花瓣 · ✿${pt}`:'献上全部花瓣',d:pt>=40?`黑暗选择 · 换${LEGN()}旋律`:'至少需要 ✿40',dis:pt<40,fn:()=>{darkStep();G.petals=0;offerUps('祭品已收下',`花瓣在火里化成了金色的灰。挑选一段${LEGN()}旋律。`,rollUps(3,2))}},owBye]}},
   piano:{n:'野地里的钢琴',line:'一架三角钢琴立在草地中央，琴盖上落满了花瓣。琴凳上放着一张没写完的乐谱，署名只写了一个「祥」字。',opts:it=>[
-    {ic:'♪',r:1,t:'弹一段',d:sk3On()?'冷却 −40%':'乐章值 +40%',fn:()=>{sk3On()?sk3Reduce(0,.4):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.4);S.p('pick');S.p('clap',2);toast(['sakiko','oblivionis'].includes(ch().id)?'琴声一响，草地静了下来。':'琴声有点走调，但很好听。')}},
+    {ic:'♪',r:1,t:'弹一段',d:sk3On()?'冷却 −40%':'乐章值 +40%',fn:()=>sit26(it.x-4,it.y+9,'play',{auto:3.4,heal:0,face:1,end:()=>{sk3On()?sk3Reduce(0,.4):G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.4);S.p('pick');S.p('clap',2);toast(['sakiko','oblivionis'].includes(ch().id)?'琴声一响，草地静了下来。':'琴声有点走调，但很好听。')}})},
     {ic:'✦',t:'带走乐谱',d:'获一段旋律',fn:()=>offerUps('没写完的乐谱','最后一小节是空的，像在等谁来接着写。',rollUps(3,0))},owBye]},
   mirror:{n:'路边的穿衣镜',line:'一面金框的穿衣镜立在路边。镜子里的你没有戴面具，正在等你开口。',opts:it=>[
     {ic:'◐',r:1,t:'对镜说话',d:'回血 25%，掉结晶',fn:()=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.25*cr('heal'));S.p('heal');owDrop('crys',it.x,it.y+10);toast(ch().id==='mutsumi'||ch().id==='mortis'?'镜子里的她小声说：「……我一直都在。」':'镜子里的你点了点头。')}},
@@ -10168,7 +10168,7 @@ const OWEV={
   telescope:{n:'星空望远镜',line:it=>owNight()>.45?'望远镜对着一颗特别亮的星。旁边的小牌子上写着：「一等星，送给最重要的人」。':'一架黄铜望远镜对着天空。白天什么都看不见——晚上再来吧。',opts:it=>owNight()>.45?[
     {ic:'✦',r:1,t:'看星星',d:'照亮大片地图',fn:()=>{const o=G.ow,R=28,cx=Math.floor(it.x/OWT),cy=Math.floor(it.y/OWT);for(let y=cy-R;y<=cy+R;y++)for(let x=cx-R;x<=cx+R;x++){if(x<0||y<0||x>=OWW||y>=OWH||(x-cx)**2+(y-cy)**2>R*R)continue;const i=owI(x,y);if(!o.exp[i]){o.exp[i]=1;o.expN=(o.expN||0)+1}}S.p('ustar');toast('星光照亮了周围。')}},owBye]:[{ic:'…',t:'晚上再来',d:'',keep:1,fn:()=>{}}]},
   gramophone:{n:'留声机',line:'一台留声机摆在树桩上，唱片还在转，放的是一首很老的摇篮曲。',opts:it=>[
-    {ic:'♫',r:1,t:'调大音量',d:'近敌沉睡 12 秒，受击醒',fn:()=>{let n=0;for(const e of G.en)if(!e.dead&&e.ow&&d2(e,it)<240*240){e.sleepT=G.time+12;n++}S.p('pick');toast(n?`${n} 只怪物睡着了。`:'附近无怪物。')}},
+    {ic:'♫',r:1,t:'调大音量',d:'近敌沉睡 12 秒，受击醒',fn:()=>sit26(it.x-12,it.y+6,'play',{auto:1.8,heal:0,face:1,end:()=>{let n=0;for(const e of G.en)if(!e.dead&&e.ow&&d2(e,it)<240*240){e.sleepT=G.time+12;n++}S.p('pick');toast(n?`${n} 只怪物睡着了。`:'附近无怪物。')}})},
     {ic:'✦',t:'取下唱片',d:'一段旋律',fn:()=>offerUps('老唱片','唱片背面写着：「给睡不着的人偶」。',rollUps(3,0))},owBye]},
   costume:{n:'戏服箱',line:'一只皮箱半开着，里面塞满了戏服：天鹅绒披风、蕾丝手套、一副断了绳的面具。',opts:it=>[
     {ic:'?',t:'翻找',d:'花瓣、丝线等',fn:()=>{G.petals+=owCoin(15);owDrop('silk',it.x,it.y+8);owDrop('silk',it.x+6,it.y+8);if(Math.random()<.3){owDrop('mask',it.x-6,it.y+8);toast('翻到了一块假面碎片。')}else toast('翻到了一点花瓣和丝线。')}},owBye]},
@@ -10178,7 +10178,7 @@ const OWEV={
   poster:{n:'海报墙',line:()=>pick(['海报上是五张假面，底下印着一行字：「Welcome to the world of Ave Mujica.」有人在角落用铅笔写了「CRYCHIC」，又涂掉了。','一张褪色的海报：「今夜，黑色生日。」日期被雨水泡开了，看不清是哪一年。','海报被撕掉了一半，剩下的半张上，一只戴着蕾丝手套的手正握着另一只手。','演出预告：「人偶们将在终幕摘下面具。」下面有人写：「骗人的吧。」']),opts:it=>[
     {ic:'✿',t:'揭下海报',d:'获得花瓣',fn:()=>{G.petals+=owCoin(8);S.p('pick')}},owBye]},
   bench:{n:'路边的长椅',line:'一张掉了漆的长椅，靠背上刻着两个名字，中间画了一颗星。',opts:it=>[
-    {ic:'☾',r:1,t:'坐下歇一会儿',d:'回血 15%，时间推进，有冷却',fn:()=>{P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.15*cr('heal'));G.ow.clock+=OWDAY/6;it.cool=G.time+90;S.p('heal');toast('小憩了片刻。')}},owBye]},
+    {ic:'☾',r:1,t:'坐下歇一会儿',d:'坐着慢慢回血，时间流逝；按方向键起身',fn:()=>{it.cool=G.time+90;sit26(it.x,it.y+5,'bench',{on:()=>toast('坐下来歇一会儿。……按方向键起身。')})}},owBye]},
   axe:{n:'插在树桩上的斧子',line:'一把旧斧子插在树桩上，斧柄缠着褪色的红丝带。丝带上绣着一行小字：「给想开辟自己道路的人偶」。',opts:it=>[
     {ic:'⚒',r:1,t:'拔出斧子',d:'攻击树木可砍开道路',fn:()=>{G.ow.mem.axe=1;it.done=1;S.p('pick');owBanner('Hache','获得斧子','攻击树木可开路')}},owBye]},
   score:{n:'被撕碎的乐谱',line:'草丛里夹着半张乐谱，被雨打湿了。标题被人划掉了，只剩一句歌词还看得清：「为什么，要演奏呢？」',opts:it=>[
@@ -10374,7 +10374,7 @@ function ow262Post(o,fresh){o.fresh262=!!fresh;if(G.world!==1||!o||!o.g||o.indoo
 /* ---- districts (stamps from P-020): park, school (on a hill), modern streets, shopping street */
 function ow262Rect(o,w,h,R,taken){const c=o.P0.camp,th=o.P0.th;let best=null,bs=-1;
   for(let k=0;k<500;k++){const x0=3+Math.floor(R()*(OWW-w-6)),y0=3+Math.floor(R()*(OWH-h-6)),cx=x0+w/2,cy=y0+h/2;
-    if(Math.hypot(cx-c.x,cy-c.y)<w*.6+12)continue;if(th.some(q=>q.x>x0-6&&q.x<x0+w+6&&q.y>y0-6&&q.y<y0+h+8))continue;if(taken.some(r=>x0<r.x+r.w+6&&x0+w+6>r.x&&y0<r.y+r.h+6&&y0+h+6>r.y))continue;
+    if(Math.hypot(Math.max(x0-c.x,0,c.x-(x0+w)),Math.max(y0-c.y,0,c.y-(y0+h)))<17)continue;if(th.some(q=>q.x>x0-6&&q.x<x0+w+6&&q.y>y0-6&&q.y<y0+h+8))continue;if(taken.some(r=>x0<r.x+r.w+6&&x0+w+6>r.x&&y0<r.y+r.h+6&&y0+h+6>r.y))continue;
     let wa=0,rd=0;for(let y=y0;y<y0+h;y+=2)for(let x=x0;x<x0+w;x+=2){const t=o.g[y*OWW+x];if(t===TL.WA)wa++;if(t===TL.RD||t===TL.PL)rd++}if(wa>w*h/16)continue;
     const sc=rd+R()*8-Math.abs(Math.hypot(cx-c.x,cy-c.y)-OWW*.32)*.15;if(sc>bs){bs=sc;best={x:x0,y:y0,w,h}}}return best}
 function ow262Clear(o,r){const inR=(x,y)=>x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h;
@@ -10411,9 +10411,10 @@ function ow262Height(o,R){const W=OWW,H=OWH,N=7,M=6,v=[];for(let i=0;i<(N+1)*(M+
 function ow262Regions(o){const th=(o.P0.th||[]).slice(),c=o.P0.camp,W=OWW,H=OWH,reg=new Uint8Array(W*H);
   const ord=th.filter(q=>q.k!==5).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y)).map(q=>q.k);o.regOrd=ord;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){let bk=0,bd=1e9;for(const q of th){const d=Math.hypot(x-q.x,y-q.y)*(q.k===5?1.25:1);if(d<bd){bd=d;bk=q.k}}reg[y*W+x]=bk}
-  for(let y=c.y-9;y<=c.y+9;y++)for(let x=c.x-9;x<=c.x+9;x++)if(x>=0&&y>=0&&x<W&&y<H&&Math.hypot(x-c.x,y-c.y)<9)reg[y*W+x]=ord[0]||1;
   /* a district belongs to one region as a whole (the one at its centre), so no barrier cuts through it */
   for(const d of o.dist||[]){const k=reg[Math.floor(d.y+d.h/2)*W+Math.floor(d.x+d.w/2)];for(let y=d.y-3;y<d.y+d.h+3;y++)for(let x=d.x-3;x<d.x+d.w+3;x++)if(x>=0&&y>=0&&x<W&&y<H)reg[y*W+x]=k}
+  /* 2.6.4: open ground round the camp, so no barrier stands right beside the start */
+  for(let y=c.y-14;y<=c.y+14;y++)for(let x=c.x-14;x<=c.x+14;x++)if(x>=0&&y>=0&&x<W&&y<H&&Math.hypot(x-c.x,y-c.y)<14)reg[y*W+x]=ord[0]||1;
   o.reg=reg}
 function ow262Open(o){const ord=o.regOrd||[],n=owDoneL().filter(k=>k!==5).length,op=new Set(ord.slice(0,Math.min(4,1+n)));if(n>=4||owIsDone(5))op.add(5);for(const k of owDoneL())op.add(k);return op}
 function ow262Blk(o){const W=OWW,H=OWH,b=o.blk&&o.blk.length===W*H?o.blk:new Uint8Array(W*H);b.fill(0);const op=ow262Open(o),reg=o.reg;o.regOpen=op;o.blkKey=owDoneL().join(',');
@@ -10954,9 +10955,9 @@ function ow26Spots(o,r){const P0=o.P0,ok=p=>p&&p.x>0&&p.y>0,L=[];
   if(!L.length)L.push({...P0.camp,r0:10,r1:30});return L}
 const ow26Auto=e=>e.t==='ambient';
 function ow26Place(o){const x=ow26Ex(o),D=ow26Data(),R=srand((o.nonce||7)*13+(o.P0.camp.x*977+o.P0.camp.y)),out=[],near=(tx,ty,m)=>out.some(a=>Math.hypot(a.tx-tx,a.ty-ty)<m);
-  const cache={},res=new Set(x.hres||[]);for(const e of D.ev){if(res.has(e.id))continue;const S=cache[e.r]||(cache[e.r]=ow26Spots(o,e.r));let got=null;
+  const cache={},res=new Set(x.hres||[]),thin=e=>{const r=R();if(e.ch&&e.ch.length)return false;return e.t==='whisper'?r>.4:e.t==='investigate'?r>.55:false};for(const e of D.ev){if(res.has(e.id))continue;if(thin(e))continue;const lite=e.t==='whisper'||e.t==='investigate';const S=cache[e.r]||(cache[e.r]=ow26Spots(o,e.r));let got=null;
     for(let k=0;k<60&&!got;k++){const s=S[Math.floor(R()*S.length)],a=R()*TAU,d=s.r0+R()*(s.r1-s.r0),tx=Math.round(s.x+Math.cos(a)*d),ty=Math.round(s.y+Math.sin(a)*d);
-      if(tx<3||ty<3||tx>OWW-4||ty>OWH-4||!owFree(tx,ty)||owTile(tx,ty)===TL.WA||near(tx,ty,k<40?3:1.5))continue;got={tx,ty}}
+      if(tx<3||ty<3||tx>OWW-4||ty>OWH-4||!owFree(tx,ty)||owTile(tx,ty)===TL.WA||near(tx,ty,k<40?3:1.5)||(lite&&Math.hypot(tx-o.P0.camp.x,ty-o.P0.camp.y)<11))continue;got={tx,ty}}
     if(!got){const q=owRandFree(o.P0.camp.x,o.P0.camp.y,30,6);if(!q)continue;got={tx:q.x/OWT|0,ty:q.y/OWT|0}}
     out.push({id:e.id,tx:got.tx,ty:got.ty,x:got.tx*OWT+8,y:got.ty*OWT+10})}
   x.ev=out.map(a=>({id:a.id,x:a.x,y:a.y}))}
@@ -11107,7 +11108,7 @@ function ow26HideTick(dt,x){const h=P.hide26,f=ow26F('ow26HideFx');if(h){P.x=h.x
   else for(const q of x.hs||[]){const dd=(P.x-q.x)**2+(P.y-q.y)**2;if(dd<20*20&&!P.ride)iaOffer(dd,ow26Verb('hide'),()=>ow26HideEnter(q),q.x,q.y-24)}}
 function ow26Tick3(dt,x){ow26CompTick(dt,x);ow26CampTick(x);ow26NoteTick(x);if(typeof ow26PhaseTick==='function')ow26PhaseTick(dt,x);ow26HideTick(dt,x);ow26SafeTick(x);ow26ZoneTick(dt,x);ow26ChaseTick(dt,x);ow26ShTick(dt,x)}
 /* drawing: shades go into the y-sorted list (owList); P lane sprites (assets/ow26) are not in yet, so old sprites stand in, darkened */
-function ow26List(list){if(!ow26Out())return;const x=ow26Ex();(x.hs26||[]).forEach((h,i)=>{h.fac=h.fac||OW26FAC[i%3];const px=h.dx*OWT+8,py=h.dy*OWT+14;if(Math.abs(px-P.x)<VW&&Math.abs(py-P.y)<VH+60)list.push({y:py,ow:{h26:h}})});for(const s of x.sh||[])if(!s.fade&&Math.abs(s.x-P.x)<VW&&Math.abs(s.y-P.y)<VH)list.push({y:s.y,ow:{s26:s}});if(x.ev){for(const q of x.hs||[])if(Math.abs(q.x-P.x)<VW&&Math.abs(q.y-P.y)<VH+40)list.push({y:q.y,ow:{hs26:q}});for(const e of x.ev)if(Math.abs(e.x-P.x)<VW&&Math.abs(e.y-P.y)<VH+40)list.push({y:e.y,ow:{ev26:e}})}}
+function ow26List(list){if(!ow26Out())return;poli26List(list);const x=ow26Ex();(x.hs26||[]).forEach((h,i)=>{h.fac=h.fac||OW26FAC[i%3];const px=h.dx*OWT+8,py=h.dy*OWT+14;if(Math.abs(px-P.x)<VW&&Math.abs(py-P.y)<VH+60)list.push({y:py,ow:{h26:h}})});for(const s of x.sh||[])if(!s.fade&&Math.abs(s.x-P.x)<VW&&Math.abs(s.y-P.y)<VH)list.push({y:s.y,ow:{s26:s}});if(x.ev){for(const q of x.hs||[])if(Math.abs(q.x-P.x)<VW&&Math.abs(q.y-P.y)<VH+40)list.push({y:q.y,ow:{hs26:q}});for(const e of x.ev)if(Math.abs(e.x-P.x)<VW&&Math.abs(e.y-P.y)<VH+40)list.push({y:e.y,ow:{ev26:e}})}}
 /* P-001 shade atlases (assets/ow26/shade_*.png, frame table shade_frames.json): 40×64 frames, rows down/right/up (left = right mirrored),
    actions idle 0-1 · patrol 2-5 · alert 6-7 · approach 8-11; forecourt variants wax (th1) wing (th2) tide (th3); the doll 32×48, back/profile/cracked front */
 const OW26SHF={usher:'shade_usher',wax:'shade_wax',wing:'shade_wing',tide:'shade_tide',doll:'shade_doll'},OW26IMG={};
@@ -11133,9 +11134,9 @@ const ow26PhName=p=>ow26M('ui.phase.'+OW26PHK[p],OW26PHN[p]);
 const OW26GR=[{tint:'rgba(255,140,80,.07)',fog:.04,lamp:1,vign:.25},{tint:'rgba(30,40,90,.16)',fog:.08,lamp:.8,vign:.35},{tint:'rgba(14,12,44,.28)',fog:.12,lamp:.55,vign:.45},{tint:'rgba(110,80,140,.12)',fog:.1,lamp:.4,vign:.35}];
 function ow26GradeOf(p){const f=ow26F('ow26Grade');return f?null:OW26GR[p]}/* with the C lane's grading, ow26GradeOver draws it */
 function ow26Night(){const x=ow26Ex();return[.55,.85,1,.7][x.ph]}/* owNight() outdoors while the rules apply */
-function ow26SeeK(){const x=ow26Ex();return(x.dark?.55:1)*[.9,1,1.15,1.25][x.ph]*(P.ride?1.2:1)}
-function ow26SpdK(){if(P.hide26)return 0;if(!ow26Out())return 1;return ow26Ex().dark?.7:1}
-function ow26SightK(){if(!ow26Out())return 1;const x=ow26Ex();return(x.dark?.6:1)*(x.tide>0?.7:1)}
+function ow26SeeK(){const x=ow26Ex();return(buf26On('hush')?.6:1)*(x.dark?.55:1)*[.9,1,1.15,1.25][x.ph]*(P.ride?1.2:1)}
+function ow26SpdK(){if(P.hide26||P.sit26||P.eat26||P.door26)return 0;const b=buf26On('swift')?1.18:1;if(!ow26Out())return b;return(ow26Ex().dark?.7:1)*b}
+function ow26SightK(){const lb=buf26On('lamp')?1.35:1;if(!ow26Out())return lb;if(lb>1)return lb*(ow26Ex().dark?.6:1)*(ow26Ex().tide>0?.7:1);const x=ow26Ex();return(x.dark?.6:1)*(x.tide>0?.7:1)}
 /* going dark: the lantern shrinks, you walk slower, shades see you from less far. L on a keyboard, or the lamp button */
 function ow26Dark(on){if(!ow26Out())return;const x=ow26Ex();x.dark=on==null?!x.dark:!!on;ow26S(x.dark?'douse26':'safe26','tick');toast(x.dark?ow26M('ui.darkOn','熄灯潜行'):ow26M('ui.darkOff','提灯亮起'));ow26LampBtn(1)}
 addEventListener('keydown',e=>{if(e.key&&e.key.toLowerCase()==='l'&&OWEX26.on&&G.state==='play'&&modal.hidden&&!CUT.on&&ow26Out())ow26Dark()});
@@ -11198,8 +11199,8 @@ function ow26CompTick(dt,x){const ids=G.allies.map(a=>ow26Code(a.id));
 /* the camp fire: sit down and listen; one talk per pair, unlocked by theatres closed */
 function ow26CampTalks(x){const ids=G.allies.map(a=>ow26Code(a.id)),n=owDoneL().length;return ow26CT('camp',[]).map((c,i)=>({...c,i})).filter(c=>ow26Pair(c.pair,ids)&&(c.unlock||0)<=n&&!x.comp['c:'+c.i])}
 function ow26CampTick(x){const cp=G.ow.P0.camp,fx=cp.x*OWT+8,fy=cp.y*OWT+8,dd=(P.x-fx)**2+(P.y-fy)**2;if(dd>30*30||P.ride)return;const L=ow26CampTalks(x);
-  iaOffer(dd,ow26Verb('sit'),()=>{if(!L.length){healP(.2);ow26Amb(ow26M('ui.campRest',''));return}const c=L[0];x.comp['c:'+c.i]=1;
-    const lines=(c.lines||[]).map(ow26Line).map(l=>{const al=G.allies.find(a=>ow26Code(a.id)===l.who);return(al?cname(al.id):l.who||'')+(l.who?'：':'')+l.text});ow26Nar({id:'camp'+c.i,t:'dialog',l:lines,title:c.title||''},()=>healP(.3))},fx,fy-26)}
+  iaOffer(dd,ow26Verb('sit'),()=>sit26(fx-15,fy+5,'camp',{face:1,on:()=>{if(!L.length){healP(.2);ow26Amb(ow26M('ui.campRest',''));return}const c=L[0];x.comp['c:'+c.i]=1;
+    const lines=(c.lines||[]).map(ow26Line).map(l=>{const al=G.allies.find(a=>ow26Code(a.id)===l.who);return(al?cname(al.id):l.who||'')+(l.who?'：':'')+l.text});ow26Nar({id:'camp'+c.i,t:'dialog',l:lines,title:c.title||''},()=>healP(.3))}}),fx,fy-26)}
 /* journal notes from notes.json are pickups placed in their region (a note that is also an event is read through the event) */
 function ow26PlaceNotes(o,x){const D=ow26Data(),R=srand((o.nonce||5)*31+7),out=[];const res=new Set((x.hs26||[]).map(h=>h.doc));for(const n of D.notes){if(D.byId[n.id]||res.has(n.id))continue;const S=ow26Spots(o,n.r||'wild_roadway');let got=null;
     for(let k=0;k<50&&!got;k++){const s=S[Math.floor(R()*S.length)],a=R()*TAU,d=s.r0+R()*(s.r1-s.r0),tx=Math.round(s.x+Math.cos(a)*d),ty=Math.round(s.y+Math.sin(a)*d);if(tx<3||ty<3||tx>OWW-4||ty>OWH-4||!owFree(tx,ty)||owTile(tx,ty)===TL.WA)continue;
@@ -11264,7 +11265,7 @@ function ow26DrawFacade(h,t){const f=ow26F('ow26DrawProp'),px=h.dx*OWT+8,py=h.dy
 /* interaction: nothing talks, opens a door or starts on its own any more. Everything usable nearby offers itself each frame;
    the nearest offer gets a tag above it and the action button (F on a keyboard). Getting on and off the bike lives here too. */
 const IA={n:null,c:null};
-function iaOffer(d,label,fn,x,y,noTag){if(!IA.n||d<IA.n.d)IA.n={d,label,fn,x,y,noTag}}
+function iaOffer(d,label,fn,x,y,noTag){if(P.sit26||P.eat26||P.door26)return;if(!IA.n||d<IA.n.d)IA.n={d,label,fn,x,y,noTag}}
 const iaLabel=it=>it.kind==='theatre'?(it.stage?'登上舞台':owIsDone(it.k)?'再走进去':'走近剧场'):it.kind==='exitg'?'离开剧场':['traveler','doll','stranger','stall'].includes(it.kind)?'交谈':it.kind==='nest'?'靠近巢穴':'查看';
 function iaDo(){const c=IA.c,now=performance.now();if(!c||G.state!=='play'||!modal.hidden||CUT.on||G.paused||P.down||now-(IA.t||0)<350||now-MODAL_CT<300)return;IA.t=now;IA.c=null;auInit();c.fn();vehBtn()}
 function iaDraw(t){const c=IA.c;if(!c||c.noTag||!modal.hidden||CUT.on)return;const pc=document.body.classList.contains('pc'),x=Math.round(c.x),y=Math.round(c.y+Math.sin(t*4)*1.2);ctx.save();ctx.font='7px "Noto Serif SC",serif';ctx.textAlign='center';
@@ -11274,8 +11275,8 @@ function iaDraw(t){const c=IA.c;if(!c||c.noTag||!modal.hidden||CUT.on)return;con
 function owUpdate(dt){IA.n=null;owUpdate0(dt);const o=G.ow;if(OWEX26.on||OW26HUD>0)ow26Hud();
 
   if(o&&!G.owIn&&!G.owArena&&!o.isTh&&o.veh){if(P.ride)IA.n={d:0,label:'下车',fn:vehOff,x:P.x,y:P.y-50,noTag:1};else if(vehNear())iaOffer(d2(o.veh,P),'骑上机车',vehToggle,o.veh.x,o.veh.y-30)}
-  IA.c=G.state==='play'&&modal.hidden&&!CUT.on&&!P.down?IA.n:null;vehBtn();if(OWEX26.on||OW26HUD>0)ow26ActSync();itTick(dt);hbShow();owRockFx(dt);owCollapseTick();
-  /* on the bike the camera pulls back: about 30% more of the world on screen */{const ex26=OWEX26.on&&ow26Out(),tz=G.mkSt&&G.owArena?.76:P.ride&&o&&!G.owArena&&!G.owIn?(ex26?.96:.76):ex26?1.22:1,z=G.zoom||1;if(Math.abs(z-tz)>.002){G.zoom=Math.abs(z-tz)<.004?tz:z+(tz-z)*Math.min(1,dt*2.4);camZoom()}}}
+  poli26Tick(dt);IA.c=G.state==='play'&&modal.hidden&&!CUT.on&&!P.down?IA.n:null;vehBtn();if(OWEX26.on||OW26HUD>0)ow26ActSync();itTick(dt);hbShow();owRockFx(dt);owCollapseTick();
+  /* on the bike the camera pulls back: about 30% more of the world on screen */{const ex26=OWEX26.on&&ow26Out(),tz=(G.mkSt&&G.owArena?.76:P.ride&&o&&!G.owArena&&!G.owIn?(ex26?.96:.76):ex26?1.22:1)*(P.sit26&&P.sit26.ph==='sit'?1.22:1),z=G.zoom||1;if(Math.abs(z-tz)>.002){G.zoom=Math.abs(z-tz)<.004?tz:z+(tz-z)*Math.min(1,dt*2.4);camZoom()}}}
 function owUpdate0(dt){const o=G.ow;if(!o)return;if(!G.owArena)owSwimTick(dt);else{P.swim=false;for(const a of G.allies)a.swim=false}if(!G.owArena){const gk=owGF(o,P.x/OWT,P.y/OWT);if(gk>.25&&Math.random()<gk*dt*14){const cam=G.cam||{x:P.x-VW/2,y:P.y-VH/2};G.parts.push({x:cam.x+rnd(VW),y:cam.y-6,vx:rnd(-14,6),vy:rnd(16,30),life:4,max:4,col:Math.random()<.75?'#a8102e':'#e8e0d8',sz:rnd(1,1.8)})}}if(!G.owArena&&o.bld&&(o.smT=(o.smT||0)-dt)<=0){o.smT=.25;const cam=G.cam||{x:P.x-VW/2,y:P.y-VH/2};for(const b of o.bld)if(b.smoke&&b.smoke.x>cam.x-20&&b.smoke.x<cam.x+VW+20&&b.smoke.y>cam.y-20&&b.smoke.y<cam.y+VH+40&&Math.random()<.5)G.parts.push({x:b.smoke.x+rnd(-1,1),y:b.smoke.y,vx:rnd(2,7),vy:rnd(-10,-6),life:2.2,max:2.2,col:'rgba(200,196,206,.35)',sz:rnd(1.5,2.6)})}
   if(G.owIn){o.clock+=dt;owHouseTick(dt);return}
   if(G.owArena){o.clock+=dt;if(!G.owTh&&G.boss&&G.boss.dead&&!o.won){o.won=1;later(2.2,()=>owVictory())}return}owAllyLeash();
@@ -11741,7 +11742,7 @@ function owList(list){const o=G.ow;for(const n of o.npcs)if(owNpcVisible(n)&&Mat
   if(OWEX26.on)ow26List(list);for(const it of o.I)if((it.kind==='traveler'||it.kind==='doll'||it.kind==='stranger'&&!it.done)&&!(it.kind==='doll'&&it.done&&o.helper))list.push({y:it.y,ow:{ev:it}});if(o.helper)list.push({y:o.helper.y,ow:{helper:o.helper}});for(const q of o.queues||[])if(!owIsDone(q.k)&&Math.abs(q.pts[0].x-P.x)<VW&&Math.abs(q.pts[0].y-P.y)<VH)list.push({y:q.pts[0].y,ow:{queue:q}});if(o.veh&&!P.ride&&!o.isTh&&Math.abs(o.veh.x-P.x)<VW&&Math.abs(o.veh.y-P.y)<VH)list.push({y:o.veh.y,ow:{veh:1}});if(o.inter)for(const it of o.inter)if(Math.abs(it.x-P.x)<VW&&Math.abs(it.y-P.y)<VH)list.push({y:it.k==='food'?it.y+4:it.y-3,ow:{thi:it}});for(const it of o.I)if(it.kind==='theatre'&&!o.indoor&&Math.abs(it.x-P.x)<VW&&Math.abs(it.y-P.y)<VH+90)list.push({y:it.y-8.5,ow:{th:it}});
   if(o.spr){const cam=G.cam||{x:P.x-VW/2,y:P.y-VH/2},r0=Math.max(0,Math.floor(cam.y/16)-1),r1=Math.min(OWH-1,Math.floor((cam.y+VH)/16)+6),x0=cam.x-60,x1=cam.x+VW+60;for(let r=r0;r<=r1;r++)for(const q of o.spr[r])if(q.x+(q.s.w||0)>x0&&q.x<x1)list.push({y:q.y,ow:{owsp:q}})}}
 function owSprH(k,h){const s=SPR[k];if(!s)return null;const c=s.f[0];return{c,sc:h/c.height,f:s.f}}
-function owDrawItem(it,t){if(it.thi){thDrawInter(it.thi,t);return}if(it.s26){ow26DrawShade(it.s26,t);return}if(it.hs26){ow26DrawHs(it.hs26,t);return}if(it.ev26){ow26DrawEv(it.ev26,t);return}if(it.h26){ow26DrawFacade(it.h26,t);return}
+function owDrawItem(it,t){if(it.thi){thDrawInter(it.thi,t);return}if(it.s26){ow26DrawShade(it.s26,t);return}if(it.hs26){ow26DrawHs(it.hs26,t);return}if(it.f26){drawHDeco(it.f26,t);return}if(it.ev26){ow26DrawEv(it.ev26,t);return}if(it.h26){ow26DrawFacade(it.h26,t);return}
 if(it.veh){const v=G.ow.veh;vehDraw(v.x,v.y,v.face||1,0,t);return}if(it.owsp){owDrawSpr(it.owsp,t);return}if(it.queue){owQueueDraw(it.queue,t);return}if(it.th){owDrawTheatre(it.th,t);return}if(it.helper){const s=owSprH('doll',16);if(s){shadow(it.helper.x,it.helper.y,4);drawSpr(s.c,it.helper.x,it.helper.y+Math.sin(t*6)*1,P.x<it.helper.x?-1:1,null,s.sc)}return}
   // Resolve lazy 3D sprites before culling: their first build consumes random numbers.
   if(it.ev){const e=it.ev,s=owSprH(e.kind==='doll'?'doll':e.kind==='stranger'?(SPR.puppeteer?'puppeteer':'mask'):'knight',e.kind==='doll'?18:28);if(!s||PERF24.props&&owOff24(e))return;shadow(e.x,e.y,6);ctx.save();if(e.kind==='doll'&&!e.done)ctx.filter='grayscale(1) brightness(.7)';drawSpr(s.c,e.x,e.y,1,null,s.sc);ctx.restore();return}
@@ -11831,7 +11832,7 @@ function owDoorLabel(t){iaDraw(t)}
 function owDoorLabel0(t){const b=G.ow.doorB;if(!b||G.owArena)return;const x=b.door.x*OWT+8,y=b.door.y*OWT-22+Math.sin(t*4)*1.5,s=b.shop?'▲ 进入商店':'▲ 进屋';ctx.font='7px "Noto Serif SC",serif';ctx.textAlign='center';const w=ctx.measureText(s).width+8;
   ctx.fillStyle='rgba(10,6,12,.72)';ctx.fillRect(x-w/2,y-7,w,10);ctx.fillStyle=b.shop?'#ffe08a':'#ffe6c8';ctx.fillText(s,x,y);ctx.textAlign='left'}
 function owLoadBar(on,txt){let el=$('owLoad');if(!el){el=document.createElement('div');el.id='owLoad';el.innerHTML='<b></b><i><s></s></i>';$('game').appendChild(el)}el.hidden=!on;if(!on)return;el.querySelector('b').textContent=txt;const s=el.querySelector('s');s.style.transition='none';s.style.width='0%';void s.offsetWidth;s.style.transition='width .55s ease-out';s.style.width='100%'}
-function owEnterHouse(b){const o=G.ow;if(!o||G.owArena||G.owIn||o.entering)return;if(b.shop)owqEv('deliver',(o.bld||[]).indexOf(b));o.entering=1;P.vx=P.vy=0;curtain(1);S.p('door');owLoadBar(1,b.shop?'进入商店…':'进入屋内…');
+function owEnterHouse0(b){const o=G.ow;if(!o||G.owArena||G.owIn||o.entering)return;if(b.shop)owqEv('deliver',(o.bld||[]).indexOf(b));o.entering=1;P.vx=P.vy=0;curtain(1);if(!P.door26)S.p('door');owLoadBar(1,b.shop?'进入商店…':'进入屋内…');
   setTimeout(()=>{o.entering=0;try{if(!G.owIn&&!G.owArena&&G.ow===o)owBuildHouse(b)}catch(e){console.warn('house',e);owLoadBar(0);curtain(0);return}setTimeout(()=>{owLoadBar(0);curtain(0)},260)},620)}
 function owBuildHouse(b){const o=G.ow,st=(o.hs=o.hs||{})[b.id]||(o.hs[b.id]={eaten:[],met:0,host:0,cleared:0});
   o.save={en:G.en,picks:G.picks,bg:G.bg,deco:G.deco,px:P.x,py:P.y};G.en=[];G.picks=[];G.eb=[];G.pb=[];G.fx=[];G.zones=[];G.obs=[];G.doors=[];G.deco=[];G.owArena=1;G.owTh=0;RW=512;RH=288;G.type='house';G.cleared=true;
@@ -11841,10 +11842,10 @@ function owBuildHouse(b){const o=G.ow,st=(o.hs=o.hs||{})[b.id]||(o.hs[b.id]={eat
   if(st.who==null){const fr=sky==='blood'?.1:sky==='blue'?.55:.35,ho=sky==='blood'?.45:sky==='blue'?.06:.12,r=R();st.who=b.shop?'shop':r<ho?'host':r<ho+fr?'folk':'none';st.fk=pick(['makeup','clerk','agent','junior','fan','director','child']);st.line=rint(0,HLINE.length-1)}
   const kitchen=!b.shop&&(b.w>=4?R()<.75:R()<.45),kSide=R()<.5?1:-1,ruin=!!b.ruin;
   const H={b,st,kitchen,kSide,ruin,lights:[],night,wall:pick(['#6a4a4e','#4e5a6a','#5a5a44','#6a5a48','#4a4a5e']),wood:pick(['#6a4a32','#5a3c28','#7a5a3a']),rug:pick(['#7a2030','#2a3a6a','#4a2a5a','#6a4a24'])};G.owIn=H;
-  const FY=TOP+12;/* the back wall's foot */const fur=(k,x,y,w,h,ex)=>{const q={fur:1,k,x,y,w,h,...ex};G.obs.push(q);return q},food=(x,y,k,sy)=>{const i=G.deco.length;G.deco.push({k:'hfood',hs:1,x,y,sy,f:k,i,eaten:st.eaten.includes(i)})};
+  const FY=TOP+12;/* the back wall's foot */const fur=(k,x,y,w,h,ex)=>{const q={fur:1,k,x,y,w,h,...ex};G.obs.push(q);return q},food=(x,y,k,sy)=>{const i=G.deco.length;G.deco.push({k:'hfood',hs:1,x,y,sy,f:k,i,eaten:st.eaten.includes(i),st})};
   const LX0=SIDE+10,KX=kitchen?(kSide>0?RW*.6:SIDE+10):0,LW=kitchen?RW*.6-SIDE-20:RW-SIDE*2-20,LX=kitchen&&kSide<0?RW*.4:LX0;
   if(b.shop){/* the shop: a long counter, the keeper behind it, shelves of bottles and masks */
-    fur('shopshelf',60,FY-2,110,10);fur('shopshelf',RW-170,FY-2,110,10);fur('shopcounter',RW/2-70,FY+48,140,16);
+    fur('shopshelf',60,FY-2,110,10);fur('shopshelf',RW-170,FY-2,110,10);fur('shopcounter',RW/2-70,FY+48,140,16);food(RW/2-48,FY+48,'tea',FY+65);food(RW/2+46,FY+48,'cake',FY+65);
     G.deco.push({k:'hnpc',hs:1,shop:1,x:RW/2,y:FY+40,sy:FY+40,spr:SPR.usher?'usher':'w4n_agent',name:'面具店的店主',arm:1});
     fur('plant',SIDE+14,FY+4,10,8);fur('plant',RW-SIDE-24,FY+4,10,8);fur('lamp',RW/2-110,FY+60,8,6);fur('lamp',RW/2+104,FY+60,8,6);
     H.lights.push({x:RW/2,y:FY+30,r:170,c:'#ffd090',a:.9},{x:RW/2-106,y:FY+40,r:90,c:'#ffc070',a:.8},{x:RW/2+108,y:FY+40,r:90,c:'#ffc070',a:.8})}
@@ -11877,7 +11878,7 @@ const o=G.ow,H=G.owIn;if(!H||H.leaving)return;H.leaving=1;curtain(1);S.p('door')
     RW=OWW*OWT;RH=OWH*OWT;G.bg=s.bg&&s.bg.bgS&&s.bg.width>1?s.bg:owPaint();G.owArena=0;G.owTh=0;G.type='ow';G.cleared=false;P.x=b.door.x*OWT+8;P.y=b.door.y*OWT+12;P.vx=P.vy=0;P.inv=Math.max(P.inv,1);owPlaceAllies();
     $('owMap').hidden=false;$('game').classList.add('ow');setTrack('calm');updStage();setTimeout(()=>{owLoadBar(0);curtain(0)},240)},520)}
 function owHouseTick(dt){const H=G.owIn,st=H.st;if(OWEX26.on&&H.s26!==undefined)ow26HouseTick(H);
-  for(const d of G.deco){if(d.k==='hfood'&&!d.eaten&&!NOITEMS&&Math.hypot(P.x-d.x,P.y-(d.sy-2))<24)iaOffer((P.x-d.x)**2+(P.y-d.sy+2)**2,ITEMS[d.f]?(bagRoom(d.f)?'拿走':'吃掉'):'拿走',()=>{if(d.eaten)return;d.eaten=1;st.eaten.push(d.i);if(ITEMS[d.f]){const w=bagAdd(d.f);if(w){S.p('pick');toast(`拿走了「${ITEMS[d.f].n}」${w==='pack'?' · 放进了背包':''}`);return}}const F=HFOOD[d.f];F.f();burst(d.x,d.y-6,10,['#fff4d8','#ffd27a'],40,.4);G.nums.push({x:d.x,y:d.y-14,v:F.n,t:0,say:1,jc:'#ffe6c0'});toast(`${F.n} · ${F.d}`)},d.x,d.y-16)
+  for(const d of G.deco){if(d.k==='hfood'&&!d.eaten&&Math.hypot(P.x-d.x,P.y-(d.sy-2))<24)iaOffer((P.x-d.x)**2+(P.y-d.sy+2)**2,NOITEMS?eat26Lbl(d.f):ITEMS[d.f]?(bagRoom(d.f)?'拿走':'吃掉'):'拿走',()=>{if(d.eaten||P.eat26)return;if(NOITEMS){if(eat26(d.f)){d.eaten=1;st.eaten.push(d.i)}return}d.eaten=1;st.eaten.push(d.i);if(ITEMS[d.f]){const w=bagAdd(d.f);if(w){S.p('pick');toast(`拿走了「${ITEMS[d.f].n}」${w==='pack'?' · 放进了背包':''}`);return}}const F=HFOOD[d.f];F.f();burst(d.x,d.y-6,10,['#fff4d8','#ffd27a'],40,.4);G.nums.push({x:d.x,y:d.y-14,v:F.n,t:0,say:1,jc:'#ffe6c0'});toast(`${F.n} · ${F.d}`)},d.x,d.y-16)
     if(d.k==='hnpc'){const dd=Math.hypot(P.x-d.x,P.y-d.y);d.face=P.x<d.x?-1:1;if(dd<(d.shop?42:28)&&!(H.host&&G.en.some(e=>!e.dead)))iaOffer(dd*dd,d.shop?'看看货':'交谈',()=>{if(d.shop)owShop(d);else owHouseTalk(d)},d.x,d.y-(d.h||26)-8)}}
   if(H.host&&!st.cleared&&!G.en.some(e=>!e.dead)){st.cleared=1;H.host=0;setTrack('calm');G.picks.push({k:'chest',x:RW/2,y:TOP+90,t:0,ow:1});G.petals+=owCoin(15);toast('屋子安静了，角落有宝箱。')}
   if(P.y>RH-SIDE-26&&Math.abs(P.x-RW/2)<30)iaOffer((P.x-RW/2)**2+(P.y-RH+SIDE)**2,'出门',owLeaveHouse,RW/2,RH-SIDE-26)}
@@ -12149,7 +12150,7 @@ function owHouseOver(cam,t){const H=G.owIn;if(!H)return;const sky=G.ow.th.sky,co
   if(!w1gfx24()||GFX.refl)for(const l of H.lights){if(l.y>TOP+20||l.fl){ctx.globalAlpha=.07*(l.a||1)*(l.fl?fl:1);ctx.drawImage(glow(l.c),l.x-10,l.y+18,20,40)}}
   ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=H.ruin?.3:.22;const g=ctx.createLinearGradient(0,0,0,RH);g.addColorStop(0,H.night?'#3a4a9a':'#ffc070');g.addColorStop(1,H.ruin?'#2a0a0a':'#3a1a2a');ctx.fillStyle=g;ctx.fillRect(0,0,RW,RH);
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;const v=ctx.createRadialGradient(P.x,P.y-10,60,RW/2,RH/2,RW*.62);v.addColorStop(0,'rgba(6,2,6,0)');v.addColorStop(1,`rgba(6,2,6,${H.ruin?.6:.42})`);ctx.fillStyle=v;ctx.fillRect(0,0,RW,RH);ctx.restore()}
-function drawHDeco(d,t){if(d.k==='hfood'){if(d.eaten)return;const x=d.x,y=d.y-6+Math.sin(t*2+d.i)*.4;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35+.2*Math.sin(t*4+d.i);ctx.drawImage(glow('#ffe0a0'),x-8,y-8,16,16);ctx.restore();
+function drawHDeco(d,t){if(d.k==='hfood'){if(d.eaten)return;if(p264Food(d,t))return;const x=d.x,y=d.y-6+Math.sin(t*2+d.i)*.4;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35+.2*Math.sin(t*4+d.i);ctx.drawImage(glow('#ffe0a0'),x-8,y-8,16,16);ctx.restore();
     const f=(a,b,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(a,b,w,h)};f(x-4,y+1,8,1.5,'#e8e4dc');
     if(d.f==='bread'){ctx.fillStyle='#c8904a';ctx.beginPath();ctx.ellipse(x,y-1,4,2.4,0,0,TAU);ctx.fill();f(x-2,y-2,.6,1.4,'#8a5a2a');f(x+1,y-2,.6,1.4,'#8a5a2a')}
     else if(d.f==='soup'){f(x-3.5,y-3,7,3,'#e8e0d0');f(x-3,y-3.4,6,1,'#c8642a');ctx.globalAlpha=.5;f(x-1+Math.sin(t*3)*.6,y-7,.8,3,'#fff');f(x+1+Math.sin(t*3+1)*.6,y-8,.8,3,'#fff');ctx.globalAlpha=1}
@@ -12907,7 +12908,151 @@ function owLeaveTheatre(){const o=G.ow,k=G.owTh,s=o.save||{};lvGain(80);
   P.x=s.px!=null?s.px:P.x;P.y=(s.py!=null?s.py:P.y)+12;P.vx=P.vy=0;P.inv=1.5;owPlaceAllies();
   $('owMap').hidden=false;$('game').classList.add('ow');o.inFight=0;setTrack('calm');updStage();curtain(1,1);$('fade').classList.remove('on');
   owReinforce(D.length);
-  setTimeout(()=>{curtain(0);S.p('clap',4);for(let i=0;i<40;i++)G.parts.push({x:P.x+rnd(-90,90),y:P.y-rnd(60,120),vx:rnd(-12,12),vy:rnd(18,40),life:2.6,max:2.6,col:pick(['#c8102e','#f4e6cc','#e05a78',GOLD]),sz:rnd(1,2)});{const left=[1,2,3,4].filter(q=>!owIsDone(q)).length;owBanner('Rideau',`「${ACTS[k-1].name}」落幕`,left?`还有 ${left} 座剧场 · 终幕随时可以开演`:'只剩下最后的剧场了')}},450);later(1,()=>runSave('auto'))}
+  setTimeout(()=>{curtain(0);S.p('clap',4);for(let i=0;i<40;i++)G.parts.push({x:P.x+rnd(-90,90),y:P.y-rnd(60,120),vx:rnd(-12,12),vy:rnd(18,40),life:2.6,max:2.6,col:pick(['#c8102e','#f4e6cc','#e05a78',GOLD]),sz:rnd(1,2)});{const left=[1,2,3,4].filter(q=>!owIsDone(q)).length;owBanner('Rideau',`「${ACTS[k-1].name}」落幕`,left?`还有 ${left} 座剧场 · 终幕随时可以开演`:'只剩下最后的剧场了')}later(3.6,()=>post26(k))},450);later(1,()=>runSave('auto'))}
+/* ===== 2.6.4 polish: sitting down, eating, timed meal buffs, talking to and directing the companions, a "next stop" line =====
+   poses use the hand-drawn keyframes in POSE26 when they are loaded, otherwise a simple stand-in */
+const POSE26={fr:{},hand:{}};
+const BUF26={regen:{ic:'❤',n:'饱足',d:'每秒回复生命',t:45},swift:{ic:'➶',n:'轻快',d:'走得更快',t:60},lamp:{ic:'☀',n:'明灯',d:'提灯照得更远',t:90},
+  hush:{ic:'☾',n:'屏息',d:'暗影更难发现你',t:45},guard:{ic:'◆',n:'安心',d:'受到的伤害减少',t:60},tune:{ic:'♪',n:'灵感',d:'乐章值慢慢上涨',t:40}};
+/* food -> [buff, instant heal, duration multiplier] */
+const FOOD26={bread:['regen',.08],soup:['regen',.12,1.4],apple:['guard',.05],cake:['tune',.05],tea:['lamp',0],wine:['swift',.08],candy:['hush',0]};
+S.bell26=function(t){tone('sine',1568,t,.002,0,.7,A.sfxWet,.16);tone('sine',2349,t+.07,.002,0,.55,A.sfxWet,.1);tone('sine',1568,t+.16,.002,0,.5,A.sfxWet,.07)};
+S.chew26=function(t){noise(t,.07,A.sfx,.12,'bandpass',1500,1.5)};
+function buf26S(){const o=G.ow;return o?(o.buf26=o.buf26||{}):{}}
+function buf26On(k){const o=G.ow;return!!(o&&o.buf26&&o.buf26[k]>0)}
+function buf26Add(k,mul){const s=buf26S();s[k]=Math.max(s[k]||0,BUF26[k].t*(mul||1));buf26Ui(1)}
+function eat26Lbl(f){const F=FOOD26[f];return'吃掉 · '+(F?BUF26[F[0]].n:'点心')}
+function eat26(f){if(P.eat26||P.sit26||P.door26)return false;P.eat26={t:0,d:1.25,f};P.vx=P.vy=0;S.p('pick');return true}
+function eat26Tick(dt){const e=P.eat26;if(!e)return;e.t+=dt;
+  for(const [k,tt] of [['c1',.5],['c2',.72],['c3',.94]])if(!e[k]&&e.t>tt){e[k]=1;S.p('chew26');G.parts.push({x:P.x+P.face*3,y:P.y-12,vx:rnd(-14,14),vy:rnd(-20,-6),life:.5,max:.5,col:'#f4dcae',sz:1})}
+  if(e.t<e.d)return;P.eat26=null;const F=FOOD26[e.f]||['regen',.05],B=BUF26[F[0]];if(F[1])healP(F[1]);else S.p('heal');if(e.f==='apple'||e.f==='tea')P.sh=P.shMax;buf26Add(F[0],F[2]);
+  burst(P.x,P.y-12,10,['#fff4d8','#ffd27a'],40,.4);G.nums.push({x:P.x,y:P.y-24,v:B.n,t:0,say:1,jc:'#ffe6c0'});toast(`${(HFOOD[e.f]||{n:'点心'}).n} · ${B.n} ${Math.round(B.t*(F[2]||1))} 秒：${B.d}`)}
+function eat26Draw(t){const e=P.eat26;if(!e||e.t>.98)return;const k=Math.min(1,e.t/.35);let hx=P.x+P.face*(6-2*k),hy=P.y-6-8*k;
+  const H=POSE26.hand[ch().id];if(H&&H.length&&POSE26.fr[ch().id]){const i=Math.min(H.length-1,Math.floor(e.t/e.d*4)),q=H[i];hx=P.x+P.face*(q[0]-54)*.5;hy=P.y+2-(72-q[1])*.5}
+  if(e.t>.45)hy+=Math.sin(e.t*30)*.4;ctx.save();ctx.translate(hx,hy);ctx.scale(.62,.62);drawHDeco({k:'hfood',f:e.f,x:0,y:6,i:0},t);ctx.restore()}
+function buf26Tick(dt){const o=G.ow;if(!o||!o.buf26)return;const s=o.buf26;
+  if(s.regen>0&&P.hp<P.maxHp&&!P.down)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*.012*dt*cr('heal'));
+  if(s.tune>0&&!sk3On())G.fever=Math.min(fCap(),(G.fever||0)+fCap()*.012*dt);
+  for(const k in s){s[k]-=dt;if(s[k]<=0)delete s[k]}}
+let BUF26T=0;
+function buf26Ui(now){if(!now&&(BUF26T-=1/60)>0)return;BUF26T=.25;const box=document.querySelector('#hud .hpbox');if(!box)return;let el=$('buf26');
+  if(!el){el=document.createElement('div');el.id='buf26';box.appendChild(el);el.onclick=e=>{if(e.target.closest('#comp26'))comp26Open()}}
+  const s=G.ow&&G.ow.buf26||{},al=G.ow&&G.allies.some(a=>!a.down);
+  const h=(al?'<button id="comp26" type="button">☆ 同伴 <kbd>C</kbd></button>':'')+Object.keys(s).map(k=>`<span title="${BUF26[k].d}"><b>${BUF26[k].ic}</b>${BUF26[k].n} ${Math.ceil(s[k])}</span>`).join('');
+  if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.hidden=!G.ow||!h}
+
+/* ---- sitting: walk to the seat, sit, the camera leans in, time passes and you heal slowly; a direction key stands you up ---- */
+function sit26(x,y,kind,o){o=o||{};if(P.sit26||P.eat26||P.door26||P.ride||P.swim||P.hide26)return false;
+  P.sit26={ph:'go',x,y,t:0,kind,face:o.face||(x<P.x?-1:1),on:o.on,end:o.end,auto:o.auto||0,heal:o.heal!=null?o.heal:.025,nt:0};P.vx=P.vy=0;IN.dashQ=false;return true}
+function sit26Up(){const s=P.sit26;if(!s)return;P.sit26=null;if(s.kind!=='play')P.y+=3;if(s.end)s.end()}
+function sit26Tick(dt){const s=P.sit26;if(!s)return;s.t+=dt;
+  if(s.ph==='go'){const dx=s.x-P.x,dy=s.y-P.y,d=Math.hypot(dx,dy);if(d<1.5||s.t>1.4){P.x=s.x;P.y=s.y;s.ph='sit';s.t=0;P.face=s.face;S.p('tick');if(s.on)later(.5,()=>{if(P.sit26===s)s.on()})}
+    else{const v=Math.min(72*dt,d);P.x+=dx/d*v;P.y+=dy/d*v;if(Math.abs(dx)>1)P.face=dx<0?-1:1;P.walk=(P.walk||0)+dt}return}
+  P.x=s.x;P.y=s.y;P.vx=P.vy=0;
+  if(s.heal){if(P.hp<P.maxHp)P.hp=Math.min(P.maxHp,P.hp+P.maxHp*s.heal*dt*cr('heal'));for(const a of G.allies)if(!a.down&&a.hp<a.mhp)a.hp=Math.min(a.mhp,a.hp+a.mhp*s.heal*dt);if(G.ow&&s.kind!=='play')G.ow.clock=(G.ow.clock||0)+OWDAY/6*dt/12}
+  if(s.kind==='play'&&(s.nt-=dt)<=0){s.nt=.32;G.nums.push({x:P.x+rnd(-8,8),y:P.y-26,v:pick(['♪','♫','♩']),t:0,say:1,jc:pick(['#f6dc8a','#ffd0e0','#c8e0ff'])})}
+  if(s.kind!=='play'&&Math.random()<dt*.6&&G.ow&&!G.owArena)G.parts.push({x:P.x+rnd(-30,30),y:P.y-rnd(4,30),vx:rnd(-4,4),vy:rnd(-6,-2),life:2.4,max:2.4,col:'#fff2b0',sz:1});
+  if(s.t>.45&&(P.mvl>.3||IN.dashQ||P.act||(P.hurtT||0)>.1||(s.auto&&s.t>=s.auto)))sit26Up()}
+
+/* ---- doors: walk up, the door opens onto a lit room, step in; shops ring a bell ---- */
+function owEnterHouse(b){const o=G.ow;if(!o||G.owArena||G.owIn||o.entering||P.door26)return;if(!b||!b.door||P.ride){owEnterHouse0(b);return}if(P.sit26)P.sit26=null;
+  P.door26={b,ph:0,t:0,dx:b.door.x*OWT+8,dy:b.door.y*OWT,shop:!!b.shop};P.vx=P.vy=0}
+function door26Tick(dt){const d=P.door26;if(!d)return;d.t+=dt;
+  if(d.ph===0){const tx=d.dx,ty=d.dy+5,ex=tx-P.x,ey=ty-P.y,l=Math.hypot(ex,ey);if(l<1.2||d.t>.5){P.x=tx;P.y=ty;d.ph=1;d.t=0;P.face=1;S.p('door');if(d.shop)S.p('bell26')}else{const v=Math.min(70*dt,l);P.x+=ex/l*v;P.y+=ey/l*v;P.walk=(P.walk||0)+dt}return}
+  if(d.ph===1){P.y=d.dy+5-Math.max(0,d.t-.25)*14;if(d.t>=.62){d.ph=2;owEnterHouse0(d.b);later(.7,()=>{if(P.door26===d)P.door26=null})}}}
+function door26Draw(t){const d=P.door26;if(!d||d.ph<1)return;const k=Math.min(1,d.t/.28),w=10*k,x=d.dx,y=d.dy;
+  ctx.fillStyle='#120a0e';ctx.fillRect(Math.round(x-w/2),y-16,Math.round(w),16);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55*k;ctx.fillStyle='#ffcf8a';ctx.fillRect(Math.round(x-w/2)+1,y-15,Math.max(0,Math.round(w)-2),15);
+  ctx.globalAlpha=.22*k;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w,y+14);ctx.lineTo(x-w,y+14);ctx.closePath();ctx.fill();ctx.restore()}
+
+function pose26Draw(pf,t){const s=P.sit26,e=P.eat26,dr=P.door26;let a=null,i=0;
+  if(s&&s.ph==='sit'){if(s.kind==='play'){a='play';i=Math.floor(t*6)%4}else{a='sit';i=s.t<.36?Math.floor(s.t/.12):2+(Math.floor(t*1.4)%2)}}
+  else if(e)a='eat',i=Math.min(3,Math.floor(e.t/e.d*4));
+  else if(dr&&dr.ph>=1)a='door',i=Math.min(3,Math.floor(dr.t/.62*4));
+  if(!a)return false;const F=POSE26.fr[ch().id];
+  if(a==='door'){ctx.save();ctx.globalAlpha=Math.max(0,1-Math.max(0,dr.t-.2)/.5);if(F&&F.door&&F.door.length)drawSpr(F.door[Math.min(i,F.door.length-1)],P.x,P.y+2,1,null,.5);else drawSpr(pf.c,P.x,P.y+pf.dy,P.face,null,pf.sc);ctx.restore();return true}
+  if(F&&F[a]&&F[a].length){drawSpr(F[a][Math.min(i,F[a].length-1)],P.x,P.y+2,P.face,null,.5);return true}
+  if(a==='sit'||a==='play'){const bob=a==='play'?Math.sin(t*9)*.5:Math.sin(t*2)*.3;ctx.save();ctx.translate(0,Math.round(P.y+pf.dy));ctx.scale(1,.8);drawSpr(pf.c,P.x,bob,P.face,null,pf.sc);ctx.restore();return true}
+  return false}
+
+/* ---- the companions: talk to one, or tell one what to do ---- */
+const CMD26={close:'跟紧我',stay:'待命',hide:'一起躲起来'};
+const CHAT26={
+  doloris:{gen:['这条路……总觉得以前走过。是梦吗？','累了就说哦，我可以走在前面。','等这一切结束，想好好唱一首歌。'],camp:['火好暖。……谢谢你一直等我们。','坐一下吧，脚都走酸了。'],night:['晚上的回廊好安静，安静得有点可怕。','靠近一点，别走散了。'],house:['有人住过的味道。桌上好像还有吃的。'],hurt:['你的脸色好差……先吃点东西吧？'],prog:['第一座剧场就在前面吧？我们一起去。','已经有同伴回来了。再坚持一下。','只剩终幕了。……我有点怕，但不会退缩。']},
+  mortis:{gen:['……嗯。我在。','你去哪里，我就去哪里。','这里的风，有吉他弦的声音。'],camp:['火……不要熄灭就好。','休息吧。我来守着。'],night:['暗影喜欢光。小心提灯。'],house:['门没锁。……有人在等谁吧。'],hurt:['受伤了。……别逞强。'],prog:['先去最近的光柱。','还有几座……一起走完。','终幕。……我会跟在你后面。']},
+  timoris:{gen:['保持节奏，别乱了步子。','贝斯在的话，心就不会慌。','这地方的规则，我大概看懂了。'],camp:['出发前把状态整理好。','营火边最安全，趁现在歇口气。'],night:['天黑了，走大路比较好。'],house:['屋里比较安全。顺便看看有没有吃的。'],hurt:['状态不太好，先坐下来恢复。'],prog:['先别急，跟着上面的「下一站」走。','过半了。保持这个节奏。','最后一场。低音我会撑住。']},
+  amoris:{gen:['诶嘿，跟着你果然很有趣～','这里要是能直播，播放量一定爆表！','肚子饿了……桌上有零食吗？'],camp:['营火！要是有棉花糖就完美了。','来来，拍一张营火合照！'],night:['好暗哦，提灯借我照一下嘛。'],house:['打扰啦——哇，这屋子好有气氛！'],hurt:['你还好吗？分你一块饼干？'],prog:['第一场演出，可别迟到哦！','人越来越多，越来越热闹了！','压轴登场！鼓点交给我！']},
+  oblivionis:{gen:['回廊在看着我们。别让它看见你在犹豫。','这场戏，必须由我们亲手落幕。','……走吧。停下来，什么都改变不了。'],camp:['短暂的休息，也是乐章的一部分。','谢谢你。……这句话，我只说一次。'],night:['夜晚是假面的时间。小心身后。'],house:['别人的家……总让人想起一些事。'],hurt:['先把伤治好。你倒下的话，谁来带路？'],prog:['第一座剧场。开演吧。','舞台还没有结束。下一站。','终幕的帷幕就要拉开了。']}};
+function comp26Line(a){const L=CHAT26[a.id]||{gen:['……走吧。','我在这里。']},o=G.ow,pool=[],add=(k,w)=>{for(const s of L[k]||[])for(let j=0;j<w;j++)pool.push(s)};add('gen',1);
+  const n=owDoneL().filter(k=>k!==5).length;if(L.prog)for(let j=0;j<2;j++)pool.push(L.prog[n===0?0:n<4?1:2]);
+  if(G.owArena&&G.type==='house')add('house',3);else if(o&&o.P0&&Math.hypot(P.x-(o.P0.camp.x*OWT+8),P.y-(o.P0.camp.y*OWT+8))<70)add('camp',3);
+  if(owNight()>.5)add('night',2);if(P.hp<P.maxHp*.4)add('hurt',4);
+  let s=pick(pool);for(let k=0;k<4&&s===a.said26;k++)s=pick(pool);a.said26=s;return s}
+function comp26Chat(a){a.face=P.x<a.x?-1:1;P.face=a.x<P.x?-1:1;ow26Nar({id:'chat26',t:'dialog',l:[cname(a.id)+'：「'+comp26Line(a)+'」'],title:''})}
+function comp26Open(){if(!G.ow||G.state!=='play'||!modal.hidden||CUT.on)return;const al=G.allies.filter(a=>!a.down);if(!al.length){toast('身边还没有同伴。救出被困在剧场里的人偶，她们就会跟着你。');return}
+  if(al.length===1){comp26Menu(al[0]);return}
+  owTalkModal({name:'同伴',talkN:0},'要找谁？',al.map(a=>({ic:'☆',t:cname(a.id),d:a.f26?'正在找吃的':'现在：'+(CMD26[a.cmd26]||'自由行动'),fn:()=>later(.05,()=>comp26Menu(a))})).concat([{ic:'…',t:'算了',d:'继续赶路'}]))}
+function comp26Menu(a){if(a.down)return;const nm=cname(a.id),cd=Math.max(0,Math.ceil((a.f26cd||0)-G.time)),say=s=>G.nums.push({x:a.x,y:a.y-26,v:s,t:0,say:1,jc:'#f4e6cc'});
+  owTalkModal({name:nm,talkN:0},'现在：'+(a.f26?'正在找吃的':CMD26[a.cmd26]||'自由行动'),[
+    {ic:'❝',t:'跟我聊天',d:'聊聊眼下的事',fn:()=>later(.05,()=>comp26Chat(a))},
+    {ic:'☕',t:'去拿吃的',d:a.f26?'已经在找了':cd?`再等 ${cd} 秒`:'她会去找点吃的带回来',dis:!!a.f26||cd>0,fn:()=>{a.f26={ph:0,t:0,ang:Math.random()*TAU};say('我去找点吃的！')}},
+    {ic:'➜',t:'跟紧我',d:'贴在你身后走',fn:()=>{a.cmd26='close';say('好，跟着你。')}},
+    {ic:'■',t:'待命',d:'留在这里等你',fn:()=>{a.cmd26='stay';a.hold={x:a.x,y:a.y,k:G.owArena?'a'+G.type:'ow'};say('我在这里等你。')}},
+    {ic:'☾',t:'一起躲起来',d:'你躲进藏身处时，她也一起躲',fn:()=>{a.cmd26='hide';say('需要躲的时候，叫我。')}},
+    {ic:'○',t:'自由行动',d:'照她自己的判断',fn:()=>{a.cmd26=null;say('交给我吧。')}}])}
+/* where a companion wants to be because of an order; null = her own judgement */
+function comp26Pos(a,i,live,dt){
+  if(a.f26){const f=a.f26;f.t+=dt;
+    if(f.ph===0){if(!f.tx){const hf=G.owArena&&G.type==='house'?G.deco.filter(d=>d.k==='hfood'&&!d.eaten).sort((p,q)=>d2(p,a)-d2(q,a))[0]:null;if(hf){f.food=hf;f.tx=hf.x;f.ty=hf.sy+4}else{f.tx=a.x+Math.cos(f.ang)*90;f.ty=a.y+Math.sin(f.ang)*90}}
+      if(Math.hypot(f.tx-a.x,f.ty-a.y)<6||f.t>3){f.ph=1;f.t=0;if(f.food&&!f.food.eaten){f.f=f.food.f;f.food.eaten=1;if(f.food.st)f.food.st.eaten.push(f.food.i)}else f.f=pick(['bread','apple','cake','tea','candy','soup']);S.p('pick')}
+      return[f.tx,f.ty,1.25]}
+    if(Math.hypot(P.x-a.x,P.y-a.y)<16||f.t>9){a.f26=null;a.f26cd=G.time+75;const nm=cname(a.id);G.nums.push({x:a.x,y:a.y-26,v:'给你！',t:0,say:1,jc:'#ffe6c0'});
+      if(!eat26(f.f)){const F=FOOD26[f.f];buf26Add(F[0],F[2])}toast(`${nm} 带回了「${HFOOD[f.f].n}」`);return null}
+    return[P.x,P.y+2,1.3]}
+  if(a.cmd26==='stay'){const k=G.owArena?'a'+G.type:'ow';if(!a.hold||a.hold.k!==k){a.cmd26=null;return null}return[a.hold.x,a.hold.y,1]}
+  a.hid26=a.cmd26==='hide'&&P.hide26?1:0;if(a.hid26)return[P.x+(i%2?5:-5),P.y-1,1.4];
+  if(a.cmd26==='close'&&!live.length)return[P.x-P.face*(10+i*7),P.y+3+(i%2)*5,1.1];
+  return null}
+
+/* ---- the main line: where to go next ---- */
+function obj26Next(){const o=G.ow;if(!o||!o.P0||!o.P0.th)return null;const op=typeof ow262Open==='function'&&o.reg?ow262Open(o):null;let best=null,bd=1e18;
+  const cand=o.P0.th.filter(s=>!owIsDone(s.k)&&(!op||op.has(s.k))),pre=cand.filter(s=>s.k!==5),L=pre.length?pre:cand;
+  for(const s of L){const x=s.x*OWT+8,y=s.y*OWT+8,d=(x-P.x)**2+(y-P.y)**2;if(d<bd){bd=d;best={k:s.k,x,y,d:Math.sqrt(d)}}}return best}
+let OBJ26T=0;
+function obj26Ui(dt){if((OBJ26T-=dt)>0)return;OBJ26T=.2;let el=$('obj26');
+  if(!el){el=document.createElement('div');el.id='obj26';el.innerHTML='<small>下一站</small><b></b><i>➤</i><em></em>';$('game').appendChild(el)}
+  const show=G.ow&&G.state==='play'&&G.type==='ow'&&!G.owArena&&!G.owIn&&!CUT.on,n=show?obj26Next():null;el.hidden=!n;if(!n)return;
+  el.querySelector('b').textContent='「'+ACTS[n.k-1].name+'」';el.querySelector('i').style.transform=`rotate(${Math.atan2(n.y-P.y,n.x-P.x).toFixed(2)}rad)`;
+  el.querySelector('em').textContent=n.d<5*OWT?'就在眼前':Math.round(n.d/OWT)+' 米'}
+/* after a theatre: a few words from whoever is with you, and where to go next */
+function post26(k,tries){tries=tries||0;if(!G.ow)return;if((CUT.on||!modal.hidden||G.state!=='play'||G.type!=='ow'||G.paused)&&tries<30){later(1,()=>post26(k,tries+1));return}
+  const al=G.allies.filter(a=>!a.down),nx=obj26Next(),th=ACTS[k-1].name,nxt=nx?`下一站是『${ACTS[nx.k-1].name}』。${nx.k===5?'……终幕在等我们。':'跟着上面的指示走吧。'}`:'……只剩下最后的谢幕了。';
+  const a1=['『'+th+'』……结束了。大家都还在吧？','刚才那一场好险。……但我们赢了。','掌声好大，可观众席上一个人也没有。'];
+  const l=al.length?[cname(al[0].id)+'：「'+pick(a1)+'」',(al[1]?cname(al[1].id):cname(al[0].id))+'：「'+nxt+'」']:['幕布落下，空荡荡的观众席里响起了掌声。',nxt];
+  ow26Nar({id:'post26',t:'dialog',l,title:'幕间'})}
+/* hooks per frame (open world, houses and theatres alike) */
+let POLI26I=0;
+function poli26Tick(dt){if(!G.ow)return;sit26Tick(dt);eat26Tick(dt);door26Tick(dt);if(P.sit26&&P.sit26.ph==='sit'&&P.sit26.kind!=='play')IA.n={d:0,label:'起身',fn:sit26Up,x:P.x,y:P.y-34};buf26Tick(dt);buf26Ui();obj26Ui(dt);
+  POLI26I=P.moving||P.sit26||P.eat26?0:POLI26I+dt;
+  if(POLI26I>1.4&&G.state==='play'&&!P.ride&&!P.hide26)for(const a of G.allies){if(a.down||a.f26)continue;const dd=d2(a,P);if(dd<18*18){iaOffer(dd+400,'和'+cname(a.id)+'说话',()=>comp26Menu(a),a.x,a.y-26);break}}
+  /* the camp soup and the market stalls */
+  const o=G.ow;if(G.owArena||G.owIn||!o.P0)return;const cp=o.P0.camp,day=Math.floor((o.clock||0)/OWDAY);
+  if(o.meal26!==day){const sx=cp.x*OWT+8+18,sy=cp.y*OWT+8+6,dd=(P.x-sx)**2+(P.y-sy-4)**2;if(dd<20*20)iaOffer(dd,'喝营火边的热汤',()=>{if(o.meal26===day)return;if(eat26('soup'))o.meal26=day},sx,sy-18)}
+  for(const p of o.props||[]){if(p.k!=='stall')continue;const sx=p.x*OWT+8,sy=p.y*OWT+14,dd=(P.x-sx)**2+(P.y-sy)**2;if(dd>22*22)continue;
+    const ok=!(p.cd26>G.time);iaOffer(dd,ok?'买点吃的 · ✿6':'摊子收起来了',()=>{if(!ok)return;if(G.petals<6){toast('花瓣不够。');return}const f=pick(['bread','apple','candy','wine','cake']);if(eat26(f)){G.petals-=6;p.cd26=G.time+90}},sx,sy-24);break}}
+function poli26List(list){const o=G.ow;if(!o||!o.P0)return;const day=Math.floor((o.clock||0)/OWDAY);if(o.meal26===day)return;const cp=o.P0.camp,x=cp.x*OWT+8+18,y=cp.y*OWT+8+6;
+  if(Math.abs(x-P.x)<VW&&Math.abs(y-P.y)<VH)list.push({y:y+1,ow:{f26:{k:'hfood',f:'soup',x,y,i:7,eaten:false}}})}
+/* the stand-in keyframes are replaced by the drawn ones when assets/<id>_pose.png are there */
+function pose26Load(meta){for(const id in meta){const m=meta[id],im=new Image();im.onload=()=>{const fr={};['sit','eat','play','door'].forEach((a,r)=>{fr[a]=[];for(let i=0;i<(m[a]||0);i++){const c=mk(FW,FH);c.getContext('2d').drawImage(im,i*FW,r*FH,FW,FH,0,0,FW,FH);fr[a].push(c)}});POSE26.fr[id]=fr;POSE26.hand[id]=m.hand||[]};im.src='assets/'+id+'_pose.png'}}
+(function(){const st=document.createElement('style');st.textContent=`#obj26{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;display:flex;align-items:center;gap:6px;padding:3px 11px;border-radius:12px;background:rgba(14,8,12,.62);border:1px solid rgba(246,220,138,.38);color:#f4e6cc;font-size:12px;white-space:nowrap;text-shadow:0 1px 2px #000}
+#obj26[hidden]{display:none}#obj26 small{color:#d8b870;font-size:10px;letter-spacing:.12em}#obj26 b{font-weight:600}#obj26 i{font-style:normal;color:#f6dc8a;display:inline-block;transition:transform .2s}#obj26 em{font-style:normal;color:#c8bba8;font-size:10px}
+#buf26{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;pointer-events:auto}#buf26[hidden]{display:none}#buf26 span{font-size:10px;line-height:14px;padding:1px 5px;border-radius:8px;background:rgba(20,12,16,.72);border:1px solid rgba(246,220,138,.4);color:#f4e6cc}#buf26 span b{color:#f6dc8a;margin-right:2px;font-weight:400}
+#comp26{font:inherit;font-size:10px;line-height:14px;padding:1px 7px;border-radius:8px;background:rgba(60,20,30,.8);border:1px solid rgba(246,220,138,.55);color:#f6dc8a;cursor:pointer}#comp26 kbd{font-size:9px;opacity:.7;font-family:inherit}`;document.head.appendChild(st)})();
+/* GPT keyframes (P-030): pose sheets, food and door atlas */
+const P264={im:null,ok:0,F:{bread:[128,0],soup:[160,0],tea:[224,0],cake:[128,32],apple:[160,32],candy:[192,32],coffee:[192,0]},D:{wood:0,glass:48,auto:96}};
+{const im=new Image();im.onload=()=>{P264.ok=1};im.src='assets/p264.png';P264.im=im}
+pose26Load({doloris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},mortis:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},timoris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},amoris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},oblivionis:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]}});
+function p264Food(d,t){const q=P264.ok&&P264.F[d.f];if(!q)return false;const x=d.x,y=d.y-6+Math.sin(t*2+d.i)*.4;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3+.15*Math.sin(t*4+d.i);ctx.drawImage(glow('#ffe0a0'),x-9,y-9,18,18);ctx.restore();ctx.drawImage(P264.im,q[0],q[1],32,32,Math.round(x-6),Math.round(y-8),12,12);return true}
 /* 2.6.3: falling inside a theatre (its halls or its stage) offers a checkpoint: you stand up again outside its door, the run goes on.
    In the open world nobody comes to carry you any more: falling ends the run as before */
 function owCkptOk(){return !!(G.ow&&((G.owW&&G.ow.isTh)||(G.owArena&&G.owTh)))}
