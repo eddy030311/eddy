@@ -1,0 +1,14 @@
+你是《Ave Mujica 假面回廊》2.6「深夜回廊」的文案（G 线）。工作目录是游戏目录 ave_mujica_roguelike/。固定顺序：先找资料 → 查证是否合我们的方向 → 再写。
+
+【先读（只读）】docs/2.6/text/STYLE.md（文风规范 + JSON 格式 + 附录，必须严格遵守）、docs/2.6/PLAN_2.6.md、docs/2.4/overworld/story.md、docs/2.6/text/events.json（现有 114 个已校订事件，新内容要和它的人物、物品、线索接得上）、docs/2.4/masks/temperament.md 与 docs/2.4/gemini_characters.md（人物气质）。需要核对 Ave Mujica 公开设定时可上网查，查不到标「未查证」，不要编造；不照搬《夜回》《深夜回》和原作台词。
+【全局硬规则】单句 ≤24 汉字；每页 ≤3 句；事件 ≤6 页；不用括号；不用感叹号；不夹英文（舞台代号 Doloris/Mortis/Timoris/Amoris/Oblivionis 与 Ave Mujica 除外）；引号只用「」且只用于开口说的话；不写本名；省略号只用「……」每句至多一处；信物/物品名 4–6 字。写完用 python 解析一次自查 JSON 合法。
+【输出规矩】只写下面指定的文件，不要改其它文件（尤其不要动 docs/2.6/text/events.json、STYLE.md、index.html）。最后一行输出 `<标记>_DONE`。
+
+【任务 G-016：支线、四时段低语、异象与 UI 短句】
+输出 docs/2.6/text/misc.json，格式严格按 STYLE.md 第 6 节 E：
+- sidequests：5 条支线（story.md 第 7 节，可改得更好）；id sq1…sq5，title 4–6 字，steps 每条 3–5 步（id 如 sq1_a，text 页数组，gives 填信物名 4–6 字或 null），accept、done 页数组，reward_note ≤24 字（奖励说明，给花瓣或手札，不要写具体数字以外的游戏术语）。
+- whispers：四个时段（dusk/night/deep/dawn）通用低语池，每时段 ≥15 句，每句 ≤24 汉字，四个时段语气按 STYLE.md 第 3 节递进，黎明前回落。
+- threat：四种威胁 usher（无声引座影）、doll（静止瓷人偶）、tide（熄灯潮汐）、echo（错拍回声），各有 appear（出现）/near（逼近）/leave（离开）三组，每组 ≥3 句。
+- caught：被抓到黑屏时的句子 ≥8 句；safe：回到安全点 ≥4 句；chase_fail：追逐段失败 ≥4 句。
+- ui：≥20 个键值，每个值是一个短词或短句（≤24 汉字）：必须含 verb_investigate（调查）、verb_pickup（拾取）、verb_talk（对话）、verb_open（开门）、verb_chop（伐木）、verb_hide（躲藏）、verb_sit（坐下）、verb_choose（选择）、notes_title（夜之节目单）、notes_empty（手札图鉴空状态）、notes_locked、notes_set_done（集齐一组）、toggle_name、toggle_desc（OWEX26 开关说明）、tip_dismount（熄火下车提示）、tip_no_attack（室外不能攻击提示）、tip_hide、tip_safe、tip_phase_dusk/night/deep/dawn（四时段名称）等，其余自行补充。
+标记：G016

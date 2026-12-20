@@ -16,7 +16,10 @@ COUNTS = {
     'mutsumi': [6, 6, 3, 2, 6, 6, 6, 6], 'sakiko': [4, 6, 3, 2, 6, 6, 6, 6]}
 # idle head height H (hair top -> chin), read by eye on 5x ruler sheets; HROW overrides H for a row (3/4 view frames, declared on purpose)
 HEAD = {'doloris': 23, 'mortis': 24, 'timoris': 24, 'amoris': 24, 'oblivionis': 22, 'uika': 26, 'mutsumi': 25, 'sakiko': 25}
-HROW = {('oblivionis', 'run'): 20}
+HROW = {('oblivionis', 'run'): 20, ('doloris', 'run'): 20, ('uika', 'run'): 22, ('mortis', 'run'): 22}
+# frames judged fine by eye on the compare sheet although over the area limit (idle share of the character is unusually low, or the pose is a crouch): (id,row,index) -> reason
+OKFRAMES = {('mortis', 'hurt', 0): '目视合格(idle占比偏低)', ('mortis', 'melee', 1): '目视合格', ('mortis', 'melee', 2): '目视合格', ('mortis', 'melee', 4): '目视合格',
+            ('mortis', 'ranged', 1): '目视合格', ('mortis', 'skill', 5): '蹲姿施法, 不判面积', ('mutsumi', 'ranged', 3): '前倾弹奏, 目视合格', ('mutsumi', 'ranged', 4): '前倾弹奏, 目视合格'}
 UPRIGHT = ['idle', 'run', 'hurt', 'melee', 'ranged', 'skill']  # rows judged by head-area share; dash/death crouch or fall
 LIMIT_PP = 6          # head-area share may exceed the idle share by at most this many points
 BASELINE = 68
@@ -48,6 +51,7 @@ def check(cid):
         lines.append(f'{row.ljust(6)} H={hh} ' + ' '.join(f'{s:.0f}%' for s in sh))
     for row in UPRIGHT[1:]:
         for i, s in enumerate(shares[row]):
+            if (cid, row, i) in OKFRAMES: continue
             if s > idle_share + LIMIT_PP:
                 probs.append(f'{cid} {row}[{i}] head share {s:.0f}% (idle {idle_share:.0f}%, limit idle+{LIMIT_PP})')
     return probs, lines

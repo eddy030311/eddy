@@ -1,0 +1,17 @@
+你是《Ave Mujica 假面回廊》2.6「深夜回廊」的文案（G 线）。工作目录是游戏目录 ave_mujica_roguelike/。固定顺序：先找资料 → 查证是否合我们的方向 → 再写。
+
+【先读（只读）】docs/2.6/text/STYLE.md（文风规范 + JSON 格式 + 附录，必须严格遵守）、docs/2.6/PLAN_2.6.md、docs/2.4/overworld/story.md、docs/2.6/text/events.json（现有 114 个已校订事件，新内容要和它的人物、物品、线索接得上）、docs/2.4/masks/temperament.md 与 docs/2.4/gemini_characters.md（人物气质）。需要核对 Ave Mujica 公开设定时可上网查，查不到标「未查证」，不要编造；不照搬《夜回》《深夜回》和原作台词。
+【全局硬规则】单句 ≤24 汉字；每页 ≤3 句；事件 ≤6 页；不用括号；不用感叹号；不夹英文（舞台代号 Doloris/Mortis/Timoris/Amoris/Oblivionis 与 Ave Mujica 除外）；引号只用「」且只用于开口说的话；不写本名；省略号只用「……」每句至多一处；信物/物品名 4–6 字。写完用 python 解析一次自查 JSON 合法。
+【输出规矩】只写下面指定的文件，不要改其它文件（尤其不要动 docs/2.6/text/events.json、STYLE.md、index.html）。最后一行输出 `<标记>_DONE`。
+
+【任务 G-012：幽林石圈与四座前庭】
+区域：shrine_stone、th1_candle、th2_aviary、th3_tide、th4_rose（五区；th1–th4 是四座剧场的前庭）。
+要做：在现有事件之外**新增**事件，使每区事件总数（含现有）≥ 16；并且每座前庭（th1–th4）必须包含：
+- 前庭手札 2 篇的引子：2 个 document 事件，写在场景里看到手札的瞬间和一两句内容预告（全文手札由另一任务写，这里只写引子，gives 填手札名 4–6 字，如「烛火账页」）。
+- 追逐段开头 2 句（一页）、结尾 2 句（一页），各一个 dialog/whisper 事件，id 里带 chase_start / chase_end；前庭追逐段会有引座影从固定方向追来，玩家沿着亮着的路跑到门廊灯柱，失败只传回前庭入口不扣花瓣。
+- 门廊过渡 3 句（一个事件，id 带 porch，一页三句，玩家走到剧场大门前）。
+- 落幕后回声 3 句（该剧场被打穿落幕后，前庭里残留的回声；`requires` 写 "flag:th1_down" 这种状态标记，th1→th1_down，th2→th2_down……）。
+shrine_stone 的泪之泉 / 血之祭坛已经是 choice 事件，保留，不要重复；可补石圈的氛围、调查、低语。
+前庭四区各有自己的剧场气质（烛光厅 / 鸟笼 / 潮汐 / 玫瑰：看现有事件与 story.md），文字要贴合。
+新事件 id 沿用该区旧事件前缀，序号从 31 起，不与现有 id 重复。
+输出文件：docs/2.6/text/_part_g012.json，格式 {"version":"2.6","events":[…只含你新增的事件…]}。标记：G012

@@ -1,0 +1,1780 @@
+{
+ "version": "2.6",
+ "react": [
+  {
+   "id": "c_dol_01",
+   "who": "Doloris",
+   "trigger": "camp_03_fire",
+   "phase": [
+    "dusk"
+   ],
+   "text": [
+    [
+     "「火光把灰照得像碎金，手先别缩回去。」",
+     "「再坐一会儿，余音还没冷。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_02",
+   "who": "Doloris",
+   "trigger": "camp_06_mailbag",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「信封上写着我的代号，却闻不出寄信人的纸味。」",
+     "「先替我收好吧，晚些再拆。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_03",
+   "who": "Doloris",
+   "trigger": "camp_10_doll_return",
+   "phase": [
+    "dusk",
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「它把线缠得那么紧，大概怕风再吹散一次。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_04",
+   "who": "Doloris",
+   "trigger": "town_01_fountain",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「票根泡干了，字迹还弯着，像没寄出的副歌。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_05",
+   "who": "Doloris",
+   "trigger": "town_12_poster_wall",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「背面那句话写得太轻，连雨都不忍心冲净。」",
+     "「我也常在镜前停顿很久。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_06",
+   "who": "Doloris",
+   "trigger": "wild_roadway",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「雾贴着鞋尖爬上来，风里夹着断掉的和弦。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_07",
+   "who": "Doloris",
+   "trigger": "road_10_bench",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「两颗歪星刻在一起，中间却划了一道浅线。」",
+     "「木面还凉，我替你拂掉露水吧。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_08",
+   "who": "Doloris",
+   "trigger": "shrine_03_ema_doc",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「不想戴笑脸的愿望，原来不止挂在我心底。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_09",
+   "who": "Doloris",
+   "trigger": "shrine_07_tearfount",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「池底没有面具，只剩一双很累的眼睛。」",
+     "「痛若交出去，还能唱清词吗？」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_10",
+   "who": "Doloris",
+   "trigger": "th1_02_candlerow",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「七根里独留中间未点，像替谁藏着一盏灯。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_11",
+   "who": "Doloris",
+   "trigger": "th2_03_star_doc",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「纸上的星位太亮，我总怕一伸手就碰灭。」",
+     "「再等一会儿，云或许会散开。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_12",
+   "who": "Doloris",
+   "trigger": "th2_07_telescope",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「镜片蒙了湿雾，远光仍肯留在最边角。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_13",
+   "who": "Doloris",
+   "trigger": "th3_03_shell_chime",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「闷得像水底的哼唱，漏掉了一整个换气。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_14",
+   "who": "Doloris",
+   "trigger": "th4_08_letter_four",
+   "phase": [
+    "night",
+    "deep",
+    "dawn"
+   ],
+   "text": [
+    [
+     "「连名字都可以暂借，只要呼吸还在就好。」",
+     "「这四个字，我想折起来带进门。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_15",
+   "who": "Doloris",
+   "trigger": "th5_masque",
+   "phase": [
+    "deep",
+    "dawn"
+   ],
+   "text": [
+    [
+     "「天边快白了，借来的灯光终于也能歇息。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_dol_16",
+   "who": "Doloris",
+   "trigger": "th5_06_chairs_doc",
+   "phase": [
+    "dawn"
+   ],
+   "text": [
+    [
+     "「五张椅子都在这儿，丝带也没有被吹走。」",
+     "「我们把最后一行唱完吧。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_01",
+   "who": "Mortis",
+   "trigger": "camp_hearth",
+   "phase": [
+    "dusk"
+   ],
+   "text": [
+    [
+     "「柴火太暖，瓷面会沾上松脂味。」",
+     "「离远半寸，刚好。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_02",
+   "who": "Mortis",
+   "trigger": "camp_10_doll_return",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「裂了。不用急着补，这样也能替你站完。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_03",
+   "who": "Mortis",
+   "trigger": "town_05_shop_window",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「玻璃里的影子慢半拍，比本尊老实。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_04",
+   "who": "Mortis",
+   "trigger": "town_06_postbox",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「涂掉两遍的收件栏，墨还算新。」",
+     "「寄给我的？还是寄给另一个她？」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_05",
+   "who": "Mortis",
+   "trigger": "road_08_hide_costume",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「旧丝绒盖得很严，适合藏台词。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_06",
+   "who": "Mortis",
+   "trigger": "road_13_ruin_door",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「五只茶杯倒扣着，谁都没先开口。」",
+     "「挺熟悉。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_07",
+   "who": "Mortis",
+   "trigger": "shrine_stone",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「苔太厚，鞋跟踩下去没有回音。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_08",
+   "who": "Mortis",
+   "trigger": "shrine_09_puppeteer",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「丝线绕得真工整。可惜，这回不归他牵。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_09",
+   "who": "Mortis",
+   "trigger": "th1_06_doll_queue",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「站成一排等开场，下巴偏了半寸。」",
+     "「戏还没演，观众倒先累了。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_10",
+   "who": "Mortis",
+   "trigger": "th2_02_cage",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「笼门敞着，里头只剩一根断弦。」",
+     "「飞走了，也好。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_11",
+   "who": "Mortis",
+   "trigger": "th3_06_hide_reed",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「芦苇沾了咸水，贴脸发凉。别动。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_12",
+   "who": "Mortis",
+   "trigger": "th4_03_greenhouse",
+   "phase": [
+    "dusk",
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「泥还干着，藤却缠上了铁架。」",
+     "「没人浇水，也肯自己往上爬。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_13",
+   "who": "Mortis",
+   "trigger": "th4_04_rose_wall",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「刺先长出来，才轮到花。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_14",
+   "who": "Mortis",
+   "trigger": "th5_03_mannequin",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「无脸木架披着破斗篷，针脚歪了。」",
+     "「照着它站，不会挨骂。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_15",
+   "who": "Mortis",
+   "trigger": "th5_35_mirror_choice",
+   "phase": [
+    "deep",
+    "dawn"
+   ],
+   "text": [
+    [
+     "「别把灰全拂开，五个影子太挤了。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_mor_16",
+   "who": "Mortis",
+   "trigger": "th5_masque",
+   "phase": [
+    "dawn"
+   ],
+   "text": [
+    [
+     "「灯暗下来了。面具下的呼吸，终于归我。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_01",
+   "who": "Timoris",
+   "trigger": "camp_05_bike",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「油箱满着，车灯也亮。进前庭前记得熄火。」",
+     "「引擎声太招摇了。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_02",
+   "who": "Timoris",
+   "trigger": "camp_08_woodpile",
+   "phase": [
+    "dusk"
+   ],
+   "text": [
+    [
+     "「柴劈得齐整，风向也顺。今晚能撑到换班。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_03",
+   "who": "Timoris",
+   "trigger": "town_square",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「街口有两处转角，真遇上影子，贴左墙撤。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_04",
+   "who": "Timoris",
+   "trigger": "town_02_clock_stele",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「指针停在三点整，少一枚黄铜齿轮。」",
+     "「先记在日程里，路过石圈再看。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_05",
+   "who": "Timoris",
+   "trigger": "wild_roadway",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「灯距太宽了，每过三根柱子停半拍听声。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_06",
+   "who": "Timoris",
+   "trigger": "road_01_logs",
+   "phase": [
+    "dusk"
+   ],
+   "text": [
+    [
+     "「断木清开了，石桥的承重还算稳。」",
+     "「走中线，别踩松动的边沿。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_07",
+   "who": "Timoris",
+   "trigger": "road_02_signpost",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「折断那块路牌切口很新。有人走过这里。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_08",
+   "who": "Timoris",
+   "trigger": "shrine_04_loose_stone",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「石背磨亮了，推开半寸就够侧身。」",
+     "「我留守外侧，你进去看清刻字。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_09",
+   "who": "Timoris",
+   "trigger": "shrine_11_hide_moss",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「灌木遮得严实，只是湿苔会沾凉袖口。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_10",
+   "who": "Timoris",
+   "trigger": "th1_07_hide_pillar",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「柱身够宽，能挡住提灯影的斜角视线。」",
+     "「数完三声地灯闪灭再走。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_11",
+   "who": "Timoris",
+   "trigger": "th2_09_hide_curtain",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「蓝帘厚重，隔光很好，别蹭到铜环。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_12",
+   "who": "Timoris",
+   "trigger": "th3_tide",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「浅水慢一步，好在暗影不肯沾水。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_13",
+   "who": "Timoris",
+   "trigger": "th3_09_captain",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「船长的话很实用，湿路总比盲跑稳妥。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_14",
+   "who": "Timoris",
+   "trigger": "th4_02_chop_thorn",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「剪下的新刺收在路边，免得回头扎破鞋底。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_15",
+   "who": "Timoris",
+   "trigger": "th5_12_gate_door",
+   "phase": [
+    "deep",
+    "dawn"
+   ],
+   "text": [
+    [
+     "「门槛很高，推开就没有退席的排练表。」",
+     "「我仍旧守好低音，随时跟上。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_tim_16",
+   "who": "Timoris",
+   "trigger": "th5_37_dawn_ribbon",
+   "phase": [
+    "dawn"
+   ],
+   "text": [
+    [
+     "「灰白透出来了。这一次，没人提前收琴。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_01",
+   "who": "Amoris",
+   "trigger": "camp_01_usher",
+   "phase": [
+    "dusk"
+   ],
+   "text": [
+    [
+     "「节目单空成白纸，这开场可真寒酸。」",
+     "「好在灯还亮着，省得抹黑补妆。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_02",
+   "who": "Amoris",
+   "trigger": "camp_05_bike",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「黑漆挺飒，就是声响太张扬。」",
+     "「赶路归赶路，别撞散门廊前的架子。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_03",
+   "who": "Amoris",
+   "trigger": "town_03_musician",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「风箱漏成那样还肯按，算他比观众敬业。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_04",
+   "who": "Amoris",
+   "trigger": "town_08_clerk",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「没散场钟？那我这双手腕要敲到几时。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_05",
+   "who": "Amoris",
+   "trigger": "town_09_makeup",
+   "phase": [
+    "dusk"
+   ],
+   "text": [
+    [
+     "「干粉都结块了，凑合描边也得先把脸画清。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_06",
+   "who": "Amoris",
+   "trigger": "road_07_gramophone",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「副歌老卡在同一道槽，听得人手腕发痒。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_07",
+   "who": "Amoris",
+   "trigger": "road_09_booth_diary",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「售出零张却记满座，这账本可真够讽刺。」",
+     "「连一个鼓掌的都没有。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_08",
+   "who": "Amoris",
+   "trigger": "shrine_01_bell",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「摇两下连铜响都没有，这道具太偷工了。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_09",
+   "who": "Amoris",
+   "trigger": "shrine_08_bloodalt",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「倒燃红烛看着唬人，别真把袖口蹭脏。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_10",
+   "who": "Amoris",
+   "trigger": "th1_candle",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「焦蜡味直往鼻尖钻，聚光灯倒是挺舍得给。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_11",
+   "who": "Amoris",
+   "trigger": "th1_03_invite_doc",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「不许落泪？规矩定得倒挺像回事。」",
+     "「等会儿谁先垮脸还不一定。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_12",
+   "who": "Amoris",
+   "trigger": "th2_05_feather_mail",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「黑羽落满台阶，扫干净得耗上半天。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_13",
+   "who": "Amoris",
+   "trigger": "th3_02_wet_ticket",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「票面都泡胀成盐块了，座号还攥得死紧。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_14",
+   "who": "Amoris",
+   "trigger": "th5_04_frame",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「空金框立在荒地里，连布面都省掉了。」",
+     "「站进去拍一张，够冷清的。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_15",
+   "who": "Amoris",
+   "trigger": "th5_13_ambient_applause",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「三下空掌声。敷衍成这样，我不收。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_amo_16",
+   "who": "Amoris",
+   "trigger": "th5_masque",
+   "phase": [
+    "dawn"
+   ],
+   "text": [
+    [
+     "「天快亮了，总算不用借惨白追光撑门面。」",
+     "「走吧，把鼓槌握紧。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_01",
+   "who": "Oblivionis",
+   "trigger": "camp_02_book",
+   "phase": [
+    "dusk"
+   ],
+   "text": [
+    [
+     "「五个空框留得工整。既已翻开，便须写完。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_02",
+   "who": "Oblivionis",
+   "trigger": "camp_09_stump_diary",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「倒着敲的钟，不过是错位的节拍。」",
+     "「不必慌乱，按序推进即可。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_03",
+   "who": "Oblivionis",
+   "trigger": "town_02_clock_stele",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「锈在三点整。连停钟都在替谁留余地。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_04",
+   "who": "Oblivionis",
+   "trigger": "town_07_board_notice",
+   "phase": [
+    "night"
+   ],
+   "text": [
+    [
+     "「墨迹被雨泡散了。四道光柱，逐一清点。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_05",
+   "who": "Oblivionis",
+   "trigger": "road_04_score_p1",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「五个声部独缺终止。笔迹很急，却未潦草。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_06",
+   "who": "Oblivionis",
+   "trigger": "road_06_piano",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「高音键偏了半音。」",
+     "「无妨，手指仍记得该落何处。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_07",
+   "who": "Oblivionis",
+   "trigger": "shrine_02_graves",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「石面只凿音名，倒省去了多余的碑文。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_08",
+   "who": "Oblivionis",
+   "trigger": "shrine_06_altar_doc",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「同居一梦，各自藏怕。刻得倒很直白。」",
+     "「……走吧，别在苔上久停。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_09",
+   "who": "Oblivionis",
+   "trigger": "th1_09_diary_wax",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「灯火越亮，墙影越像牢笼。倒是诚实。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_10",
+   "who": "Oblivionis",
+   "trigger": "th2_04_inkpage",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「同一处划去这么多遍，纸背都起毛了。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_11",
+   "who": "Oblivionis",
+   "trigger": "th3_10_poster_salt",
+   "phase": [
+    "deep"
+   ],
+   "text": [
+    [
+     "「盐霜咬着边框。无须收伞，直面便是。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_12",
+   "who": "Oblivionis",
+   "trigger": "th4_03_greenhouse",
+   "phase": [
+    "dusk",
+    "night"
+   ],
+   "text": [
+    [
+     "「长凳上的白手套折得极稳。失礼了。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_13",
+   "who": "Oblivionis",
+   "trigger": "th4_05_wreath",
+   "phase": [
+    "night",
+    "deep"
+   ],
+   "text": [
+    [
+     "「金线绣得太紧，连枯枝都被勒出了痕。」",
+     "「……我也曾习惯这样攥紧。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_14",
+   "who": "Oblivionis",
+   "trigger": "th5_01_clock_fix",
+   "phase": [
+    "deep",
+    "dawn"
+   ],
+   "text": [
+    [
+     "「只走三秒便足够了。台下确已无人催促。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_15",
+   "who": "Oblivionis",
+   "trigger": "th5_07_broken_mask",
+   "phase": [
+    "deep",
+    "dawn"
+   ],
+   "text": [
+    [
+     "「裂在钟停那日。瓷屑冰凉，暂且留着。」"
+    ]
+   ]
+  },
+  {
+   "id": "c_obl_16",
+   "who": "Oblivionis",
+   "trigger": "th5_08_final_ticket",
+   "phase": [
+    "dawn"
+   ],
+   "text": [
+    [
+     "「灰白已压在阶沿。整顿衣领，推门吧。」"
+    ]
+   ]
+  }
+ ],
+ "rescue": {
+  "Doloris": [
+   [
+    "「灯还没全灭，你的手还是温的。」",
+    "「谢谢你来找我，我刚才差一点松手。」"
+   ]
+  ],
+  "Mortis": [
+   [
+    "「幕布拉得真慢。」",
+    "「线松了一根，扶我站直就行。」"
+   ]
+  ],
+  "Timoris": [
+   [
+    "「出口确认无误，我能自己站起来。」",
+    "「承蒙接应，这份人情先记下。」"
+   ]
+  ],
+  "Amoris": [
+   [
+    "「地上凉透了，别站着看笑话。」",
+    "「……谢了，刚才那幕不准提。」"
+   ]
+  ],
+  "Oblivionis": [
+   [
+    "她一根一根抚平手套，未先抬头。",
+    "「多谢。仪态尚在，我们继续。」"
+   ]
+  ]
+ },
+ "scare": {
+  "Doloris": [
+   [
+    "「灯影晃得太急了，先贴着我的肩走。」"
+   ],
+   [
+    "「别应声……那不是我们在唱的词。」"
+   ],
+   [
+    "「呼吸放浅些，等它把空灯提过去。」"
+   ]
+  ],
+  "Mortis": [
+   [
+    "「停。鞋跟后头多了半拍。」"
+   ],
+   [
+    "「别看空灯笼，看地面。」"
+   ],
+   [
+    "「它学得挺像，可惜关节响了。」"
+   ]
+  ],
+  "Timoris": [
+   [
+    "「退路在左侧三步，先贴墙压低呼吸。」"
+   ],
+   [
+    "「提灯熄一下，光圈会露出行踪。」"
+   ],
+   [
+    "「它没跟过来，但别急着出箱。」"
+   ]
+  ],
+  "Amoris": [
+   [
+    "「啧，谁把空灯笼晃到我脸上了。」"
+   ],
+   [
+    "「站着装雕塑？这戏码也太廉价。」"
+   ],
+   [
+    "「退半步，别让那东西蹭到袖口。」"
+   ]
+  ],
+  "Oblivionis": [
+   [
+    "「勿乱脚步。保持阵型，悄然避开。」"
+   ],
+   [
+    "「失礼的影子。不必回头看它。」"
+   ],
+   [
+    "「熄灯。在它离开视线前，切莫出声。」"
+   ]
+  ]
+ },
+ "walk": [
+  {
+   "id": "w_dol_mor_1",
+   "pair": [
+    "Doloris",
+    "Mortis"
+   ],
+   "text": [
+    [
+     "Doloris：「露水沾到你帽檐了，我替你拂掉吧。」",
+     "Mortis：「不用。潮一点，压得住瓷纹。」"
+    ],
+    [
+     "Doloris：「……你总是这样不动声色地挡在前头。」",
+     "Mortis：「她不想被灯照到，我替她站。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_dol_mor_2",
+   "pair": [
+    "Doloris",
+    "Mortis"
+   ],
+   "text": [
+    [
+     "Mortis：「你一直在看前面的背影。」",
+     "Doloris：「只是怕雾太厚，走散了。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_dol_tim_1",
+   "pair": [
+    "Doloris",
+    "Timoris"
+   ],
+   "text": [
+    [
+     "Timoris：「风比刚才更硬，嗓子若紧就打手势。」",
+     "Doloris：「谢谢你记着，我会把气换匀。」"
+    ],
+    [
+     "Timoris：「无需客气。前头岔路偏暗，跟紧灯边。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_dol_tim_2",
+   "pair": [
+    "Doloris",
+    "Timoris"
+   ],
+   "text": [
+    [
+     "Doloris：「排练表折角都毛了，还一直揣在身旁吗？」",
+     "Timoris：「留着稳妥。按纸上走，总不会散得太快。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_dol_amo_1",
+   "pair": [
+    "Doloris",
+    "Amoris"
+   ],
+   "text": [
+    [
+     "Amoris：「空街冷清得像散场后台，你倒还笑得出来。」",
+     "Doloris：「只是习惯了，停下来反而觉得发冷。」"
+    ],
+    [
+     "Amoris：「随你吧，别把力气全耗在客气上。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_dol_amo_2",
+   "pair": [
+    "Doloris",
+    "Amoris"
+   ],
+   "text": [
+    [
+     "Doloris：「你的袖口沾了铁锈，方才扒开栅栏刮的？」",
+     "Amoris：「一点灰罢了。倒是你的指尖凉得不像话。」"
+    ],
+    [
+     "Doloris：「我没事，再走几步就暖了。」",
+     "Amoris：「……少拿那套骗外人的话搪塞我。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_dol_obl_1",
+   "pair": [
+    "Doloris",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Doloris：「肩上的披摆斜了一寸，我替你理齐吧。」",
+     "Oblivionis：「不必。路灯昏暗，走稳脚下即可。」"
+    ],
+    [
+     "Doloris：「……只要你还在前方停步，我就找得到路。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_dol_obl_2",
+   "pair": [
+    "Doloris",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Oblivionis：「词页我已改过半行，高音处留了换气。」",
+     "Doloris：「我记住位置了，不会让你等。」"
+    ],
+    [
+     "Oblivionis：「……若觉得累，不必次次强撑。」",
+     "Doloris：「这句词，我想亲口替你唱完。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_mor_tim_1",
+   "pair": [
+    "Mortis",
+    "Timoris"
+   ],
+   "text": [
+    [
+     "Timoris：「左前方有松砖，留意鞋跟。」",
+     "Mortis：「嗯。听见了。」"
+    ],
+    [
+     "Timoris：「不必勉强接话，静着走也很好。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_mor_tim_2",
+   "pair": [
+    "Mortis",
+    "Timoris"
+   ],
+   "text": [
+    [
+     "Mortis：「你从不催她开口。」",
+     "Timoris：「强求来的台词容易跑拍，等她愿意就行。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_mor_amo_1",
+   "pair": [
+    "Mortis",
+    "Amoris"
+   ],
+   "text": [
+    [
+     "Amoris：「别老歪着头盯我，怪渗人的。」",
+     "Mortis：「你在看灯，我在看你。」"
+    ],
+    [
+     "Amoris：「……随你。别踩到我鼓槌就行。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_mor_amo_2",
+   "pair": [
+    "Mortis",
+    "Amoris"
+   ],
+   "text": [
+    [
+     "Mortis：「没人看的时候，你也把肩绷那么紧。」",
+     "Amoris：「废话，松下来就掉出画面了。」"
+    ],
+    [
+     "Mortis：「这里没有镜头。」",
+     "Amoris：「……闭嘴，继续走。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_mor_obl_1",
+   "pair": [
+    "Mortis",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Oblivionis：「夜露重，贝雷帽压低一些。」",
+     "Mortis：「你比我先觉得冷。」"
+    ],
+    [
+     "Oblivionis：「……照顾好她，别让她淋湿。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_mor_obl_2",
+   "pair": [
+    "Mortis",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Mortis：「谱纸上那道折痕，是你昨晚捏的。」",
+     "Oblivionis：「只是风吹卷了页角。专心看路。」"
+    ],
+    [
+     "Mortis：「好吧，我不拆穿你。」",
+     "Oblivionis：「……多谢。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_tim_amo_1",
+   "pair": [
+    "Timoris",
+    "Amoris"
+   ],
+   "text": [
+    [
+     "Timoris：「方才转角，你的步幅快了半拍。」",
+     "Amoris：「走慢了才容易被冷风追上。」"
+    ],
+    [
+     "Timoris：「好吧，我补上低音那一半。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_tim_amo_2",
+   "pair": [
+    "Timoris",
+    "Amoris"
+   ],
+   "text": [
+    [
+     "Amoris：「你兜里装了几根备用绳？」",
+     "Timoris：「两根，外加一把折刀。以防再散一次。」"
+    ],
+    [
+     "Amoris：「……备得真够齐的。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_tim_obl_1",
+   "pair": [
+    "Timoris",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Oblivionis：「后方灯影偏斜，劳你留心右侧。」",
+     "Timoris：「明白。在我收琴之前，那边不会失守。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_tim_obl_2",
+   "pair": [
+    "Timoris",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Timoris：「这一夜走得太久，您没歇过半刻。」",
+     "Oblivionis：「契约未毕，谈何歇息。」"
+    ],
+    [
+     "Timoris：「那就由我替您数完剩下的灯柱。」",
+     "Oblivionis：「有劳了。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_amo_obl_1",
+   "pair": [
+    "Amoris",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Amoris：「连观众席都空成灰了，还挺着脊背给谁看。」",
+     "Oblivionis：「仪态并非演给他人看的东西。」"
+    ],
+    [
+     "Amoris：「行，您高雅。我只管敲到门开。」"
+    ]
+   ]
+  },
+  {
+   "id": "w_amo_obl_2",
+   "pair": [
+    "Amoris",
+    "Oblivionis"
+   ],
+   "text": [
+    [
+     "Oblivionis：「若嫌道路泥泞，可退回营地暂候。」",
+     "Amoris：「别拿客气话打发我。少了我，谁压阵？」"
+    ],
+    [
+     "Oblivionis：「……那便跟紧。」"
+    ]
+   ]
+  }
+ ],
+ "camp": [
+  {
+   "id": "camp_tim_amo",
+   "pair": [
+    "Timoris",
+    "Amoris"
+   ],
+   "unlock": 0,
+   "text": [
+    [
+     "Timoris：「火势偏低，我添了两根干木。」",
+     "Amoris：「总算有点暖气，手背快冻成纸板了。」",
+     "Timoris：「离焰心留半掌距离，免得燎到袖口。」"
+    ],
+    [
+     "Amoris：「管得真细，连我抬手角度都要记账？」",
+     "Timoris：「并非记账，只是不愿少一名鼓手。」",
+     "Amoris：「……说起来，你以前常这样替别人守夜？」"
+    ],
+    [
+     "Timoris：「换过太多支乐队，学到的多是提前收拾。」",
+     "Amoris：「这回别急着收拾了。」",
+     "Amoris：「鼓架还没搭稳呢，先留着。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_dol_tim",
+   "pair": [
+    "Doloris",
+    "Timoris"
+   ],
+   "unlock": 0,
+   "text": [
+    [
+     "Doloris：「这根柴烤出了淡淡松脂味。」",
+     "Timoris：「刚从营地边劈开的，烧得比湿枝干净。」",
+     "Doloris：「你也坐近一点吧，站着像要随时换班。」"
+    ],
+    [
+     "Timoris：「习惯了守着出口，坐太深容易漏听动静。」",
+     "Doloris：「火堆旁没有错拍，不用替我们绷着。」"
+    ],
+    [
+     "Timoris：「三角……我是说，Doloris，你的指尖在抖。」",
+     "Doloris：「只是唱得久了一点，烤一会儿便好。」",
+     "Timoris：「需要放慢节拍时，提前给我一个眼神。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_dol_amo",
+   "pair": [
+    "Doloris",
+    "Amoris"
+   ],
+   "unlock": 1,
+   "text": [
+    [
+     "Amoris：「火光把你脸颊映得很平，一点不像在发愁。」",
+     "Doloris：「灯亮的时候，大家习惯看平静的脸。」",
+     "Amoris：「哪怕台下空着，你也非得撑着？」"
+    ],
+    [
+     "Doloris：「如果不撑着，怕连余音也会散掉。」",
+     "Amoris：「真讨厌，你们一个个都把狠劲藏在礼貌里。」"
+    ],
+    [
+     "Doloris：「你不一样，想抱怨就直接说出口了。」",
+     "Amoris：「那叫省力气。手腕酸了总得晃一晃。」",
+     "Doloris：「……有你在旁边吵闹几句，夜其实短了些。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_mor_tim",
+   "pair": [
+    "Mortis",
+    "Timoris"
+   ],
+   "unlock": 1,
+   "text": [
+    [
+     "Timoris：「木柴爆了三声火星，没有风。」",
+     "Mortis：「嗯。静得像冬天的花棚。」",
+     "Timoris：「你需要我把琴箱挪到火边吗？」"
+    ],
+    [
+     "Mortis：「不用。这把声音不归我弹。」",
+     "Timoris：「我记着了。我只替她擦干净了灰。」"
+    ],
+    [
+     "Mortis：「……你一直这么稳妥？」",
+     "Timoris：「怕再散场的人，总得把退路留得宽些。」",
+     "Mortis：「那今晚别走。灯芯还够烧很久。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_mor_amo",
+   "pair": [
+    "Mortis",
+    "Amoris"
+   ],
+   "unlock": 2,
+   "text": [
+    [
+     "Amoris：「火把瓷面具照出细纹了，你自己看得见吗？」",
+     "Mortis：「看得见。裂在边角，不挡视线。」",
+     "Amoris：「真羡慕你，不费力就能把目光全黏走。」"
+    ],
+    [
+     "Mortis：「我并不想要那些目光。」",
+     "Amoris：「说得轻巧。我熬到指节发麻才勉强够格。」"
+    ],
+    [
+     "Mortis：「你敲的每一下都很响，像怕没人听见。」",
+     "Amoris：「……那当然，我不甘心就这么熄火。」",
+     "Mortis：「那就别熄。下场戏，我替你压住冷场。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_tim_obl",
+   "pair": [
+    "Timoris",
+    "Oblivionis"
+   ],
+   "unlock": 2,
+   "text": [
+    [
+     "Oblivionis：「外围巡视辛苦了。余火尚温，暂坐片刻。」",
+     "Timoris：「无妨。官道灯柱熄了两盏，其余尚可通行。」",
+     "Oblivionis：「……你比任何人都擅长衡量得失。」"
+    ],
+    [
+     "Timoris：「过客久了，总会先算清何时散场。」",
+     "Oblivionis：「既如此，你为何仍肯留在今夜。」"
+    ],
+    [
+     "Timoris：「因为您把谱纸攥得太紧，不像会先退场的人。」",
+     "Oblivionis：「荒谬的理由。却也……够用了。」",
+     "Timoris：「那我继续守在低音里，等您起拍。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_dol_mor",
+   "pair": [
+    "Doloris",
+    "Mortis"
+   ],
+   "unlock": 3,
+   "text": [
+    [
+     "Doloris：「你把那枚裂扣摆在膝上，不打算缝回去？」",
+     "Mortis：「留着印子，才记得线是怎么断的。」",
+     "Doloris：「……有时候，我挺羡慕你和她认识那么久。」"
+    ],
+    [
+     "Mortis：「很久并不轻松。旧话会卡在喉咙里。」",
+     "Doloris：「可至少，她不必对你用客气话。」"
+    ],
+    [
+     "Mortis：「你也一样，只是你不敢把灯关掉。」",
+     "Doloris：「灯若灭了，借来的影子就藏不住了。」",
+     "Mortis：「那就坐近火边。今夜没人会掀你的面。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_amo_obl",
+   "pair": [
+    "Amoris",
+    "Oblivionis"
+   ],
+   "unlock": 3,
+   "text": [
+    [
+     "Amoris：「手套上全是灰，大小姐也肯沾这种泥地？」",
+     "Oblivionis：「灰尘而已。比起停滞，尚不足挂齿。」",
+     "Amoris：「嘴上真硬。刚才在荒庭里，你手背绷白了。」"
+    ],
+    [
+     "Oblivionis：「你观察得未免太过仔细。」",
+     "Amoris：「习惯了，舞台上谁先发颤我一眼就挑得出来。」"
+    ],
+    [
+     "Oblivionis：「既已看穿，你大可明日自行离席。」",
+     "Amoris：「少拿这招激我。我留着纯粹是不服输。」",
+     "Oblivionis：「……嗯。那就把鼓点留在最显眼处。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_mor_obl",
+   "pair": [
+    "Mortis",
+    "Oblivionis"
+   ],
+   "unlock": 4,
+   "text": [
+    [
+     "Mortis：「雾退到了树影外头，黎明快近了。」",
+     "Oblivionis：「……她此刻可还安稳。」",
+     "Mortis：「睡得很浅，至少没再发抖。」"
+    ],
+    [
+     "Oblivionis：「是我将你们一并拖进这片无灯之夜。」",
+     "Mortis：「别替她背债，也别再用命令把她推开。」"
+    ],
+    [
+     "Oblivionis：「我只是……不知该如何面对昔日的裂痕。」",
+     "Mortis：「不用急着补平。碎瓷拼在一起，也能承光。」"
+    ],
+    [
+     "Oblivionis：「……多谢你一直替她挡在身前。」",
+     "Mortis：「顺手而已。天亮后，把她还给你看。」"
+    ]
+   ]
+  },
+  {
+   "id": "camp_dol_obl",
+   "pair": [
+    "Doloris",
+    "Oblivionis"
+   ],
+   "unlock": 4,
+   "text": [
+    [
+     "Doloris：「天边渗出一点灰白，篝火快要燃尽了。」",
+     "Oblivionis：「残炭仍热。你不必每夜都替我守着谱线。」",
+     "Doloris：「如果不守着，我怕自己连站位都忘了。」"
+    ],
+    [
+     "Oblivionis：「你的名字……早已刻在五个声部里。」",
+     "Doloris：「哪怕这名字，原本像是借来的一样？」"
+    ],
+    [
+     "Oblivionis：「星光从不问出处，亮过便足够。」",
+     "Doloris：「……这句话，比任何歌词都让人安心。」",
+     "Oblivionis：「走吧。最后一扇门，我们一并推开。」"
+    ]
+   ]
+  }
+ ]
+}

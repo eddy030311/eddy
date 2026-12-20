@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 OWEX26 C 线预览</title>
+<!-- 预览页：不进游戏。先在 ave_mujica_roguelike/ 里跑 `python tools/ow26/extract.py`，把 index.html 里 C 线的区块抽到 _gen/，再打开本页。
+     ?shot=c003 / c004 / ... 直接摆好对应任务的截图画面。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700;900&family=Noto+Serif+SC:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#0b080d;--velvet:#1c0d14;--blood:#9b1b30;--rose:#d0405a;--gold:#c9a45c;--bone:#ece2d2;--mist:#8d8497;--line:#3a2a33;
+  --f-display:"UnifrakturMaguntia","Noto Serif SC",serif;--f-body:"Noto Serif SC",serif;--f-pixel:"Cinzel","Noto Serif SC",serif;color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:var(--bone);font-family:var(--f-body);overflow:hidden}
+#game{position:fixed;inset:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#pvBar{position:fixed;left:8px;top:8px;z-index:99;display:flex;flex-wrap:wrap;gap:4px;max-width:60vw}
+#pvBar button{font:12px var(--f-body);background:#1a0c13;color:#e8dccd;border:1px solid #5a4520;padding:3px 8px;cursor:pointer}
+#pvLab{position:fixed;right:10px;top:8px;z-index:99;font:600 11px Cinzel,serif;letter-spacing:.3em;color:#c9a45c;text-align:right}
+#pvIcons{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:98;display:flex;gap:16px}
+#pvIcons div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;letter-spacing:.2em;color:#cfc4cc;text-shadow:0 1px 0 #000}
+#pvIcons .ak{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+#pvIcons .ak::before{content:"";position:absolute;inset:7px;transform:rotate(45deg);border:1.5px solid rgba(216,180,106,.9);background:radial-gradient(circle at 50% 30%,rgba(120,28,48,.95),rgba(24,8,14,.95) 75%)}
+#pvIcons svg{position:relative;width:20px;height:20px;fill:none;stroke:#ffe3a6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pvShot #pvBar{display:none}
+</style>
+<link rel="stylesheet" href="_gen/ow26.css">
+</head><body class="pc">
+<div id="game"><canvas id="cv"></canvas></div>
+<div id="pvBar"></div><div id="pvLab"></div>
+<script>
+/* ---- minimal copies of the game helpers the C-line block uses ---- */
+const TAU=Math.PI*2,OWT=16,OWBS=2;
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}
+function srand(seed){let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const GLOW={};function glow(col){if(GLOW[col])return GLOW[col];const c=mk(64,64),x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,col);g.addColorStop(.3,hexA(col,.55));g.addColorStop(.65,hexA(col,.15));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(0,0,64,64);return GLOW[col]=c}
+const settings={music:1,sfx:1},MF={radio:0},MUS={buf:{},busy:{},name:null};function mfSync(){}function setTrack(){}
+let PVSRC=null;function stopMus(){if(PVSRC){try{PVSRC.stop()}catch(e){}PVSRC=null}}
+function startMus(n){stopMus();const c=A.ctx,s=c.createBufferSource();s.buffer=MUS.buf[n];s.loop=true;s.connect(A.mus);s.start();PVSRC=s;MUS.playing=n}
+const G={ow:null,paused:false};const TRACKS={};
+</script>
+<script src="_gen/engine.js"></script>
+<script>const S={_l:{},_min:{},_imp:{},p(n,...a){if(!A.ctx||!S[n])return;try{S[n](A.ctx.currentTime,...a)}catch(e){console.error(e)}}};</script>
+<script src="_gen/notes.js"></script>
+<script src="_gen/ow26.js"></script>
+<script>
+/* ---- fake night map behind the UI ---- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function pvMap(sc){const W=Math.ceil(innerWidth/sc),H=Math.ceil(innerHeight/sc),c=mk(W,H),x=c.getContext('2d'),R=srand(7);
+  x.fillStyle='#1d2a1c';x.fillRect(0,0,W,H);for(let ty=0;ty<H;ty+=16)for(let tx=0;tx<W;tx+=16){x.fillStyle=R()<.5?'#203020':'#1a281b';x.fillRect(tx,ty,16,16);for(let k=0;k<4;k++){x.fillStyle=R()<.5?'#2c3e26':'#142014';x.fillRect(tx+R()*15,ty+R()*15,1,2)}}
+  x.fillStyle='#5a4a3a';x.beginPath();x.moveTo(0,H*.62);x.bezierCurveTo(W*.3,H*.5,W*.6,H*.72,W,H*.55);x.lineTo(W,H*.55+26);x.bezierCurveTo(W*.6,H*.72+26,W*.3,H*.5+26,0,H*.62+26);x.fill();
+  for(let i=0;i<70;i++){const px=R()*W,py=R()*H;x.fillStyle='rgba(8,14,10,.6)';x.beginPath();x.ellipse(px,py+9,9,3,0,0,TAU);x.fill();x.fillStyle=R()<.5?'#16301e':'#1e3a22';x.beginPath();x.arc(px,py,8+R()*4,0,TAU);x.fill();x.fillStyle='#2a4a2a';x.beginPath();x.arc(px-2,py-3,4,0,TAU);x.fill()}
+  return c}
+function pvBase(dark,noP){cv.width=innerWidth;cv.height=innerHeight;ctx.imageSmoothingEnabled=false;const sc=2.5,m=pvMap(sc);ctx.drawImage(m,0,0,m.width*sc,m.height*sc);
+  ctx.fillStyle=`rgba(10,6,26,${dark==null?.55:dark})`;ctx.fillRect(0,0,cv.width,cv.height);
+  if(noP)return;/* player */ const px=cv.width*.5,py=cv.height*.48;ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.ellipse(px,py+2,14,5,0,0,TAU);ctx.fill();ctx.fillStyle='#2a1a30';ctx.fillRect(px-7,py-30,14,30);ctx.fillStyle='#ece2d8';ctx.beginPath();ctx.arc(px,py-36,8,0,TAU);ctx.fill();ctx.fillStyle='#c9a45c';ctx.fillRect(px-7,py-22,14,2)}
+
+/* ---- per-task shots ---- */
+const SHOT={
+  c003(){pvBase();pvLab('C-003 互动 UI','低语条 · 叙事对话框 · 互动键 · 心跳红边');
+    const ic=document.createElement('div');ic.id='pvIcons';ic.innerHTML=Object.keys(OW26ICON).map(k=>`<div><span class="ak"><svg viewBox="0 0 24 24">${OW26ICON[k]}</svg></span>${k}</div>`).join('');document.body.appendChild(ic);
+    ow26HeartFx(.55);ow26AmbShow('……刚才那盏路灯，是谁吹熄的？','Whisper',60);
+    ow26ActShow('调查','旧信袋',()=>{});document.getElementById('ow26Amb').style.bottom='72%';const ae=document.getElementById('ow26Act');ae.style.cssText='left:auto;right:6%;bottom:auto;top:44%;transform:none';
+    ow26NarOpen({who:'引座员',sub:'The Usher',face:pvFace(),lines:['引座员压低帽檐，指尖沾着干涸黑墨。','「今夜节目单被人撕空，只剩封面还在。」','「想找回散失的同伴，先帮我修补道路。」'],opts:[{t:'接过空白名册',v:'take'},{t:'先问问剧场的事',v:'ask'},{t:'不发一语地离开',v:'leave'}]},0,v=>console.log('pick',v));
+    setTimeout(()=>OW26C.nar&&OW26C.nar.fill(),300)},
+  c004(){pvBase(.35);pvLab('C-004 地图物件','路障（完整 / 残骸）· 躲藏点（空 / 有人 + 前景盖板）· 安全点 · 营地灯笼 · 宅邸亮灯门');const Z=2.8;ctx.save();ctx.scale(Z,Z);ctx.imageSmoothingEnabled=false;
+    const W=cv.width/Z,cell=W/8.2,lab=(t,x,y)=>{ctx.save();ctx.scale(1/Z,1/Z);ctx.font='600 13px "Noto Serif SC"';ctx.textAlign='center';ctx.fillStyle='#e8dccd';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillText(t,x*Z,y*Z);ctx.restore()};
+    const B=[['bar_log','朽木'],['bar_char','焦枯枝'],['bar_drift','腐浮木'],['bar_thorn','新生荆棘'],['bar_veil','缠绕帷带']];
+    B.forEach(([k,n],i)=>{const x0=cell*(.75+i*1.55),y=58;ow26DrawProp(ctx,k,x0-11,y,0,0);ow26DrawProp(ctx,k,x0+11+12,y,1,0);lab(n+' · 完整 / 残骸',x0+6,y+12)});
+    const H=[['hide_trunk','戏服箱'],['hide_wall','断墙暗角'],['hide_curtain','蓝帷帘'],['hide_reed','芦苇'],['hide_hedge','树篱'],['hide_shed','帆布货棚'],['hide_seats','空排椅']];
+    H.forEach(([k,n],i)=>{const x0=22+i*(W-50)/7,y=132;ow26DrawProp(ctx,k,x0,y,0,0);ow26DrawProp(ctx,k,x0+28,y,1,0);pvKid(x0+28,y-1);ow26DrawProp(ctx,k,x0+28,y,3,0);lab(n,x0+14,y+12)});
+    lab('躲藏点：左 空 ／ 右 有人躲在里面（前景盖板压在人物上）',W/2,88);
+    const L=[['safe',0,'安全点 · 灭'],['safe',1,'安全点 · 亮']];let y=200,x0=cell*.7;
+    L.forEach(([k,s,n],i)=>{ow26DrawProp(ctx,k,x0+i*30,y,s,0);});lab('安全点灯柱 灭 / 亮',x0+15,y+12);
+    for(let i=0;i<5;i++){ow26DrawProp(ctx,'lantern'+i,cell*2.3+i*15,y,0,0);ow26DrawProp(ctx,'lantern'+i,cell*2.3+i*15,y-34,1,0)}lab('营地灯笼 ×5 · 上亮 / 下灭',cell*2.3+30,y+12);
+    ow26DrawProp(ctx,'door',cell*4.6,y,0,0);ow26DrawProp(ctx,'door',cell*4.6+34,y,1,0);lab('宅邸门 · 无灯 / 亮灯',cell*4.6+17,y+12);
+    ow26DrawProp(ctx,'hide_trunk',cell*6.6,y,4,1.2);ow26DrawProp(ctx,'bar_log',cell*7.5,y,4,1.2);lab('可互动时的金色微光',cell*7,y+12);ctx.restore()},
+  c005(){cv.width=innerWidth;cv.height=innerHeight;ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);pvLab('C-005 一夜四时','同一位置 · 提灯光圈跟随朝向 · 深夜有一盏路灯正在熄灭（熄灯潮汐）· 黎明前熄灯潜行');
+    const pw=cv.width/2,ph=cv.height/2,sc=2.5,vw=pw/sc,vh=ph/sc,m=pvMap(sc),th=['forest','forest','forest','forest'];
+    for(let i=0;i<4;i++){const ox=(i%2)*pw,oy=(i>>1)*ph,c=mk(pw,ph),x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(sc,sc);x.drawImage(m,-60,-40);
+      const lamps=[{x:vw*.18,y:vh*.55},{x:vw*.82,y:vh*.42},{x:vw*.62,y:vh*.86}],G26=ow26Grade(i,th[i]);
+      lamps.forEach((L,j)=>{const on=j/lamps.length<G26.lamps;L.k=on?(i===2&&j===1?.45:1):0;L.r=46*G26.lamp+10;ow26DrawProp(x,'safe',L.x,L.y+20,L.k>0?1:0,1.3)});
+      ow26DrawProp(x,'hide_trunk',vw*.36,vh*.8,0);ow26DrawProp(x,'bar_thorn',vw*.7,vh*.68,0);ow26DrawProp(x,'lantern1',vw*.3,vh*.42,1,1);
+      const px=vw*.5,py=vh*.55;x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(px,py+1,6,2,0,0,TAU);x.fill();x.fillStyle='#2a1a30';x.fillRect(px-3.5,py-14,7,14);x.fillStyle='#ece2d8';x.beginPath();x.arc(px,py-17,4,0,TAU);x.fill();
+      ow26GradeOver(x,i,0,0,vw,vh,5+i*3,th[i]);ow26LightOver(x,px+4,py-8,-.35,70,i!==3,{x0:0,y0:0,w:vw,h:vh,dark:G26.dark,lamps:lamps.map(L=>({x:L.x,y:L.y-14,r:L.r,k:L.k})),t:1});
+      ctx.drawImage(c,ox,oy);ctx.save();ctx.font='900 22px "Noto Serif SC"';ctx.fillStyle='#f4e6cc';ctx.shadowColor='#000';ctx.shadowBlur=6;ctx.fillText(G26.name,ox+22,oy+40);ctx.font='600 11px Cinzel';ctx.fillStyle='#c9a45c';
+      ctx.fillText(['CRÉPUSCULE · 0 座落幕','TOMBÉE · 1–2 座','MINUIT · 3–4 座','AVANT L’AUBE · 终幕开启'][i]+(i===3?' · 熄灯潜行':''),ox+22,oy+58);ctx.restore()}
+    ctx.fillStyle='#c9a45c';ctx.fillRect(pw-.5,0,1,cv.height);ctx.fillRect(0,ph-.5,cv.width,1)},
+  c006(){cv.width=innerWidth;cv.height=innerHeight;ctx.fillStyle='#0b080d';ctx.fillRect(0,0,cv.width,cv.height);pvLab('C-006 音乐与音效','WebAudio 合成 · 无 MP3 · 波形为离线渲染结果');auInit();
+    const L=[['ow26_dusk','黄昏','62 BPM · D 小调 · 管风琴垫底、大提琴根音、竖琴与八音盒对答'],['ow26_night','入夜','58 BPM · Dm(add9) · 有空洞的八音盒固定音型、大提琴、第 5 小节起合唱'],['ow26_deep','深夜','56 BPM · D 持续音压着降 E · 低钟、气声合唱，几乎全是留白'],['ow26_dawn','黎明前','66 BPM · D 大调 · 竖琴八分音终于连起来，大提琴唱旋律'],['ow26_tense','紧张','70 BPM · 心跳鼓、D/降E 弓弦颤音、半音竖琴刺'],['ow26_chase','追逐','132 BPM · 低音固定音型、通鼓反拍、风琴短击']];
+    L.forEach(([n])=>renderTrack(n));const rowH=(cv.height-150)/L.length;
+    const draw=()=>{ctx.fillStyle='#0b080d';ctx.fillRect(0,60,cv.width,cv.height);L.forEach(([n,a,b],i)=>{const y=70+i*rowH,buf=MUS.buf[n];ctx.font='900 18px "Noto Serif SC"';ctx.fillStyle='#f4e6cc';ctx.fillText(a,30,y+24);ctx.font='600 10px Cinzel';ctx.fillStyle='#c9a45c';ctx.fillText(n,30,y+42);ctx.font='12px "Noto Serif SC"';ctx.fillStyle='#a89ca6';ctx.fillText(b,30,y+60);
+      const x0=360,w=cv.width-x0-30,h=rowH-16,mid=y+h/2;ctx.fillStyle='rgba(201,164,92,.12)';ctx.fillRect(x0,mid,w,1);if(!buf){ctx.fillStyle='#8d8497';ctx.fillText('渲染中…',x0,mid-4);return}
+      const d=buf.getChannelData(0),st=Math.floor(d.length/w);ctx.fillStyle=i>=4?'#d0405a':'#c9a45c';for(let k=0;k<w;k++){let mx=0;for(let j=k*st;j<(k+1)*st;j+=7)mx=Math.max(mx,Math.abs(d[j]));ctx.fillRect(x0+k,mid-mx*h*.9,1,Math.max(1,mx*h*1.8))}
+      ctx.fillStyle='#8d8497';ctx.font='10px Cinzel';ctx.fillText(buf.duration.toFixed(1)+' s loop',x0+w-60,y+h+6)});
+      ctx.font='12px "Noto Serif SC"';ctx.fillStyle='#cfc4cc';ctx.fillText('环境层：营火 · 城镇钟声 · 风 · 水 · 荆棘沙沙　　音效：心跳 · 错拍脚步 · 齐拍三下 · 熄灯 · 瓷人偶关节 · 伐木 · 翻页 · 躲藏进出 · 被抓幕布落下 · 安全点钟声 · 同伴轻提示',30,cv.height-30);
+      if(L.some(([n])=>!MUS.buf[n]))setTimeout(draw,500);else window.PVDONE=1};draw();
+    ['fire','bell','wind','water','thorn'].forEach(k=>ow26BedRender(k));
+    const bar=document.getElementById('pvBar');L.forEach(([n,a])=>{const b=document.createElement('button');b.textContent='♪'+a;b.onclick=()=>{auInit();if(MUS.buf[n])startMus(n)};bar.appendChild(b)});
+    ['heart26','step26','clap26','douse26','doll26','chop26','page26','hide26','caught26','safe26','ally26'].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{auInit();S.p(n)};bar.appendChild(b)});
+    ['fire','bell','wind','water','thorn',null].forEach(k=>{const b=document.createElement('button');b.textContent='环境:'+(k||'关');b.onclick=()=>{auInit();ow26AmbLayer(k,.6)};bar.appendChild(b)})},
+  c009l(){cv.width=innerWidth;cv.height=innerHeight;pvLab('C-009 深夜 · 手机横屏','提灯保证身边约 4 格可见 · 可互动物的金光透过黑暗');const sc=2,vw=cv.width/sc,vh=cv.height/sc,m=pvMap(sc),G26=ow26Grade(2,'forest');
+    ctx.save();ctx.imageSmoothingEnabled=false;ctx.scale(sc,sc);ctx.drawImage(m,0,0);const px=vw*.5,py=vh*.58,lamps=[{x:vw*.1,y:vh*.5,r:56,k:1},{x:vw*.92,y:vh*.45,r:56,k:0}];
+    lamps.forEach(L=>ow26DrawProp(ctx,'safe',L.x,L.y+20,L.k?1:0,1.3));const T={x:px-70,y:py+30},B={x:px+120,y:py-20};ow26DrawProp(ctx,'hide_trunk',T.x,T.y,4,1);ow26DrawProp(ctx,'bar_log',B.x,B.y,4,1);
+    for(let i=1;i<=4;i++){ctx.strokeStyle='rgba(201,164,92,.35)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(px,py-8,16*i,0,TAU);ctx.stroke()}ctx.setLineDash([]);
+    ctx.fillStyle='#2a1a30';ctx.fillRect(px-3.5,py-14,7,14);ctx.fillStyle='#ece2d8';ctx.beginPath();ctx.arc(px,py-17,4,0,TAU);ctx.fill();
+    ow26GradeOver(ctx,2,0,0,vw,vh,4,'forest');ow26LightOver(ctx,px,py-8,-.3,70,1,{x0:0,y0:0,w:vw,h:vh,dark:G26.dark,t:1,lamps:lamps.map(L=>({x:L.x,y:L.y-14,r:L.r,k:L.k})),marks:[{x:T.x,y:T.y-10,r:16},{x:B.x,y:B.y-6,r:16}]});ctx.restore()},
+  c007(){pvBase(.6);const D=JSON.parse(JSON.stringify(OW26NOTES_FAKE)),got=[];D.notes.forEach((n,i)=>{if(n.set==='th2'||(n.set==='world'&&i%3!==2)||(n.set!=='world'&&i%2===0))got.push(n.id)});
+    const L=D.notes.find(n=>n.set==='world');L.img='_gen/note_letters.png';D.got=got;window.OW26NOTES=D;
+    const mode=new URLSearchParams(location.search).get('m');if(mode==='phone')document.body.classList.remove('pc');
+    ow26NotesOpen();if(mode==='list'){document.body.classList.remove('pc');OW26C.book.set='world';ow26NotesDraw()}else if(mode==='phone'){setTimeout(()=>ow26NotesRead(L),200)}else{OW26C.book.set=new URLSearchParams(location.search).get('s')||'world';ow26NotesDraw()}},
+  c008(){pvBase(.45,1);pvLab(new URLSearchParams(location.search).get('t')||'C-008 前庭地标与宅邸门面','每件左：未点亮　右：点亮 / 苏醒（st&1）· 宅邸按 P-003 参考图');const Z=1.8;ctx.save();ctx.scale(Z,Z);ctx.imageSmoothingEnabled=false;const W=cv.width/Z;
+    const lab=(t,x,y,c)=>{ctx.save();ctx.scale(1/Z,1/Z);ctx.font='600 13px "Noto Serif SC"';ctx.textAlign='center';ctx.fillStyle=c||'#e8dccd';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillText(t,x*Z,y*Z);ctx.restore()};
+    const R1=[['lm_candle','熔蜡烛台塔','烛火前庭'],['lm_cake','未熄的生辰宴','烛火前庭'],['lm_cage','鎏金鸟笼亭','鸦羽前庭'],['lm_astro','星象仪','鸦羽前庭'],['lm_bell','半沉的钟','潮汐前庭']],
+      R2=[['lm_shell','贝壳祭坛','潮汐前庭'],['lm_gate','玫瑰铁栅门','荆棘前庭'],['lm_post','未寄出的信箱','荆棘前庭'],['lm_mask','半埋的巨大假面','终幕荒庭'],['lm_throne','空王座','终幕荒庭']];
+    [[R1,92],[R2,196]].forEach(([R,y])=>R.forEach(([k,n,f],i)=>{const cx=W*(.1+i*.2),w=OW26PROP[k][0];ow26DrawProp(ctx,k,cx-w*.55,y,0,1);ow26DrawProp(ctx,k,cx+w*.55,y,1,1);lab(n,cx,y+13);lab(f,cx,y+24,'#c9a45c')}));
+    [['house_troupe','剧团旧宅'],['house_clock','钟表匠之家'],['house_flower','废弃花店']].forEach(([k,n],i)=>{const cx=W*(.18+i*.32),w=OW26PROP[k][0],y=382;ow26DrawProp(ctx,k,cx-w*.55,y,0,1);ow26DrawProp(ctx,k,cx+w*.55,y,1,1);lab(n+' · 不能进 / 亮灯可进',cx,y+12)});
+    ctx.restore()}
+};
+function pvLab(a,b){document.getElementById('pvLab').innerHTML=a+'<br><small style="letter-spacing:.1em;color:#8d8497">'+b+'</small>'}
+function pvKid(x,y){ctx.fillStyle='#2a1a30';ctx.fillRect(x-3.5,y-15,7,15);ctx.fillStyle='#ece2d8';ctx.beginPath();ctx.arc(x,y-18,4,0,TAU);ctx.fill();ctx.fillStyle='#c9a45c';ctx.fillRect(x-3.5,y-11,7,1)}
+function pvFace(){const c=mk(32,32),x=c.getContext('2d');x.fillStyle='#2a1420';x.fillRect(0,0,32,32);x.fillStyle='#ece2d8';x.beginPath();x.ellipse(16,18,8,10,0,0,TAU);x.fill();x.fillStyle='#120a10';x.fillRect(6,6,20,7);x.fillRect(3,12,26,2);x.fillStyle='#1a0c12';x.fillRect(12,17,2,2);x.fillRect(18,17,2,2);x.fillStyle='#9b1b30';x.fillRect(14,23,4,1);return c}
+const q=new URLSearchParams(location.search).get('shot');
+const bar=document.getElementById('pvBar');
+for(const k of Object.keys(SHOT)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{ow26UiReset();document.querySelectorAll('#pvIcons').forEach(e=>e.remove());SHOT[k]()};bar.appendChild(b)}
+[['低语',()=>ow26AmbShow('风里有翻页声，像有人在你背后读你的名字。','')],['对话',()=>ow26NarOpen({who:'Doloris',lines:['第一页','「第二句」','第三句','第四句在下一页'],},0,v=>console.log('closed',v))],
+ ['躲藏',()=>ow26HideFx(document.getElementById('ow26Hide')&&+document.getElementById('ow26Hide').style.opacity>.5?0:1)],['心跳',()=>ow26HeartFx(document.getElementById('ow26Heart')&&+document.getElementById('ow26Heart').style.opacity>.1?0:.8)],
+ ['手机布局',()=>{document.body.classList.toggle('pc');const a=OW26C.act;if(a){OW26C.act=null;ow26ActShow(a.verb,a.label,a.fn)}}]].forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;bar.appendChild(b)});
+if(q&&SHOT[q]){document.body.classList.add('pvShot');document.fonts.ready.then(()=>SHOT[q]())}else{pvBase();SHOT.c003()}
+</script>
+</body></html>

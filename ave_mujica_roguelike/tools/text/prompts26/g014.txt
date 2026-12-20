@@ -1,0 +1,12 @@
+你是《Ave Mujica 假面回廊》2.6「深夜回廊」的文案（G 线）。工作目录是游戏目录 ave_mujica_roguelike/。固定顺序：先找资料 → 查证是否合我们的方向 → 再写。
+
+【先读（只读）】docs/2.6/text/STYLE.md（文风规范 + JSON 格式 + 附录，必须严格遵守）、docs/2.6/PLAN_2.6.md、docs/2.4/overworld/story.md、docs/2.6/text/events.json（现有 114 个已校订事件，新内容要和它的人物、物品、线索接得上）、docs/2.4/masks/temperament.md 与 docs/2.4/gemini_characters.md（人物气质）。需要核对 Ave Mujica 公开设定时可上网查，查不到标「未查证」，不要编造；不照搬《夜回》《深夜回》和原作台词。
+【全局硬规则】单句 ≤24 汉字；每页 ≤3 句；事件 ≤6 页；不用括号；不用感叹号；不夹英文（舞台代号 Doloris/Mortis/Timoris/Amoris/Oblivionis 与 Ave Mujica 除外）；引号只用「」且只用于开口说的话；不写本名；省略号只用「……」每句至多一处；信物/物品名 4–6 字。写完用 python 解析一次自查 JSON 合法。
+【输出规矩】只写下面指定的文件，不要改其它文件（尤其不要动 docs/2.6/text/events.json、STYLE.md、index.html）。最后一行输出 `<标记>_DONE`。
+
+【任务 G-014：手札 40 篇】
+输出 docs/2.6/text/notes.json，格式严格按 STYLE.md 第 6 节 C：
+- notes：40 篇。集合 th1、th2、th3、th4、th5 各 6 篇，ow（大世界）10 篇，共 40；id 形如 n_th1_01 … n_ow_10；kind 在 diary/score/poster/letter/archive 里混合（每个集合至少出现 3 种）；region 填该篇「放在哪个区」（th1→th1_candle 等；ow 的 10 篇分散放在 camp_hearth、town_square、wild_roadway、shrine_stone）；title ≤8 字；body 60–180 个汉字，可用 \n 换行，单句仍 ≤24 汉字，不啰嗦。
+- set_epilogue：6 篇（th1…th5、ow）「幕后」短文，title ≤8 字，body 80–200 汉字，是集齐该组后解锁的幕后一段话（解开那组手札背后的真相，不要重复手札内容）。
+内容方向：日记、乐谱批注、海报、信件、剧场档案；五座剧场各自的来龙去脉（见 story.md），拼成一条「散场之后发生了什么」的暗线，大世界 10 篇串起营地、城镇、官道与石圈。与现有事件里的手札引子（gives 名）呼应，不矛盾。
+标记：G014

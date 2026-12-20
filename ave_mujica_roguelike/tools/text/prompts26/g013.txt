@@ -1,0 +1,15 @@
+你是《Ave Mujica 假面回廊》2.6「深夜回廊」的文案（G 线）。工作目录是游戏目录 ave_mujica_roguelike/。固定顺序：先找资料 → 查证是否合我们的方向 → 再写。
+
+【先读（只读）】docs/2.6/text/STYLE.md（文风规范 + JSON 格式 + 附录，必须严格遵守）、docs/2.6/PLAN_2.6.md、docs/2.4/overworld/story.md、docs/2.6/text/events.json（现有 114 个已校订事件，新内容要和它的人物、物品、线索接得上）、docs/2.4/masks/temperament.md 与 docs/2.4/gemini_characters.md（人物气质）。需要核对 Ave Mujica 公开设定时可上网查，查不到标「未查证」，不要编造；不照搬《夜回》《深夜回》和原作台词。
+【全局硬规则】单句 ≤24 汉字；每页 ≤3 句；事件 ≤6 页；不用括号；不用感叹号；不夹英文（舞台代号 Doloris/Mortis/Timoris/Amoris/Oblivionis 与 Ave Mujica 除外）；引号只用「」且只用于开口说的话；不写本名；省略号只用「……」每句至多一处；信物/物品名 4–6 字。写完用 python 解析一次自查 JSON 合法。
+【输出规矩】只写下面指定的文件，不要改其它文件（尤其不要动 docs/2.6/text/events.json、STYLE.md、index.html）。最后一行输出 `<标记>_DONE`。
+
+【任务 G-013：终幕荒庭、主线七页、剧场过渡】
+做两个文件：
+1) docs/2.6/text/_part_g013.json：{"version":"2.6","events":[…]}，只含 th5_masque 区**新增**事件，使该区事件总数（含现有）≥ 18；新 id 沿用旧前缀，序号从 31 起。
+2) docs/2.6/text/mainline.json，格式严格按 STYLE.md 第 6 节 B 与附录：
+ - quest_pages：七页委托簿 q1–q7（每页名称 title 4–6 字、goal 一句 ≤24 字、accept 接取句页数组、done 完成句页数组），参照 story.md 第 3 节主线，可以写得更好；全部是无战斗版，目标是调查、拾取、救人、点灯这类。
+ - phase_cut：3 项，dusk→night、night→deep、deep→dawn，各 2–3 句（一页），一夜四时切换时的过场句。
+ - finale_warn：4 项，missing=1/2/3/4（缺员进入终幕荒庭的警告，缺 1 人到缺 4 人各一版，只用文字警告，不禁止进入；语气越来越冷）。
+ - theatre_enter：5 项（set=th1…th5），每项 text 一页 2–3 句，是玩家跨进该剧场大门那一刻的过渡句（贴合各剧场气质）。
+标记：G013
