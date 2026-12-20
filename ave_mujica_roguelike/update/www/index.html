@@ -1309,7 +1309,7 @@ body.ow26on.ow26na:not(.pc):not(.gp) #game #ow26Lamp{right:calc(env(safe-area-in
   <b>请将手机横过来</b><span>横屏游玩 · 竖屏自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 80, "name": "2.6.4"};</script>
+<script>window.GAME_VER={"v": 81, "name": "2.6.5"};</script>
 <script>
 'use strict';
 // X-010: each rendering optimization can be disabled independently.
@@ -13051,7 +13051,7 @@ function pose26Load(meta){for(const id in meta){const m=meta[id],im=new Image();
 /* GPT keyframes (P-030): pose sheets, food and door atlas */
 const P264={im:null,ok:0,F:{bread:[128,0],soup:[160,0],tea:[224,0],cake:[128,32],apple:[160,32],candy:[192,32],coffee:[192,0]},D:{wood:0,glass:48,auto:96}};
 {const im=new Image();im.onload=()=>{P264.ok=1};im.src='assets/p264.png';P264.im=im}
-pose26Load({doloris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},mortis:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},timoris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},amoris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},oblivionis:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]}});
+/* 2.6.4.1: the drawn poses are paused (their low-resolution style does not match the character art) */if(0)pose26Load({doloris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},mortis:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},timoris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},amoris:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]},oblivionis:{sit:4,eat:4,play:4,door:4,hand:[[65,32],[62,27],[64,30],[64,43]]}});
 function p264Food(d,t){const q=P264.ok&&P264.F[d.f];if(!q)return false;const x=d.x,y=d.y-6+Math.sin(t*2+d.i)*.4;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3+.15*Math.sin(t*4+d.i);ctx.drawImage(glow('#ffe0a0'),x-9,y-9,18,18);ctx.restore();ctx.drawImage(P264.im,q[0],q[1],32,32,Math.round(x-6),Math.round(y-8),12,12);return true}
 /* 2.6.3: falling inside a theatre (its halls or its stage) offers a checkpoint: you stand up again outside its door, the run goes on.
    In the open world nobody comes to carry you any more: falling ends the run as before */
