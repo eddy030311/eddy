@@ -1210,6 +1210,14 @@ body:not(.pc):not(.gp) #ow26Act .at span{display:none}
   #ow26Book .nb-body p{font-size:14.5px;line-height:1.8}
   #ow26Book .nb-back{writing-mode:vertical-rl;padding:14px 6px;letter-spacing:.3em;box-shadow:inset -1px 0 0 rgba(201,164,92,.6)}}
 /* ==== /2.6 OWEX26 art/ui/audio css ==== */
+/* 2.6.1: phone keys in the 2.6 open world: a separate explore set (gold diamonds) replaces every combat key */
+body.ow26on.ow26na:not(.pc):not(.gp) #game #bRanged,body.ow26on.ow26na:not(.pc):not(.gp) #game #bMelee,body.ow26on.ow26na:not(.pc):not(.gp) #game #bDash,body.ow26on.ow26na:not(.pc):not(.gp) #game #bSkill,body.ow26on.ow26na:not(.pc):not(.gp) #game #rideBtn{display:none!important}
+body:not(.ow26na) .ow26k{display:none!important}
+body.ow26on.ow26na:not(.pc):not(.gp) #game #ow26Act{left:auto!important;right:calc(env(safe-area-inset-right,0px) + 20px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
+#ow26kCut{right:calc(env(safe-area-inset-right,0px) + 122px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+#ow26kRun{right:calc(env(safe-area-inset-right,0px) + 118px);bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}
+#ow26kBook{right:calc(env(safe-area-inset-right,0px) + 200px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+body.ow26on.ow26na:not(.pc):not(.gp) #game #ow26Lamp{right:calc(env(safe-area-inset-right,0px) + 34px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 124px)!important}
 </style>
 
 <div id="game">
@@ -1301,7 +1309,7 @@ body:not(.pc):not(.gp) #ow26Act .at span{display:none}
   <b>请将手机横过来</b><span>横屏游玩 · 竖屏自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 76, "name": "2.6"};</script>
+<script>window.GAME_VER={"v": 77, "name": "2.6.1"};</script>
 <script>
 'use strict';
 // X-010: each rendering optimization can be disabled independently.
@@ -4169,7 +4177,7 @@ function updPlayer(dt){const c=ch(),m=G.mods;if(P.down){P.downT=(P.downT||0)+dt;
   /* 2.3: one attack key. Whatever is locked on (aimed at, or the nearest) decides: inside your melee reach you strike,
      beyond it you shoot; with nothing around you strike (trees, furniture and cracked stone answer to melee) */
   {const aD=!!(IN.melee||IN.kMelee||IN.gpMelee||IN.mMelee||IN.ranged||IN.kRanged||IN.gpRanged||IN.mRanged),pick=atkPick(),plan=typeof pick==='string'?null:pick,k=plan?plan.k:pick;atkIco(k);if(aD&&!P.aPrev){const j=hitJ();P.jM=P.jR=j;P.aQ=G.time}P.aPrev=aD;
-    if(OWEX26.on&&ow26NoAtk()){if(P.aQ!=null){P.aQ=null;iaDo()}}else if((P.aQ!=null&&G.time-P.aQ<.25)||aD){if(k==='m'){if(P.meleeCd<=0){P.aQ=null;doMelee(plan)}}else if(P.rangedCd<=0){P.aQ=null;doRanged(plan)}}}
+    if(OWEX26.on&&ow26NoAtk()){if(P.aQ!=null){P.aQ=null;if(IA.c||k!=='m')iaDo();else if(P.meleeCd<=0)doMelee(plan)}}else if((P.aQ!=null&&G.time-P.aQ<.25)||aD){if(k==='m'){if(P.meleeCd<=0){P.aQ=null;doMelee(plan)}}else if(P.rangedCd<=0){P.aQ=null;doRanged(plan)}}}
   if(IN.dashQ){
     if(dashAssist24()&&(P.ride||P.swim||P.down||G.paused||performance.now()-IN.dashAt>100))IN.dashQ=false;
     else if(P.dch>=1){IN.dashQ=false;doDash()}
@@ -7787,7 +7795,7 @@ portraitMQ.addEventListener&&portraitMQ.addEventListener('change',()=>releaseInp
 let lastDraw=0,slow=0;
 function audioWatch(now){if(!A.ctx||A.ctx.state!=='running'||document.hidden)return;if(now-(A.wT||0)<1000)return;const ct=A.ctx.currentTime;
   if(A.wC!=null&&Math.abs(ct-A.wC)<1e-4){A.stall=(A.stall||0)+1;if(A.stall===1){A.ctx.suspend().then(()=>A.ctx.resume()).catch(()=>{})}else if(A.stall>=3){A.stall=0;try{A.ctx.close()}catch(e){}A.ctx=null;MUS.src=null;A.wC=null;auInit()}}else A.stall=0;A.wC=ct;A.wT=now}
-function frame(now){requestAnimationFrame(frame);try{mfSegTick()}catch(e){}try{audioWatch(now)}catch(e){}if(now-lastDraw<(settings.fps===120?7:15))return;lastDraw=now;pollPad();const prev=last,dt=clamp((now-last)/1000,0,.05);last=now;
+function frame(now){requestAnimationFrame(frame);try{mfSegTick()}catch(e){}try{audioWatch(now)}catch(e){}try{ow26Sync()}catch(e){}if(now-lastDraw<(settings.fps===120?7:15))return;lastDraw=now;pollPad();const prev=last,dt=clamp((now-last)/1000,0,.05);last=now;
   if(G.world===5&&W5.on){w5Frame(dt);return}
   if(CUT.on){updCut(dt);renderCut();return}
   if(G.state==='play'&&!G.paused){if(dt>.027)slow++;else slow=Math.max(0,slow-.5);if(slow>90&&QUAL>(F24.b9?.75:1)){QUAL=F24.b9?([1.25,1,.75].find(v=>v<(QUAL===2?Math.min(2,window.devicePixelRatio||1):QUAL))||.75):1;slow=0;resize()}}
@@ -9469,7 +9477,7 @@ function owGen(th,opt){const mini=!!(opt&&opt.stage);const g=new Uint8Array(OWW*
   /* --- forest and scattered trees, rock outcrops */
   for(let y=0;y<OWH;y++)for(let x=0;x<OWW;x++){const i=I(x,y);if(g[i]!==TL.GR||res[i])continue;const d=nF(x,y)*.75+nF2(x,y)*.25,edge=x<3||y<3||x>=OWW-3||y>=OWH-3;
     if(edge||d>th.treeK||Math.random()<th.scatter*(bio[i]===BIO.MEADOW?.4:1)){g[i]=TL.TR}
-    else if(nR(x,y)>.8&&Math.random()<.5)g[i]=TL.RK}
+    else if(nR(x,y)>(OWEX26.on?.87:.8)&&Math.random()<(OWEX26.on?.3:.5))g[i]=TL.RK}/* 2.6.1: fewer, smaller rock mazes */
   for(let y=0;y<OWH;y++)for(let x=0;x<OWW;x++){const i=I(x,y);if(g[i]===TL.TR){let n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(get(x+dx,y+dy)===TL.TR)n++;if(n>=4&&bio[i]!==BIO.GARDEN)bio[i]=BIO.FOREST;
       if(!trs[i]){const r=Math.random()*.999,sp=th.trees;let acc=0,s=0;for(;s<sp.length;s++){acc+=sp[s][1];if(r<acc)break}trs[i]=Math.min(s,sp.length-1)+1;if(th.id==='coast'&&seaEdge&&x>seaEdge[y]-9)trs[i]=2}}}
   for(let y=1;y<OWH-1;y++)for(let x=1;x<OWW-1;x++){const i=I(x,y);if(g[i]===TL.GR&&bio[i]!==BIO.GARDEN){let n=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])if(g[I(x+dx,y+dy)]===TL.TR)n++;if(n>=2)bio[i]=BIO.FOREST}}
@@ -10608,9 +10616,18 @@ addEventListener('keydown',e=>{if(e.key&&e.key.toLowerCase()==='l'&&OWEX26.on&&G
 const OW26LAMPSVG='<path d="M9 5h6M10 5V3.5h4V5"/><path d="M7.5 8h9l-1 9.5h-7z"/><path d="M12 11v3.2"/><path d="M8 20.5h8"/>';
 let OW26LB=null;function ow26LampBtn(force){const on=OWEX26.on&&ow26Out()&&G.state==='play';document.body.classList.toggle('ow26on',!!on);if(!OW26LB){if(!on)return;
     if(!document.getElementById('ow26LampCss')){const st=document.createElement('style');st.id='ow26LampCss';st.textContent='#ow26Lamp{position:absolute;z-index:9;right:calc(env(safe-area-inset-right,0px) + 160px);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;color:#f4e6cc;font-family:var(--f-body);touch-action:none;cursor:pointer}#ow26Lamp[hidden]{display:none}#ow26Lamp .ak{position:relative;width:60px;height:60px;display:flex;align-items:center;justify-content:center}#ow26Lamp .ak::before{content:"";position:absolute;inset:9px;transform:rotate(45deg);border:1.5px solid rgba(216,180,106,.9);background:radial-gradient(circle at 50% 30%,rgba(120,28,48,.95),rgba(24,8,14,.95) 75%);box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 12px rgba(201,164,92,.3)}#ow26Lamp.dark .ak::before{background:radial-gradient(circle at 50% 30%,rgba(40,36,60,.95),rgba(8,6,14,.95) 75%);border-color:rgba(150,140,170,.8)}#ow26Lamp .ak svg{position:relative;width:24px;height:24px;fill:none;stroke:#ffe3a6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #000)}#ow26Lamp.dark .ak svg{stroke:#a8a0c0}body.ow26on:not(.pc):not(.gp) #game #rideBtn{right:calc(env(safe-area-inset-right,0px) + 69px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 196px)!important;transform:none!important}#ow26Lamp b{font-size:11px;font-weight:900;letter-spacing:.24em;text-shadow:0 0 8px #000,0 2px 0 #000}';document.head.appendChild(st)}
-    OW26LB=document.createElement('button');OW26LB.id='ow26Lamp';OW26LB.innerHTML=`<span class="ak"><svg viewBox="0 0 24 24">${OW26LAMPSVG}</svg></span><b></b>`;
+    OW26LB=document.createElement('button');OW26LB.id='ow26Lamp';OW26LB.hidden=true;OW26LB.innerHTML=`<span class="ak"><svg viewBox="0 0 24 24">${OW26LAMPSVG}</svg></span><b></b>`;
     OW26LB.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();ow26Dark()});$('game').appendChild(OW26LB)}
-  const h=!on||document.body.classList.contains('pc')||document.body.classList.contains('gp'),dk=on&&ow26Ex().dark;if(OW26LB.hidden!==h||force){OW26LB.hidden=h;OW26LB.classList.toggle('dark',!!dk);OW26LB.querySelector('b').textContent=dk?ow26M('ui.lampOn','点灯'):ow26M('ui.lampOff','熄灯')}}
+  const h=!on||document.body.classList.contains('pc')||document.body.classList.contains('gp'),dk=on&&ow26Ex().dark;ow26ExKeys(h);if(OW26LB.hidden!==h||force){OW26LB.hidden=h;OW26LB.classList.toggle('dark',!!dk);OW26LB.querySelector('b').textContent=dk?ow26M('ui.lampOn','点灯'):ow26M('ui.lampOff','熄灯')}}
+/* 2.6.1: the open world gets its own key set (gold diamonds), unlike the round combat keys: action (corner), run, lamp, journal */
+const OW26RUNSVG='<path d="M13.5 4.5a1.6 1.6 0 1 0 0 .01"/><path d="M9 20l2.5-5.5 3 2.5V21"/><path d="M6.5 11.5l3-3h4l2.5 3.5 2.5.5"/><path d="M11.5 14.5l1.5-6"/><path d="M3 9h3M2 12.5h3"/>';
+const OW26CUTSVG='<path d="M14 4l6 6-3 1.5L12.5 7z"/><path d="M13.5 8.5L4 18l2 2 9.5-9.5"/>';const OW26BOOKSVG='<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V19.5"/>';
+let OW26XK=null;function ow26ExKeys(h){if(!OW26XK){if(h)return;const st=document.createElement('style');st.textContent='.ow26k{position:absolute;z-index:9;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;color:#f4e6cc;font-family:var(--f-body);touch-action:none;cursor:pointer}.ow26k[hidden]{display:none}.ow26k .ak{position:relative;width:60px;height:60px;display:flex;align-items:center;justify-content:center}.ow26k .ak::before{content:"";position:absolute;inset:9px;transform:rotate(45deg);border:1.5px solid rgba(216,180,106,.9);background:radial-gradient(circle at 50% 30%,rgba(120,28,48,.95),rgba(24,8,14,.95) 75%);box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 12px rgba(201,164,92,.3)}.ow26k:active .ak::before{box-shadow:0 0 0 2px rgba(0,0,0,.65),0 0 20px rgba(255,210,122,.75)}.ow26k .ak svg{position:relative;width:24px;height:24px;fill:none;stroke:#ffe3a6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #000)}.ow26k b{font-size:11px;font-weight:900;letter-spacing:.24em;text-shadow:0 0 8px #000,0 2px 0 #000}#ow26kBook .ak{width:50px;height:50px}#ow26kBook .ak::before{inset:8px}#ow26kBook .ak svg{width:20px;height:20px}';document.head.appendChild(st);
+    const mk=(id,svg,lb,fn)=>{const b=document.createElement('button');b.id=id;b.className='ow26k';b.hidden=true;b.innerHTML=`<span class="ak"><svg viewBox="0 0 24 24">${svg}</svg></span><b>${lb}</b>`;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();fn()});$('game').appendChild(b);return b};
+    OW26XK=[mk('ow26kRun',OW26RUNSVG,ow26M('ui.run','疾走'),()=>{if(typeof dashInput24==='function')dashInput24()}),mk('ow26kCut',OW26CUTSVG,ow26M('ui.cut','劈砍'),()=>{if(G.state==='play'&&modal.hidden&&!CUT.on&&!P.ride&&P.meleeCd<=0)doMelee()}),mk('ow26kBook',OW26BOOKSVG,ow26M('notes.short','手札'),()=>{if(OWEX26.notes&&modal.hidden&&!CUT.on&&typeof ow26NotesOpen==='function')ow26NotesOpen()})]}
+  OW26XK[0].hidden=h;OW26XK[1].hidden=h;OW26XK[2].hidden=h||!OWEX26.notes}
+/* hotfix 2.6.1: when the player leaves the open world (theatre, house, menu, other world) the 2.6 lamp key and the looping region bed must stop; they come back on return */
+let OW26SY=-1;function ow26Sync(){const out=OWEX26.on&&ow26Out()?1:0;ow26LampBtn();if(out===OW26SY)return;OW26SY=out;if(!out){if(typeof OW26A!=='undefined'&&(OW26A.cur||OW26A.want)){OW26A.want=null;ow26AmbLayer(null)}const o=G.ow;if(o&&o.ex){o.ex.rgL=null;o.ex.mus=null}}}
 /* time of night: follows the theatres closed; switching plays a line, regrades, changes the music and the number of shades */
 function ow26PhaseTick(dt,x){if((x.phT=(x.phT||0)-dt)>0)return;x.phT=1;ow26LampBtn();const p=ow26PhaseNow();
   if(p!==x.ph){const up=p>x.ph;x.ph=p;ow26ShFill(G.ow,x);x.ambT=8;if(up){owBanner(OW26PHK[p].toUpperCase(),ow26PhName(p),'');const L=ow26M('phase.'+OW26PHK[p],null);if(Array.isArray(L))L.forEach((s,i)=>later(1.5+i*4.5,()=>ow26Amb(s)));else if(typeof L==='string')later(1.5,()=>ow26Amb(L))}x.mus=null}
@@ -10729,7 +10746,7 @@ function owUpdate(dt){IA.n=null;owUpdate0(dt);const o=G.ow;if(OWEX26.on||OW26HUD
 
   if(o&&!G.owIn&&!G.owArena&&!o.isTh&&o.veh){if(P.ride)IA.n={d:0,label:'下车',fn:vehOff,x:P.x,y:P.y-50,noTag:1};else if(vehNear())iaOffer(d2(o.veh,P),'骑上机车',vehToggle,o.veh.x,o.veh.y-30)}
   IA.c=G.state==='play'&&modal.hidden&&!CUT.on&&!P.down?IA.n:null;vehBtn();if(OWEX26.on||OW26HUD>0)ow26ActSync();itTick(dt);hbShow();owRockFx(dt);owCollapseTick();
-  /* on the bike the camera pulls back: about 30% more of the world on screen */{const tz=G.mkSt&&G.owArena?.76:P.ride&&o&&!G.owArena&&!G.owIn?.76:1,z=G.zoom||1;if(Math.abs(z-tz)>.002){G.zoom=Math.abs(z-tz)<.004?tz:z+(tz-z)*Math.min(1,dt*2.4);camZoom()}}}
+  /* on the bike the camera pulls back: about 30% more of the world on screen */{const ex26=OWEX26.on&&ow26Out(),tz=G.mkSt&&G.owArena?.76:P.ride&&o&&!G.owArena&&!G.owIn?(ex26?.96:.76):ex26?1.22:1,z=G.zoom||1;if(Math.abs(z-tz)>.002){G.zoom=Math.abs(z-tz)<.004?tz:z+(tz-z)*Math.min(1,dt*2.4);camZoom()}}}
 function owUpdate0(dt){const o=G.ow;if(!o)return;if(!G.owArena)owSwimTick(dt);else{P.swim=false;for(const a of G.allies)a.swim=false}if(!G.owArena){const gk=owGF(o,P.x/OWT,P.y/OWT);if(gk>.25&&Math.random()<gk*dt*14){const cam=G.cam||{x:P.x-VW/2,y:P.y-VH/2};G.parts.push({x:cam.x+rnd(VW),y:cam.y-6,vx:rnd(-14,6),vy:rnd(16,30),life:4,max:4,col:Math.random()<.75?'#a8102e':'#e8e0d8',sz:rnd(1,1.8)})}}if(!G.owArena&&o.bld&&(o.smT=(o.smT||0)-dt)<=0){o.smT=.25;const cam=G.cam||{x:P.x-VW/2,y:P.y-VH/2};for(const b of o.bld)if(b.smoke&&b.smoke.x>cam.x-20&&b.smoke.x<cam.x+VW+20&&b.smoke.y>cam.y-20&&b.smoke.y<cam.y+VH+40&&Math.random()<.5)G.parts.push({x:b.smoke.x+rnd(-1,1),y:b.smoke.y,vx:rnd(2,7),vy:rnd(-10,-6),life:2.2,max:2.2,col:'rgba(200,196,206,.35)',sz:rnd(1.5,2.6)})}
   if(G.owIn){o.clock+=dt;owHouseTick(dt);return}
   if(G.owArena){o.clock+=dt;if(!G.owTh&&G.boss&&G.boss.dead&&!o.won){o.won=1;later(2.2,()=>owVictory())}return}owAllyLeash();
