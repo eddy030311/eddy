@@ -1,0 +1,176 @@
+{
+  "index_base": 0,
+  "ranges": "inclusive",
+  "sheets": {
+    "usher": {
+      "file": "shade_usher.png",
+      "name": "无声引座影",
+      "frame_width": 40,
+      "frame_height": 64,
+      "rows": 3,
+      "columns": 12,
+      "baseline_y": 62,
+      "row_order": [
+        "down",
+        "right",
+        "up"
+      ],
+      "left": {
+        "mirror_x": true,
+        "row": 1
+      },
+      "actions": {
+        "idle": [
+          0,
+          1
+        ],
+        "patrol": [
+          2,
+          5
+        ],
+        "alert": [
+          6,
+          7
+        ],
+        "approach": [
+          8,
+          11
+        ]
+      }
+    },
+    "wax": {
+      "file": "shade_wax.png",
+      "name": "巡夜蜡影",
+      "frame_width": 40,
+      "frame_height": 64,
+      "rows": 3,
+      "columns": 12,
+      "baseline_y": 62,
+      "row_order": [
+        "down",
+        "right",
+        "up"
+      ],
+      "left": {
+        "mirror_x": true,
+        "row": 1
+      },
+      "actions": {
+        "idle": [
+          0,
+          1
+        ],
+        "patrol": [
+          2,
+          5
+        ],
+        "alert": [
+          6,
+          7
+        ],
+        "approach": [
+          8,
+          11
+        ]
+      }
+    },
+    "wing": {
+      "file": "shade_wing.png",
+      "name": "振翅盲影",
+      "frame_width": 40,
+      "frame_height": 64,
+      "rows": 3,
+      "columns": 12,
+      "baseline_y": 62,
+      "row_order": [
+        "down",
+        "right",
+        "up"
+      ],
+      "left": {
+        "mirror_x": true,
+        "row": 1
+      },
+      "actions": {
+        "idle": [
+          0,
+          1
+        ],
+        "patrol": [
+          2,
+          5
+        ],
+        "alert": [
+          6,
+          7
+        ],
+        "approach": [
+          8,
+          11
+        ]
+      }
+    },
+    "tide": {
+      "file": "shade_tide.png",
+      "name": "潮音影",
+      "frame_width": 40,
+      "frame_height": 64,
+      "rows": 3,
+      "columns": 12,
+      "baseline_y": 62,
+      "row_order": [
+        "down",
+        "right",
+        "up"
+      ],
+      "left": {
+        "mirror_x": true,
+        "row": 1
+      },
+      "actions": {
+        "idle": [
+          0,
+          1
+        ],
+        "patrol": [
+          2,
+          5
+        ],
+        "alert": [
+          6,
+          7
+        ],
+        "approach": [
+          8,
+          11
+        ]
+      }
+    },
+    "doll": {
+      "file": "shade_doll.png",
+      "name": "静止瓷人偶",
+      "frame_width": 32,
+      "frame_height": 48,
+      "rows": 1,
+      "columns": 3,
+      "baseline_y": 46,
+      "row_order": [
+        "states"
+      ],
+      "actions": {
+        "back": [
+          0,
+          0
+        ],
+        "profile": [
+          1,
+          1
+        ],
+        "cracked_front": [
+          2,
+          2
+        ]
+      }
+    }
+  }
+}
