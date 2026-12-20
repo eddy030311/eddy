@@ -1309,7 +1309,7 @@ body.ow26on.ow26na:not(.pc):not(.gp) #game #ow26Lamp{right:calc(env(safe-area-in
   <b>请将手机横过来</b><span>横屏游玩 · 竖屏自动暂停</span></div>
 
 <script src="vendor/three.min.js"></script>
-<script>window.GAME_VER={"v": 81, "name": "2.6.5"};</script>
+<script>window.GAME_VER={"v": 82, "name": "2.6.6"};</script>
 <script>
 'use strict';
 // X-010: each rendering optimization can be disabled independently.
@@ -10370,7 +10370,8 @@ function owExplorePct(){const o=G.ow;return Math.min(100,Math.round((o.expN||0)/
 function ow262Seed(o){const c=o.P0.camp,t=(o.P0.th||[])[0]||{x:0,y:0};return(c.x*7919+c.y*104729+t.x*131+t.y*17)%2147483647||7}
 function ow262Post(o,fresh){o.fresh262=!!fresh;if(G.world!==1||!o||!o.g||o.indoor||!o.P0||!(o.P0.th||[]).length)return;const R=srand(ow262Seed(o));
   if(fresh)try{ow262Districts(o,R)}catch(e){console.warn('districts',e)}
-  ow262Height(o,R);ow262Regions(o);ow262Blk(o)}
+  /* 2.6.5: the hills and their cliff edges are gone — they read as faults and caught your feet; the world is flat again */
+  o.hgt=o.rim=o.stair=null;ow262Regions(o);ow262Blk(o)}
 /* ---- districts (stamps from P-020): park, school (on a hill), modern streets, shopping street */
 function ow262Rect(o,w,h,R,taken){const c=o.P0.camp,th=o.P0.th;let best=null,bs=-1;
   for(let k=0;k<500;k++){const x0=3+Math.floor(R()*(OWW-w-6)),y0=3+Math.floor(R()*(OWH-h-6)),cx=x0+w/2,cy=y0+h/2;
