@@ -1,0 +1,121 @@
+##### cutPrologue (L4066)
+function cutPrologue(){const me=ch().id,cx=VW/2,fy=VH*.72;return[
+  {d:3.2,bg:'stage',fadeIn:1,music:'calm',actors:[{k:'ch',id:me,x:cx,y:fy,face:1,sc:1.4}],sub:{text:'幕布已经落下了，黑暗里还有人在鼓掌。一下，一下，慢得让人心里发毛。'}},
+  {d:3.6,bg:'stage',z0:1,z1:1.12,sfx:'boss',actors:[{k:'mj',x:cx,y:VH*.62,sc:.36,alpha:0,a1:1,dur:1.6},{k:'ch',id:me,x:cx,y:fy,face:1,sc:1.4}],sub:{who:'Mujica',text:'「Welcome to the world of Ave Mujica……欢迎回来，我的人偶。」'}},
+  {d:4.4,bg:'stage',actors:[...G.caps.map((id,i)=>({k:'ch',id,x:cx+(i-1.5)*48,y:fy-6,y1:fy-170,face:i<2?1:-1,anim:'hurt',sc:1.1,a1:0,strings:1,delay:1.2})),{k:'ch',id:me,x:cx,y:fy+12,face:1,sc:1.4}],
+    sub:{who:'Mujica',text:'「你的同伴，你们的歌，我都替你收好了。火、风、水、地，一处放一样。」'}},
+  {d:3,bg:'stage',z0:1.2,z1:1.4,actors:[{k:'ch',id:me,x:cx,y:fy,face:1,sc:1.4}],sub:{who:cname(me),text:`「……${ch().motto}。」`}},
+  {d:3.6,bg:'stage',fadeOut:1,actors:[{k:'ch',id:me,x:cx,x1:cx+150,y:fy,face:1,anim:'run',sc:1.4}],sub:{who:'Mujica',text:'「想再上台，就去把她们一个个接回来。前提是你还记得，那首歌怎么唱。」'}}]}
+
+##### cutRescue (L4078)
+function cutRescue(act,cap){const me=ch().id,b=BOSSES[act-1],cx=VW/2,fy=VH*.74,mq=MAINQ[act-1],lines=mq.after.split('\n'),bd=cap&&BONDS[cap],sh=[
+  {d:3.4,bg:'room',fadeIn:1,shake:1.2,init:()=>cutBurst(cx,fy-36,50,['#fff',GOLD,'#e0283c'],100),actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:b.spr.startsWith('w2b')?1.45:2.2,a1:0,sink:14,shake:1}],sub:{who:b.name,text:lines[0]}},
+  {d:3.6,bg:'void',flash:.5,sfx:'shbreak',init:()=>{for(let i=0;i<60;i++)CUT.parts.push({x:cx+rnd(-50,50),y:fy-30+rnd(-30,20),vx:rnd(-40,40),vy:rnd(-50,10),life:rnd(1.5,3),max:3,col:pick([GOLD,'#fff','#e0283c']),sz:2,g:20})},actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:2.2,alpha:.7,a1:0,dur:2.4}],sub:{who:inTh()?`${ACTS[act-1].name} · 终`:G.world===2?`第${CN[act-1]}章 · 终`:`第${CN[act-1]}乐章 · 终`,text:BOSSEND[act-1]}}];
+  if(cap){sh.push({d:3.4,bg:'room',z0:1.05,z1:1.2,actors:[{k:'cage',id:cap,x:cx,y:fy,sc:1.9,breakAt:1.4}],sub:{text:lines[1]&&!/「/.test(lines[1])?lines[1]:'笼门应声而开。'}},
+    {d:3.6,bg:'room',actors:[{k:'ch',id:me,x:cx-70,y:fy,face:1,sc:1.5},{k:'ch',id:cap,x:cx+90,x1:cx+40,y:fy,face:-1,anim:'run',animEnd:'idle',sc:1.5,dur:1.6}],sub:{who:cname(cap),text:RESCUE[cap]}},
+    {d:3.8,bg:'room',fadeOut:G.ow?rsGot(act)<4:act<4,sfx:'pick',actors:[{k:'ch',id:me,x:cx-40,y:fy,face:1,sc:1.5},{k:'ch',id:cap,x:cx+40,y:fy,face:-1,sc:1.5},{k:'frag',x:cx,y:fy-60}],
+      sub:{text:G.world===2?`${cname(cap)} 找回了「${mq.frag}」，回到了大家身边。`:G.ow?`取回乐章「${mq.frag}」（${rsGot(act)}/4）。${cname(cap)} 加入了队伍。她有自己的护甲与生命——倒下时，记得去扶她起来。`:`取回第${CN[act-1]}乐章「${mq.frag}」。${cname(cap)} 加入了队伍。她有自己的护甲与生命——倒下时，记得去扶她起来。`}})}
+  if(G.world!==2&&(G.ow?act<5&&rsGot(act)>=4:act===4))sh.push({d:3.6,bg:'void',fadeOut:1,actors:[{k:'mj',x:cx,y:VH*.8,sc:.45,alpha:0,a1:.9}],sub:{who:'Mujica',text:G.ow?'「四个乐章都齐了？……好。假面舞台的门，我替你们打开。」':'「四个乐章都齐了？那么，终幕开演。」'}});
+  return sh}
+
+##### cutMjIntro (L4087)
+function cutMjIntro(){const cx=VW/2,y=VH*.84;return[
+  {d:3.2,bg:'void',fadeIn:1,actors:[{k:'mj',f:1,x:cx,y:VH*.35,y1:y,sc:.45,alpha:0,a1:1,dur:2}],sub:{who:'Mujica',text:'「来了啊。这一幕我等很久了。」'}},
+  {d:3.4,bg:'void',z0:1,z1:1.15,actors:[{k:'mj',f:1,x:cx,y,sc:.45,spread:1}],sub:{who:'Mujica',text:'「这五张脸，都是你们一路上扔下的。想要回去？那就一张一张，从我脸上撕下来。」'}},
+  {d:2.6,bg:'void',fadeOut:1,music:'mj1',actors:[{k:'mj',f:1,x:cx,y,sc:.45}],sub:{who:'Mujica · 悲伤之面',text:MJF[0].line}}]}
+
+##### cutMjForm (L4091)
+function cutMjForm(f){const cx=VW/2,y=VH*.84,n=MJF[f];return[
+  {d:2.6,bg:'void',shake:1.4,actors:[{k:'mj',f,x:cx,y,sc:.45,crack:1}],sub:{who:'Mujica',text:MJF[f-1].crack}},
+  {d:2.6,bg:'void',shake:1,sfx:'shbreak',init:()=>{const [mx,my]=mjScreen(f-1,cx,y,.45);cutBurst(mx,my,40,['#fff',MJF[f-1].col,GOLD,'#f0e4d6'],120)},actors:[{k:'mj',f,x:cx,y,sc:.45,shatter:1}],sub:{text:`「${MJF[f-1].name}」碎了，几乎没发出声音。黑暗里，丝线又吊下来一张脸。`}},
+  {d:3.4,bg:'void',music:'mj'+(f+1),z0:1.25,z1:1,actors:[{k:'mj',f:f+1,x:cx,y:VH*.3,y1:y,sc:.45,alpha:0,a1:1,dur:1.4,spread:1}],sub:{who:`Mujica · ${n.name}`,text:n.line}}]}
+
+##### cutChapter (L4095)
+function cutChapter(n){const rb=n===5&&G.route==='b',me=ch().id,cx=VW/2,fy=VH*.76,a=ACTS[n-1],party=[me,...G.allies.map(x=>x.id)],cap=n<5&&G.caps?G.caps[n-1]:null,pl=a.poem.split('\n');
+  const at=(i)=>({x:cx+40-i*34,y:fy+(i%2)*8});return[
+  {d:3.6,bg:'room',fadeIn:1,actors:party.map((id,i)=>({k:'ch',id,x:-30-i*34,x1:at(i).x,y:at(i).y,face:1,anim:'run',animEnd:'idle',sc:1.3,dur:2.6})),sub:{who:chapT(n),text:pl[0]}},
+  rb?{d:3.4,bg:'room',z0:1,z1:1.1,actors:[{k:'spr',name:'blank',x:cx,y:VH*.6,sc:1.1,alpha:0,a1:.6,dur:1.6},...party.map((id,i)=>({k:'ch',id,...at(i),face:1,sc:1.3}))],sub:{who:'？？？',text:'「这一页，你不该翻开的。」'}}
+   :{d:3.4,bg:'room',z0:1,z1:1.1,actors:[{k:'mj',x:cx,y:VH*.52,sc:.3,alpha:0,a1:.6,dur:1.6},...party.map((id,i)=>({k:'ch',id,...at(i),face:1,sc:1.3}))],sub:{who:'Mujica',text:CHTAUNT[n-1]}},
+  rb?{d:3.8,bg:'room',fadeOut:1,actors:[{k:'spr',name:'blank',x:cx,y:VH*.84,sc:1.7,alpha:0,a1:1,dur:1.8}],sub:{who:'空白假面',text:'「剧本早就写好了。最后一行是：她们走散了。」'}}:cap?{d:3.6,bg:'room',fadeOut:1,actors:[{k:'cage',id:cap,x:cx,y:fy,sc:1.7,breakAt:999}],sub:{text:`${pl[1]||''}传闻 ${cname(cap)} 被囚禁在${inTh()?'这座剧场最深处的舞台上':'这一章的尽头'}。`}}
+     :{d:3.8,bg:'room',fadeOut:1,actors:[{k:'mj',x:cx,y:VH*.84,sc:.45,alpha:0,a1:1,dur:1.8}],sub:{who:'Mujica',text:'「五张面具都在等主人回来。来吧，终幕开演。」'}}]}
+
+##### cutInter (L4114)
+function cutInter(n){const I=INTER[n-1],me=ch().id,cx=VW/2,fy=VH*.76,rb=n===5&&G.route==='b',party=[me,...G.allies.map(a=>a.id)],cap=n<5&&G.caps?G.caps[n-1]:null;
+  const row=o=>party.map((id,i)=>({k:'ch',id,x:cx+(i-(party.length-1)/2)*46,y:fy+(i%2)*6,face:i<party.length/2?1:-1,sc:1.25,...o}));
+  const sh=[{d:3.6,bg:'void',fadeIn:1,actors:[{k:'ch',id:me,x:cx,y:fy,face:1,sc:1.4,alpha:0,a1:1,dur:1.2}],sub:{who:I.t,text:I.a}}];
+  if(cap){sh.push({d:3.8,bg:'stage',z0:1.15,z1:1,actors:[{k:'ch',id:cap,x:cx,y:VH*.5,face:-1,sc:1.3,anim:'hurt',strings:1,alpha:.2,a1:.85,dur:1.6}],sub:{who:cname(cap)+'（远处）',text:CAPL[cap]}},
+    {d:3.4,bg:'stage',z0:1,z1:1.18,actors:[{k:'ch',id:me,x:cx,y:fy,face:1,sc:1.5}],sub:{who:cname(me),text:RESPL[me]}})}
+  else party.slice(0,5).forEach((id,i)=>sh.push({d:2.6,bg:'stage',z0:1.05,z1:1.12,actors:row({}).map(a=>a.id===id?{...a,sc:1.45}:{...a,alpha:.45}),sub:{who:cname(id),text:PARTYL[id]}}));
+  sh.push(rb?{d:3.6,bg:'void',z0:1,z1:1.1,actors:[{k:'spr',name:'blank',x:cx,y:VH*.84,sc:1.6,alpha:0,a1:.8,dur:1.6}],sub:{who:'空白假面',text:I.b}}
+           :{d:3.6,bg:'void',z0:1,z1:1.1,actors:[{k:'mj',x:cx,y:VH*.84,sc:.42,alpha:0,a1:.85,dur:1.6}],sub:{who:'Mujica',text:I.mj}},
+    {d:3.6,bg:'stage',fadeOut:1,actors:cap?[{k:'ch',id:me,x:cx,x1:cx+120,y:fy,face:1,anim:'run',sc:1.4}]:row({}),sub:{text:I.z}});
+  return sh}
+
+##### cutMiniEnd (L4124)
+function cutMiniEnd(b){const cx=VW/2,fy=VH*.78;return[
+  {d:3.2,bg:'room',fadeIn:1,shake:.8,actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:b.sc*1.1,a1:0,sink:12,shake:1}],sub:{who:b.name,text:b.end}},
+  {d:3.2,bg:'room',fadeOut:1,actors:[],sub:{text:b.after}}]}
+
+##### cutBossPhase (L3265)
+function cutBossPhase(e,p){const b=e.boss,cx=VW/2,fy=VH*.82,col=PHC[b.spr][p-2],line=PHL[b.spr][p-2],sh=[
+  {d:2.6,bg:'void',shake:1.2+.3*p,actors:[bossActor(b,{x:cx,y:fy,sc:2.4,shake:1.5})],sub:{who:b.name,text:['','','「……」','「还……没有……」','「不——」'][p-1]||'「……」'}},
+  {d:3.6,bg:'void',flash:.6,z0:1.1,z1:1.3,init:()=>cutBurst(cx,fy-50,60+p*15,[col,'#fff',GOLD],120+p*10),actors:[bossActor(b,{x:cx,y:fy,sc:2.6,aura:col})],sub:{who:b.name,text:line}}];
+  if(p>=3)sh.push({d:2.6,bg:'void',fadeOut:1,actors:[bossActor(b,{x:cx,y:fy,sc:2.6+.15*(p-3),aura:col,shake:p===5?2:0})],sub:{text:PHX[p-1]}});
+  else sh[1].fadeOut=1;return sh}
+
+##### cutBossP2 (L3272)
+function cutBossP2(act,e){const b=e.boss,cx=VW/2,fy=VH*.8,col=p2col(e);return[
+  {d:2.6,bg:'room',shake:1.6,actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:b.spr==='blank'?1.7:b.spr.startsWith('w2b')?1.5:2.4,shake:1.5}],sub:{who:b.name,text:P2PRE[b.spr]||'「……失礼了。方才那些，不过是序奏。」'}},
+  {d:3.6,bg:'room',flash:.6,z0:1.12,z1:1.3,fadeOut:1,init:()=>cutBurst(cx,fy-50,70,[col,'#fff',GOLD],130),actors:[{k:'spr',name:b.spr,x:cx,y:fy,sc:b.spr==='blank'?1.8:2.6,aura:col}],sub:{who:b.name,text:b.spr==='audience'?PHL.audience[0]:b.spr==='blank'?PHL.blank[0]:P2LINE[(act-1)%4]}}]}
+
+
+##### cutRoute (L6906)
+function cutRoute(){const cx=VW/2,fy=VH*.78,me=ch().id;return[
+  {d:3.4,bg:'void',fadeIn:1,actors:[{k:'spr',name:'puppeteer',x:cx-40,y:fy,sc:2.4},{k:'ch',id:me,x:cx+50,y:fy,face:-1,sc:1.4}],sub:{who:'后台的老人偶师',text:'「Mujica 也只是个人偶。牵着她的那根线，一直通到舞台背面去。」'}},
+  {d:3.8,bg:'void',z0:1,z1:1.15,actors:[{k:'spr',name:'blank',x:cx,y:VH*.82,sc:1.6,alpha:0,a1:.75,dur:2}],sub:{who:'后台的老人偶师',text:'「那里坐着没有脸的那一位。剧本是它写的。是它让你们一次次戴上面具，一次次走散。」'}},
+  {d:3.6,bg:'void',fadeOut:1,actors:[{k:'spr',name:'puppeteer',x:cx-40,y:fy,sc:2.4},{k:'ch',id:me,x:cx+50,y:fy,face:-1,sc:1.4}],sub:{who:'后台的老人偶师',text:'「去吧，孩子们。这次别再照着别人写的台词活了。」'}}]}
+
+##### cutReflIn (L6916)
+function cutReflIn(){const me=ch().id,cx=VW/2,fy=VH*.76;return[
+  {d:3.2,bg:'stage',fadeIn:1,sfx:'shbreak',actors:[{k:'mj',f:5,x:cx,y:VH*.84,sc:.45,shatter:1}],sub:{text:'面具碎了。碎片却没有落地。'}},
+  {d:3.8,bg:'void',z0:1,z1:1.2,actors:[{k:'ch',id:me,x:cx-40,y:fy,face:1,sc:1.6},{k:'spr',name:'mask',x:cx-40,y:VH*.25,y1:fy-50,sc:3,dur:3.2}],sub:{who:'？？？',text:'「戴上它吧。戴上了，就再也不会失去谁了。」'}},
+  {d:3.8,bg:'void',flash:.4,actors:[{k:'ch',id:me,x:cx-40,y:fy,face:1,sc:1.6},{k:'spr',name:'mask',x:cx-40,y:fy-50,sc:3},{k:'ch',id:me,x:cx+90,x1:cx+50,y:fy,face:-1,sc:1.6,filt:'refl',alpha:0,a1:1,dur:1.6,aura:'#d8c0ff'}],sub:{who:'镜中的你',text:'「等一下。」碎片里走出了没戴面具的你，「我不想变成她。」'}},
+  {d:2.6,bg:'void',fadeOut:1,actors:[{k:'ch',id:me,x:cx+50,y:fy,face:-1,sc:1.9,filt:'refl',aura:'#d8c0ff',anim:'skill'}],sub:{text:'—— 最后的对手，是你自己 ——'}}]}
+
+##### cutAudienceIn (L6926)
+function cutAudienceIn(){const cx=VW/2;return[
+  {d:3.4,bg:'void',fadeIn:1,actors:[{k:'spr',name:'blank',x:cx,y:VH*.84,sc:1.7,alpha:1,a1:0,dur:2}],sub:{text:'空白假面碎了。掌声却还没停。'}},
+  {d:4,bg:'stage',sfx:'boss',z0:1.2,z1:1,actors:[{k:'spr',name:'audience',x:cx,y:VH*.82,sc:2.6,alpha:0,a1:1,dur:2}],sub:{who:'无尽的观众',text:'「再来一首。再来一首。永远，再来一首。」'}},
+  {d:3.4,bg:'stage',fadeOut:1,actors:[{k:'spr',name:'audience',x:cx,y:VH*.82,sc:2.6,aura:'#ffd27a'}],sub:{text:'握笔的从来不是它。是坐满黑暗的观众。是她们不想让这场演出结束。'}}]}
+
+##### cutEnding (L6935)
+function cutEnding(){const me=ch().id,cx=VW/2,fy=VH*.72,all=[me,...G.allies.map(a=>a.id)],row=a=>all.map((id,i)=>({k:'ch',id,x:cx+(i-(all.length-1)/2)*44,y:fy,face:i<all.length/2?1:-1,sc:1.25,...a}));return[
+  {d:3.4,bg:'stage',fadeIn:1,shake:1.2,sfx:'bossdie',actors:[{k:'mj',f:5,x:cx,y:VH*.84,sc:.45,crack:1}],sub:{who:'Mujica',text:'「不……幕，还不能落……」'}},
+  {d:3.8,bg:'stage',flash:.7,sfx:'shbreak',init:()=>{const [mx,my]=mjScreen(4,cx,VH*.84,.45);cutBurst(mx,my,60,['#fff','#f0e8dc',GOLD],130)},actors:[{k:'mj',f:5,x:cx,y:VH*.84,sc:.45,shatter:1}],sub:{text:'最后一张面具碎了。碎片落地的声音，像一声很轻的叹息。'}},
+  {d:3.6,bg:'stage',actors:[{k:'mjfall',x:cx,y:VH*.84,w:170,dur:2.6},{k:'spr',name:'mari',x:cx,y:fy,sc:2.2,alpha:0,a1:1,strings:1,dur:3.2}],sub:{text:'丝线断了，Mujica 垮了下来。面具背后，只站着一个小小的人偶，手腕上还缠着线。'}},
+  {d:3.6,bg:'stage',z0:1.15,z1:1.3,actors:[{k:'spr',name:'mari',x:cx,y:fy,sc:2.2,strings:1,cutStrings:1.3}],sub:{text:'你们替她，剪断了那根线。'}},
+  {d:4.4,bg:'stage',music:'title',init:()=>{CUT.petals=1},actors:row({}),sub:{text:'四个乐章在掌心合拢。五个人的声音，终于不再缺一块。'}},
+  {d:4.6,bg:'stage',fadeOut:1,actors:[...row({}),{k:'curtain'}],sub:{text:'掌声像潮水一样涌来。帷幕落下之前，你听见有人轻声说：再见，Ave Mujica。'}}]}
+
+
+##### cutEndingB (L6910)
+function cutEndingB(){const me=ch().id,cx=VW/2,fy=VH*.74,all=[me,...G.allies.map(a=>a.id)],row=a=>all.map((id,i)=>({k:'ch',id,x:cx+(i-(all.length-1)/2)*44,y:fy,face:i<all.length/2?1:-1,sc:1.25,...a}));return[
+  {d:3.4,bg:'void',fadeIn:1,shake:1.4,sfx:'bossdie',actors:[{k:'spr',name:'blank',x:cx,y:VH*.84,sc:1.7,shake:1.5}],sub:{who:'空白假面',text:'「……人偶，也能自己选结局啊。」'}},
+  {d:3.8,bg:'void',flash:.6,init:()=>{for(let i=0;i<70;i++)CUT.parts.push({x:cx+rnd(-60,60),y:VH*.4+rnd(-40,40),vx:rnd(-30,30),vy:rnd(-20,30),life:rnd(2,4),max:4,col:pick(['#f0e8dc','#e8e4f0','#d8cebe']),sz:2,g:12})},actors:[{k:'spr',name:'blank',x:cx,y:VH*.84,sc:1.7,alpha:1,a1:0,dur:1.6}],sub:{text:'空白的面具碎成了无数页剧本，像下了一场晚来的雪。写好的结局化开了，一个字也认不出来。'}},
+  {d:4,bg:'stage',actors:[{k:'mjfall',x:cx,y:VH*.66,w:200,alpha:.9,a1:0,dur:3.6},...row({})],sub:{text:'丝线一根根松开。Mujica 最后看了你们一眼，像是头一回发现，台下坐着的是活生生的人。'}},
+  {d:4.4,bg:'stage',music:'title',init:()=>{CUT.petals=1},actors:row({}),sub:{text:'没有剧本，也没有观众。五个人摘下假面，又亲手把它戴了回去。'}},
+  {d:4.6,bg:'stage',fadeOut:1,actors:[...row({}),{k:'curtain'}],sub:{text:'Ave Mujica。这一次，序曲是我们自己写的。'}}]}
+
+##### cutEndingC (L6921)
+function cutEndingC(){const me=ch().id,cx=VW/2,fy=VH*.76,al=G.allies.map(a=>a.id),row=al.map((id,i)=>({k:'ch',id,x:cx+(i<2?-1:1)*(50+(i%2)*36),y:fy+6,face:i<2?1:-1,sc:1.2,strings:1,anim:'idle'}));return[
+  {d:3.4,bg:'void',fadeIn:1,sfx:'bossdie',actors:[{k:'ch',id:me,x:cx,y:fy,face:-1,sc:1.9,filt:'refl',alpha:1,a1:0,dur:2.6,anim:'death'}],sub:{who:'镜中的你',text:'「……你会后悔的。可我已经没办法替你哭了。」'}},
+  {d:3.4,bg:'void',z0:1,z1:1.2,actors:[{k:'ch',id:me,x:cx,y:fy,face:1,sc:1.6},{k:'spr',name:'mask',x:cx,y:VH*.25,y1:fy-34,sc:3,dur:2.8}],sub:{text:'再也没有人拦着你了。连你自己也不拦了。'}},
+  {d:4,bg:'stage',flash:.5,actors:[{k:'ch',id:me,x:cx,y:fy-4,face:1,sc:1.6,strings:1},{k:'spr',name:'mask',x:cx,y:fy-34,sc:2.2},...row],sub:{text:'你戴上了假面。丝线从你指尖垂下去，轻轻系上了她们的手腕。'}},
+  {d:4.6,bg:'stage',fadeOut:1,actors:[{k:'ch',id:me,x:cx,y:fy-4,face:1,sc:1.6,strings:1},{k:'spr',name:'mask',x:cx,y:fy-34,sc:2.2},...row,{k:'curtain'}],sub:{text:'掌声响起，新的 Ave Mujica 开演了。这次没有人会离开。也再没有人走得掉。'}}]}
+
+##### cutEndingD (L6930)
+function cutEndingD(){const me=ch().id,cx=VW/2,fy=VH*.74,all=[me,...G.allies.map(a=>a.id)],row=a=>all.map((id,i)=>({k:'ch',id,x:cx+(i-(all.length-1)/2)*44,y:fy,face:i<all.length/2?1:-1,sc:1.25,...a}));return[
+  {d:3.6,bg:'stage',fadeIn:1,sfx:'bossdie',actors:[{k:'spr',name:'audience',x:cx,y:VH*.82,sc:2.6,alpha:1,a1:0,dur:3}],sub:{text:'掌声慢慢稀了。观众一个接一个站起来，像一场雨停了。'}},
+  {d:4,bg:'stage',actors:row({}),sub:{text:'空荡荡的舞台上，五个人摘下了面具。不为谁，就为了彼此。'}},
+  {d:4.4,bg:'dawn',music:'title',actors:all.map((id,i)=>({k:'ch',id,x:-40-i*30,x1:VW*.55-i*30,y:VH*.74,face:1,anim:'run',animEnd:'idle',sc:1.25,dur:3.6})),sub:{text:'她们推开后台的门。外面是清晨，风很凉，没有掌声。'}},
+  {d:4.8,bg:'dawn',fadeOut:1,init:()=>{CUT.petals=1},actors:all.map((id,i)=>({k:'ch',id,x:VW*.55-i*30,y:VH*.74,face:1,sc:1.25})),sub:{text:'Ave Mujica 不再是一场演出。只是五个人，在早上的光里，一起唱的一首歌。'}}]}

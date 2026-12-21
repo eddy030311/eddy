@@ -1,0 +1,5897 @@
+{
+  "version": "2.6",
+  "regions": [
+    {
+      "id": "camp_hearth",
+      "name": "余火营地",
+      "theme": "散场后唯一未熄的暖火，停靠、整装、翻开空白名册。"
+    },
+    {
+      "id": "town_square",
+      "name": "假面城镇",
+      "theme": "失眠聚落与停钟广场，面具橱窗外流言不断。"
+    },
+    {
+      "id": "wild_roadway",
+      "name": "无灯官道",
+      "theme": "连接聚落与五座剧场的无灯长路，残页与空影散落雾间。"
+    },
+    {
+      "id": "shrine_stone",
+      "name": "幽林石圈",
+      "theme": "湿冷苔径与旧墓碑，埋着忘却的代价。"
+    },
+    {
+      "id": "th1_candle",
+      "name": "烛火前庭",
+      "theme": "烛火之厅外庭，焦蜡与未熄的生辰宴。"
+    },
+    {
+      "id": "th2_aviary",
+      "name": "鸦羽前庭",
+      "theme": "鸦羽回廊外庭，黑羽、星图与失落的歌。"
+    },
+    {
+      "id": "th3_tide",
+      "name": "潮汐前庭",
+      "theme": "泪之水底外围，咸雾、贝壳与沉没钟声"
+    },
+    {
+      "id": "th4_rose",
+      "name": "荆棘前庭",
+      "theme": "荆棘庭园外围，玫瑰、铁栅与未寄出的爱"
+    },
+    {
+      "id": "th5_masque",
+      "name": "终幕荒庭",
+      "theme": "假面舞台与退色侵蚀带，最后的告别与救赎"
+    }
+  ],
+  "events": [
+    {
+      "id": "camp_01_usher",
+      "region": "camp_hearth",
+      "type": "dialog",
+      "where": "营火东侧的引座员",
+      "who": "引座员",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "引座员压低帽檐，指尖沾着干透的黑墨。",
+          "「今夜节目单被人撕空，只剩封面。」"
+        ],
+        [
+          "「要找回散失的同伴，先替我清开道路。」"
+        ]
+      ],
+      "requires": null,
+      "next": "camp_02_book",
+      "gives": "空白名册"
+    },
+    {
+      "id": "camp_02_book",
+      "region": "camp_hearth",
+      "type": "document",
+      "where": "引座员身旁的折叠木桌",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "烫金封面已褪，只剩五个交叠的空框。",
+          "扉页写着：散场之后，勿独自熄灯。"
+        ],
+        [
+          "第二页撕去半角，边上留着焦蜡印。",
+          "末行小字：五座剧场，可按任意顺序入内。"
+        ]
+      ],
+      "requires": "camp_01_usher",
+      "next": "road_01_logs",
+      "gives": null
+    },
+    {
+      "id": "camp_03_fire",
+      "region": "camp_hearth",
+      "type": "investigate",
+      "where": "营地中央的石圈篝火",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "木柴烧得极慢，火星往上拉成细红线。",
+          "火光所及，耳边的错拍声退去了。",
+          "灰烬里压着一枚未燃尽的金扣。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "余火金扣"
+    },
+    {
+      "id": "camp_04_tent_note",
+      "region": "camp_hearth",
+      "type": "document",
+      "where": "西侧帐篷门帘内侧",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "纸条钉在木杆上，字迹被夜露晕开。",
+          "第一行写着：别对着官道的空椅回头数数。"
+        ],
+        [
+          "提灯熄灭时，木箱与断墙可作藏身处。",
+          "若听见三声无人掌声，请立刻放慢脚步。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_05_bike",
+      "region": "camp_hearth",
+      "type": "investigate",
+      "where": "营地南口的夜行机车",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "黑漆油箱映出火光，车灯玻璃冷而亮。",
+          "握把缠着旧丝带，边缘结了一层薄霜。",
+          "铭牌刻着一行字：引擎声会惊动暗处的影。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_06_mailbag",
+      "region": "camp_hearth",
+      "type": "pickup",
+      "where": "东侧帐篷角落的帆布信袋",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "袋底压着一封未拆的旧信，纸角发沉。",
+          "封蜡裂成两半，寄件地址涂抹不清。",
+          "收件栏只剩一个代号：Doloris。"
+        ]
+      ],
+      "requires": null,
+      "next": "town_06_postbox",
+      "gives": "无主信一"
+    },
+    {
+      "id": "camp_07_crate",
+      "region": "camp_hearth",
+      "type": "chop",
+      "where": "营地西北角的旧木箱",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "箱板受潮发软，撬开便裂出一道窄缝。",
+          "里头没有兵刃，只有几卷发黄的纱带。",
+          "箱底垫着一张画满星点的剧院草图。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "旧剧草图"
+    },
+    {
+      "id": "camp_08_woodpile",
+      "region": "camp_hearth",
+      "type": "investigate",
+      "where": "篝火旁的干燥木柴堆",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "每根木柴都削净树皮，截面切得平整。",
+          "顶上那根用红绳绑着一只纸折小冠。",
+          "风过时，纸冠擦出干涩的轻响。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_09_stump_diary",
+      "region": "camp_hearth",
+      "type": "document",
+      "where": "篝火东南的宽树桩",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "树桩上摊着皮面残页，是先来者的守夜记。",
+          "第一夜：远处五道光柱直插云底。"
+        ],
+        [
+          "第二夜：红光那座剧场，钟声倒着敲。",
+          "第三夜：我听见自己在火边叫我的名字。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_10_doll_return",
+      "region": "camp_hearth",
+      "type": "dialog",
+      "where": "篝火边的小木凳",
+      "who": "小人偶",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "裂面小人偶抱膝坐着，指尖缠满红线。",
+          "「这里够暖，灯不会说灭就灭。」"
+        ],
+        [
+          "「谢你带我回来。这枚丝扣请收好。」"
+        ]
+      ],
+      "requires": "road_11_doll_escort",
+      "next": null,
+      "gives": "备用丝扣"
+    },
+    {
+      "id": "camp_11_hide_tent",
+      "region": "camp_hearth",
+      "type": "hide",
+      "where": "营地外缘的帆布货棚",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "帆布隔开火光，刚好望清官道入口。",
+          "木箱味混着松脂香，呼吸慢慢压低。",
+          "雾停在篷外三步，没有东西走近。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_12_ambient_calm",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地周围六格以内",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "柴火慢响，整片荒野只剩这盏灯还亮着。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_31_w_dusk_1",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地篝火西侧的碎石地",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "暮色压低篷顶，松柴炸出一点暗橙火星。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_32_w_dusk_2",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地南口机车旁",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "排气管尚未凉透，风里混着松脂与焦油味。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_33_w_dusk_3",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "东侧帐篷门帘前",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "斜阳擦过帆布角，营地还留着人声余温。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_34_w_dusk_4",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地东口灯架下",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "五盏纸灯尚未点亮，灯笼在晚风里轻碰。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_35_w_dusk_5",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "篝火南侧的矮木凳",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "铁壶口冒出淡白雾，茶香只散到两步外。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_36_w_dusk_6",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地北缘的木桩界",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "远处五道光柱立在云底，像迟到的幕灯。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_37_w_night_1",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地篝火西侧的碎石地",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "火光只圈住三步石地，外侧全沉进冷蓝。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_38_w_night_2",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地北缘的官道入口",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "柴火轻爆一声，官道上的雾又逼近半寸。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_39_w_night_3",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "引座员身后的帆布篷",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "帆布映出长长火影，像多站了一个观众。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_40_w_night_4",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "西北角的旧木柴堆旁",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "干柴沾了夜露，劈裂声在冷风里格外清脆。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_41_w_night_5",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地南口机车车头前",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "车灯玻璃结出薄霜，映出火圈外的黑线。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_42_w_night_6",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "东侧帐篷外绳桩旁",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "风扯动帐篷细绳，响得像一根空拨的弦。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_43_w_deep_1",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "篝火余烬边缘的冷石",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "炭块暗了。火圈外有人停步，没有影子。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_44_w_deep_2",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "东侧帐篷与木箱夹缝",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "风停了。篷布却仍一下一下朝里鼓起。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_45_w_deep_3",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地北口旧石桩外侧",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "你挪开鞋尖，石桩后晚半拍响起枯枝声。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_46_w_deep_4",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "宽树桩皮面残页旁",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "无人翻页。湿纸却自己掀过半截折角。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_47_w_deep_5",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "篝火旁未燃的木柴顶",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "灰烬塌了一角，火底像有人轻轻吹气。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_48_w_deep_6",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地外缘的帆布货棚",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "别数帐篷。再数一遍，像多出一顶影子。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_49_w_dawn_1",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地中央的石圈灰烬",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "天边透出灰白，木炭静静冷成一层细灰。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_50_w_dawn_2",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地东口悬挂纸灯处",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "纸灯不再晃动，灯纸上沾着一层薄露。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_51_w_dawn_3",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地南口机车握把旁",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "铁把手上的霜融成水珠，一滴也没落下。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_52_w_dawn_4",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "东侧帐篷掀开的门帘",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "错拍声退净了，营地只剩极轻的呼吸。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_53_w_dawn_5",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "营地北缘的空木桩界",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "远方五道光柱淡成轻烟，路看得清了。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_54_w_dawn_6",
+      "region": "camp_hearth",
+      "type": "whisper",
+      "where": "篝火旁冷却的铁水壶",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "壶身凉透了，风吹过营地再无半点杂音。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_55_lantern_rack",
+      "region": "camp_hearth",
+      "type": "investigate",
+      "where": "营地东口悬挂的五盏纸灯",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night"
+      ],
+      "text": [
+        [
+          "木架挂着五盏素白纸灯，灯芯全干着。",
+          "最底一排写着极细的字：归来者点一盏。"
+        ],
+        [
+          "风穿过纸罩，灯架发出轻而空的木响。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_56_lantern_lit",
+      "region": "camp_hearth",
+      "type": "investigate",
+      "where": "营地东口重亮的纸灯",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "第一盏纸灯重新吃火，暖橙透出细纹。",
+          "其余四盏仍暗着，被光照亮半边纸角。"
+        ],
+        [
+          "只要再带回一人，这里的冷风便少一寸。"
+        ]
+      ],
+      "requires": "flag:th1_down",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_57_kettle_sit",
+      "region": "camp_hearth",
+      "type": "sit",
+      "where": "篝火南侧的矮木长凳",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night"
+      ],
+      "text": [
+        [
+          "木凳烘着微弱火气，坐下时肩线松了半寸。",
+          "铁壶轻轻呜了一声，替你挡掉荒野的静。"
+        ],
+        [
+          "等心跳落回原拍，你重新扣好鞋带起身。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_58_kettle_dawn",
+      "region": "camp_hearth",
+      "type": "sit",
+      "where": "篝火南侧微凉的木凳",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "灰白落在木纹上，灰烬再没有一丝烟。",
+          "你安静坐了片刻，荒野不再催人动身。"
+        ],
+        [
+          "该启程了，只剩最后一扇门等在雾外。"
+        ]
+      ],
+      "requires": "flag:phase_dawn",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "camp_59_stage_ledger",
+      "region": "camp_hearth",
+      "type": "document",
+      "where": "西侧帐篷木箱上的排练表",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "油纸压着一张旧表，五栏姓名全被抹淡。",
+          "最右一栏留着铅笔批注：若少一人，勿改拍号。"
+        ],
+        [
+          "末行墨迹被水晕开，只剩一句残话。",
+          "散场之前，别把备用灯油借给陌生影子。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "旧排练表"
+    },
+    {
+      "id": "camp_60_shed_door",
+      "region": "camp_hearth",
+      "type": "door",
+      "where": "营地北角锁着的器具棚门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "木栓发潮发涩，用力一抬便咯吱滑开。",
+          "棚内没有兵器，只立着几副折起的灯架。"
+        ],
+        [
+          "最底层铁盒里，放着一枚沾油的备灯铁夹。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "备灯铁夹"
+    },
+    {
+      "id": "camp_61_ticket_box",
+      "region": "camp_hearth",
+      "type": "pickup",
+      "where": "引座员木桌底的铁票匣",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "匣盖虚掩，里面躺着一叠撕齐的白票根。",
+          "最上面一张背角写着：遗失者不予补坐。"
+        ],
+        [
+          "你抽起那张冷纸，指腹蹭掉一点旧黑墨。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "褪色票根"
+    },
+    {
+      "id": "camp_62_fire_choice",
+      "region": "camp_hearth",
+      "type": "choice",
+      "where": "深夜将熄的石圈篝火",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "炭火暗成一线深红，雾线已压到石圈边。",
+          "脚边还剩半截干燥松枝，够再撑一阵。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null,
+      "options": [
+        {
+          "label": "添根干柴",
+          "text": [
+            [
+              "火星蹿高半尺，暗影立刻退到帐篷之后。",
+              "只是远处的铁灯，好像同时朝这里偏了偏。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        },
+        {
+          "label": "压低火苗",
+          "text": [
+            [
+              "你拨拢冷灰盖住火舌，营地沉回暗橙。",
+              "光圈缩窄了，雾里的脚步却悄悄走远。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        }
+      ]
+    },
+    {
+      "id": "town_01_fountain",
+      "region": "town_square",
+      "type": "investigate",
+      "where": "城镇广场中央的干涸喷泉",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "池底没有水，铺着一层褪色的白票根。",
+          "每张票根都被撕去座位号一角。",
+          "石沿内侧刻着：散场者请勿回头。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_02_clock_stele",
+      "region": "town_square",
+      "type": "document",
+      "where": "广场北侧的停钟石碑",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铜针锈死在三点整，刻度上结满薄霜。",
+          "底座铭文：最后一场演毕于此刻。"
+        ],
+        [
+          "粉笔在底下添了一行：其实还未谢幕。",
+          "钟壳侧缝空着，少了一枚黄铜齿轮。"
+        ]
+      ],
+      "requires": null,
+      "next": "shrine_05_well_gear",
+      "gives": null
+    },
+    {
+      "id": "town_03_musician",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "喷泉西侧石阶的乐手",
+      "who": "乐手",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "风箱早漏光了，他仍照着指法空按。",
+          "「从前五个声部，刚好挤满这条街。」"
+        ],
+        [
+          "「风吹散了三张谱页，能替我找回么？」"
+        ]
+      ],
+      "requires": null,
+      "next": "road_04_score_p1",
+      "gives": null
+    },
+    {
+      "id": "town_04_musician_end",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "喷泉西侧石阶的乐手",
+      "who": "乐手",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "他拼齐三张湿纸，良久没有抬手。",
+          "「不是忘了高潮，是在等谁回来补完。」"
+        ],
+        [
+          "「这份抄本留给你，进门前听一听吧。」"
+        ]
+      ],
+      "requires": "th2_06_score_p3",
+      "next": null,
+      "gives": "未完谱本"
+    },
+    {
+      "id": "town_05_shop_window",
+      "region": "town_square",
+      "type": "investigate",
+      "where": "面具店外的木框橱窗",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "绒盘摆着五枚素白胚面，毫无花纹。",
+          "最右那枚边角磕碎，贴着纸签：暂不出售。",
+          "玻璃里的倒影，比你的脸慢了半拍。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_06_postbox",
+      "region": "town_square",
+      "type": "pickup",
+      "where": "面具店街角的铁铸邮筒",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "邮筒空着，仅有一封卡在投递口铁缝。",
+          "同样裂开的封蜡，收件栏涂改了两遍。",
+          "刮开墨痕，底下留着代号：Mortis。"
+        ]
+      ],
+      "requires": "camp_06_mailbag",
+      "next": "th4_08_letter_four",
+      "gives": "无主信二"
+    },
+    {
+      "id": "town_07_board_notice",
+      "region": "town_square",
+      "type": "document",
+      "where": "面具店门前的木质委托板",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "黄纸被雨泡软，墨线顺着木纹往下淌。",
+          "告示写着：城外四道光柱，各有异响。"
+        ],
+        [
+          "焦蜡味、黑羽风、潮汐声、玫瑰刺。",
+          "最远那道紫红光，请务必带齐同伴。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_08_clerk",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "十字路口靠墙的售票员",
+      "who": "售票员",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "她把一沓空白票根整齐磕在掌心。",
+          "「今夜加演没有散场钟，谁都不肯离席。」"
+        ],
+        [
+          "「去剧场的话，别把自己的票丢在门外。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_09_makeup",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "东侧民居檐下的化妆师",
+      "who": "化妆师",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "她捏着小刷，木匣里落满干粉。",
+          "「旧面具褪色了，我想照原样替它们补笔。」"
+        ],
+        [
+          "「去潮边与荆棘里，找两张花朵标本吧。」"
+        ]
+      ],
+      "requires": null,
+      "next": "th3_07_flower_card1",
+      "gives": null
+    },
+    {
+      "id": "town_10_makeup_end",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "东侧民居檐下的化妆师",
+      "who": "化妆师",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "她把压花贴回图谱，指尖轻轻一颤。",
+          "「画在脸上的是装饰，记住名字才是本人。」"
+        ],
+        [
+          "「这册图谱给你，别再弄丢谁的模样。」"
+        ]
+      ],
+      "requires": "th4_07_flower_card2",
+      "next": null,
+      "gives": "五花图谱"
+    },
+    {
+      "id": "town_11_director",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "北城门内侧的舞台监督",
+      "who": "舞台监督",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "他翻着夹板，笔尖悬在空白页上。",
+          "「灯架调好了，帷幕也挂直，只差人。」"
+        ],
+        [
+          "「最远那座大剧院，有戴冠的影子守着。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_12_poster_wall",
+      "region": "town_square",
+      "type": "document",
+      "where": "民居外墙的海报角落",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "海报画着五枚裂开的假面，没有剧名。",
+          "正中一行小字：请把掌声留在门外。"
+        ],
+        [
+          "背面用铅笔添着：我不敢摘下来。",
+          "角落的演出日期，被指甲抠成毛边。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_13_alley_hide",
+      "region": "town_square",
+      "type": "hide",
+      "where": "镇内窄巷的门廊阴影",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "头顶窗灯漏下一线微黄，旋即熄灭。",
+          "巷口空着，石板却拖过一阵轻鞋声。",
+          "背贴冷木屏住气，脚步慢慢折回广场。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_14_ambient_bells",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "城镇石板主街",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "没有风，街灯铁链却齐齐朝北摆动。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_31_w_dusk_1",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "城镇广场东侧石板街",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "斜阳还在屋檐边，几扇木窗已经先拉拢。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_32_w_dusk_2",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "面具店门前青石阶",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "门帘擦过风铃，哑声落进刚刚升起的雾。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_33_w_dusk_3",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "喷泉北沿的石雕旁",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "干涸池底落满碎票，风吹过时翻出脆响。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_34_w_dusk_4",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "西街面包房外墙角",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "灶烟早就淡了，空气里还留着半缕面香。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_35_w_dusk_5",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "城镇南门门洞之内",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "晚归的鞋声散尽了，门洞里只剩长长回音。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_36_w_dusk_6",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "停钟石碑前的砖缝",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "铜针还沾着微光，整座城停在散场那一刻。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_37_w_night_1",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "城镇主街第二盏铁灯",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "街灯亮了一半，剩下那半静静对着空墙。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_38_w_night_2",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "民居二楼黑窗之下",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "木窗一扇接一扇暗下去，没人探头看街。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_39_w_night_3",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "面具店街角邮筒旁",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "铁邮筒盖轻叩了一下，街上明明没有半点风。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_40_w_night_4",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "广场西南的排水石沟",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "石缝渗出湿冷潮气，鞋底很快沉了一分。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_41_w_night_5",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "海报墙前的窄石砖",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "五枚假面在冷蓝里发青，比白天更显寂静。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_42_w_night_6",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "北城门洞内侧门柱",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "城外飘来两声极淡掌声，第三下却咽住了。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_43_w_deep_1",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "广场中央的干涸喷泉沿",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "水早干了。你停住鞋跟，池底却响了一滴。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_44_w_deep_2",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "镇内窄巷的石墙拐角",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "墙根影子没动。你往左转，它却贴着右墙。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_45_w_deep_3",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "面具店关闭的橱窗前",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "素白胚面朝里放着。玻璃里的脸却正朝外。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_46_w_deep_4",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "停钟石碑背后的冷砖",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "咔。锈针没动，碑壳里却多出半拍回响。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_47_w_deep_5",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "东街民居紧闭的檐下",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "灯全灭了。门缝背后有人替你压低了呼吸。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_48_w_deep_6",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "委托板下方的湿石地",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "别数窗格。空了的那一扇，正在等你回头。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_49_w_dawn_1",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "城镇广场中央喷泉石",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "灰白铺满石沿，最后一张票根安静贴着池底。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_50_w_dawn_2",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "停钟石碑前的空石地",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "铜针静静指向三点，霜气慢慢化进砖缝。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_51_w_dawn_3",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "面具店外熄灭的挂灯",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "挂灯凉透了，玻璃里只映出自己的轮廓。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_52_w_dawn_4",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "镇内主街的青石砖面",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "鞋跟落在空街上，不再有第二声回响。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_53_w_dawn_5",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "委托板边缘的褪色黄纸",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "告示纸干硬平展，墨迹安静停在木纹里。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_54_w_dawn_6",
+      "region": "town_square",
+      "type": "whisper",
+      "where": "北城门洞外的雾边",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "天色亮出一寸，街灯不再需要替谁守夜。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_55_clockmaker_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "停钟石碑东侧的木凳",
+      "who": "守夜的钟表匠",
+      "phase": [
+        "dusk",
+        "night"
+      ],
+      "text": [
+        [
+          "他捏着细铜镊子，镜片后眼皮微垂。",
+          "「全城的表都停在三点，拆开却找不着坏齿。」"
+        ],
+        [
+          "「奇怪的是，揣在衣袋里听，又像还在走。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_56_clockmaker_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "停钟石碑东侧的木凳",
+      "who": "守夜的钟表匠",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "钟表匠停住手指，把耳朵贴向冷硬石壳。",
+          "「别碰表冠。……你听，它刚才往回跳了半格。」"
+        ],
+        [
+          "「不是少齿轮。是有人不准这一夜走完。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_57_clockmaker_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "停钟石碑东侧的木凳",
+      "who": "守夜的钟表匠",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "他卷起皮工具袋，扣紧了最后一枚铜扣。",
+          "「不修了。停在三点，也挺干净。」"
+        ],
+        [
+          "「天色自己亮了，用不着指针催谁出门。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_58_lamplighter_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "主街北口第二盏铁灯下",
+      "who": "擦灯罩的灯夫",
+      "phase": [
+        "dusk",
+        "night"
+      ],
+      "text": [
+        [
+          "灯夫踏上短凳，袖口沾满发灰的煤烟。",
+          "「油壶灌满也没用，靠北那排总先灭。」"
+        ],
+        [
+          "「走路挑灯亮的一侧，黑影懒得绕远路。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_59_lamplighter_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "主街北口第二盏铁灯下",
+      "who": "擦灯罩的灯夫",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "他抱紧没点亮的玻璃罩，没敢回头看街。",
+          "「灭了。……不是风吹的，是我刚擦完它。」"
+        ],
+        [
+          "「听见身后灭灯时，别跑。停下来数三息。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_60_lamplighter_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "主街北口第二盏铁灯下",
+      "who": "擦灯罩的灯夫",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "他吹灭指尖残余火柴，细烟直直飘向灰天。",
+          "「收工吧。晨光够照清石板了。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_61_sweeper_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "喷泉南沿的青石台阶",
+      "who": "扫街的老妇人",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "老妇人握着秃竹帚，把白票根拢成一小堆。",
+          "「傍晚风还暖，扫起来沙沙响，像散场衣摆。」"
+        ],
+        [
+          "「往日演完，大伙总爱在池边多聊两句。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_62_sweeper_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "喷泉南沿的青石台阶",
+      "who": "扫街的老妇人",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "她盯着帚尖那片湿纸角，手腕慢慢停住。",
+          "「扫了两遍，同一张缺角票又回到阶口。」"
+        ],
+        [
+          "「天没落雨，砖缝底下怎么发潮了呢。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_63_sweeper_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "喷泉南沿的青石台阶",
+      "who": "扫街的老妇人",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "竹帚斜靠在石沿上，她松开发白的指节。",
+          "「最后那张不扫了。留给它晒晒天色吧。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_64_tailor_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "面具店西侧的橱窗檐下",
+      "who": "失眠的裁缝",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "白棉线绕在腕上，她眯着眼穿进细针孔。",
+          "「以前送来五件黑披风，领内全没有名签。」"
+        ],
+        [
+          "「下摆长度各不相同，我至今记得针脚。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_65_tailor_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "面具店西侧的橱窗檐下",
+      "who": "失眠的裁缝",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "她对着空空街巷剪了两下，铁剪咔嚓发冷。",
+          "「听见没有。丝绒拖地的声音就在窗下。」"
+        ],
+        [
+          "「我明明钉死了木板……谁又穿上戏服了？」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_66_tailor_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "面具店西侧的橱窗檐下",
+      "who": "失眠的裁缝",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "顶针轻轻搁在窗台，她长长呼出一口白气。",
+          "「线剪收好了。大幕落下来，衣摆就不拖地了。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_67_boy_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "东城门内侧的石墙根",
+      "who": "提空笼的少年",
+      "phase": [
+        "dusk",
+        "night"
+      ],
+      "text": [
+        [
+          "少年晃了晃生锈铁笼，门钩挂着半根黑羽。",
+          "「散场前有只乌鸦撞断铁丝，直直飞向北边。」"
+        ],
+        [
+          "「那边的光柱泛冷蓝，风里老带着书纸味。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_68_boy_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "东城门内侧的石墙根",
+      "who": "提空笼的少年",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "他隔着空笼栏盯住黑巷，指节攥得发青。",
+          "「我刚敲一下笼杆，雾里也敲了一下。」"
+        ],
+        [
+          "「……它学的还是我的嗓音。我不敢再问。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_69_boy_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "东城门内侧的石墙根",
+      "who": "提空笼的少年",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "笼门轻轻搁在石阶上，再也没有拿绳绑死。",
+          "「飞走就飞走吧。外头天亮，比笼里宽敞。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_70_postman_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "面具店街角的铁铸邮筒旁",
+      "who": "守邮筒的信差",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "皮包带磨得发亮，他扶着铁筒边沿叹气。",
+          "「投进来的信写着同一处旧宅，门早锁死。」"
+        ],
+        [
+          "「没人签收，邮差只好每天再替它们数一遍。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_71_postman_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "面具店街角的铁铸邮筒旁",
+      "who": "守邮筒的信差",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "他揭开包扣，指腹蹭掉几粒干裂的红蜡。",
+          "「信袋一直干着，封蜡却接连自己碎开。」"
+        ],
+        [
+          "「收件名涂了又改，好像寄信人不敢认人。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_72_postman_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "面具店街角的铁铸邮筒旁",
+      "who": "守邮筒的信差",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "信差死死按住投递口铁盖，指背绷出青筋。",
+          "「别凑过来。里面明明空着，却在慢慢敲铁。」"
+        ],
+        [
+          "「三下。停两息。又三下。……像在敲门。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_73_florist_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "广场东南角的木推车旁",
+      "who": "卖枯花的花贩",
+      "phase": [
+        "dusk",
+        "night"
+      ],
+      "text": [
+        [
+          "木车铺着灰布，几束干玫瑰整齐码成一排。",
+          "「城西光柱底下的花，先长刺，再结花苞。」"
+        ],
+        [
+          "「我车里这些早干透了，却怎么也不掉瓣。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_74_florist_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "广场东南角的木推车旁",
+      "who": "卖枯花的花贩",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "她低头数着茎上的刺，数到一半忽然顿住。",
+          "「……不对，少了一根。还是多了一根？」"
+        ],
+        [
+          "「石板底下有潮土翻动的声响。你听见了吗。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_75_florist_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "广场东南角的木推车旁",
+      "who": "卖枯花的花贩",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "她掀开盖布，干枝梢头竟沾着一颗小露珠。",
+          "「总算像晨间了。收摊前，能好好看它一眼。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_76_carpenter_1",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "委托板北侧的空长椅旁",
+      "who": "收椅子的木匠",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "他拧紧折椅的铁铆钉，眉头压成一道深痕。",
+          "「日落前我收了四十八张，天黑后变成四十九。」"
+        ],
+        [
+          "「多出来的那张椅面还温着，谁也没有认领。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_77_carpenter_2",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "委托板北侧的空长椅旁",
+      "who": "收椅子的木匠",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "木匠攥紧铁锤贴着墙站，呼吸又浅又急。",
+          "「别坐在空位上。……方才我背对着它，它响了。」"
+        ],
+        [
+          "「木腿压弯的声音。可椅子上面什么也没有。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_78_carpenter_3",
+      "region": "town_square",
+      "type": "dialog",
+      "where": "委托板北侧的空长椅旁",
+      "who": "收椅子的木匠",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "他拍掉围裙上的木屑，把两张木凳并排放好。",
+          "「不数了。空着就空着，等风散完了再收。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_79_clock_deep",
+      "region": "town_square",
+      "type": "investigate",
+      "where": "深夜停钟石碑的背阴面",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "白霜在碑背结成细线，凑近能听见极闷低鸣。",
+          "石缝里卡着半截断掉的黄铜发条。"
+        ],
+        [
+          "指腹刚碰上去，钟壳内响起一次倒走。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_80_well_door",
+      "region": "town_square",
+      "type": "door",
+      "where": "西街民居紧闭的木栓门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门栓早已松动，轻轻一推便让出半人宽隙。",
+          "屋里摆着三把倒扣木椅，灰尘齐膝深。"
+        ],
+        [
+          "门廊砖缝压着一枚刻着门牌的旧屋铜牌。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "旧屋铜牌"
+    },
+    {
+      "id": "town_81_notice_night",
+      "region": "town_square",
+      "type": "document",
+      "where": "委托板背面新贴的湿纸",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "纸面仍带着浆糊潮味，边角没有被风卷起。",
+          "黑字粗短：街灯熄灭时，请勿替任何人应门。"
+        ],
+        [
+          "下面添着极淡的铅笔字：尤其别数第五盏灯。",
+          "末行写着：若听见鞋声跟拍，请先停下。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_82_mask_case",
+      "region": "town_square",
+      "type": "pickup",
+      "where": "面具店台阶缝里的绒布盒",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "深色小盒卡在青石缝里，铜扣早就发暗。",
+          "掀起盒盖，内衬只剩半截细亮的银线。"
+        ],
+        [
+          "银线上还缠着一缕极细的黑蕾丝毛边。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "半截银线"
+    },
+    {
+      "id": "town_83_fountain_sit",
+      "region": "town_square",
+      "type": "sit",
+      "where": "干涸喷泉南侧的冷石沿",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "石沿凉而不刺骨，雾气已退到屋顶以上。",
+          "干涸池底摊满白票，再没有谁伸手去捡。"
+        ],
+        [
+          "整座广场安静下来，像一场散尽的长梦。"
+        ]
+      ],
+      "requires": "flag:phase_dawn",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_84_bell_choice",
+      "region": "town_square",
+      "type": "choice",
+      "where": "南门铁柱下的旧手摇铃",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "铜铃系在生锈铁环上，铃舌沾着湿灰。",
+          "底座小字提醒：散场以后，请勿敲响铃声。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null,
+      "options": [
+        {
+          "label": "摇响一声",
+          "text": [
+            [
+              "铜音贴着青石滚出去，震碎街角几缕雾。",
+              "北边那道暗巷里，随即响起了一声轻咳。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        },
+        {
+          "label": "用布包住",
+          "text": [
+            [
+              "你解下旧布缠紧铃舌，铁环再没有晃动。",
+              "街灯稳住微光，石板路保持了原有的静。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        }
+      ]
+    },
+    {
+      "id": "town_85_bakery_window",
+      "region": "town_square",
+      "type": "investigate",
+      "where": "闭店面包房的落灰橱窗",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night"
+      ],
+      "text": [
+        [
+          "玻璃蒙满白灰，木盘里留着干裂的面皮。",
+          "价签翻到背面，铅笔写着：今夜不收铜币。"
+        ],
+        [
+          "柜台后那只壁钟，也死死停在三点整。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "town_86_mask_receipt",
+      "region": "town_square",
+      "type": "document",
+      "where": "东巷石窗台上的旧收据",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "收据折成窄条，印着五枚无名假面的款号。",
+          "取货栏全是空白，付款处只画了一道黑线。"
+        ],
+        [
+          "最底小字说明：押金为一段不敢回顾的旧事。",
+          "纸角还残着半个淡红指印，久未褪色。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "旧面具单"
+    },
+    {
+      "id": "road_01_logs",
+      "region": "wild_roadway",
+      "type": "chop",
+      "where": "营地北侧石桥前的枯木",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "枯木横在桥前，树皮里嵌着一枚断扣。",
+          "伐开腐木，底下石面露出半行旧字。",
+          "路通了，风里飘起一阵冷淡的松脂味。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "桥头木片"
+    },
+    {
+      "id": "road_02_signpost",
+      "region": "wild_roadway",
+      "type": "investigate",
+      "where": "官道三岔口的倾斜路牌",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "三块木箭指向雾镇、石圈与荒郊。",
+          "写着剧场名的那块被人从根部折断。",
+          "断口还新，木刺上挂着半片黑蕾丝。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_03_lamp_out",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "官道中段的孤独铁灯下",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铁灯啪地灭了，脚边多出一片温热蜡滴。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_04_score_p1",
+      "region": "wild_roadway",
+      "type": "document",
+      "where": "断桥旁石墙的残窗台",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "谱页发脆，高音谱号画得急促歪斜。",
+          "第一小节标注：别数台下有多少双眼睛。"
+        ],
+        [
+          "页尾列着五个声部，独缺最后的终止。",
+          "纸背渗着一块浅雨渍，边缘微皱。"
+        ]
+      ],
+      "requires": null,
+      "next": "road_05_score_p2",
+      "gives": "残页其一"
+    },
+    {
+      "id": "road_05_score_p2",
+      "region": "wild_roadway",
+      "type": "pickup",
+      "where": "旧马车残骸的木轮缝",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "纸角卷成细筒，卡在锈死的铁箍后面。",
+          "五线谱中段折出深痕，藏在这里许久。",
+          "抖落干泥，你把它夹进空白名册。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "残页其二"
+    },
+    {
+      "id": "road_06_piano",
+      "region": "wild_roadway",
+      "type": "investigate",
+      "where": "草地中央的半掩三角琴",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "琴键蒙着薄灰，仅剩一个高音还能响。",
+          "谱架空着，木板留着两道细指痕。",
+          "雾深处多出半拍走音的低吟，随风散去。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_07_gramophone",
+      "region": "wild_roadway",
+      "type": "investigate",
+      "where": "树桩上的黄铜留声机",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "黑胶缓转，漏出走调的八音盒摇篮曲。",
+          "每到副歌，唱针都卡回同一个凹槽。",
+          "四下风声骤停，连路边影子也不再动了。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_08_hide_costume",
+      "region": "wild_roadway",
+      "type": "hide",
+      "where": "官道拐角的旧戏服箱",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "天鹅绒披风又干又沉，遮住半张脸。",
+          "透过锁孔，提空灯笼的长影缓缓掠过。",
+          "它在箱前停了两息，退入更浓的雾里。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_09_booth_diary",
+      "region": "wild_roadway",
+      "type": "document",
+      "where": "歪斜旧售票亭的柜台",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "售票账本在最后一行停住笔锋。",
+          "售出零张，入场栏却记着满座。"
+        ],
+        [
+          "散场钟敲了七下，门厅没有一声脚步。",
+          "我锁门先走了，明天由谁来退票？"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_10_bench",
+      "region": "wild_roadway",
+      "type": "investigate",
+      "where": "河畔桥头的掉漆长椅",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "椅背刻着两颗歪星，中间划了一道细线。",
+          "木面沾着凉露，仍容得下片刻停坐。",
+          "闭眼再睁，雾线比刚才退后一寸。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_11_doll_escort",
+      "region": "wild_roadway",
+      "type": "dialog",
+      "where": "路旁废墟里的走失小人偶",
+      "who": "小人偶",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "白瓷面具裂了一道缝，她绞紧指尖。",
+          "「外面都是提空灯的影，我不敢独行。」"
+        ],
+        [
+          "「带我回营火边，避开暗处的视线。」"
+        ]
+      ],
+      "requires": null,
+      "next": "camp_10_doll_return",
+      "gives": null
+    },
+    {
+      "id": "road_12_lantern_viewer",
+      "region": "wild_roadway",
+      "type": "dialog",
+      "where": "岔路徘徊的提灯观众",
+      "who": "提灯观众",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "他抬灯齐眉，玻璃里只烧着豆大白光。",
+          "「我走遍四座前庭，没找着自己的席位。」"
+        ],
+        [
+          "「西北石圈留着一句证词，去读一读吧。」"
+        ]
+      ],
+      "requires": null,
+      "next": "shrine_04_loose_stone",
+      "gives": null
+    },
+    {
+      "id": "road_13_ruin_door",
+      "region": "wild_roadway",
+      "type": "door",
+      "where": "田边废弃农庄的半塌木门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门轴咬满锈迹，推开时落下干灰。",
+          "屋内无人，木桌摆着五只倒扣茶杯。",
+          "最边那只杯底，压着半张褪色节目单。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "残旧单页"
+    },
+    {
+      "id": "road_14_ambient_steps",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "远离聚落的无人荒道",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "你停下鞋跟，身后却又多响了半拍。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_31_w_dusk_1",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "官道北出石桥桥面",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "桥栏木头尚温，河面却已经浮起一线灰雾。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_32_w_dusk_2",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "三岔路倾斜路牌下",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "暮风吹翻草叶，石子路上只剩你一道影子。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_33_w_dusk_3",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "断桥残墙外侧草坡",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "暗红晚云压在断墙顶，远钟敲了一声便停。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_34_w_dusk_4",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "旧马车残骸木轮旁",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "车辙干裂发白，沿途落着几枚褪色纸花。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_35_w_dusk_5",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "歪斜旧售票亭门廊",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "亭顶铁皮轻响，像散场前最后一阵碎风。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_36_w_dusk_6",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "河畔长椅外侧泥路",
+      "who": "旁白",
+      "phase": [
+        "dusk"
+      ],
+      "text": [
+        [
+          "枯草擦过鞋边，远处有半句风声没能接上。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_37_w_night_1",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "官道中段无灯碎石坡",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "路灯只亮到桥头，雾顺着石缝淹过鞋尖。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_38_w_night_2",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "野地钢琴东侧草地",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "露水压湿琴盖，远处隐约飘来半个走音。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_39_w_night_3",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "黄铜留声机树桩南侧",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "没有摇动曲柄，唱针却自己轻点了一下。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_40_w_night_4",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "官道拐角旧戏服箱旁",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "铁锁静静垂着，箱盖缝里却漏出陈旧绒味。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_41_w_night_5",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "废弃农庄门前碎瓦地",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "窗洞黑得像台幕，风一吹就发出低哑哨音。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_42_w_night_6",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "里程碑旁的干草堆",
+      "who": "旁白",
+      "phase": [
+        "night"
+      ],
+      "text": [
+        [
+          "碑面刻字被夜雾吞了半行，看不出还要走多远。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_43_w_deep_1",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "无灯官道中央石板",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "提灯暗了。身后碎石却仍跟着响了半拍。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_44_w_deep_2",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "石桥中段缺角护栏",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "水声停住了。桥底下有人轻轻敲了三下木板。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_45_w_deep_3",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "野地草丛的白瓷碎屑",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "咔。草叶没有晃动，瓷片却换了朝向。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_46_w_deep_4",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "旧售票亭窄窗背后",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "没人卖票。柜台底下却响起缓慢的撕纸声。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_47_w_deep_5",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "官道北岔口枯树下",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "别回头看路牌。箭头好像刚指过你的方向。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_48_w_deep_6",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "废弃农庄破木门外",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "门内没有灯。你的呼吸刚落，里头也吸一口。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_49_w_dawn_1",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "石桥尽头的潮湿青石",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "雾线退回河面，桥头木板安静得没有杂音。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_50_w_dawn_2",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "官道三岔口的干石地",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "折断的路牌安静倒在草里，天色看清了路。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_51_w_dawn_3",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "草地中央的湿木琴盖",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "琴盖挂满薄露，风擦过去再没有走音。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_52_w_dawn_4",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "树桩上的静止留声机",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "黑胶彻底停住了，林子只剩极轻的露滴。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_53_w_dawn_5",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "河畔桥头空着的木椅",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "灰白光线落在椅背，刻着的两颗星很清澈。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_54_w_dawn_6",
+      "region": "wild_roadway",
+      "type": "whisper",
+      "where": "官道尽头的冷风草径",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "鞋跟踩在干草上，再也没有多出来的回声。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_55_letter_three",
+      "region": "wild_roadway",
+      "type": "dialog",
+      "where": "岔路徘徊的提灯观众",
+      "who": "提灯观众",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "他自大衣内袋摸出一封旧信，蜡封尚算完整。",
+          "「这封退回三次，改写的名是 Oblivionis。」"
+        ],
+        [
+          "「最后一封听说压在荆棘墙边的石椅下。」",
+          "「带去瞧瞧吧，也许只是不想让人受凉。」"
+        ]
+      ],
+      "requires": "town_06_postbox",
+      "next": "th4_08_letter_four",
+      "gives": "无主信三"
+    },
+    {
+      "id": "road_56_red_thread",
+      "region": "wild_roadway",
+      "type": "pickup",
+      "where": "官道西侧枯木桩的线卷",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "木桩顶散着一截红丝线，末端系着断针。",
+          "线头干透，却仍紧紧打着一个双死结。"
+        ],
+        [
+          "收好这束线结，裂缝兴许还补得住。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "红丝线结"
+    },
+    {
+      "id": "road_57_gear_two",
+      "region": "wild_roadway",
+      "type": "pickup",
+      "where": "旧售票亭倒塌的木钟匣",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "碎木板下露出一只瘪铁匣，里头滚出齿轮。",
+          "铜边磨得发亮，背面凿着细小的三点刻痕。"
+        ],
+        [
+          "这正是副轮，带去荒庭的停钟前试试看。"
+        ]
+      ],
+      "requires": "town_02_clock_stele",
+      "next": "th5_01_clock_fix",
+      "gives": "发条副轮"
+    },
+    {
+      "id": "road_58_bridge_plaque",
+      "region": "wild_roadway",
+      "type": "document",
+      "where": "石桥中段缺角的旧石碑",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "青苔填满石碑凹痕，字迹只剩下半截。",
+          "碑文刻着：过桥请熄高声，水底藏着旧拍。"
+        ],
+        [
+          "底部有人补刻了一行：若见无灯行人，让道。",
+          "石沿磨得光滑，似有无数人在此停步。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_59_gate_shack",
+      "region": "wild_roadway",
+      "type": "door",
+      "where": "官道北岔口的破旧工具棚",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "棚门歪在一边，推开时落下干燥灰屑。",
+          "里面空空荡荡，墙角只靠着一把断柄铁锹。"
+        ],
+        [
+          "木壁钉着半截褪色布条，刚好够擦去灯雾。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_60_mile_stone",
+      "region": "wild_roadway",
+      "type": "investigate",
+      "where": "半埋荒草的裂纹里程碑",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "石面刻的数字全被凿平，只剩几道白痕。",
+          "碑脚压着一只空墨水瓶，瓶塞早已腐烂。"
+        ],
+        [
+          "无论往哪头走，离灯亮之处都一样远。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "road_61_piano_choice",
+      "region": "wild_roadway",
+      "type": "choice",
+      "where": "草地中央半掩的钢琴",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "深夜雾漫过琴腿，那枚高音键还泛着微白。",
+          "琴盖半支着，黑漆映出头顶一小片灰云。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null,
+      "options": [
+        {
+          "label": "轻按高音",
+          "text": [
+            [
+              "一声发闷的清音荡进雾里，久久没有断掉。",
+              "十步外的枯草沙沙一响，像有人回头听。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        },
+        {
+          "label": "合上琴盖",
+          "text": [
+            [
+              "木盖落定，只发出一声干脆的低叩。",
+              "荒野重归安静，灰雾安静贴着琴脚流过。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        }
+      ]
+    },
+    {
+      "id": "road_62_wagon_hide",
+      "region": "wild_roadway",
+      "type": "hide",
+      "where": "旧马车残骸的破帆布下",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "潮冷帆布擦过发梢，霉味盖住了呼吸声。",
+          "木轮缝隙外，无光的空灯笼缓缓滑过石路。"
+        ],
+        [
+          "直到蹄印般的错拍散远，你才钻出布篷。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_01_bell",
+      "region": "shrine_stone",
+      "type": "investigate",
+      "where": "神社正前方的粗麻铃绳",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铜铃摇了两下，没有响出金属声。",
+          "廊檐下荡开一声极轻的琴弦震颤。",
+          "林鸦惊起一圈，又悄然落回枝头。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_02_graves",
+      "region": "shrine_stone",
+      "type": "investigate",
+      "where": "神社侧面的无名墓碑",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "彼岸花遮着碑脚，石上只凿着音名。",
+          "指腹触到刻痕，冷石竟留着微温。",
+          "苔缝里埋着半截断弦，系成旧结。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_03_ema_doc",
+      "region": "shrine_stone",
+      "type": "document",
+      "where": "神社侧廊的祈愿木牌架",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "木牌多已发黑，唯独一块字迹尚新。",
+          "正面写着：愿醒来不必再戴笑脸。"
+        ],
+        [
+          "背面写着：若忘却换安宁，请收走舞台。",
+          "落款只有一枚没有五官的椭圆。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_04_loose_stone",
+      "region": "shrine_stone",
+      "type": "door",
+      "where": "石圈南缘的松动石块",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "石背磨得发亮，常有手掌在此借力。",
+          "推开半寸，石缝涌出潮湿而静的回音。"
+        ],
+        [
+          "窄口里渗出微光，直通石圈中央的祭坛。"
+        ]
+      ],
+      "requires": "road_12_lantern_viewer",
+      "next": "shrine_06_altar_doc",
+      "gives": null
+    },
+    {
+      "id": "shrine_05_well_gear",
+      "region": "shrine_stone",
+      "type": "pickup",
+      "where": "石圈外枯井的石台裂缝",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "井底没有水声，只有风贴着石壁打转。",
+          "石台裂缝卡着一枚锈蚀的黄铜齿轮。",
+          "齿牙边缘还沾着干透的暗红封蜡。"
+        ]
+      ],
+      "requires": "town_02_clock_stele",
+      "next": "th5_01_clock_fix",
+      "gives": "锈蚀齿轮"
+    },
+    {
+      "id": "shrine_06_altar_doc",
+      "region": "shrine_stone",
+      "type": "document",
+      "where": "石圈中央的青苔石祭坛",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "青苔下藏着极深的刀痕，刻法急促。",
+          "第一行：五人同居一梦，各藏一页恐惧。"
+        ],
+        [
+          "第二行：门内非仇敌，只是不敢摘的面。",
+          "末行：终幕之前，先问要不要叫醒彼此。"
+        ]
+      ],
+      "requires": "shrine_04_loose_stone",
+      "next": null,
+      "gives": "石圈证词"
+    },
+    {
+      "id": "shrine_07_tearfount",
+      "region": "shrine_stone",
+      "type": "choice",
+      "where": "林间深处的泪之泉",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "泉面平如冷镜，风里飘着干盐的气息。",
+          "水底没有假面，只映出一双疲倦的眼。",
+          "细纹轻轻荡开：献出一段旧痛，换取力气。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null,
+      "options": [
+        {
+          "label": "接受",
+          "text": [
+            [
+              "指尖探入冷泉，咸意顺着腕骨漫开。",
+              "一段回忆沉入池底，呼吸却轻了几分。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        },
+        {
+          "label": "离开",
+          "text": [
+            [
+              "你收回手，倒影很快合拢成死灰。",
+              "有些疼宁可留着，也不愿交予井泉。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        }
+      ]
+    },
+    {
+      "id": "shrine_08_bloodalt",
+      "region": "shrine_stone",
+      "type": "choice",
+      "where": "倒燃红烛的血之祭坛",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "三根红烛倒燃，黑烟沉向石台脚边。",
+          "祭槽泛着暗红，散发湿冷旧帷幕的气味。",
+          "蜡泪无声滴落：凡有索取，必付代价。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null,
+      "options": [
+        {
+          "label": "接受",
+          "text": [
+            [
+              "掌心按进冷槽，暗红顺着指缝退潮。",
+              "烛火齐齐低了一寸，换来片刻锋利。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        },
+        {
+          "label": "离开",
+          "text": [
+            [
+              "你退开半步，脚下的烟雾慢慢散开。",
+              "祭台没有追问，红烛仍自顾自倒燃。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        }
+      ]
+    },
+    {
+      "id": "shrine_09_puppeteer",
+      "region": "shrine_stone",
+      "type": "dialog",
+      "where": "神社后方的提线人",
+      "who": "提线人",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "他指间缠着几不可见的银丝，脸面空白。",
+          "「收起利器吧，这里的影子不会与你交手。」"
+        ],
+        [
+          "「避开空灯的视线，学着借暗色走路。」",
+          "「有些门只认沉默，不认锋刃。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_10_chop_roots",
+      "region": "shrine_stone",
+      "type": "chop",
+      "where": "石圈北侧的枯死树根",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "枯根干硬如铁，劈断时迸出灰白木屑。",
+          "根缝里卡着一枚发黄的舞台候场牌。",
+          "牌面刻着模糊的五，背面已经磨平。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "旧候场牌"
+    },
+    {
+      "id": "shrine_11_hide_moss",
+      "region": "shrine_stone",
+      "type": "hide",
+      "where": "碑林后方的厚灌木丛",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "湿苔贴着衣角，枝叶遮住了碑林视线。",
+          "暗处传来白瓷相碰的细响，咔的一声。",
+          "你盯紧鞋尖，等那阵冷风缓慢挪开。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_12_ambient_whisper",
+      "region": "shrine_stone",
+      "type": "whisper",
+      "where": "神社至石圈的青苔小径",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "枝叶封死天色，连呼吸都轻得像一次失言。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_01_ambient",
+      "region": "th1_candle",
+      "type": "whisper",
+      "where": "烛火之厅领地边缘",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "焦蜡味顺风漫开，白蜡滴一路铺向大门。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_02_candlerow",
+      "region": "th1_candle",
+      "type": "investigate",
+      "where": "台阶两侧的融化烛阵",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "七根粗蜡燃到底，唯独正中那根未点。",
+          "蜡泪凝成裙摆，石阶留着围坐的灰圈。",
+          "蜡身还带微温，风过时尘灰却未飘动。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_03_invite_doc",
+      "region": "th1_candle",
+      "type": "document",
+      "where": "门前石狮底座下的纸片",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "黑卡镶着金边，右上角烧去一截焦痕。",
+          "正面印着：请戴假面，赴此无烛之宴。"
+        ],
+        [
+          "小字附言：不许落泪，勿问散场时辰。",
+          "背面受邀人栏，墨迹晕成一片暗红。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "烧焦请柬"
+    },
+    {
+      "id": "th1_04_cakebox",
+      "region": "th1_candle",
+      "type": "pickup",
+      "where": "廊柱阴影里的黑礼盒",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "礼盒早空了，衬纸上未留半粒糖屑。",
+          "中央躺着一枚烤焦的金属小蜡托。",
+          "托底刻着细字：留给不敢熄灭的人。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "焦黑蜡托"
+    },
+    {
+      "id": "th1_05_plaque",
+      "region": "th1_candle",
+      "type": "investigate",
+      "where": "门廊左侧的黄铜铭牌",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铜牌刻着烛火之厅，四角嵌着红玻璃。",
+          "底行小字被人刮花，只余残缺的别怕黑。",
+          "红玻璃内闪过一线暖光，转眼暗下去。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_06_doll_queue",
+      "region": "th1_candle",
+      "type": "investigate",
+      "where": "门外排队的候场人偶",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "三具人偶站成一列，指间攥着空票根。",
+          "胸口不见起伏，领边都别着干枯红花。",
+          "走过身侧时，队尾那具微微偏了下巴。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_07_hide_pillar",
+      "region": "th1_candle",
+      "type": "hide",
+      "where": "前庭西侧的粗石柱后",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "巡夜的蜡影提着空灯，沿红毯边滑过。",
+          "它每走三步，脚下地灯便熄了又重燃。",
+          "你贴紧冰凉石柱，直到焦味渐渐走远。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_08_chop_vines",
+      "region": "th1_candle",
+      "type": "chop",
+      "where": "侧廊台阶上的焦枯枝",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "焦枝一碰即碎，台阶铺开一层黑灰。",
+          "灰底露出半张残缺的宴会座位图。",
+          "主位那格没有姓名，只画着带刺银叉。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "焦灰席图"
+    },
+    {
+      "id": "th1_09_diary_wax",
+      "region": "th1_candle",
+      "type": "document",
+      "where": "铁架灯座下的折便签",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "纸角沾着硬蜡，折痕像被反复攥紧。",
+          "字迹急促：嫌悲伤太吵，她点亮了所有灯。"
+        ],
+        [
+          "下面写着：火越旺，墙上影越像牢笼。",
+          "末句极淡：进门后，替她吹灭最后一根。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_10_usher_whisper",
+      "region": "th1_candle",
+      "type": "dialog",
+      "where": "门阶角落的引座员",
+      "who": "引座员",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "他指向门缝，指节沾着干结的白蜡。",
+          "「里面太亮了，连旧伤都找不到影藏。」"
+        ],
+        [
+          "「一旦推开这扇门，便没有中途退席。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_11_gate_door",
+      "region": "th1_candle",
+      "type": "door",
+      "where": "烛火之厅正门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门缝渗出暗红烛光，混着焦蜡的余味。",
+          "远处管风琴压住一个低音，久久未散。",
+          "推开这道门，散场前的静默就结束了。"
+        ]
+      ],
+      "requires": null,
+      "next": "th1_12_post_echo",
+      "gives": null
+    },
+    {
+      "id": "th1_12_post_echo",
+      "region": "th1_candle",
+      "type": "whisper",
+      "where": "烛火之厅门廊",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "焦蜡味淡去大半，风里不再响起碎裂鼓点。"
+        ]
+      ],
+      "requires": "th1_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_01_ambient",
+      "region": "th2_aviary",
+      "type": "whisper",
+      "where": "鸦羽回廊领地边缘",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "黑羽无声掠过鞋面，空鸟笼在枝头轻碰。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_02_cage",
+      "region": "th2_aviary",
+      "type": "investigate",
+      "where": "台阶旁的生锈鸟笼",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "笼门大敞着，底部铺满撕碎的蓝信纸。",
+          "铁杆绕着一根极细的银色断弦。",
+          "灰云压得很低，天上没有一只飞鸟。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_03_star_doc",
+      "region": "th2_aviary",
+      "type": "document",
+      "where": "前庭石桌的星象旧图",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "蓝纸褪色，金线只标着几颗微小星位。",
+          "页边批注：它太亮，照得地面如同舞台。"
+        ],
+        [
+          "下面字迹更轻：却怕一伸手便将它熄灭。",
+          "星图正中，被圆规刺穿了一个小孔。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "星象残图"
+    },
+    {
+      "id": "th2_04_inkpage",
+      "region": "th2_aviary",
+      "type": "investigate",
+      "where": "干石槽里的墨渍书页",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "墨迹已被夜风吹干，纸上满是粗黑划痕。",
+          "同一个名字写了一遍又一遍，全被涂掉。",
+          "槽底浅水微晃，映出半片落下的黑羽。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_05_feather_mail",
+      "region": "th2_aviary",
+      "type": "document",
+      "where": "拱门柱缝的羽毛信封",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "信封沾着碎火漆，夹着一根乌黑长羽。",
+          "信中写道：真心写入歌里，词却被风吹散。"
+        ],
+        [
+          "若听见回廊里的呼唤，切勿急着应声。",
+          "先辨清那声音，正戴着哪一张假面。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_06_score_p3",
+      "region": "th2_aviary",
+      "type": "pickup",
+      "where": "破损鸟笼下的湿纸角",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "第三张残页压在黑羽下，边角尚算平整。",
+          "五条声部在此收拢，末尾却留了一段空。",
+          "三页已经齐了，可带回假面城镇交与乐手。"
+        ]
+      ],
+      "requires": "road_05_score_p2",
+      "next": "town_04_musician_end",
+      "gives": "残页其三"
+    },
+    {
+      "id": "th2_07_telescope",
+      "region": "th2_aviary",
+      "type": "investigate",
+      "where": "前庭高处的黄铜望远镜",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "镜片蒙着湿雾，远处只浮起一线冷蓝。",
+          "等夜色再深些，或许能辨清远处的路标。",
+          "镜座刻着小字：总有一颗星不肯落幕。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_08_chop_branch",
+      "region": "th2_aviary",
+      "type": "chop",
+      "where": "遮住侧阶的枯黑树枝",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "枯枝缠着几段褪色的五线谱纸带。",
+          "劈开阻路的枝杈，通往观星台的侧阶露出来。",
+          "黑羽从枝头簌簌飘落，像一场无声的细雨。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "黑羽书签"
+    },
+    {
+      "id": "th2_09_hide_curtain",
+      "region": "th2_aviary",
+      "type": "hide",
+      "where": "拱廊垂落的旧蓝帷帘",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "绒帘又冷又厚，隔开半边刺眼的星光。",
+          "头顶掠过振翅破风的声响，却不见鸟影。",
+          "直到最后一根黑羽落地，你才挪出帘后。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_10_watcher",
+      "region": "th2_aviary",
+      "type": "dialog",
+      "where": "石阶下的观星人",
+      "who": "观星人",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "他抬手指向廊顶，眼神始终没看大门。",
+          "「风声太吵，一直在学谁最后那句告别。」"
+        ],
+        [
+          "「若还记得曲调，进去后更容易听清出口。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_11_gate_door",
+      "region": "th2_aviary",
+      "type": "door",
+      "where": "鸦羽回廊正门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门槛堆满新落的黑羽，像一条细黑绒边。",
+          "门缝漏出轻缓的脚步声，节拍十分工整。",
+          "推门吧，回廊尽头的书斋还亮着灯。"
+        ]
+      ],
+      "requires": null,
+      "next": "th2_12_post_echo",
+      "gives": null
+    },
+    {
+      "id": "th2_12_post_echo",
+      "region": "th2_aviary",
+      "type": "whisper",
+      "where": "鸦羽回廊门外",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "风歇了，云缝里终于透出一点清冷星光。"
+        ]
+      ],
+      "requires": "th2_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_01_ambient",
+      "region": "th3_tide",
+      "type": "whisper",
+      "where": "泪之水底领地边缘",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "石板渗出咸水，底下传来极慢的钟声。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_02_wet_ticket",
+      "region": "th3_tide",
+      "type": "investigate",
+      "where": "浅水洼里泡涨的旧戏票",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "蓝墨晕成一片浅海，只辨得出座号。",
+          "背面盖着船锚印章，纸边结满盐霜。"
+        ],
+        [
+          "水纹一晃，倒影里的灯火拉长了半尺。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_03_shell_chime",
+      "region": "th3_tide",
+      "type": "investigate",
+      "where": "门前栏杆吊着的贝壳风铃",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "贝壳轻磕，响声闷得像沉在水底。",
+          "其中一枚刻着三角波纹，边缘磨白了。"
+        ],
+        [
+          "指尖刚离开，脚边水洼冒起三颗细泡。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_04_diary_tide",
+      "region": "th3_tide",
+      "type": "document",
+      "where": "岸边木桩上的蜡封纸卷",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "油纸裹住潮气，纸上字迹歪斜。",
+          "手记写着：哭到失声后，恐惧会变成水。"
+        ],
+        [
+          "它不咬人，只慢慢漫过脚踝与胸口。",
+          "末行叮嘱：想离开这里，别在水里闭眼。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "盐霜手记"
+    },
+    {
+      "id": "th3_05_buoy",
+      "region": "th3_tide",
+      "type": "investigate",
+      "where": "水塘中央褪色的红白浮标",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铁链拴着褪色浮标，随暗波无声点头。",
+          "锈铁皮上挂着半截湿丝带，贴着水面。"
+        ],
+        [
+          "塘底不透光，耳朵只剩变慢的心跳。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_06_hide_reed",
+      "region": "th3_tide",
+      "type": "hide",
+      "where": "栈道外侧的深绿芦苇丛",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "水汽打湿袖口，芦穗轻擦过面具边缘。",
+          "水面拖开一阵细涟漪，却没有倒影。"
+        ],
+        [
+          "水声彻底停住，你才慢慢直起脊背。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_07_flower_card1",
+      "region": "th3_tide",
+      "type": "pickup",
+      "where": "石阶旁生苔的玻璃瓶",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "木塞封住干燥空气，瓶底夹着旧花卡。",
+          "卡片画着低垂白花，批注被潮气冲淡。"
+        ],
+        [
+          "背面写着：这是其一，另一张在玫瑰墙后。"
+        ]
+      ],
+      "requires": null,
+      "next": "th4_07_flower_card2",
+      "gives": "压花卡一"
+    },
+    {
+      "id": "th3_08_chop_drift",
+      "region": "th3_tide",
+      "type": "chop",
+      "where": "堵住浅水石阶的腐烂浮木",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "浮木吸饱海水，劈开时溅出咸水沫。",
+          "烂木缝里滚出一枚发暗的螺壳纽扣。"
+        ],
+        [
+          "侧阶露了出来，能绕开门口闪动的铁灯。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "螺壳纽扣"
+    },
+    {
+      "id": "th3_09_captain",
+      "region": "th3_tide",
+      "type": "dialog",
+      "where": "栈桥边补网的退休船长",
+      "who": "退休船长",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "他把破网搭在膝上，嗓音干得像砂纸。",
+          "「潮水涨上来时，门里的钟会响得更急。」"
+        ],
+        [
+          "「怕黑就踩浅水走，暗影不敢踏进水里。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_10_poster_salt",
+      "region": "th3_tide",
+      "type": "document",
+      "where": "门柱旁结霜的金属框海报",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "海报泡出皱纹，蓝字沉在潮湿浪痕里。",
+          "版面印着：水底无晴，入场请收起伞具。"
+        ],
+        [
+          "下一行小字写着：此处落泪，无人察觉。",
+          "框边刮出一行细字：其实我一直在害怕。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_11_gate_door",
+      "region": "th3_tide",
+      "type": "door",
+      "where": "泪之水底正门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门环沁着凉意，门缝不断渗出浅咸水。",
+          "里面传出水波拍打石柱的空洞回音。"
+        ],
+        [
+          "门后没有路标，只有这一级湿冷门槛。"
+        ]
+      ],
+      "requires": null,
+      "next": "th3_12_post_echo",
+      "gives": null
+    },
+    {
+      "id": "th3_12_post_echo",
+      "region": "th3_tide",
+      "type": "whisper",
+      "where": "泪之水底门外",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "浅水退开一寸，水底的钟声也停了。"
+        ]
+      ],
+      "requires": "th3_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_01_ambient",
+      "region": "th4_rose",
+      "type": "whisper",
+      "where": "荆棘庭园领地边缘",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "枯藤渗着铁锈味，连虫鸣都被一并剪断。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_02_chop_thorn",
+      "region": "th4_rose",
+      "type": "chop",
+      "where": "缠住入口石阶的新生荆棘",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "青绿新刺又硬又密，剪断时渗出白汁。",
+          "藤蔓后面露出刻着花环的旧石牌。"
+        ],
+        [
+          "石阶清出来了，门廊铁栅就在眼前。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "枯玫瑰枝"
+    },
+    {
+      "id": "th4_03_greenhouse",
+      "region": "th4_rose",
+      "type": "investigate",
+      "where": "前庭东侧的裂纹玻璃温室",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "碎玻璃透出冷绿光，藤蔓缠满锈铁架。",
+          "长凳上放着白手套，折得方方正正。"
+        ],
+        [
+          "门牌刻着小字：摘走前，先与它们道别。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_04_rose_wall",
+      "region": "th4_rose",
+      "type": "document",
+      "where": "枯玫瑰墙石缝里的铁皮盒",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "压花纸夹着干褐花瓣，边角已经发脆。",
+          "纸上写着：玫瑰不开口，只把心意藏进刺里。"
+        ],
+        [
+          "每次伸手挽留，总先划伤彼此的指尖。",
+          "所以还是戴上面具，隔着礼数站着。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_05_wreath",
+      "region": "th4_rose",
+      "type": "investigate",
+      "where": "铁栅柱头挂着的带刺花环",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "花环早已枯黑，只有丝带还红得发亮。",
+          "丝带用金线绣着四个细字：不要忘记。"
+        ],
+        [
+          "风吹动铁栅，干刺刮出细碎的沙沙声。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_06_hide_hedge",
+      "region": "th4_rose",
+      "type": "hide",
+      "where": "温室侧面修剪整齐的高树篱",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "树篱厚得像软墙，尖刺擦过披风边角。",
+          "月影底下，白瓷人偶悄无声息转向西。"
+        ],
+        [
+          "它不再动了，你贴着土墙慢慢挪开。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_07_flower_card2",
+      "region": "th4_rose",
+      "type": "pickup",
+      "where": "温室角落的陶盆底座下",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "陶盆底下藏着干燥泥土，压着第二张卡。",
+          "卡片绘着带刺红花，边角写满工整小字。"
+        ],
+        [
+          "两张已齐，可以带回假面城镇找化妆师。"
+        ]
+      ],
+      "requires": "th3_07_flower_card1",
+      "next": "town_10_makeup_end",
+      "gives": "压花卡二"
+    },
+    {
+      "id": "th4_08_letter_four",
+      "region": "th4_rose",
+      "type": "document",
+      "where": "庭园石椅底缝里的第四封信",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "这封信没有涂改，信封正面一片空白。",
+          "信纸写着：无论戴着哪张面具登台。"
+        ],
+        [
+          "哪怕忘了名字，也别忘了怎么呼吸。",
+          "末行只留四个干净的字：平安即可。"
+        ]
+      ],
+      "requires": "town_06_postbox",
+      "next": null,
+      "gives": "无主信四"
+    },
+    {
+      "id": "th4_09_stone_bench",
+      "region": "th4_rose",
+      "type": "investigate",
+      "where": "爬满苔藓的弧形石椅",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "石面泛凉，刻着一句将要磨平的短诗。",
+          "门里是礼拜堂，门外是没说完的告白。"
+        ],
+        [
+          "停下来坐了片刻，肩头的寒意散了些。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_10_miko_whisper",
+      "region": "th4_rose",
+      "type": "dialog",
+      "where": "门外清扫枯叶的守园人",
+      "who": "守园人",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "守园人握着扫帚，枯叶被刮出沙沙响声。",
+          "「新刺每年都长，扫完一茬又冒出一茬。」"
+        ],
+        [
+          "「她不是怕来客，只是怕花又被人踩碎。」",
+          "「等你们出来时，这里兴许会开真花。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_11_gate_door",
+      "region": "th4_rose",
+      "type": "door",
+      "where": "荆棘庭园铁栅正门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铁栅缠着新藤，门缝渗出潮湿的泥土味。",
+          "门内静得出奇，连风声都止在栅栏外。"
+        ],
+        [
+          "推开铁栅，石阶尽头就是那张空王座。"
+        ]
+      ],
+      "requires": null,
+      "next": "th4_12_post_echo",
+      "gives": null
+    },
+    {
+      "id": "th4_12_post_echo",
+      "region": "th4_rose",
+      "type": "whisper",
+      "where": "荆棘庭园门外",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铁栅藤蔓松开一掌宽，枯叶里冒出一点新绿。"
+        ]
+      ],
+      "requires": "th4_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_01_clock_fix",
+      "region": "th5_masque",
+      "type": "investigate",
+      "where": "荒野中央的落地停钟",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "锈齿轮扣进槽位，钟摆只晃了短短三秒。",
+          "木壳里漏出沙哑留言：别怕迟到。"
+        ],
+        [
+          "台下早就没人催促，慢慢把歌唱完。"
+        ]
+      ],
+      "requires": "shrine_05_well_gear",
+      "next": null,
+      "gives": "三点留言"
+    },
+    {
+      "id": "th5_02_ambient_fade",
+      "region": "th5_masque",
+      "type": "whisper",
+      "where": "紫灰退色荒庭边缘",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "草色褪成紫灰，风里浮起红丝绒帷幕的旧味。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_03_mannequin",
+      "region": "th5_masque",
+      "type": "investigate",
+      "where": "草丛中孤立的无脸人台",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "木架披着破斗篷，针脚歪斜而仓促。",
+          "胸前别着磨白名牌，字迹被全部抹去。"
+        ],
+        [
+          "余光回头时，它一侧肩线垂低了半寸。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_04_frame",
+      "region": "th5_masque",
+      "type": "investigate",
+      "where": "野地里悬立的空画框",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "镀金画框里没有布面，只有远处的灰雾。",
+          "你站在框后，像一枚被裁空的旧剧照。"
+        ],
+        [
+          "风擦过金边，响起轻拍玻璃的脆声。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_05_checker",
+      "region": "th5_masque",
+      "type": "investigate",
+      "where": "半埋土里的棋盘地砖",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "黑白地砖被树根顶裂，嵌进枯硬泥土。",
+          "缝里开满红花，像散场后未扫的花瓣。"
+        ],
+        [
+          "鞋跟敲下去很脆，与舞台木板别无二致。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_06_chairs_doc",
+      "region": "th5_masque",
+      "type": "document",
+      "where": "荒地正中的剧院红椅",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "五张红绒椅排成一列，朝向同一片灰雾。",
+          "扶手纸签写着：保留席，仅留给摘面之人。"
+        ],
+        [
+          "几张椅面还干着，像是刚有人匆匆离座。",
+          "最末尾那张靠背，系着一条褪色旧丝带。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_07_broken_mask",
+      "region": "th5_masque",
+      "type": "pickup",
+      "where": "巨型瓷面具的裂缝旁",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "巨面具仍留着笑纹，眼眶空对着灰天。",
+          "裂缝旁躺着白瓷碎块，触手发凉发硬。"
+        ],
+        [
+          "背面刻着旧日期，恰好是钟停的那一天。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "裂纹瓷片"
+    },
+    {
+      "id": "th5_08_final_ticket",
+      "region": "th5_masque",
+      "type": "document",
+      "where": "红毯起点石墩上的终幕票",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "金墨印着：终幕，假面舞台，不设中场。",
+          "无论身旁站着几人，大幕都会按时拉开。"
+        ],
+        [
+          "若想带她们回来，连遗忘也须一并接住。",
+          "票尾留着小字：愿散场时，门外已不是夜。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "终幕席票"
+    },
+    {
+      "id": "th5_09_hide_chairs",
+      "region": "th5_masque",
+      "type": "hide",
+      "where": "排椅后方的深暗影带",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "惨白追光扫过荒地，照亮一地碎白瓷。",
+          "你伏低在红绒椅后，把衣角全部收进暗处。"
+        ],
+        [
+          "光柱来回切过两次，又慢吞吞折回大门。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_10_chop_ribbons",
+      "region": "th5_masque",
+      "type": "chop",
+      "where": "挡住红毯的缠绕帷带",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "破帷带绞着枯藤，横在通往长阶的路上。",
+          "割开最后一条布带，石阶一点点露出来。"
+        ],
+        [
+          "红毯尽头，两扇镀金高门轻轻震了一下。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_11_companion_check",
+      "region": "th5_masque",
+      "type": "dialog",
+      "where": "红毯中段的大门之前",
+      "who": "同行同伴",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门缝里听不见掌声，只漏出极沉的静。",
+          "「进去之后，就要把这一出戏演到底了。」"
+        ],
+        [
+          "「人还没找齐。想回头，现在还来得及。」"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_12_gate_door",
+      "region": "th5_masque",
+      "type": "door",
+      "where": "假面舞台镀金正门",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "镀金高门向内滑开，管风琴震响整条长阶。",
+          "红光从厅内漫出，一口吞掉了鞋边灰雾。"
+        ],
+        [
+          "大幕已经升起，里面只剩最后一盏追光。"
+        ]
+      ],
+      "requires": null,
+      "next": "th5_14_afterglow",
+      "gives": null
+    },
+    {
+      "id": "th5_13_ambient_applause",
+      "region": "th5_masque",
+      "type": "whisper",
+      "where": "终幕正门前的红毯上",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "空排椅齐响了三下掌声，随后再无半点声息。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_14_afterglow",
+      "region": "th5_masque",
+      "type": "whisper",
+      "where": "假面舞台门外",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "雾散了，空椅落满花瓣，不必再戴回面具。"
+        ]
+      ],
+      "requires": "th5_12_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_31_spotlight_sweep",
+      "region": "th5_masque",
+      "type": "whisper",
+      "where": "棋盘地砖北侧的空阔地带",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "惨白追光扫过鞋尖，影子里却多出一道。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_32_velvet_hem",
+      "region": "th5_masque",
+      "type": "pickup",
+      "where": "红毯西缘的断裂石柱脚",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "石缝压着一角暗红丝绒，线头仍齐整。",
+          "绒布底下扣着一枚褪色银纹别针。",
+          "针尖朝向大门，像替谁标过退场口。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "银纹别针"
+    },
+    {
+      "id": "th5_33_playbill_ash",
+      "region": "th5_masque",
+      "type": "document",
+      "where": "终幕长阶下的碎石暗缝",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "纸角烧卷了边，墨字却还压在纸骨里。",
+          "场记写着：五把空椅，须等五双鞋跟落定。"
+        ],
+        [
+          "中段划去三行，改写着：追光不认姓名。",
+          "末行只余残迹：若少一人，便由回声代演。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "半焦场记"
+    },
+    {
+      "id": "th5_34_silent_usher",
+      "region": "th5_masque",
+      "type": "dialog",
+      "where": "镀金高门外的右侧门阶",
+      "who": "引座员",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "引座员垂着眼帘，指间夹着半枚撕开的票。",
+          "「这扇门从不锁死，缺人也能照常开演。」"
+        ],
+        [
+          "「只是台上空出来的椅子，会替你吸走温度。」",
+          "「若还想带她们回来，门廊尽头有回头路。」"
+        ]
+      ],
+      "requires": null,
+      "next": "th5_12_gate_door",
+      "gives": null
+    },
+    {
+      "id": "th5_35_mirror_choice",
+      "region": "th5_masque",
+      "type": "choice",
+      "where": "荒庭东侧的裂纹后台镜",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "金框立镜斜靠断墙，镜面落满细灰。",
+          "角落盖着半幅黑布，布角随冷风轻掀。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null,
+      "options": [
+        {
+          "label": "拂去镜灰",
+          "text": [
+            [
+              "灰落尽了，镜中却先站出五个重叠的影。",
+              "一枚细薄镜屑滑进掌心，凉得像干盐。"
+            ]
+          ],
+          "next": null,
+          "gives": "旧镜碎屑"
+        },
+        {
+          "label": "拉回黑布",
+          "text": [
+            [
+              "黑布盖住裂纹，四周的回声低了一寸。",
+              "有些脸，还是留到推门后再亲眼看清。"
+            ]
+          ],
+          "next": null,
+          "gives": null
+        }
+      ]
+    },
+    {
+      "id": "th5_36_flower_bench",
+      "region": "th5_masque",
+      "type": "sit",
+      "where": "彼岸花海边的褪色木椅",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "漆皮剥落大半，椅面却扫得十分干净。",
+          "坐下歇了片刻，心口发紧的鼓点慢慢散去。",
+          "远方追光还在空扫，你把呼吸放得很轻。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th5_37_dawn_ribbon",
+      "region": "th5_masque",
+      "type": "investigate",
+      "where": "第五张红绒椅的褪色丝带",
+      "who": "旁白",
+      "phase": [
+        "dawn"
+      ],
+      "text": [
+        [
+          "灰白微光压在椅背，旧丝带终于静止。",
+          "绒面折痕舒展开，尘灰安安静静落定。",
+          "长阶外再无杂音，高门只等这一声轻响。"
+        ]
+      ],
+      "requires": "flag:phase_dawn",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_13_chime",
+      "region": "shrine_stone",
+      "type": "investigate",
+      "where": "石圈东侧枯枝上的风铃",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "七枚陶片挂在枯枝上，只剩一枚会响。",
+          "那一声很短，像谁欲言又止。",
+          "陶片背面各刻一个音名，凑不成曲。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_14_offering",
+      "region": "shrine_stone",
+      "type": "pickup",
+      "where": "墓碑前的供花瓷碗",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "瓷碗里的白花没有枯，也没有香气。",
+          "碗底压着一张折小的入场券。",
+          "券上座号被指甲刮去，只剩一个五字。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "褪色入场券"
+    },
+    {
+      "id": "shrine_15_stone_sit",
+      "region": "shrine_stone",
+      "type": "sit",
+      "where": "石圈边缘的平顶碑石",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "你坐下歇脚，碑石比夜风还冷。",
+          "林间的白瓷声远去，耳边只剩心跳。"
+        ],
+        [
+          "歇够了再走，石圈不催任何人。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "shrine_16_deep_whisper",
+      "region": "shrine_stone",
+      "type": "whisper",
+      "where": "石圈中央的苔地",
+      "who": "旁白",
+      "phase": [
+        "deep"
+      ],
+      "text": [
+        [
+          "深夜的石圈里，连影子都放轻了脚步。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_13_wax_page",
+      "region": "th1_candle",
+      "type": "document",
+      "where": "红毯尽头的蜡封残页",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "半页纸被蜡封住，只露出开头两行。",
+          "写着：生日那天，她把愿望说给了烛火。"
+        ],
+        [
+          "后半页不知去向，蜡上留着一枚指纹。",
+          "也许另一半，就落在前庭某个角落。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_14_cake_knife",
+      "region": "th1_candle",
+      "type": "pickup",
+      "where": "长桌下的银色切刀",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "切刀很干净，从来没有切过蛋糕。",
+          "刀柄缠着褪色缎带，打了一个死结。",
+          "缎带上绣着一行小字：等大家到齐。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "未用的切刀"
+    },
+    {
+      "id": "th1_15_after_hall",
+      "region": "th1_candle",
+      "type": "investigate",
+      "where": "落幕后的烛火门廊",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门廊的烛火矮了一截，不再刺眼。",
+          "最中间那根蜡烛，终于有人替她吹熄。",
+          "焦蜡底下，露出一圈干净的石砖。"
+        ]
+      ],
+      "requires": "th1_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th1_16_candle_shadow",
+      "region": "th1_candle",
+      "type": "whisper",
+      "where": "前庭东侧的烛影长廊",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "烛影在墙上排成长队，等一场不会开始的宴。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_13_song_page",
+      "region": "th2_aviary",
+      "type": "document",
+      "where": "鸟笼底部的乐谱残页",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "乐谱只写到第八小节，后面全是空线。",
+          "页角注着：这段旋律，要两个人才唱得完。"
+        ],
+        [
+          "另一半乐谱夹在前庭的某处羽堆里。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_14_black_feather",
+      "region": "th2_aviary",
+      "type": "pickup",
+      "where": "石阶上最长的一根黑羽",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "黑羽比手臂还长，羽根缠着细银线。",
+          "银线另一端，系着一枚小小的星形扣。",
+          "扣背刻着两个字：别飞。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "星形银扣"
+    },
+    {
+      "id": "th2_15_after_hall",
+      "region": "th2_aviary",
+      "type": "investigate",
+      "where": "落幕后的鸦羽门廊",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "门槛上的黑羽被风扫开，露出石纹。",
+          "鸟笼的门全开着，里面已经空了。",
+          "远处有人把那段旋律，唱完了最后一句。"
+        ]
+      ],
+      "requires": "th2_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th2_16_crow_watch",
+      "region": "th2_aviary",
+      "type": "hide",
+      "where": "廊下倒扣的大鸟笼",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "你钻进倒扣的鸟笼，铁丝贴着肩膀。",
+          "一道黑影掠过廊檐，羽声沙沙作响。",
+          "它停了停，又朝星图那边飞去。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_13_bottle_page",
+      "region": "th3_tide",
+      "type": "document",
+      "where": "礁石缝里的漂流瓶",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "瓶里塞着半页信，纸边被海盐咬碎。",
+          "第一行写着：今天也没有哭出声来。"
+        ],
+        [
+          "下半页被浪卷走了，也许还在岸边。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_14_shell_ear",
+      "region": "th3_tide",
+      "type": "pickup",
+      "where": "潮线上的螺旋贝壳",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "贝壳贴近耳边，听不见海浪。",
+          "里面只有一个人很轻的叹气声。",
+          "你把它收好，叹气声便停了。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "静音海螺"
+    },
+    {
+      "id": "th3_15_after_hall",
+      "region": "th3_tide",
+      "type": "investigate",
+      "where": "落幕后的潮汐门廊",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "积水退回石缝，门槛露出干燥的一角。",
+          "沉钟不再敲响，咸雾也薄了几分。",
+          "水面倒影里，终于有人抬起了头。"
+        ]
+      ],
+      "requires": "th3_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th3_16_tide_whisper",
+      "region": "th3_tide",
+      "type": "whisper",
+      "where": "前庭低洼的积水处",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep"
+      ],
+      "text": [
+        [
+          "积水没过鞋底，冷得像一句迟到的道歉。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_13_unsent_page",
+      "region": "th4_rose",
+      "type": "document",
+      "where": "铁栅缝里的信纸",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "信纸被荆棘勾住，只撕下半张。",
+          "开头写着：对不起，这句话我练了很久。"
+        ],
+        [
+          "后半封信，大概挂在别处的刺上。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_14_rose_thorn",
+      "region": "th4_rose",
+      "type": "pickup",
+      "where": "花丛里一朵白玫瑰",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "整片红玫瑰里，只有这一朵是白的。",
+          "花茎上的刺都被人细心剪平了。",
+          "你折下它，指尖一点也没有流血。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": "无刺白玫瑰"
+    },
+    {
+      "id": "th4_15_after_hall",
+      "region": "th4_rose",
+      "type": "investigate",
+      "where": "落幕后的荆棘门廊",
+      "who": "旁白",
+      "phase": [
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "铁栅上的荆棘松开了，留出一条窄路。",
+          "石阶缝里冒出新芽，嫩得发亮。",
+          "那封信，终于有人把它寄了出去。"
+        ]
+      ],
+      "requires": "th4_11_gate_door",
+      "next": null,
+      "gives": null
+    },
+    {
+      "id": "th4_16_fence_hide",
+      "region": "th4_rose",
+      "type": "hide",
+      "where": "玫瑰丛后的矮铁栅",
+      "who": "旁白",
+      "phase": [
+        "dusk",
+        "night",
+        "deep",
+        "dawn"
+      ],
+      "text": [
+        [
+          "你蹲进玫瑰丛后，花刺挂住了衣角。",
+          "巡夜的影子停在栅外，嗅着花香。",
+          "花太浓了，它最终什么也没闻到。"
+        ]
+      ],
+      "requires": null,
+      "next": null,
+      "gives": null
+    }
+  ]
+}

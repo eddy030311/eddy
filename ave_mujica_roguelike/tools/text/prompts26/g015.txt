@@ -1,0 +1,15 @@
+你是《Ave Mujica 假面回廊》2.6「深夜回廊」的文案（G 线）。工作目录是游戏目录 ave_mujica_roguelike/。固定顺序：先找资料 → 查证是否合我们的方向 → 再写。
+
+【先读（只读）】docs/2.6/text/STYLE.md（文风规范 + JSON 格式 + 附录，必须严格遵守）、docs/2.6/PLAN_2.6.md、docs/2.4/overworld/story.md、docs/2.6/text/events.json（现有 114 个已校订事件，新内容要和它的人物、物品、线索接得上）、docs/2.4/masks/temperament.md 与 docs/2.4/gemini_characters.md（人物气质）。需要核对 Ave Mujica 公开设定时可上网查，查不到标「未查证」，不要编造；不照搬《夜回》《深夜回》和原作台词。
+【全局硬规则】单句 ≤24 汉字；每页 ≤3 句；事件 ≤6 页；不用括号；不用感叹号；不夹英文（舞台代号 Doloris/Mortis/Timoris/Amoris/Oblivionis 与 Ave Mujica 除外）；引号只用「」且只用于开口说的话；不写本名；省略号只用「……」每句至多一处；信物/物品名 4–6 字。写完用 python 解析一次自查 JSON 合法。
+【输出规矩】只写下面指定的文件，不要改其它文件（尤其不要动 docs/2.6/text/events.json、STYLE.md、index.html）。最后一行输出 `<标记>_DONE`。
+
+【任务 G-015：同行同伴与营火对话】
+输出 docs/2.6/text/companions.json，格式严格按 STYLE.md 第 6 节 D 与附录。
+- react：五位舞台代号（Doloris、Mortis、Timoris、Amoris、Oblivionis）各 ≥15 句地点短评，id 形如 c_dol_01、c_mor_01、c_tim_01、c_amo_01、c_obl_01…；trigger 填具体区域 id（camp_hearth、town_square、wild_roadway、shrine_stone、th1_candle…th5_masque）或现有 events.json 里的事件 id（先读它）；phase 按时段；text 一页一到两句；每位的 15 句要覆盖至少 6 个不同的 trigger，口吻严格按 STYLE.md 第 2 节。
+- rescue：五位各一页，是被救出来时的第一句话（1–2 句）。
+- scare：五位各 ≥3 页，每页 1 句，是在大世界被徘徊影吓到时的话。
+- walk：10 个两人组合（五选二）各 2 段（id 形如 w_dol_mor_1、w_dol_mor_2），每段 2–4 句（一页最多 3 句，4 句就分两页）。
+- camp：10 个组合各 1 段营火对话（id 形如 camp_dol_mor），每段 6–10 句（每页 ≤3 句，分页写），unlock 为需要落幕的剧场数，在 10 个组合上大致均匀分布（0–4 各 2 个）；写出两人之间的关系（见 story.md 与 gemini_characters.md），按「冷、短、留白」。
+便服三人暂沿用对应舞台代号，不另写。
+标记：G015

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>2.4 演出试点</title>
+<style>
+  html,body{margin:0;background:#0b0709;color:#e8dcc8;font:14px/1.5 "Noto Serif SC",serif}
+  .row{display:flex;gap:16px;padding:16px;flex-wrap:wrap;align-items:flex-start}
+  canvas{background:#120a0e;border:1px solid #3a2228;max-width:100%}
+  .cap{opacity:.75;font-size:12px;margin:4px 0 0}
+  button{background:#2a1418;color:#e9c46a;border:1px solid #6e0f1e;padding:4px 10px;cursor:pointer}
+</style></head><body>
+<div class="row">
+  <div><canvas id="pt" width="520" height="640"></canvas>
+    <p class="cap">立绘即时演算：呼吸、头发与披风摆动、随机眨眼、按字说话。<button id="say">让她说一句</button></p></div>
+  <div><canvas id="cut" width="960" height="540"></canvas>
+    <p class="cap">逐帧过场：6 张关键帧 + 交叉溶接补间 + 轻微镜头漂移。<button id="replay">重播</button></p></div>
+</div>
+<script>
+const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
+(async()=>{
+  /* ---------- portrait puppet ---------- */
+  const meta={"w": 512, "h": 768, "body": [12, 112, 488, 768], "blink": {"src": [512, 0, 80, 38], "dst": [206, 171]}, "talk": {"src": [592, 0, 18, 10], "dst": [230, 216]}, "head": [246, 247], "eyes": [206, 171, 80, 38], "mouth": [230, 216, 18, 10]};
+  const img=await load('../../assets/pt24/doloris.webp');
+  const cv=document.getElementById('pt'),x=cv.getContext('2d');
+  const W=meta.w,H=meta.h,S=cv.height/H*.98,ox=(cv.width-W*S)/2,oy=cv.height-H*S;
+  const base=document.createElement('canvas');base.width=W;base.height=H;base.getContext('2d').drawImage(img,0,0,W,H,0,0,W,H);
+  let blinkT=2,blinkOn=0,talk=null,t0=performance.now();
+  const line='「声音还没哑，我还能唱。」';
+  document.getElementById('say').onclick=()=>talk={t:0,n:line.length};
+  const spring={x:0,v:0};
+  function drawPt(now){const t=(now-t0)/1000,dt=1/60;x.clearRect(0,0,cv.width,cv.height);
+    // stage light behind her
+    const g=x.createRadialGradient(cv.width/2,cv.height*.35,10,cv.width/2,cv.height*.35,cv.width*.7);g.addColorStop(0,'#3a1a22');g.addColorStop(1,'#120a0e');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
+    // hair / cape sway: a damped spring driven by a slow sine, applied to strips with weight growing toward the hair tips
+    spring.v+=(Math.sin(t*1.3)*6-spring.x)*dt*6;spring.v*=.96;spring.x+=spring.v*dt*6;
+    const breath=Math.sin(t*2*Math.PI/3.6),hy=meta.head[1];
+    for(let y=0;y<H;y+=4){
+      const above=y<hy, k=above?0:Math.min(1,(y-hy)/(H*.5));          // below the chin the hair and cape swing out
+      const sway=spring.x*k*k*(meta.body[0]<W*.1?1:1);
+      const sy=above?1+breath*.004:1+breath*.012*(1-k);               // the chest rises, the hem barely moves
+      x.drawImage(base,0,y,W,4,ox+sway*S,oy+(y-(H-y)*(sy-1))*S,W*S,4*S+1)}
+    // blink
+    blinkT-=dt;if(blinkT<0){blinkOn=.14;blinkT=2.5+Math.random()*2.5}
+    if(blinkOn>0){blinkOn-=dt;const b=meta.blink;x.drawImage(img,b.src[0],b.src[1],b.src[2],b.src[3],ox+b.dst[0]*S,oy+b.dst[1]*S,b.src[2]*S,b.src[3]*S)}
+    // talk: mouth open on every other character while the line types out
+    if(talk){talk.t+=dt;const i=Math.floor(talk.t*14);if(i<talk.n&&(i%2===0)&&!'，。「」…'.includes(line[i])){const m=meta.talk;x.drawImage(img,m.src[0],m.src[1],m.src[2],m.src[3],ox+m.dst[0]*S,oy+m.dst[1]*S,m.src[2]*S,m.src[3]*S)}
+      x.fillStyle='rgba(10,5,8,.82)';x.fillRect(0,cv.height-70,cv.width,70);x.fillStyle='#e9c46a';x.font='13px serif';x.fillText('Doloris',16,cv.height-48);
+      x.fillStyle='#f3e9dc';x.font='17px serif';x.fillText(line.slice(0,Math.min(talk.n,i+1)),16,cv.height-22);if(talk.t>talk.n/14+1.6)talk=null}
+  }
+  /* ---------- frame-by-frame cutscene ---------- */
+  const strip=await load('../../assets/cut24/cut_mjintro_1.webp'),N=6,FW=strip.width/N,FH=strip.height;
+  const holds=[.45,.45,.5,.45,.45,1.2],tween=.22;let c0=performance.now();
+  document.getElementById('replay').onclick=()=>c0=performance.now();
+  const cc=document.getElementById('cut'),y=cc.getContext('2d');y.imageSmoothingQuality='high';
+  function drawCut(now){let t=(now-c0)/1000,i=0;
+    while(i<N-1&&t>holds[i]+tween){t-=holds[i]+tween;i++}
+    const a=i<N-1&&t>holds[i]?(t-holds[i])/tween:0, total=holds.reduce((s,v)=>s+v+tween,0), p=Math.min(1,(now-c0)/1000/total);
+    const z=1+.02*p, dw=cc.width*z, dh=cc.height*z, dx=(cc.width-dw)/2, dy=(cc.height-dh)/2-6*p;
+    y.globalAlpha=1;y.drawImage(strip,i*FW,0,FW,FH,dx,dy,dw,dh);
+    if(a>0){y.globalAlpha=a;y.drawImage(strip,(i+1)*FW,0,FW,FH,dx,dy,dw,dh);y.globalAlpha=1}
+    y.fillStyle='rgba(0,0,0,.55)';y.fillRect(0,cc.height-56,cc.width,56);y.fillStyle='#e9c46a';y.font='14px serif';y.fillText('Mujica',20,cc.height-34);
+    y.fillStyle='#f3e9dc';y.font='18px serif';y.fillText('「来了啊。这一幕我等很久了。」',20,cc.height-12)}
+  (function loop(now){drawPt(now);drawCut(now);requestAnimationFrame(loop)})(performance.now());
+})();
+</script></body></html>

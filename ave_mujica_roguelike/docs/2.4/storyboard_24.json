@@ -1,0 +1,1159 @@
+{
+  "v": 1,
+  "chars": {
+    "doloris": "Doloris: young woman with shoulder-length pale strawberry-blonde hair fading to soft pink tips, violet eyes, black lace eye mask, black choker with ruby-studded silver necklace, black and crimson off-shoulder gothic bodice with gold trim, layered crimson-rose tattered tulle skirt, dark burgundy ankle boots, holding a warm amber-wood semi-hollow guitar with black strap.",
+    "mortis": "Mortis: young woman with long straight pale ash-silver blonde hair, amber-gold eyes, crimson beret, black lace lower-face mask covering nose and mouth, deep burgundy gothic coat-dress with black lace corset and gold brooch set with a teal gem, crimson-plaid pleated skirt, dark tights and burgundy heels, playing a bright magenta-pink electric guitar with gold headstock.",
+    "timoris": "Timoris: young woman with long wavy dark plum-black hair, clear teal-blue eyes, black lace lower-face mask covering nose and mouth, crimson shrug capelet over a black high-waisted corset and gold-cream striped front vest, short black skirt, dark thigh-high boots, playing a pale lavender-lilac five-string bass guitar.",
+    "amoris": "Amoris: young woman with short orchid-lavender bob hair, bright magenta-pink eyes, black lace eye mask, black choker, dark sheer lace gothic bodice with silver cross-chain necklace, crimson mini skirt with tattered dark side bustle tails, burgundy thigh-high boots, wielding a pair of dark purple-black drumsticks.",
+    "oblivionis": "Oblivionis: young woman with long wavy periwinkle-blue hair in side half-twintails tied with black silk ribbons, warm amber-gold eyes, black lace eye mask, crimson puffed-sleeve blouse under a black gold-buttoned gothic corset, layered black and gold-tan plaid pleated bustle skirt, dark burgundy boots, empty-handed keyboardist conducting with poised gloved hands and drifting rose petals.",
+    "uika": "Uika (casual): young woman with shoulder-length pale strawberry-blonde hair fading to pink tips, violet-blue eyes, unmasked face, dark brown cap, cream short-sleeve knit top with brown backpack, pleated beige-tan midi skirt, dark socks and loafers, holding a natural light-wood acoustic guitar.",
+    "mutsumi": "Mutsumi (casual): young woman with long straight pale ash-silver blonde hair, calm amber-gold eyes, unmasked stoic face, dark navy-plaid long-sleeve school dress with white ribbon collar and canvas shoulder bag, dark socks and brown shoes, holding a pale cream-wood guitar.",
+    "sakiko": "Sakiko (casual): young woman with long wavy periwinkle-blue hair tied with black silk ribbons, warm amber-gold eyes, unmasked composed face, cream collared shirt under a dusty mauve-plaid jumper skirt, dark stockings and loafers, clutching a dark hardcover music-score notebook against her chest.",
+    "mujica": "Mujica (King of Masks): towering regal gothic sovereign wearing an ornate halo crown of five dark rose-plum masquerade masks and crescent moons, smooth pale porcelain oval mask with curved dark slit eyes, heavy black velvet collar, ivory ermine cape with black spots draped over billowing tattered crimson and obsidian robes laced with gold filigree, tassels, and chains, clawed gauntleted right hand with gold rings, left hand holding a golden scepter topped with a crimson-jeweled mask.",
+    "puppeteer": "Old Puppeteer: stooped elderly backstage stagehand in a worn dark brown hooded coat and heavy mantle, pale shadowed face with small tired eyes, dark boots, carrying a warm glowing brass-and-amber lantern in one hand and a wooden cross-bar marionette controller trailing taut pale silver strings in the other.",
+    "blank": "Blank Mask: colossal cracked ivory-white porcelain egg-shaped faceless mask hovering above a dark velvet robe hem, tied around its base with a crimson velvet ribbon and bow, dark jagged hairline crack descending down its right brow, faint pale vertical strings above, surrounded by drifting torn ivory sheet-music pages inked with black staves.",
+    "audience": "Endless Audience: tiered crimson velvet theater balcony trimmed with tarnished gold rails, packed with rows of identical black-cloaked faceless spectators wearing pale ivory porcelain masks with dark hollow eye sockets and occasional faint crimson glints, flanked by oversized clapping white porcelain gloved hands and gold opera glasses.",
+    "count": "Count of Candles: aristocratic skull-faced phantom in a tailored obsidian-plum velvet coat, white cravat stained crimson down the center, deep crimson cloak, and white porcelain skeletal hands, crowned with an ornate three-armed golden candelabrum bearing dripping ivory wax candles with fierce amber flames.",
+    "queen": "Queen of Crows: regal winged sovereign in a tattered midnight-black velvet gown with a central crimson panel and vast layered glossy black crow wings, porcelain lower face veiled across the eyes by dark shadow and glowing crimson pupils, topped with a jagged ruby-studded golden crown.",
+    "doll": "Weeping Doll: oversized antique porcelain-faced doll in a ruffled royal-blue and ivory gothic dress with a blue bonnet trimmed in white lace and gold ringlets, large glassy blue eyes streaming luminous pale-cyan tears down cracked porcelain cheeks.",
+    "throne": "Thorn Throne: towering dark moss-green stone throne wrapped in writhing thorny emerald vines and crimson blooming roses, velvet crimson backrest, holding a pale-green crowned hollow figure with glowing lime-green eyes.",
+    "w1m_1": "Ashen Usher: tall ghostly theater usher in a slate-grey buttoned greatcoat with crimson collar sash, dark peaked cap with crimson band and gold badge, pale unblinking mask-like face, carrying a wrought-iron brass lantern glowing warm amber with drifting grey ash motes.",
+    "w1m_2": "Black-Feather Messenger: hooded raven-plagued courier with dark glossy crow wings, tattered plum-black cloak, long gilded beak mask with a glowing crimson eye, wide-brimmed black hat with burgundy band, clutching a parchment letter sealed with crimson wax.",
+    "w1m_3": "Drowned Mask: eerie floating cracked ivory porcelain theater mask streaming dark emerald-green seaweed tendrils like a jellyfish, glowing icy blue eyes weeping translucent cyan water droplets, jagged crack down the brow, surrounded by rising pale air bubbles.",
+    "w1m_4": "Thorn Knight: hulking mossy iron-plated golem knight bound head-to-toe in spiralling thorny green vines, visor slit glowing sharp lime-green, a luminous crimson rose core embedded in its chest plate, wielding a serrated silver thorn-edged greatsword.",
+    "w1m_5": "Curtain Keeper: tall hooded sentinel draped in deeply pleated crimson theater-curtain velvet robes trimmed with gold hem, dark void face lit by two warm amber eyes, holding a tall wooden lantern staff glowing golden amber and a heavy ornate golden stage key.",
+    "mari": "Small Marionette Girl: tiny delicate porcelain-jointed doll with glossy dark bob hair, wide crimson-tinted glass eyes, blush cheeks, wearing a crimson pleated dress trimmed with white lace and a gold chest emblem, delicate wooden ball-jointed wrists bound with faint pale silver strings."
+  },
+  "shots": [
+    {
+      "id": "prologue_0",
+      "cut": "cutPrologue",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Wide rear-angle shot of an empty dark gothic theater stage, camera locked. Heavy crimson velvet curtains finish shutting at left and right edges, single cold white overhead spotlight illuminating floating dust, dim obsidian theater balconies far behind with crimson rim light.",
+      "frames": [
+        {"d": "Backlit silhouette of a lone doll stands dead-center facing away, shoulders still, stage curtains nearly closed behind her.", "hold": 0.8},
+        {"d": "Dust drifts lazily downward through the white spotlight beam; faint pale clapping silhouettes stir softly in the dark upper balcony.", "hold": 0.8},
+        {"d": "The lone doll's head tilts slightly upward toward the dark ceiling, listening to the slow unseen applause.", "hold": 0.8},
+        {"d": "She stays motionless as one tiny flicker ripples along the overhead spotlight edge, deepening the crimson shadows.", "hold": 0.8}
+      ],
+      "acting": "开场用背影和压抑的鼓掌声立住冷峻悬疑感，避免过早露脸；人偶微微仰头的动作暗示她察觉幕后还有「视线」。",
+      "sub": "幕布已经落下了，黑暗里还"
+    },
+    {
+      "id": "prologue_1",
+      "cut": "cutPrologue",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Low-angle gothic stage shot with slow subtle push-in, deep void backdrop lit by crimson backlight from behind and pale gold rim light from above. A tiny backlit silhouette of a doll stands foreground center-bottom while towering Mujica emerges behind her.",
+      "frames": [
+        {"d": "Only faint crimson mist and the glinting upper mask-crown tips of Mujica materialize behind the small foreground doll silhouette.", "hold": 0.9},
+        {"d": "Mujica's masked face, spotted ermine shoulders, and golden scepter solidify out of the swirling red darkness.", "hold": 0.9},
+        {"d": "Mujica spreads its tattered crimson cape slightly wider, clawed right hand gesturing calmly downward toward the stage.", "hold": 0.9},
+        {"d": "Mujica holds imposing full presence looming behind the rigid foreground silhouette, scepter gem glowing crimson.", "hold": 0.9}
+      ],
+      "acting": "借压迫性的低仰角建立假面之王的绝对主导权；动作克制缓慢，像优雅的主宰者在宣告开演。",
+      "sub": "「Welcome to "
+    },
+    {
+      "id": "prologue_2",
+      "cut": "cutPrologue",
+      "idx": 2,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Wide theatrical stage composition, camera locked. Cold silver spotlight from directly above cuts through dark indigo fog, faint crimson footlights along the floor. Four shadowed doll silhouettes hang near center behind one grounded back-turned silhouette.",
+      "frames": [
+        {"d": "Four shadowed doll silhouettes appear slumped on the stage floor around the foreground figure; fine silver strings glint overhead.", "hold": 0.7},
+        {"d": "The silver marionette strings snap taut vertically, jerking the four silhouettes upright off their heels.", "hold": 0.7},
+        {"d": "All four bound silhouettes begin rising slowly upward into the spotlight haze, hair and skirts trailing limply downward.", "hold": 0.75},
+        {"d": "Mid-ascent, the foreground doll reaches one silhouetted hand slightly upward toward the drifting figures.", "hold": 0.75},
+        {"d": "The four rising silhouettes scatter outward slightly left and right toward the dark wings, disappearing into mist.", "hold": 0.75},
+        {"d": "Only swaying silver strings and fading pale light remain overhead above the lone foreground silhouette.", "hold": 0.75}
+      ],
+      "acting": "四名同伴以逆光剪影被提线吊走，强调无力感与「被强行拆散」的冷酷美感；前景人偶微抬的手留出不甘与追寻的动机。",
+      "sub": "「你的同伴，你们的歌，我都"
+    },
+    {
+      "id": "prologue_3",
+      "cut": "cutPrologue",
+      "idx": 3,
+      "variant": "me",
+      "grid": "2x2",
+      "scene": "Intimate medium close-up on the player's chosen doll against a pitch-black stage void, slow subtle push-in. Sharp cold white spotlight from above-left, warm crimson rim light edging hair and shoulders, floating ash motes.",
+      "frames": [
+        {"d": "The doll stands head lowered in deep shadow, fringe veiling her eyes, shoulders slightly drawn.", "hold": 0.75},
+        {"d": "She inhales softly, chin lifting just enough for the cold spotlight to catch her mask or unmasked eyes.", "hold": 0.75},
+        {"d": "Her eyes narrow into calm steely determination, lips parting barely to speak her quiet vow.", "hold": 0.75},
+        {"d": "She settles her gaze straight ahead, hair shifting lightly in a cold stage draft, resolve locked in.", "hold": 0.75}
+      ],
+      "acting": "主角全篇第一次正脸特写，各人偶须贴合自身气质：初华克制而坚定、睦/Mortis 沉静锐利、海铃冷静无波、若麦倔强傲气、祥子骄傲凛然。",
+      "sub": "「……（各角色箴言）。」"
+    },
+    {
+      "id": "prologue_4",
+      "cut": "cutPrologue",
+      "idx": 4,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Dynamic wide side-rear shot across the dark gothic stage corridor, camera locked. A distant tall doorway ahead glows pale crimson-gold, throwing long shadows across floorboards; cold blue moonlight filters from upper stage rafters.",
+      "frames": [
+        {"d": "A lone backlit doll silhouette pivots rightward away from the empty stage center toward the glowing doorway.", "hold": 0.9},
+        {"d": "She pushes off into a swift run, coat or skirt fabric whipping backward behind her.", "hold": 0.9},
+        {"d": "Mid-stride halfway across the stage floorboards, faint dust puffs trail her boots toward the light.", "hold": 0.9},
+        {"d": "She nears the open doorway threshold, backlit rim brightening before stepping into the crimson haze.", "hold": 0.9}
+      ],
+      "acting": "用果断起跑的背影剪影完成序幕收束，不纠结正脸细节，让玩家自然代入「踏入回廊」的冲动。",
+      "sub": "「想再上台，就去把她们一个"
+    },
+    {
+      "id": "rescue_0",
+      "cut": "cutRescue",
+      "idx": 0,
+      "variant": "boss",
+      "grid": "2x2",
+      "scene": "Centered medium shot inside the dim gothic theater hall, camera locked. Warm fading backlight in gold and crimson behind the defeated act boss (count/queen/doll/throne), swirling embers and ash rising from below.",
+      "frames": [
+        {"d": "The defeated boss shudders violently mid-stance, a bright white-gold crack flaring behind its chest.", "hold": 0.85},
+        {"d": "Its posture buckles downward slightly, arms dropping and head tilting back in weary defeat.", "hold": 0.85},
+        {"d": "Edges of its robe, wings, or vines begin fraying into loose glowing crimson and gold sparks.", "hold": 0.85},
+        {"d": "The boss sinks lower into thickening mist and rising embers, outline fading softly.", "hold": 0.85}
+      ],
+      "acting": "四位剧场主（伯爵、鸦羽之后、泣泪人偶、荆棘王座）落败不是丑态嚎叫，而是「解脱般的耗尽」——烛火将灭、羽毛松开、泪水停住。",
+      "sub": "「（剧场主退场台词）」"
+    },
+    {
+      "id": "rescue_1",
+      "cut": "cutRescue",
+      "idx": 1,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Abstract dark theater void, camera locked. Brilliant white-gold burst from center radiating outward against deep plum-black darkness, gradually softening into sparse crimson and ivory dust.",
+      "frames": [
+        {"d": "A sharp flash illuminates the dark silhouette shape breaking apart at dead center.", "hold": 0.6},
+        {"d": "Fragments of porcelain, crimson petals, dark feathers, and gold sparks explode outward symmetrically.", "hold": 0.6},
+        {"d": "The central shadow dissolves completely, leaving billowing translucent golden-white mist.", "hold": 0.6},
+        {"d": "Fine luminous dust swirls gently slower, gravity pulling larger shards softly downward.", "hold": 0.6},
+        {"d": "Warm golden glints fade into faint floating embers against quiet midnight darkness.", "hold": 0.6},
+        {"d": "Only a handful of dying ivory sparks drift across the hushed empty void.", "hold": 0.6}
+      ],
+      "acting": "用抽象粒子消散承接四座不同剧场主的「终章余韵」，省掉多套变体同时保留庄严的谢幕诗意。",
+      "sub": "（第 X 乐章 · 终）"
+    },
+    {
+      "id": "rescue_2",
+      "cut": "cutRescue",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Close-up on an ornate gilded iron birdcage suspended in a shadowy gothic hall, slow subtle push-in. Diagonal shaft of cold silver light from above-right cuts through dust onto the rusted lock, faint backlit figure crouched inside.",
+      "frames": [
+        {"d": "The antique padlock rests shut on the iron cage door; a tiny faint silhouette sits motionless inside.", "hold": 0.85},
+        {"d": "A thin luminous gold fissure shoots across the padlock body as faint dust shakes free.", "hold": 0.85},
+        {"d": "The lock snaps clean in two and tumbles downward; the iron cage door springs slightly ajar.", "hold": 0.85},
+        {"d": "The cage door swings wide open while warm golden light spills in over the shadowed silhouette rising inside.", "hold": 0.85}
+      ],
+      "acting": "先拍「笼门应声而开」的道具特写，蓄满悬念再切给被救人偶正脸，戏剧节奏更紧凑且节省 5 套变体。",
+      "sub": "笼门应声而开。"
+    },
+    {
+      "id": "rescue_3",
+      "cut": "cutRescue",
+      "idx": 3,
+      "variant": "cap",
+      "grid": "3x2",
+      "scene": "Medium shot in the gothic theater hall facing the rescued companion slightly off-center right, camera locked. Warm amber-gold spotlight breaking in from left illuminates her face and shoulders while deep plum shadow lingers behind.",
+      "frames": [
+        {"d": "The rescued companion emerges cautiously from soft shadow behind the open frame edge, shoulders tense.", "hold": 0.6},
+        {"d": "She takes a steady step forward into the warm golden light, hair shifting softly.", "hold": 0.6},
+        {"d": "She stops and looks straight toward the off-camera rescuer on the left, eyes focusing clearly.", "hold": 0.6},
+        {"d": "Small character-faithful gesture: steadying her instrument, adjusting gloves, or brushing off her sleeve.", "hold": 0.6},
+        {"d": "Her expression softens barely from guarded tension into composed recognition, lips parting slightly.", "hold": 0.6},
+        {"d": "She holds a poised, ready stance bathed in warm gold rim light, prepared to rejoin the stage.", "hold": 0.6}
+      ],
+      "acting": "被救五人须严守人设：初华强撑体面松口气、睦/Mortis 略顿后锋利接话、海铃冷静确认无碍、若麦嘴硬不肯示弱、祥子克制整好手套绝不露怯。",
+      "sub": "「（被救同伴台词）」"
+    },
+    {
+      "id": "rescue_4",
+      "cut": "cutRescue",
+      "idx": 4,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Poetic close-up on two pairs of silhouetted and dark-gloved hands meeting horizontally across center frame against warm dim bokeh, camera locked. Radiant golden musical-note fragment glows warmly from between their palms, illuminating dust motes.",
+      "frames": [
+        {"d": "Two silhouetted hands hover slightly apart left and right with a glowing golden shard suspended between them.", "hold": 0.95},
+        {"d": "The golden fragment pulses bright warm amber, sending soft circular light ripples outward.", "hold": 0.95},
+        {"d": "Both hands move slightly closer around the warmth of the hovering musical shard, fingers relaxing.", "hold": 0.95},
+        {"d": "The shard settles steady and luminous, casting warm peach-gold light over both wrists.", "hold": 0.95}
+      ],
+      "acting": "用双手交汇与乐章微光代替双人同框全身（避免 8×5 组合），既克制含蓄，又点题「五人的歌正在拼回来」。",
+      "sub": "取回乐章，同伴加入队伍。"
+    },
+    {
+      "id": "rescue_5",
+      "cut": "cutRescue",
+      "idx": 5,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Dark abyssal void bisected vertically by a faint widening crimson doorway slit behind towering Mujica, camera locked. Intense scarlet backlight from the slit rim-lights Mujica's crown of masks and tattered sleeves.",
+      "frames": [
+        {"d": "Pitch darkness splits slightly down the center as a razor-thin crimson seam of light glows open.", "hold": 0.9},
+        {"d": "Mujica's imposing dark silhouette steps forward into the seam, glowing mask-crown halo etched sharply.", "hold": 0.9},
+        {"d": "Mujica lifts its scepter slightly, crimson slit behind widening into a tall looming stage gate.", "hold": 0.9},
+        {"d": "Mujica stands motionless framed in scarlet fog, calmly inviting the players toward the finale.", "hold": 0.9}
+      ],
+      "acting": "四乐章齐备后的终幕预告，Mujica 既不惊慌也不暴怒，而是像等待已久的剧场主从容打开大门。",
+      "sub": "「四个乐章都齐了？……好。"
+    },
+    {
+      "id": "mjintro_0",
+      "cut": "cutMjIntro",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Low-angle vertical reveal inside an immense dark theater void, camera locked. Cold silver spotlight from directly overhead illuminates taut vertical marionette strings and drifting gold flecks; faint crimson backlight glows beneath.",
+      "frames": [
+        {"d": "High in the top spotlight, Mujica's trailing tattered crimson hem and gold tassels descend into frame.", "hold": 0.8},
+        {"d": "Mujica glides gracefully downward suspended by gleaming silver threads, arms draped solemnly.", "hold": 0.8},
+        {"d": "Its porcelain face and mask-crown enter full cold-white spotlight as robes billow outward slightly.", "hold": 0.8},
+        {"d": "Mujica settles floating serenely above the dark floor, scepter gleaming with crimson crystal.", "hold": 0.8}
+      ],
+      "acting": "终战开场，假面之王如提线神祇缓缓降临，动作丝滑庄重，带一种令人窒息的仪式感。",
+      "sub": "「来了啊。这一幕我等很久了"
+    },
+    {
+      "id": "mjintro_1",
+      "cut": "cutMjIntro",
+      "idx": 1,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Dramatic frontal wide shot of Mujica in dark void with slow subtle push-in. Swirling crimson and lavender backlight erupts behind five suspended ornate porcelain masks orbiting in a grand arc, cold white top highlight.",
+      "frames": [
+        {"d": "Mujica folds both hands close before its chest; five masked silhouettes stir faintly within its halo crown.", "hold": 0.55},
+        {"d": "Mujica throws its arms outward wide, tattered crimson sleeves flaring dramatically left and right.", "hold": 0.55},
+        {"d": "Five ornate porcelain masks (violet, crimson-pink, icy cyan, rose, indigo) separate smoothly outward into a semicircular arc.", "hold": 0.6},
+        {"d": "Fine silver threads connect each floating mask back toward Mujica's raised clawed fingers.", "hold": 0.6},
+        {"d": "The five masks pulse softly in sequence with colored faint aura rims against the midnight fog.", "hold": 0.55},
+        {"d": "Mujica holds its open welcoming sovereign pose beneath the five looming gleaming masks.", "hold": 0.55}
+      ],
+      "acting": "张臂展开五张假面的核心奇观镜头，展现「五人被丢弃的情绪全成了王的武器」的残酷华丽。",
+      "sub": "「这五张脸，都是你们一路上"
+    },
+    {
+      "id": "mjintro_2",
+      "cut": "cutMjIntro",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Tight menacing close-up on Mujica's pale violet-lilac First Mask (Sorrow / Doloris), camera locked. Cold lavender-white top spotlight, deep violet halo glow rimming the cracked lace-like porcelain edges against obsidian void.",
+      "frames": [
+        {"d": "The ornate pale violet porcelain mask hovers down over Mujica's shadowed blank face.", "hold": 0.65},
+        {"d": "It clicks gently into place, narrow dark eye slits catching a cold lavender glint.", "hold": 0.65},
+        {"d": "A thin luminous teardrop glimmer forms at the corner of the mask's carved eye socket.", "hold": 0.65},
+        {"d": "Soft violet mist exhales downward from beneath the mask as the figure tilts its head slowly.", "hold": 0.65}
+      ],
+      "acting": "开场固定戴第一张「悲伤之面」，无需变体键；偏头凝视的小动作透出冷嘲与悲哀的诡异反差。",
+      "sub": "「这张哭脸是我借来的。来，"
+    },
+    {
+      "id": "mjform_0",
+      "cut": "cutMjForm",
+      "idx": 0,
+      "variant": "face",
+      "grid": "2x2",
+      "scene": "Tight front close-up on Mujica's current themed porcelain mask (doloris/mortis/timoris/amoris/oblivionis) in dark void, camera locked with subtle jolt feel. Harsh white spotlight from above, mask's signature colored rim light flickering.",
+      "frames": [
+        {"d": "Mujica's masked face sits rigid; a pinpoint white spark flares sharply near the mask's brow.", "hold": 0.65},
+        {"d": "A sharp jagged hairline crack races diagonally downward across the porcelain cheek.", "hold": 0.65},
+        {"d": "Secondary fractures branch outward around the eye slit as blinding white-gold light leaks through.", "hold": 0.65},
+        {"d": "The mask shudders faintly, loose dust grains detaching from the glowing fissure edges.", "hold": 0.65}
+      ],
+      "acting": "换面第一步只拍面具龟裂特写；王的反应不是痛苦尖叫，而是带着几分玩味看着裂缝蔓延。",
+      "sub": "「（旧面具裂开台词）」"
+    },
+    {
+      "id": "mjform_1",
+      "cut": "cutMjForm",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "High-contrast void shot, camera locked. Sharp white flash dissolves into gold and pale porcelain shards drifting softly against pitch black, while thin silver overhead threads lower a shadowed featureless new mask silhouette.",
+      "frames": [
+        {"d": "The porcelain mask face bursts cleanly apart into dozens of jagged glowing ivory fragments.", "hold": 0.65},
+        {"d": "Shards hang briefly suspended mid-air in golden dust before drifting silently outward.", "hold": 0.65},
+        {"d": "Behind the clearing dust cloud, pale vertical silver threads descend smoothly from darkness.", "hold": 0.65},
+        {"d": "A blurred silhouette of a fresh porcelain mask lowers straight toward center frame on taut threads.", "hold": 0.65}
+      ],
+      "acting": "「几乎没发出声音」是关键气氛——碎裂后瞬间放慢飘浮，用无声的丝线降下新脸制造毛骨悚然的无缝接替。",
+      "sub": "「…」碎了，几乎没发出声音"
+    },
+    {
+      "id": "mjform_2",
+      "cut": "cutMjForm",
+      "idx": 2,
+      "variant": "face",
+      "grid": "3x2",
+      "scene": "Dramatic medium close-up on Mujica receiving the incoming themed porcelain mask (doloris/mortis/timoris/amoris/oblivionis) in dark void, slow subtle pull-back. Bright backlight colored to match the new mask cuts crisply past the ermine shoulders.",
+      "frames": [
+        {"d": "The new themed porcelain mask hangs inches above Mujica's lowered shadowed face, silver threads glistening.", "hold": 0.55},
+        {"d": "The mask lowers gently into alignment across the dark void behind its crown.", "hold": 0.55},
+        {"d": "A sharp ring of signature-colored light snaps outward around the mask's fitted rim.", "hold": 0.6},
+        {"d": "Mujica lifts its chin gracefully, eyes igniting faintly behind the new porcelain slits.", "hold": 0.6},
+        {"d": "Tattered crimson cloak flares outward from a sudden gust of colored arcane energy.", "hold": 0.55},
+        {"d": "Mujica stands tall and centered, spreading its clawed hand calmly beneath the glowing crown.", "hold": 0.55}
+      ],
+      "acting": "新假面落位的瞬间气质随五面变换（悲伤/死亡/恐惧/爱/忘却），从容抬头体现假面之王永不间断的掌控。",
+      "sub": "「（新面具登场台词）」"
+    },
+    {
+      "id": "chapter_0",
+      "cut": "cutChapter",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Atmospheric wide side shot inside a cavernous gothic theater hall with towering arched pillars, camera locked. Cool angled shafts of moonlight/firelight sweep from upper windows across dusty stone floors, deep warm-dark contrast.",
+      "frames": [
+        {"d": "Silhouetted band members enter cautiously from the far left edge in single file, instruments strapped close.", "hold": 0.9},
+        {"d": "They advance deeper into the dusty angled light beam, dark capes and skirts catching thin rim light.", "hold": 0.9},
+        {"d": "The leading silhouette slows down and raises her gaze toward the vast shadowy hall ahead.", "hold": 0.9},
+        {"d": "The group halts in staggered formation amidst floating dust motes, facing the dim corridor depth.", "hold": 0.9}
+      ],
+      "acting": "各剧场通用入场空镜（靠氛围与剪影承载诗意），避免绑死具体角色与人数，让四座剧场都能自然复用。",
+      "sub": "（剧场章首诗第一句）"
+    },
+    {
+      "id": "chapter_1",
+      "cut": "cutChapter",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Wide gothic hall shot (B-route) with slow subtle push-in. Dim cold violet-white fog fills the distant arches while pale backlit silhouettes of the band stand small in foreground; the giant Blank Mask materializes overhead behind them.",
+      "frames": [
+        {"d": "The foreground band silhouettes stand tense facing the empty pale mist between tall gothic arches.", "hold": 0.85},
+        {"d": "A giant smooth pale porcelain oval fades softly into view inside the swirling fog behind them.", "hold": 0.85},
+        {"d": "A crimson ribbon base and faint torn sheet-music pages drift outward around the towering apparition.", "hold": 0.85},
+        {"d": "The cracked featureless Blank Mask watches silently over the tiny frozen foreground silhouettes.", "hold": 0.85}
+      ],
+      "acting": "B 线异变初现，空白假面不摆攻击姿势，只是静静浮现，制造「剧本之外的窥视感」。",
+      "sub": "「这一页，你不该翻开的。」"
+    },
+    {
+      "id": "chapter_2",
+      "cut": "cutChapter",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Wide gothic hall shot with slow subtle push-in. Deep crimson stage haze pours behind the pillars above the small foreground silhouettes of the band; Mujica's translucent silhouette looms overhead.",
+      "frames": [
+        {"d": "The band silhouettes stand alert in the dim hall floor as faint scarlet mist rises behind the columns.", "hold": 0.85},
+        {"d": "Mujica's masked crown and sweeping tattered robe take shadowy form high above the hall center.", "hold": 0.85},
+        {"d": "Mujica raises one gauntleted hand slightly, trailing crimson backlight across the pillars below.", "hold": 0.85},
+        {"d": "Its looming silhouette fades slightly translucent, leaving an unsettling echo of its gaze.", "hold": 0.85}
+      ],
+      "acting": "常规路线入场嘲讽，Mujica 高高在上宛如剧场投影，俯视着踏入陷阱的人偶们。",
+      "sub": "「（各章 Mujica 嘲"
+    },
+    {
+      "id": "chapter_3",
+      "cut": "cutChapter",
+      "idx": 3,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Ominous centered close-up on the towering Blank Mask in deep shadow, camera locked. Cold ivory-lavender key light from above-left sharply carves the cracked egg-shell surface, crimson ribbon glinting at the throat, torn script pages orbiting.",
+      "frames": [
+        {"d": "The colossal smooth white Blank Mask emerges out of obsidian shadow, hairline crack faintly visible.", "hold": 0.95},
+        {"d": "Torn ivory script pages drift slowly sideways past the lower crimson ribbon and dark collar.", "hold": 0.95},
+        {"d": "Fine pale marionette strings tighten straight above the mask's upper curve.", "hold": 0.95},
+        {"d": "The towering faceless shell settles motionless into harsh stark contrast, cold and absolute.", "hold": 0.95}
+      ],
+      "acting": "没有五官反而最令人压抑；只靠缓缓飘过的剧本残页暗示「命运早已被写死」。",
+      "sub": "「剧本早就写好了。最后一行"
+    },
+    {
+      "id": "chapter_4",
+      "cut": "cutChapter",
+      "idx": 4,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "High vaulted gothic hall shot looking slightly upward at a hanging gilded iron birdcage, camera locked. Lone cold blue-white shaft of light cuts diagonally across dust onto the locked cage holding a faint small backlit silhouette.",
+      "frames": [
+        {"d": "The high gilded birdcage swings almost imperceptibly on its long iron chain in cold dim fog.", "hold": 0.9},
+        {"d": "Floating dust particles drift lazily through the diagonal beam cutting across the locked bars.", "hold": 0.9},
+        {"d": "Inside the bars, the small bowed silhouette shifts slightly and lifts its head toward the far side.", "hold": 0.9},
+        {"d": "The cage steadies motionless in the silence, cold rim light gleaming cleanly along the lock.", "hold": 0.9}
+      ],
+      "acting": "远景铁笼剪影制造牵挂与紧迫感，不用 `cap` 变体保持神秘与节约张数，等到救援一幕再正式揭示真容。",
+      "sub": "传闻……被囚禁在剧场最深处"
+    },
+    {
+      "id": "chapter_5",
+      "cut": "cutChapter",
+      "idx": 5,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Grand frontal stage shot of Mujica emerging directly from darkness into the final masquerade theater, camera locked. Rich scarlet spotlight from behind outlines the mask crown and tattered cape, warm gold floor reflections.",
+      "frames": [
+        {"d": "Heavy crimson theater shadows part subtly to reveal Mujica's glowing porcelain crown silhouette.", "hold": 0.95},
+        {"d": "Mujica steps forward into the rim light, scepter planted lightly while crimson cloak settles around its ankles.", "hold": 0.95},
+        {"d": "Its clawed right hand extends outward gracefully in a silent theatrical invitation.", "hold": 0.95},
+        {"d": "Five crown masks glint softly gold and scarlet as Mujica holds still, awaiting the curtain rise.", "hold": 0.95}
+      ],
+      "acting": "第五章终幕开场，没有嘶吼只有庄严的「邀约」——像是替主角拉开了最终舞台的灯闸。",
+      "sub": "「五张面具都在等主人回来。"
+    },
+    {
+      "id": "inter_0",
+      "cut": "cutInter",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Quiet minimalist dark void stage, camera locked. A single faint silver-white overhead beam lights a lone backlit doll silhouette standing center frame amidst drifting pale embers, dust, or faint water-like shimmer.",
+      "frames": [
+        {"d": "From pitch darkness, a narrow vertical spotlight softly illuminates a lone motionless silhouette.", "hold": 0.9},
+        {"d": "Ambient pale dust particles curl gently upward around her boots and flowing skirt hem.", "hold": 0.9},
+        {"d": "Her silhouette tilts slightly, pausing as if listening to a distant quiet hum.", "hold": 0.9},
+        {"d": "The dim silver circle around her flickers softly warmer before steadying in hushed calm.", "hold": 0.9}
+      ],
+      "acting": "幕间诗意过门，像舞台换景时的一段静默独白，压低节奏让玩家喘口气。",
+      "sub": "（幕间 · 元素标题与引子）"
+    },
+    {
+      "id": "inter_1",
+      "cut": "cutInter",
+      "idx": 1,
+      "variant": "cap",
+      "grid": "3x2",
+      "scene": "Dreamlike hazy dark stage shot tilted slightly upward, slow subtle pull-back. Soft cold indigo spotlight from above highlights the captive companion suspended gently mid-air with pale silver marionette strings trailing from her wrists.",
+      "frames": [
+        {"d": "Through drifting purple-blue mist, the captive companion hangs still with eyes gently shut and chin dipped.", "hold": 0.65},
+        {"d": "Fine pale silver strings tied to her wrists gleam faintly as they draw gently taut.", "hold": 0.65},
+        {"d": "She slowly lifts her eyelids, gazing far downward through the fog toward an unseen distance.", "hold": 0.65},
+        {"d": "One hand flexes slightly outward against the binding threads, shoulders rising with a soft breath.", "hold": 0.65},
+        {"d": "Her lips part faintly as if calling out quietly across the dark hall.", "hold": 0.6},
+        {"d": "The haze thickens delicately across her silhouette, leaving her suspended gaze glowing faintly.", "hold": 0.6}
+      ],
+      "acting": "遥远回应的感情爆点，必须上 `cap` 变体；注意睦与 Mortis 若在此处被囚，表现克制沉静、偶露一丝不甘，切忌哭啼撒娇。",
+      "sub": "「（远处被囚同伴的呼唤）」"
+    },
+    {
+      "id": "inter_2",
+      "cut": "cutInter",
+      "idx": 2,
+      "variant": "me",
+      "grid": "2x2",
+      "scene": "Determined close-up on the player's chosen doll inside the dark stage beam, slow subtle push-in. Strong cold-white key light from above-left catches her eyes, subtle crimson-gold rim glow tracing her jaw and hair.",
+      "frames": [
+        {"d": "The doll stands still listening intently, gaze angled slightly upward toward the distant voice.", "hold": 0.85},
+        {"d": "Her brows draw calmly together, fingers tightening resolutely beside her shoulder or instrument.", "hold": 0.85},
+        {"d": "She steadies her chin forward, speaking quietly with unwavering focus and warmth.", "hold": 0.85},
+        {"d": "A faint breeze ripples her hair across the bright rim light as resolve hardens into poise.", "hold": 0.85}
+      ],
+      "acting": "主角回应远方呼唤的特写，展现五人各自表达守护的方式：初华温柔执拗、祥子冷静承担、海铃克制承诺、若麦嘴硬护短、睦短促真诚。",
+      "sub": "「（主角回应台词）」"
+    },
+    {
+      "id": "inter_3",
+      "cut": "cutInter",
+      "idx": 3,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Wide theatrical stage shot showing the fixed five-member ensemble (Doloris, Mortis, Timoris, Amoris, Oblivionis) standing in a loose line across a dark wooden stage, camera locked. A single roving golden-white spotlight sweeps sequentially across the silhouetted group.",
+      "frames": [
+        {"d": "All five band members stand quiet in dark blue shadow; the spotlight lands crisply on Doloris at far left.", "hold": 0.45},
+        {"d": "The warm-white beam glides across to Mortis, illuminating her crimson beret and magenta guitar silhouette.", "hold": 0.45},
+        {"d": "The roving spotlight shifts center onto Timoris standing calm with her lilac bass slung steadily.", "hold": 0.45},
+        {"d": "The beam sweeps right onto Amoris holding her drumsticks poised with fierce tilted chin.", "hold": 0.45},
+        {"d": "The light settles onto Oblivionis at far right, ribbons drifting faintly as she raises one gloved hand.", "hold": 0.4},
+        {"d": "The beam widens softly to encompass all five standing united together across the stage.", "hold": 0.4}
+      ],
+      "acting": "终幕前五人轮流亮相，用一束移动聚光灯串联全员，既保证五人统一形象不散乱，又省去昂贵的单独变体。",
+      "sub": "「（全员终幕前各一句宣言）」"
+    },
+    {
+      "id": "inter_4",
+      "cut": "cutInter",
+      "idx": 4,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Centered close shot of the Blank Mask suspended in pitch-black ink void (B-route), camera locked. Cold moon-white rim light from above highlights the egg-shell crack, while dark ink-like mist coils around drifting script pages.",
+      "frames": [
+        {"d": "The white Blank Mask floats steadily amidst drifting pale sheets of scored manuscript paper.", "hold": 0.9},
+        {"d": "A faint black ink stain blooms outward slowly across the edges of two foreground pages.", "hold": 0.9},
+        {"d": "The taut vertical strings overhead quiver faintly, rotating the faceless porcelain slightly.", "hold": 0.9},
+        {"d": "Shadowy mist rises to veil the crimson ribbon base while the blank face stares silently.", "hold": 0.9}
+      ],
+      "acting": "B 线幕间插画，突出「写好的剧本正在被改写前的窒息静默」。",
+      "sub": "「你们以为是自己走到这儿的"
+    },
+    {
+      "id": "inter_5",
+      "cut": "cutInter",
+      "idx": 5,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Half-lit gothic void shot focused on Mujica leaning behind taut silver marionette strings stretching vertically across foreground, camera locked. Sharp crimson side light from left, deep obsidian right half.",
+      "frames": [
+        {"d": "Mujica watches half-obscured behind gleaming vertical silver threads draped across the foreground.", "hold": 0.9},
+        {"d": "Its clawed right hand lifts gracefully toward a taut foreground silver string.", "hold": 0.9},
+        {"d": "A single clawed fingertip gently plucks the string, sending a faint luminous white ripple upward.", "hold": 0.9},
+        {"d": "Mujica's masked gaze holds steady as the vibrating string calms back into silence.", "hold": 0.9}
+      ],
+      "acting": "轻拨提线的小动作极具压迫感与戏剧性——把整支乐队的挣扎当成手边的弦乐。",
+      "sub": "「（Mujica 幕间嘲讽）」"
+    },
+    {
+      "id": "inter_6",
+      "cut": "cutInter",
+      "idx": 6,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Back-facing theatrical silhouette shot looking toward tall closed crimson velvet curtains, camera locked. Warm amber-gold stage footlight begins glowing brightly beneath the curtain hem, faint dust drifting upward.",
+      "frames": [
+        {"d": "Backlit silhouette(s) stand quiet before tall closed crimson stage curtains shrouded in shadow.", "hold": 0.9},
+        {"d": "A thin warm strip of amber-gold light brightens softly along the stage floor beneath the curtain.", "hold": 0.9},
+        {"d": "The heavy velvet fabric shifts inward subtly as if a draft moves from the stage beyond.", "hold": 0.9},
+        {"d": "The standing silhouette(s) straighten shoulders quietly in anticipation as crimson-gold light swells.", "hold": 0.9}
+      ],
+      "acting": "幕间收束，以「即将拉开的帷幕」勾起玩家走进下一段战斗的期待。",
+      "sub": "（幕间收尾旁白）"
+    },
+    {
+      "id": "miniend_0",
+      "cut": "cutMiniEnd",
+      "idx": 0,
+      "variant": "boss",
+      "grid": "2x2",
+      "scene": "Medium shot inside the dimly lit theater chamber, camera locked. Cold top-down shaft of light contrasts warm fading ember glow behind the defeated elite mini-boss (w1m_1..w1m_5), floating ash and dust.",
+      "frames": [
+        {"d": "The elite guardian stands reeling slightly, posture cracking with faint sparks peeling off its armor or cloak.", "hold": 0.8},
+        {"d": "Its shoulders sag downward heavily as it sinks toward one knee or droops low in mid-air.", "hold": 0.8},
+        {"d": "Its held lantern, seal, rose core, or mask light dims rapidly from vivid flare to soft dying ember.", "hold": 0.8},
+        {"d": "The elite figure dissolves steadily downward into translucent soot and thin rising smoke.", "hold": 0.8}
+      ],
+      "acting": "五位精英（引座人、信使、溺面、荆棘骑士、守夜人）皆带有悲凉的职责感，败退时显得疲惫却体面。",
+      "sub": "「（精英谢幕台词）」"
+    },
+    {
+      "id": "miniend_1",
+      "cut": "cutMiniEnd",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Still-life close-up on dusty gothic theater stone floorboards, camera locked. One dim dying warm amber pool of light from above-left illuminates a toppled antique prop (tilted brass lantern, crimson wax seal, cracked porcelain shard, withered rose, and gold tassel).",
+      "frames": [
+        {"d": "The fallen brass lantern lies tilted across stone tiles beside a wax seal and dry rose, wick glowing faintly orange.", "hold": 0.8},
+        {"d": "A thin curl of pale grey smoke rises lazily from the dimming wick through the cold blue floor dust.", "hold": 0.8},
+        {"d": "The tiny amber filament inside the lantern blinks once weaker, casting shrinking warm shadows.", "hold": 0.8},
+        {"d": "Only a faint red ember dot lingers inside the glass as quiet dark mist settles over the props.", "hold": 0.8}
+      ],
+      "acting": "不画具体敌人，用「遗落舞台角落的信物」统一收束五名精英的退场诗意，余韵悠长且只用 1 张图。",
+      "sub": "（精英遗物旁白）"
+    },
+    {
+      "id": "bossphase_0",
+      "cut": "cutBossPhase",
+      "idx": 0,
+      "variant": "boss",
+      "grid": "2x2",
+      "scene": "Dramatic frontal medium shot inside a pitch-black void stage, camera locked with subtle tremble mood. Harsh white flash rims the staggering final boss silhouette (blank/audience/refl), faint crimson-violet dust shaking loose.",
+      "frames": [
+        {"d": "The boss recoils sharply backward under impact, shadowed outline edged in bright flickering white light.", "hold": 0.65},
+        {"d": "It hunches momentarily, fractures or restless shadows rippling erratically across its form.", "hold": 0.65},
+        {"d": "Its head snaps slowly back upward, dark aura condensing tightly inward toward its chest.", "hold": 0.65},
+        {"d": "Energy crackles fiercely at the edges just before bursting outward into the next movement.", "hold": 0.65}
+      ],
+      "acting": "三名最终 Boss（空白假面、无尽观众、镜中的你）五阶段转场的第一拍：咬牙蓄力、拒绝落幕。",
+      "sub": "「……」「还……没有……」"
+    },
+    {
+      "id": "bossphase_1",
+      "cut": "cutBossPhase",
+      "idx": 1,
+      "variant": "boss",
+      "grid": "3x2",
+      "scene": "Explosive centered frontal shot in deep void, slow subtle push-in. Intense blazing backlit halo (ivory-crimson / gold / cyan-violet depending on boss) erupts behind the boss figure, shockwave rings rippling outward.",
+      "frames": [
+        {"d": "A blinding core of white-gold energy erupts directly from behind the boss silhouette.", "hold": 0.6},
+        {"d": "Concentric luminous shockwave rings expand rapidly outward across the dark void frame.", "hold": 0.6},
+        {"d": "The boss surges upright to full imposing height as glowing aura tendrils flare violently upward.", "hold": 0.6},
+        {"d": "Gilded sparks and swirling colored embers burst dramatically across foreground and background.", "hold": 0.6},
+        {"d": "The intense white flare softens slightly, revealing the boss sharpened by bold glowing rim light.", "hold": 0.6},
+        {"d": "The boss holds an overwhelming regal stance amidst the roaring luminous storm.", "hold": 0.6}
+      ],
+      "acting": "阶段爆发的核心视觉高潮，张力要拉满，构图居中方便后续统一叠加不同 Boss 的颜色光芒。",
+      "sub": "「（Boss 阶段觉醒台词）」"
+    },
+    {
+      "id": "bossphase_2",
+      "cut": "cutBossPhase",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Wide unsettling view across the dark grand gothic theater hall, camera locked. Overhead iron rigging lamps swing and flicker cold white above empty velvet balcony tiers bathed in faint trembling crimson shadows.",
+      "frames": [
+        {"d": "Overhead stage spotlights cut out briefly into near-black gloom, leaving only faint crimson aisle strips.", "hold": 0.65},
+        {"d": "The lamps flicker back on jaggedly, shaking hanging rigging cables and stirring clouds of dust.", "hold": 0.65},
+        {"d": "Dark balcony rails vibrate subtly as the vast theater frame trembles under unseen pressure.", "hold": 0.65},
+        {"d": "Heavy crimson curtains overhead ripple ominously, casting stark lengthening shadows across the floor.", "hold": 0.65}
+      ],
+      "acting": "用整座剧场的灯光与震颤侧写 Boss 压迫感，避免重复拍同一个 Boss 身体。",
+      "sub": "灯光暗了一瞬。再亮起来时，"
+    },
+    {
+      "id": "bossp2_0",
+      "cut": "cutBossP2",
+      "idx": 0,
+      "variant": "boss",
+      "grid": "2x2",
+      "scene": "Centered medium shot inside the dark gothic act theater hall, camera locked. Dramatic harsh scarlet-gold rim light flashes behind the act boss (count/queen/doll/throne) as loose embers and dust erupt.",
+      "frames": [
+        {"d": "The act boss jerks stiffly backward, shadowy plumes of smoke or feathers bursting around its shoulders.", "hold": 0.65},
+        {"d": "It pauses motionless with head lowered into deep dark silhouette, stillness eerie and taut.", "hold": 0.65},
+        {"d": "Glowing eyes flare intensely bright beneath its crown, bonnet, or visor slit.", "hold": 0.65},
+        {"d": "Its limbs lift menacingly as swirling ambient energy curls upward from the stone tiles.", "hold": 0.65}
+      ],
+      "acting": "四位剧场主二阶段蓄势，先「收」再「放」：从微微失态切换为真正的怒火与礼仪性宣战。",
+      "sub": "「（剧场主二阶段前奏）」"
+    },
+    {
+      "id": "bossp2_1",
+      "cut": "cutBossP2",
+      "idx": 1,
+      "variant": "boss",
+      "grid": "3x2",
+      "scene": "Dynamic frontal shot inside the gothic act hall, slow subtle push-in. Blazing theme-colored aura (amber-fire, violet-wind, cyan-water, emerald-thorn) erupts outward behind the boss alongside gold and white sparks.",
+      "frames": [
+        {"d": "A violent pulse of white-gold light flashes open directly behind the act boss.", "hold": 0.6},
+        {"d": "Its signature element (flames, black feathers, tear droplets, or thorn vines) explodes radially outward.", "hold": 0.6},
+        {"d": "The boss expands its silhouette dramatically—cape billowing, wings flaring, or vines rising tall.", "hold": 0.6},
+        {"d": "Secondary shockwaves sweep along the theater floor kicking up ash, petals, or mist.", "hold": 0.6},
+        {"d": "The intense glow settles into a furious steady halo outlining the empowered sovereign.", "hold": 0.6},
+        {"d": "It holds a grand terrifying pose dominating the lit hall center.", "hold": 0.6}
+      ],
+      "acting": "二阶段正式亮相，把「火/风/水/地」各自的剧场奇观推到极致，给玩家清晰的强敌升级信号。",
+      "sub": "「（剧场主二阶段台词）」"
+    },
+    {
+      "id": "route_0",
+      "cut": "cutRoute",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Quiet intimate backstage void lit solely by a single warm amber brass lantern, camera locked. Old Puppeteer stands center-left facing right while a small back-turned silhouetted doll stands foreground right listening.",
+      "frames": [
+        {"d": "The Old Puppeteer holds his warm lantern gently outward, lighting his hooded face and trailing wooden cross strings.", "hold": 0.85},
+        {"d": "He gestures calmly with his wooden marionette controller, silver threads catching amber glints.", "hold": 0.85},
+        {"d": "The foreground silhouetted doll inclines her head quietly toward the warm light, listening carefully.", "hold": 0.85},
+        {"d": "The warm lantern glow sways softly between them, casting huge calm shadows behind the backstage ropes.", "hold": 0.85}
+      ],
+      "acting": "后台老人偶师是清醒的引路人，动作迟缓温和，与舞台上华丽残酷的 Mujica 形成暖冷对照。",
+      "sub": "「Mujica 也只是个人"
+    },
+    {
+      "id": "route_1",
+      "cut": "cutRoute",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Eerie backstage depth shot peering past hanging crimson curtains and ropes, slow subtle push-in. Cold pale silver mist illuminates the towering Blank Mask faintly visible behind the tattered stage backdrop.",
+      "frames": [
+        {"d": "Behind dark backstage ropes and velvet folds, pale mist swirls faintly around hidden shadows.", "hold": 0.95},
+        {"d": "The colossal smooth outline of the Blank Mask gradually emerges through the cold translucent gloom.", "hold": 0.95},
+        {"d": "Countless fine pale marionette threads stretch downward from its dark edge toward unseen figures below.", "hold": 0.95},
+        {"d": "Torn ivory script pages drift softly past the crimson ribbon base before fading into fog.", "hold": 0.95}
+      ],
+      "acting": "揭开「真正幕后黑手」的瞬间，镜头缓慢推入幕布之后，用冷白雾气和成片提线制造鸡皮疙瘩。",
+      "sub": "「那里坐着没有脸的那一位。"
+    },
+    {
+      "id": "route_2",
+      "cut": "cutRoute",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Warm-amber backstage medium shot returning to the Old Puppeteer and the silhouetted doll, camera locked. The warm lantern illuminates a narrow vertical hidden exit gap gleaming behind the crimson curtain.",
+      "frames": [
+        {"d": "The Old Puppeteer steadies his lantern low and nods calmly toward the shadowed backstage curtain.", "hold": 0.9},
+        {"d": "He gently raises the brass lantern higher, warm golden light spilling across a hidden narrow doorway.", "hold": 0.9},
+        {"d": "The foreground silhouetted doll turns her shoulders away from the center stage toward that lit opening.", "hold": 0.9},
+        {"d": "The lantern holds steady in amber glow as dust motes drift along the path ahead.", "hold": 0.9}
+      ],
+      "acting": "老人偶师用提灯照亮「剧本之外的路」，不强求、不说教，只留一份温和的托付。",
+      "sub": "「去吧，孩子们。这次别再照"
+    },
+    {
+      "id": "reflin_0",
+      "cut": "cutReflIn",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Surreal gothic stage void, camera locked. Cold pale violet-white top light catches Mujica's final mask shattering outward—yet the porcelain fragments defy gravity and freeze suspended mid-air.",
+      "frames": [
+        {"d": "The final ornate porcelain mask fractures and pops cleanly apart in a crisp pale white flash.", "hold": 0.8},
+        {"d": "Dozens of white-gold porcelain shards drift outward slowly as if underwater.", "hold": 0.8},
+        {"d": "Instead of falling, every spinning fragment abruptly halts motionless in mid-air.", "hold": 0.8},
+        {"d": "The suspended shards begin trembling faintly upward with eerie pale lavender glints.", "hold": 0.8}
+      ],
+      "acting": "反常识的「碎片不落地」定格画面，瞬间把胜利感扭转成不祥的心理惊悚。",
+      "sub": "面具碎了。碎片却没有落地。"
+    },
+    {
+      "id": "reflin_1",
+      "cut": "cutReflIn",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Vertical suspense shot in deep void, slow subtle push-in. Cold pale silver spotlight shines straight down from top onto a drifting gilded porcelain mask descending toward a small back-turned silhouetted doll.",
+      "frames": [
+        {"d": "A luminous ornate white-and-gold masquerade mask drifts slowly down from the dark upper edge.", "hold": 0.95},
+        {"d": "Crimson ribbons and lilac feathers trail gracefully behind the descending empty mask.", "hold": 0.95},
+        {"d": "The small backlit doll silhouette tilts her head upward, watching the gleaming mask draw closer.", "hold": 0.95},
+        {"d": "The mask hovers alluringly just above her shadowed brow, cold white glow painting her shoulders.", "hold": 0.95}
+      ],
+      "acting": "诱惑与窒息并存的瞬间——戴上就再也不痛了，但也将失去真正的自己。",
+      "sub": "「戴上它吧。戴上了，就再也"
+    },
+    {
+      "id": "reflin_2",
+      "cut": "cutReflIn",
+      "idx": 2,
+      "variant": "me",
+      "grid": "3x2",
+      "scene": "Surreal mirrored confrontation shot in dark violet void, camera locked. Floating glassy porcelain shards frame the center; cold lilac-cyan backlight outlines the player's ethereal unmasked/mirror-self emerging opposite her shadowed silhouette.",
+      "frames": [
+        {"d": "Foreground backlit silhouette stands beneath the floating mask while suspended shards shimmer sharply to the right.", "hold": 0.6},
+        {"d": "A bright lavender-white ripple splits the largest hovering mirror shard open into a glowing doorway.", "hold": 0.6},
+        {"d": "The player's pale lavender-tinted mirror-self steps calmly outward from the glass mist facing left.", "hold": 0.65},
+        {"d": "Her ethereal hair and skirt drift gently in phantom glow; her eyes lock painfully onto her masked self.", "hold": 0.65},
+        {"d": "The mirror-self raises one hand gently outward in a quiet plea, aura glowing soft violet.", "hold": 0.65},
+        {"d": "Both figures freeze across the bright shards, frozen tension bridging the gap between them.", "hold": 0.65}
+      ],
+      "acting": "全游戏最具心理冲击力的一镜：镜中自己没有狂笑挑衅，而是带着哀伤与清醒走出——「我不想变成她」。",
+      "sub": "「等一下。」碎片里走出了没"
+    },
+    {
+      "id": "reflin_3",
+      "cut": "cutReflIn",
+      "idx": 3,
+      "variant": "me",
+      "grid": "2x2",
+      "scene": "Tight dramatic battle-intro close-up on the player's mirror-self against obsidian void, camera locked. Luminous pale lavender-violet rim glow and swirling crystal sparks rim her hair and raised hand/instrument.",
+      "frames": [
+        {"d": "The mirror-self lowers her brow faintly in quiet resolve, glowing violet mist coiling past her shoulders.", "hold": 0.65},
+        {"d": "She draws her instrument or conducting hand sharply upward into a battle-ready stance.", "hold": 0.65},
+        {"d": "A crisp diamond ring of pale lavender light flares behind her silhouette.", "hold": 0.65},
+        {"d": "She holds her gaze straight ahead, translucent sparks drifting brightly past her unblinking eyes.", "hold": 0.65}
+      ],
+      "acting": "镜中自己出战定格：凛冽、美丽而带着一丝不忍，强化「最后的对手是你自己」的悲剧重量。",
+      "sub": "—— 最后的对手，是你自己"
+    },
+    {
+      "id": "audiencein_0",
+      "cut": "cutAudienceIn",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Dark abyssal void shot focused on the cracked Blank Mask disintegrating, camera locked. Cold ivory glow fades into faint ripples of distant golden light pulsing in rhythm with unseen clapping.",
+      "frames": [
+        {"d": "The giant Blank Mask cracks deeply from crown to crimson ribbon base in pale white light.", "hold": 0.85},
+        {"d": "Large alabaster pieces break off and crumble upward into pale swirling dust.", "hold": 0.85},
+        {"d": "The mask vanishes entirely, yet subtle circular soundwave ripples pulse softly through the empty darkness.", "hold": 0.85},
+        {"d": "Warm golden glints begin blooming faintly across the dark horizon like rows of distant theater lamps.", "hold": 0.85}
+      ],
+      "acting": "以为一切结束了却响起不绝的掌声，先用空旷涟漪制造反差惊悚，自然引出观众席。",
+      "sub": "空白假面碎了。掌声却还没停"
+    },
+    {
+      "id": "audiencein_1",
+      "cut": "cutAudienceIn",
+      "idx": 1,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Grand oppressive low-angle reveal of the towering crimson-velvet theater balconies, slow subtle pull-back. Warm eerie amber-gold spotlight from below illuminates endless rows of identical pale porcelain-masked spectators rising together.",
+      "frames": [
+        {"d": "Dim crimson balcony rails emerge through murky shadow, packed silhouettes still seated quietly.", "hold": 0.65},
+        {"d": "Warm golden floodlights swell upward, exposing hundreds of identical hollow-eyed ivory porcelain faces.", "hold": 0.65},
+        {"d": "Row after row of faceless spectators rises upright in unsettling mechanical unison.", "hold": 0.65},
+        {"d": "Oversized pale porcelain gloved hands raise into view along the gold-trimmed balcony rim.", "hold": 0.7},
+        {"d": "Every pair of hands claps cleanly together in rigid rhythmic timing as crimson glints flash inside eye sockets.", "hold": 0.7},
+        {"d": "The boundless sea of identical cheering masks fills the frame towering oppressively overhead.", "hold": 0.65}
+      ],
+      "acting": "真结局最终 Boss 登场，重点拍「整齐划一的冰冷狂热」，把观众席异化成比魔王更可怕的群体目光。",
+      "sub": "「再来一首。再来一首。永远"
+    },
+    {
+      "id": "audiencein_2",
+      "cut": "cutAudienceIn",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Oppressive close-up framed squarely on the Endless Audience balcony, camera locked. Intense warm amber-gold halo flares sharply behind the clapping pale porcelain hands and glistening crimson rails.",
+      "frames": [
+        {"d": "Rows of identical masked spectators lean slightly forward over the gilded velvet railing.", "hold": 0.85},
+        {"d": "Warm golden aura ignites fiercely behind the balcony tiers, swallowing the upper dark ceiling.", "hold": 0.85},
+        {"d": "The two giant gloved porcelain hands clap wider and harder, radiating faint gold dust motes.", "hold": 0.85},
+        {"d": "Red pinprick gleams flare simultaneously inside dozens of blank eye sockets, staring straight down.", "hold": 0.85}
+      ],
+      "acting": "用耀眼却令人发冷的金色光晕压迫镜头——「她们不想让这场演出结束」的爱与囚禁。",
+      "sub": "握笔的从来不是它。是坐满黑"
+    },
+    {
+      "id": "ending_0",
+      "cut": "cutEnding",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Centered shot of towering Mujica on the battered crimson gothic stage, camera locked. Harsh white-gold overhead spotlight shines through smoke and ash, crimson rim light trembling around its cracking final mask.",
+      "frames": [
+        {"d": "Mujica staggers back on the dark stage, clutching its chest with one clawed hand while scepter dips.", "hold": 0.85},
+        {"d": "Glowing white fissures branch violently across the final dark periwinkle porcelain mask.", "hold": 0.85},
+        {"d": "Its tattered crimson cloak billows shakily as fine golden sparks leak from behind the mask crown.", "hold": 0.85},
+        {"d": "Mujica raises its trembling free hand as if desperately trying to hold the falling curtain up.", "hold": 0.85}
+      ],
+      "acting": "假面之王的最后挣扎：比起怨恨，更像是一个害怕散场的孤独剧场主。",
+      "sub": "「不……幕，还不能落……」"
+    },
+    {
+      "id": "ending_1",
+      "cut": "cutEnding",
+      "idx": 1,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Extreme poetic close-up of Mujica's final mask shattering in bright white-gold backlight against the dim gothic stage, camera locked. Soft warm gold dust and porcelain petals drift gently downward.",
+      "frames": [
+        {"d": "Blinding white light pours outward through the wide fractures of the final porcelain mask.", "hold": 0.6},
+        {"d": "The mask bursts open completely into delicate shining ivory shards and gold dust.", "hold": 0.6},
+        {"d": "Flash softens swiftly into calm pearlescent haze as large smooth shards tilt downward.", "hold": 0.65},
+        {"d": "Porcelain fragments drift slower like falling flower petals through the quiet overhead beam.", "hold": 0.65},
+        {"d": "The first delicate shards touch down lightly across the dusty wooden floorboards.", "hold": 0.65},
+        {"d": "Faint soft golden dust lingers gently where the grand mask once hung.", "hold": 0.65}
+      ],
+      "acting": "「像一声很轻的叹息」——从强闪光迅速转入温柔下落的慢节奏，释然感拉满。",
+      "sub": "最后一张面具碎了。碎片落地"
+    },
+    {
+      "id": "ending_2",
+      "cut": "cutEnding",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Centered quiet stage shot, camera locked. Pale silver overhead spotlight beams down through clearing smoke onto Mujica's collapsing empty crimson cloak revealing tiny porcelain marionette Mari inside.",
+      "frames": [
+        {"d": "Overhead silver marionette strings snap limp; Mujica's towering hollow crimson mantle begins slumping downward.", "hold": 0.9},
+        {"d": "The ornate cloak and mask crown fold empty onto the wooden floor in a puff of dust.", "hold": 0.9},
+        {"d": "Stepping softly into view behind the empty robe stands tiny porcelain doll Mari, head bowed meekly.", "hold": 0.9},
+        {"d": "Delicate pale silver strings wrap gently around her small wooden-jointed wrists catching cold light.", "hold": 0.9}
+      ],
+      "acting": "反转瞬间极具怜惜感——巨大压迫感背后其实只是一个被缠住手腕的小小人偶。",
+      "sub": "丝线断了，Mujica 垮了"
+    },
+    {
+      "id": "ending_3",
+      "cut": "cutEnding",
+      "idx": 3,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Intimate warm close-up on tiny porcelain doll Mari's bound wrists and soft bowing face, slow subtle push-in. Golden backlight breaks softly behind her crimson dress edges and delicate silver strings.",
+      "frames": [
+        {"d": "Taut pale silver threads loop gently across Mari's delicate porcelain wrists in warm golden rim light.", "hold": 0.9},
+        {"d": "A pinpoint glint of light touches each thread; one by one they cleanly part and slacken.", "hold": 0.9},
+        {"d": "The severed silver strings curl weightlessly upward drifting out of frame into soft light.", "hold": 0.9},
+        {"d": "Mari looks quietly down at her freed hands, small glass eyes softening peacefully.", "hold": 0.9}
+      ],
+      "acting": "克制温柔的「剪断丝线」，无需夸张特效，只让断线轻飘升起便足以打动人心。",
+      "sub": "你们替她，剪断了那根线。"
+    },
+    {
+      "id": "ending_4",
+      "cut": "cutEnding",
+      "idx": 4,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Grand warm stage ensemble shot featuring the fixed five-member band (Doloris, Mortis, Timoris, Amoris, Oblivionis) standing shoulder-to-shoulder across center stage, camera locked. Radiant warm gold floodlight from above with drifting pale rose petals.",
+      "frames": [
+        {"d": "All five members stand gently aligned beneath warm golden beams as four tiny glowing music shards float upward.", "hold": 0.7},
+        {"d": "The four luminous shards spiral gracefully together toward center height above their shoulders.", "hold": 0.75},
+        {"d": "They fuse cleanly in a soft bloom of golden harmony light radiating outward.", "hold": 0.75},
+        {"d": "Pale crimson and ivory rose petals drift peacefully down across all five silhouettes and instruments.", "hold": 0.75},
+        {"d": "The girls stand slightly closer with relaxed poised posture, sharing warm calm light.", "hold": 0.75},
+        {"d": "Golden stage glow holds serene and full amidst floating petals, unified as five.", "hold": 0.7}
+      ],
+      "acting": "第一结局五人重聚群像（固定画五名本体），庄严中带一丝来之不易的释怀与余韵。",
+      "sub": "四个乐章在掌心合拢。五个人"
+    },
+    {
+      "id": "ending_5",
+      "cut": "cutEnding",
+      "idx": 5,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Wide frontal stage finale of the five-member ensemble (Doloris, Mortis, Timoris, Amoris, Oblivionis), camera locked. Warm fading golden stage light behind heavy crimson velvet curtains slowly closing inward from left and right.",
+      "frames": [
+        {"d": "The five members stand together calm in golden backlight as heavy crimson velvet curtains enter left and right.", "hold": 0.75},
+        {"d": "Warm dust and rose petals drift slowly past while the lush dark red folds sweep nearer center.", "hold": 0.75},
+        {"d": "The outer band members slip peacefully behind the advancing velvet edges; center silhouettes stand steady.", "hold": 0.8},
+        {"d": "Only a narrow vertical window of warm gold light remains between the closing curtains.", "hold": 0.8},
+        {"d": "The velvet curtains meet smoothly down the middle, shutting out the golden stage glow.", "hold": 0.75},
+        {"d": "Closed crimson velvet fills the frame silently with a few fading gold dust motes drifting across.", "hold": 0.75}
+      ],
+      "acting": "克制温暖的落幕节奏——「再见，Ave Mujica」，像看完一部好剧后的长久回味。",
+      "sub": "掌声像潮水一样涌来。帷幕落"
+    },
+    {
+      "id": "endingb_0",
+      "cut": "cutEndingB",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Centered shot of the giant Blank Mask inside the shadowy backstage void, camera locked with subtle tremble. Stark pale-blue top light contrasts faint crimson ribbon glow as deep cracks widen across its shell.",
+      "frames": [
+        {"d": "The towering Blank Mask shudders visibly, a jagged fracture splitting diagonally from brow toward chin.", "hold": 0.85},
+        {"d": "Pale smoky ink wisps leak silently out of the widening diagonal gap.", "hold": 0.85},
+        {"d": "The crimson ribbon tied below frays loose slightly as more crisp fissures spiderweb upward.", "hold": 0.85},
+        {"d": "Its white porcelain glow brightens intensely from within just before giving way.", "hold": 0.85}
+      ],
+      "acting": "空白假面碎裂前的最后凝视，带一点「居然真的能改写啊」的意外与松动。",
+      "sub": "「……人偶，也能自己选结局"
+    },
+    {
+      "id": "endingb_1",
+      "cut": "cutEndingB",
+      "idx": 1,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Lyrical wide shot inside deep midnight void, camera locked. Soft pearlescent moonlight from above illuminates a blinding burst of white paper dissolving into an endless snowfall of fluttering script pages.",
+      "frames": [
+        {"d": "The cracked Blank Mask bursts softly outward in crisp white flash into swirling clouds of paper.", "hold": 0.6},
+        {"d": "Hundreds of torn ivory script pages fan outward spinning gently across the dark frame.", "hold": 0.6},
+        {"d": "Black musical staves and written lines lift and bleed softly away from the falling paper edges.", "hold": 0.65},
+        {"d": "The blank white sheets drift peacefully downward like late winter snow in calm silence.", "hold": 0.65},
+        {"d": "The falling flurry thins gradually, soft pale specks twinkling faintly in the dark.", "hold": 0.65},
+        {"d": "Only sparse melting paper snowflakes drift quietly across the serene midnight void.", "hold": 0.65}
+      ],
+      "acting": "「像下了一场晚来的雪」——没有爆炸硝烟，只有字迹化开的轻盈与彻底自由。",
+      "sub": "空白的面具碎成了无数页剧本"
+    },
+    {
+      "id": "endingb_2",
+      "cut": "cutEndingB",
+      "idx": 2,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Wide stage perspective looking past the five silhouetted band members toward a towering dim apparition of Mujica fading behind them, camera locked. Cool indigo skylight above, faint warm rim light touching their shoulders.",
+      "frames": [
+        {"d": "Taut silver marionette strings trailing from above slacken gently and fall sideways into the shadows.", "hold": 1.0},
+        {"d": "Mujica's grand crimson silhouette slumps softly back, half-dissolving into faint fading mist.", "hold": 1.0},
+        {"d": "The five foreground band silhouettes stand quiet, watching the fading sovereign with calm posture.", "hold": 1.0},
+        {"d": "Mujica vanishes peacefully into mist leaving only faint silver threads drifting across the quiet empty hall.", "hold": 1.0}
+      ],
+      "acting": "Mujica 最后一眼带着释怀与惊讶——像是第一次看见活生生的人，而非提线人偶。",
+      "sub": "丝线一根根松开。Mujic"
+    },
+    {
+      "id": "endingb_3",
+      "cut": "cutEndingB",
+      "idx": 3,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Clean frontal ensemble shot of the fixed five-member band (Doloris, Mortis, Timoris, Amoris, Oblivionis) standing on an empty spotlighted wooden stage, camera locked. Crisp silver-white top light, faint pale petals, pitch-dark empty auditorium background.",
+      "frames": [
+        {"d": "All five members stand composed under crisp light, each holding her black lace mask lowered calmly in hand.", "hold": 0.7},
+        {"d": "They exchange brief quiet glances sideways across the line with subtle faint smiles of resolve.", "hold": 0.75},
+        {"d": "Turning squarely forward together, each girl raises her black lace mask evenly toward her face.", "hold": 0.75},
+        {"d": "The five lace masks settle cleanly back into place by their own free choice.", "hold": 0.75},
+        {"d": "Hands lower smoothly back onto guitars, bass, drumsticks, and poised side stance.", "hold": 0.75},
+        {"d": "A soft swirl of pale silver petals drifts past their united silhouetted forms.", "hold": 0.7}
+      ],
+      "acting": "B 线最动人的点题镜头：不是逃离假面，而是「亲手再戴回去」——这次演出属于她们自己。",
+      "sub": "没有剧本，也没有观众。五个"
+    },
+    {
+      "id": "endingb_4",
+      "cut": "cutEndingB",
+      "idx": 4,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Symmetrical finale shot of the five-member ensemble facing straight forward on the bare dark stage, camera locked. Strong clean white-gold backlight cuts through drifting petals as crimson velvet curtains close smoothly inward.",
+      "frames": [
+        {"d": "The five masked band members stand tall and fearless facing forward into clean white-gold light.", "hold": 1.15},
+        {"d": "Crimson velvet curtains glide steadily inward from both edges behind a curtain of drifting ivory petals.", "hold": 1.15},
+        {"d": "The central warm slit narrows smoothly around their proud steady silhouettes.", "hold": 1.15},
+        {"d": "The lush crimson curtains shut cleanly together in silent poise.", "hold": 1.15}
+      ],
+      "acting": "干净利落的骄傲收尾——「这一次，序曲是我们自己写的」。",
+      "sub": "Ave Mujica。这一次"
+    },
+    {
+      "id": "endingc_0",
+      "cut": "cutEndingC",
+      "idx": 0,
+      "variant": "me",
+      "grid": "2x2",
+      "scene": "Tragic medium close-up of the player's lavender mirror-self (refl) fading inside deep dark void, camera locked. Cold fading violet-blue spotlight from above dissolves her silhouette edges into pale glowing dust.",
+      "frames": [
+        {"d": "The mirror-self stands still in fading pale lavender glow, shoulders drooping sadly.", "hold": 0.85},
+        {"d": "She bows her head slightly as glowing mist drifts gently from her fingertips and hair ends.", "hold": 0.85},
+        {"d": "Her lower torso and skirts fragment smoothly into translucent violet particles floating upward.", "hold": 0.85},
+        {"d": "Only a faint sorrowful reflection lingers before dissolving softly into cold black void.", "hold": 0.85}
+      ],
+      "acting": "第三结局最令人心碎的一拍：被自己打败并抹消的「另一个我」，平静悲凉、毫无怨恨。",
+      "sub": "「……你会后悔的。可我已经"
+    },
+    {
+      "id": "endingc_1",
+      "cut": "cutEndingC",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Cold dark vertical shot in pitch-black void, slow subtle push-in. Stark icy-white top light tracks an ornate dark-rimmed porcelain mask descending directly into the waiting shadowed silhouette's raised hands.",
+      "frames": [
+        {"d": "The hovering porcelain mask lowers slowly from darkness along a straight cold vertical beam.", "hold": 0.85},
+        {"d": "The backlit foreground silhouette gently lifts both hands upward without hesitation.", "hold": 0.85},
+        {"d": "Her shadowed fingertips cradle the ornate mask edges calmly, crimson ribbon trailing softly.", "hold": 0.85},
+        {"d": "She draws the gleaming mask deliberately inward toward her veiled face.", "hold": 0.85}
+      ],
+      "acting": "彻底妥协的瞬间——动作越平顺、越没有挣扎，越让人寒毛直竖。",
+      "sub": "再也没有人拦着你了。连你自"
+    },
+    {
+      "id": "endingc_2",
+      "cut": "cutEndingC",
+      "idx": 2,
+      "variant": "me",
+      "grid": "3x2",
+      "scene": "Chilling regal center-stage shot, camera locked. Deep scarlet backlight and harsh cold white overhead spotlight silhouette the player's chosen doll standing dead-center wearing the dark crown mask; four shadowed companions stand dimly flanked left and right.",
+      "frames": [
+        {"d": "Standing center-stage in scarlet mist, the doll settles the ornate dark crown mask firmly across her face.", "hold": 0.65},
+        {"d": "A faint cold flash pulses around the mask rim as her posture straightens coldly and regally.", "hold": 0.65},
+        {"d": "She raises both hands gracefully outward slightly; thin luminous silver strings begin slipping from her fingertips.", "hold": 0.7},
+        {"d": "The delicate pale silver threads arc gently sideways left and right toward the dark flanking figures.", "hold": 0.7},
+        {"d": "Each gleaming string loops neatly onto the wrists of the four silent shadowed companions.", "hold": 0.65},
+        {"d": "She stands utterly serene above the stage center while the four flanking figures stand rigidly bound.", "hold": 0.65}
+      ],
+      "acting": "C 线震撼高潮，必须用 `me` 变体让玩家亲眼看到自己选的人偶戴上假面、系住同伴的冰冷蜕变。",
+      "sub": "你戴上了假面。丝线从你指尖"
+    },
+    {
+      "id": "endingc_3",
+      "cut": "cutEndingC",
+      "idx": 3,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Distant cold symmetrical stage shot framed by closing crimson velvet curtains, camera locked. Stark scarlet-gold overhead beam freezes one crowned central silhouette between four dim bound silhouetted companions trailing fine vertical threads.",
+      "frames": [
+        {"d": "Across the distant stage, five still silhouettes gleam faintly beneath scarlet spotlight and dangling silver lines.", "hold": 1.15},
+        {"d": "Heavy crimson curtains glide slowly inward from left and right over the dim rows of empty darkness.", "hold": 1.15},
+        {"d": "Only the central crowned silhouette remains framed briefly in the closing scarlet-gold gap.", "hold": 1.15},
+        {"d": "The velvet curtains close shut cleanly, sealing the dark stage inside unbroken eerie applause glow.", "hold": 1.15}
+      ],
+      "acting": "用冰冷对称的远景关幕制造「再没有人走得掉」的永恒牢笼感。",
+      "sub": "掌声响起，新的 Ave M"
+    },
+    {
+      "id": "endingd_0",
+      "cut": "cutEndingD",
+      "idx": 0,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Wide hushed view of the crimson theater balconies dimming softly, camera locked. Harsh oppressive amber floodlight gradually cools and fades into quiet dusty blue twilight across endless seated rows.",
+      "frames": [
+        {"d": "Bright golden balcony glow softens noticeably as the clapping porcelain hands slow down and lower gently.", "hold": 0.9},
+        {"d": "Rows of faceless masked spectators cease clapping completely and stand quietly in silence.", "hold": 0.9},
+        {"d": "One by one, the shadowy silhouettes turn calmly away toward the dark exit aisles and fade translucent.", "hold": 0.9},
+        {"d": "Only empty velvet seats remain bathed in cool peaceful twilight, like quiet stillness after rain.", "hold": 0.9}
+      ],
+      "acting": "真结局的解脱感——观众席并非被暴力炸碎，而是像雨停一样安静散场，极有电影余韵。",
+      "sub": "掌声慢慢稀了。观众一个接一"
+    },
+    {
+      "id": "endingd_1",
+      "cut": "cutEndingD",
+      "idx": 1,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Intimate warm-cool ensemble shot of the fixed five-member band (Doloris, Mortis, Timoris, Amoris, Oblivionis) standing loose and relaxed on the empty stage, camera locked. Soft pale morning-blue and gentle amber rim light replaces harsh stage spots.",
+      "frames": [
+        {"d": "All five masked members stand peacefully on the hushed empty wooden stage looking calmly forward.", "hold": 0.65},
+        {"d": "Slowly, each girl raises one hand gently toward the edge of her black lace mask.", "hold": 0.65},
+        {"d": "Together in quiet rhythm, they lift the lace masks cleanly off their faces.", "hold": 0.7},
+        {"d": "Unmasked, they lower the masks down loosely by their sides with faint relieved breaths.", "hold": 0.7},
+        {"d": "The five turn gently toward one another, sharing unhurried warm eye contact in soft fading light.", "hold": 0.65},
+        {"d": "Dust motes drift brightly past their unmasked shoulders in calm silence.", "hold": 0.65}
+      ],
+      "acting": "真结局核心情感高潮：在空荡荡的舞台上卸下所有伪装，不再为谁表演，只为了彼此存在。",
+      "sub": "空荡荡的舞台上，五个人摘下"
+    },
+    {
+      "id": "endingd_2",
+      "cut": "cutEndingD",
+      "idx": 2,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Wide sunlit transition shot inside the shadowy backstage doorway opening onto a crisp cool pale-blue dawn sky, camera locked. Cool peach-gold morning sunlight pours warmly inward across the dark dusty threshold.",
+      "frames": [
+        {"d": "Heavy dark backstage double-doors stand barely cracked open revealing a thin vertical stripe of dawn sky.", "hold": 0.7},
+        {"d": "The doors push smoothly wide open, flooding the dusty backstage floorboards with cool rose-gold morning light.", "hold": 0.75},
+        {"d": "All five unmasked band members walk calmly forward from the shadows toward the bright open doorway.", "hold": 0.75},
+        {"d": "Their hair and skirts catch the crisp morning breeze as they step cleanly over the threshold.", "hold": 0.75},
+        {"d": "Silhouetted briefly in shimmering sunrise rim light, they stroll outward side by side.", "hold": 0.75},
+        {"d": "They emerge onto the bright cool dawn horizon leaving the dark empty theater cleanly behind.", "hold": 0.7}
+      ],
+      "acting": "由黑夜剧场推门走入清晨微凉的风中，全游戏唯一一次大面积明亮自然光，情绪瞬间豁然开朗。",
+      "sub": "她们推开后台的门。外面是清"
+    },
+    {
+      "id": "endingd_3",
+      "cut": "cutEndingD",
+      "idx": 3,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Bright serene dawn wide shot on a quiet open overlook bathed in cool rose-gold sunrise and pale azure sky, camera locked. Soft warm morning light backlights the five unmasked members (Doloris, Mortis, Timoris, Amoris, Oblivionis) with drifting petals.",
+      "frames": [
+        {"d": "The five unmasked members stand loosely together facing the cool sunlit dawn horizon, shoulders light.", "hold": 0.8},
+        {"d": "A gentle morning breeze sweeps across, lifting their hair, ribbons, and skirts softly rightward.", "hold": 0.8},
+        {"d": "Pale pink-white petals float calmly diagonally through the golden sunrise shafts.", "hold": 0.8},
+        {"d": "Doloris and Oblivionis exchange a serene glance while Mortis, Timoris, and Amoris relax subtly beside them.", "hold": 0.8},
+        {"d": "All five turn softly toward the bright morning sky as warm sunlight blooms brighter across their shoulders.", "hold": 0.8},
+        {"d": "The peaceful dawn frame holds crisp and luminous with gentle drifting petals.", "hold": 0.8}
+      ],
+      "acting": "没有掌声、没有剧本、没有聚光灯，只是五个人在晨光里呼吸——带着裂痕却真正走向未来。",
+      "sub": "Ave Mujica 不再是"
+    },
+    {
+      "id": "curtain_win",
+      "cut": "cutCurtain",
+      "idx": 0,
+      "variant": null,
+      "grid": "3x2",
+      "scene": "Grand frontal stage curtain-call wide shot featuring the fixed five-member ensemble (Doloris, Mortis, Timoris, Amoris, Oblivionis) aligned neatly under bright warm golden stage spotlights, camera locked. Deep crimson velvet curtains flank left and right ready to close.",
+      "frames": [
+        {"d": "All five band members stand poised and upright in line facing forward under brilliant golden lights and drifting petals.", "hold": 0.65},
+        {"d": "Each member places one hand gracefully at her skirt, chest, or instrument in synchronized readiness.", "hold": 0.65},
+        {"d": "Together in dignified harmony, all five bend cleanly forward into a deep theatrical curtain-call bow.", "hold": 0.75},
+        {"d": "They rise gracefully upright again just as lush crimson velvet curtains begin sweeping inward from both sides.", "hold": 0.7},
+        {"d": "The heavy velvet folds glide smoothly past the outer silhouettes, warm gold dust sparkling across the center gap.", "hold": 0.65},
+        {"d": "The crimson curtains close seamlessly shut with a quiet triumphant shimmer of golden light fading softly.", "hold": 0.6}
+      ],
+      "acting": "新增胜利谢幕镜头：五人整齐优雅鞠躬，不嘻嘻哈哈、保持哥特剧场的体面庄重，最后幕布缓缓落下收束全篇。",
+      "sub": "（新增：胜利谢幕）"
+    },
+    {
+      "id": "curtain_lose",
+      "cut": "cutCurtain",
+      "idx": 1,
+      "variant": null,
+      "grid": "2x2",
+      "scene": "Stark elevated wide shot of the empty dark gothic wooden stage, camera locked. Overhead white-gold theater spotlights extinguish progressively one by one, leaving only a single lone backlit doll silhouette collapsed motionless beside her fallen instrument.",
+      "frames": [
+        {"d": "Four cool theater spotlights illuminate the quiet dark wooden stage where a collapsed doll silhouette lies still at center.", "hold": 0.85},
+        {"d": "The two outermost spotlights click abruptly dark, shrinking the cold glow inward over her silent figure.", "hold": 0.85},
+        {"d": "The second-to-last spotlight cuts out sharply, leaving only one fragile narrow beam trembling above her.", "hold": 0.85},
+        {"d": "The final faint overhead spotlight blinks out cleanly into deep somber obsidian darkness, faint dust fading.", "hold": 0.85}
+      ],
+      "acting": "新增失败落幕镜头：采用俯视远景剪影（无需 `me` 8 张变体），一盏盏熄灯的寂静比血浆更能传达演出失败的落寞。",
+      "sub": "（新增：失败落幕）"
+    }
+  ]
+}

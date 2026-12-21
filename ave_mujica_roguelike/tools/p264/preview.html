@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P-030 · 人偶動作校對</title>
+<style>
+*{box-sizing:border-box}
+body{margin:2.5vw;background:#17141f;color:#f9eee2;font:15px system-ui,sans-serif;--stage:#423a50}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #655467;padding-bottom:16px}
+h1{font:normal 26px Georgia,serif;margin:0} h2{font-size:17px;color:#f1c68a}
+button{border:1px solid #786278;color:inherit;background:#302736;border-radius:5px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#822948;border-color:#f098a0}
+main{display:grid;grid-template-columns:1.46fr 1fr .83fr;gap:18px}
+canvas{width:100%;image-rendering:pixelated;display:block;background:var(--stage)}
+figure{margin:0 0 10px}figcaption,p{font-size:13px;color:#d6c6d5;line-height:1.8}
+aside{margin-top:20px}
+#live{display:flex;gap:6px;align-items:end}#live canvas{width:48%}
+@media(max-width:960px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>假面回廊　/　P-030</h1><nav></nav><div>
+<button id="play">暫停</button> <button id="step">下一幀</button> <button id="bg">切換底色</button></div></header>
+<main>
+<section><h2>01　戰鬥動作</h2><div id="combat"></div></section>
+<section><h2>02　互動姿勢</h2><div id="pose"></div>
+<aside><h2>循環預覽</h2><div id="live"></div><p>點選任一動作列切換預覽。坐下後循環第 3、4 幀。</p></aside></section>
+<section><h2>03　場景物件</h2><div id="props"></div>
+<p>門扇 32 × 48　食物與空盤 32 × 32<br>木桌 64 × 40</p>
+<h2>開門預覽</h2><canvas id="doors" width="96" height="48"></canvas>
+<h2>遊戲尺寸 · 50%</h2><canvas id="small" width="108" height="36" style="width:108px"></canvas>
+</section></main>
+<script>
+const $=s=>document.querySelector(s),names=['Doloris','Mortis','Timoris','Amoris','Oblivionis']
+const load=file=>new Promise((resolve,reject)=>{let im=new Image;im.onload=()=>resolve(im);im.onerror=()=>reject(Error(file));im.src='../../assets/'+file+'.png'})
+let frame=0,playing=true,light=false,selected=[1,2],sheets=[],atlas,serial=0
+function box(parent,label,w,h){
+ const f=document.createElement('figure'),c=document.createElement('canvas')
+ c.width=w;c.height=h
+ const caption=document.createElement('figcaption');caption.textContent=label
+ f.append(caption,c);$(parent).append(f);return c
+}
+const live=[box('#live','跑步',108,72),box('#live','演奏',108,72)]
+$('#live').querySelectorAll('figure').forEach(f=>{f.style.width='49%';f.lastChild.style.width='100%'})
+function draw(){
+ if(!atlas||!sheets.length)return
+ const small=$('#small').getContext('2d');small.clearRect(0,0,108,36)
+ sheets.forEach(({im,counts,labels},j)=>{
+  const r=selected[j],i=j&&r===0&&frame>3?2+frame%2:frame%counts[r]
+  const ctx=live[j].getContext('2d');ctx.clearRect(0,0,108,72)
+  live[j].previousSibling.textContent=labels[r]+'　'+(i+1)+' / '+counts[r]
+  ctx.drawImage(im,i*108,r*72,108,72,0,0,108,72)
+  small.drawImage(live[j],54*j,0,54,36)
+ })
+ for(let r=0;r<3;r++)$('#doors').getContext('2d').drawImage(atlas,32*(frame%4),r*48,32,48,32*r,0,32,48)
+}
+async function show(k){
+ const id=++serial,n=names[k].toLowerCase()
+ const [a,b]=await Promise.all([load(n+'_v2'),load(n+'_pose')])
+ if(id!==serial)return
+ document.querySelectorAll('nav button').forEach((button,i)=>button.setAttribute('aria-pressed',i===k))
+ sheets=[{im:a,counts:[4,6,3,2,k?6:5,k>=3?6:4,6,6],labels:'待機 跑步 衝刺 受擊 近戰 遠攻 技能 倒地'.split(' ')},
+ {im:b,counts:[4,4,4,4],labels:'坐下 進食 演奏 進門'.split(' ')}]
+ sheets.forEach(({im,counts,labels},j)=>{
+  const target=j?'#pose':'#combat';$(target).replaceChildren()
+  labels.forEach((label,r)=>{
+   const c=box(target,label+'　× '+counts[r],(j?4:6)*90,72)
+   for(let i=0;i<counts[r];i++)c.getContext('2d').drawImage(im,i*108+9,72*r,90,72,i*90,0,90,72)
+   c.style.cursor='pointer';c.onclick=()=>{selected[j]=r;frame=0;draw()}
+  })
+ })
+ frame=0;draw()
+}
+names.forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(k);$('nav').append(b)})
+$('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'暫停':'播放'}
+$('#step').onclick=()=>{if(playing)$('#play').click();frame++;draw()}
+$('#bg').onclick=()=>{light=!light;document.body.style.setProperty('--stage',light?'#ded6cb':'#423a50')}
+load('p264').then(im=>{
+ atlas=im
+ ;['木門','玻璃門','自動門'].forEach((label,r)=>box('#props',label,128,48).getContext('2d').drawImage(im,0,r*48,128,48,0,0,128,48))
+ box('#props','麵包　熱湯　咖啡　茶　／　蛋糕　蘋果　巧克力　空盤',128,64).getContext('2d').drawImage(im,128,0,128,64,0,0,128,64)
+ box('#props','木桌',128,40).getContext('2d').drawImage(im,128,68,64,40,32,0,64,40)
+ draw()
+})
+show(0);setInterval(()=>{if(playing){frame++;draw()}},190)
+</script>
+</html>
